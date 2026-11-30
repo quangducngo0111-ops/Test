@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="practice-title" content="Nominalisation · Writing Task 2">
 <meta name="practice-description" content="Education: 12 Guided Practice và 12 Independent Practice, kèm chấm chữa theo câu">
-<meta name="practice-questions" content="120">
+<meta name="practice-questions" content="192">
 <title>Writing Task 2 · Nominalisation | Kiến thức bổ trợ</title>
 <link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261130">
 <style>
@@ -35,10 +35,10 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 @media(max-width:420px){.num-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top{padding:10px}.back{font-size:11px}}
 
 .topic-section{margin-top:22px}.topic-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:11px}.topic-heading h2{color:#124573;font-size:21px;margin:0}.topic-heading span{font-size:12px;font-weight:800;color:#5c83a0}
-.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .topic-btn{border:1px solid #d7e6f4;background:#fff;color:#194f7b;border-radius:17px;padding:17px 13px;text-align:left;min-width:0;display:flex;gap:6px;flex-direction:column;box-shadow:0 5px 16px #1655920b;transition:transform .14s,border-color .14s}
 .topic-btn:hover{border-color:#8bbef0;transform:translateY(-2px)}.topic-btn.active{border:2px solid #1479e6;background:#eaf5ff;padding:16px 12px}
-.topic-btn .topic-icon{font-size:25px;line-height:1.2}.topic-btn strong{font-size:14px;line-height:1.25}.topic-btn small{font-size:11px;color:#607f99}.topic-btn .topic-progress{font-size:11px;font-weight:800;color:#1877aa;margin-top:auto}
+.topic-btn .topic-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:13px;background:#eeeaff;font-size:25px;line-height:1.2}.topic-btn strong{font-size:14px;line-height:1.25}.topic-btn small{font-size:11px;color:#607f99}.topic-btn .topic-progress{font-size:11px;font-weight:800;color:#1877aa;margin-top:auto}
 .topic-note{font-size:12px;color:#738a9f;margin:8px 0 0}
 @media(max-width:980px){.topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-btn{padding:14px}.topic-btn.active{padding:13px}}
@@ -46,10 +46,10 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 <body><header><div class="top"><a class="back" href="../">← Writing Task 2</a><span class="logo">IELTS Writing · Nominalisation</span></div></header>
 <main>
 <section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2 · EDUCATION</small><h1>Nominalisation – Luyện danh từ hóa</h1>
-<p>5 chủ đề IELTS Writing Task 2, gồm Education, Health, Environment, Technology và Work. Mỗi chủ đề có 12 câu Guided Practice và 12 câu Independent Practice với nhận xét và đáp án tham khảo.</p>
+<p>8 chủ đề IELTS Writing Task 2: Kinh tế, Giáo dục, Môi trường, Công nghệ, Sức khỏe, Việc làm &amp; Nghề nghiệp, Xã hội và Giao thông &amp; Đô thị. Mỗi chủ đề có 12 câu Guided Practice và 12 câu Independent Practice với nhận xét và đáp án tham khảo.</p>
 <div class="prompt"><b>Đề bài theo chủ đề:</b> <span id="essayPrompt"></span></div>
 </section>
-<section class="topic-section" aria-label="Chọn chủ đề"><div class="topic-heading"><h2>Chọn chủ đề luyện tập</h2><span>5 chủ đề · 120 câu</span></div><div class="topics" id="topics"></div><p class="topic-note">Chủ đề Education sử dụng handout đã có; 4 chủ đề bổ sung được biên soạn mới.</p></section>
+<section class="topic-section" aria-label="Chọn chủ đề"><div class="topic-heading"><h2>Chọn chủ đề luyện tập</h2><span>8 chủ đề · 192 câu</span></div><div class="topics" id="topics"></div><p class="topic-note">Chủ đề Giáo dục giữ nguyên học liệu gốc; 7 chủ đề còn lại có bài tập và đáp án tham khảo riêng.</p></section>
 <div class="mode" role="tablist" aria-label="Chọn bài luyện"><button id="mode0" role="tab" aria-selected="true">Bài 1 · Guided Practice (12 câu)</button><button id="mode1" role="tab" aria-selected="false">Bài 2 · Independent Practice (12 câu)</button></div>
 <div class="layout"><aside class="sidebar"><h2 id="sideTitle">Chọn câu</h2><p id="sideSub"></p><div class="num-grid" id="nums"></div><div class="sidebar-note" id="progressText"></div></aside>
 <section class="workspace"><div class="row"><span class="ey" id="eyebrow"></span><span class="counter" id="counter"></span></div><h2 id="lessonTitle"></h2><p class="instruction" id="instruction"></p>
@@ -80,8 +80,12 @@ const TOPICS=[{
  focus:[...t.guided.map(row=>row[1]),...t.independent.map(row=>row[2])],
  checks:null
 }))];
-const selectedTopic=new URLSearchParams(location.search).get('topic');
-let topic=Math.max(0,TOPICS.findIndex(x=>x.id===selectedTopic));
+// Match the eight topic cards and their order in the IELTS vocabulary library.
+const TOPIC_ORDER=['economy','education','environment','technology','health','work','society','transport'];
+TOPICS.sort((a,b)=>TOPIC_ORDER.indexOf(a.id)-TOPIC_ORDER.indexOf(b.id));
+const selectedTopic=new URLSearchParams(location.search).get('topic')||'education';
+let topic=TOPICS.findIndex(x=>x.id===selectedTopic);
+if(topic<0)topic=TOPICS.findIndex(x=>x.id==='education');
 const STORAGE='SC_TASK2_NOMINALISATION_EDUCATION_V1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch(e){}
 let group=0,index=0;
@@ -89,7 +93,7 @@ const $=id=>document.getElementById(id);
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(saved))}catch(e){$('draftStatus').textContent='Không lưu được trên thiết bị'}}
-function id(){return (topic===0?'':TOPICS[topic].id+'|')+String(group)+'-'+String(index)}
+function id(){return ((TOPICS[topic].id==='education')?'':TOPICS[topic].id+'|')+String(group)+'-'+String(index)}
 function get(){return saved[id()]||{answer:'',checked:false}}
 function current(){return TOPICS[topic].lessons[group][index]}
 function navigate(g,i){group=Math.max(0,Math.min(1,g));index=Math.max(0,Math.min(TOPICS[topic].lessons[group].length-1,i));render()}
@@ -100,7 +104,7 @@ function selectTopic(i){
  render();
 }
 function countCompleted(t){
- return TOPICS[t].lessons.reduce((count,questions,g)=>count+questions.filter((_,i)=>saved[(t===0?'':TOPICS[t].id+'|')+g+'-'+i]?.checked).length,0);
+ return TOPICS[t].lessons.reduce((count,questions,g)=>count+questions.filter((_,i)=>saved[((TOPICS[t].id==='education')?'':TOPICS[t].id+'|')+g+'-'+i]?.checked).length,0);
 }
 function nomFound(a){
  const noun='provision|reduction|expansion|participation|organisation|organization|clarification|development|enrolment|enrollment|availability|access|reliance|interaction|design|increase|decrease|restriction|barriers|opportunities|constraints|investment|awareness|implementation|education|detection|consumption|preservation|training|adoption|automation|protection|regulation|management|collaboration|communication|prevention|expenditure|shortage|enforcement|transition|absorption|wastage|supervision|monitoring|improvement|absence|acceptance|replacement|disruption|flexibility|recovery|incidence|collection|loss|introduction|emissions|dependence|efficiency|employment|transport|screening|construction|discharge|cost|use|spread|improvements?|responsiveness|affordability|return|advantages?|personalisation|personalization|limits?|reductions?|expansions?|widening|pressure|retention|feedback|guidance|subsidies|wastage|lack';
@@ -142,9 +146,9 @@ function render(){
  $('sideTitle').textContent=t.vi+' · Bài '+(group+1);
  $('sideSub').textContent='12 câu · '+(group?'Không có gợi ý mở đầu':'Có gợi ý mở đầu');
  const questions=t.lessons[group];
- const counts=questions.filter((_,i)=>saved[(topic===0?'':t.id+'|')+group+'-'+i]?.checked).length;
+ const counts=questions.filter((_,i)=>saved[((TOPICS[topic].id==='education')?'':t.id+'|')+group+'-'+i]?.checked).length;
  $('progressText').textContent='Đã chấm '+counts+'/'+questions.length+' câu trong bài. Bản nháp lưu riêng theo từng chủ đề.';
- $('nums').innerHTML=questions.map((_,i)=>'<button type="button" data-i="'+i+'" class="'+(i===index?'active':'')+' '+(saved[(topic===0?'':t.id+'|')+group+'-'+i]?.checked?'done':'')+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>').join('');
+ $('nums').innerHTML=questions.map((_,i)=>'<button type="button" data-i="'+i+'" class="'+(i===index?'active':'')+' '+(saved[((TOPICS[topic].id==='education')?'':t.id+'|')+group+'-'+i]?.checked?'done':'')+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>').join('');
  $('nums').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(group,+b.dataset.i));
  $('eyebrow').textContent=(group?'INDEPENDENT PRACTICE':'GUIDED PRACTICE')+' · '+t.name.toUpperCase();
  $('counter').textContent='Câu '+(index+1)+' / '+questions.length;
