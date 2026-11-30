@@ -726,7 +726,13 @@ function tomatoStageScene(index){
 const WATER_VOCAB_FILES=["01-evaporation.webp","02-condensation.webp","03-precipitation.webp","04-surface-runoff.webp","05-infiltration.webp","06-collection.webp","07-transpiration.webp","08-groundwater.webp"];
 function waterVocabPhotoUrl(i){return ENGINE_ASSET_BASE+'vocab-water-hq/'+WATER_VOCAB_FILES[i];}
 const TOMATO_AI_PHOTOS=['01-picking-tomatoes.webp','02-sorting-tomatoes.webp','03-removing-seeds-skin.webp','04-crushing-tomatoes.webp','05-adding-ingredients.webp','06-boiling-mixture.webp'];
+const GLASS_AI_PHOTOS=['01-raw-materials.webp','02-mixing.webp','03-melting.webp','04-molten-glass.webp','05-glass-gobs.webp','06-mould-bottles.webp','07-cool-bottles.webp','08-inspect-pack.webp'];
 function vocabVisual(index,term){
+ if(ID==='07'&&GLASS_AI_PHOTOS[index]){
+   const src=ENGINE_ASSET_BASE+'vocab-glass-ai/'+GLASS_AI_PHOTOS[index]+'?v=20261130-realistic-v1';
+   return '<span class="vocab-picture vocab-glass-stage-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(src)+'" alt="'+esc('Ảnh chân thực: '+term)+'" width="780" height="580" loading="eager" decoding="async"></span>';
+ }
+
  if(ID==='03'&&TOMATO_STEPS[index]){
    const localName=TOMATO_AI_PHOTOS[index];
    const source=localName?ENGINE_ASSET_BASE+'vocab-tomato-ai/'+localName+'?v=20261130-ai-v1':TOMATO_PHOTO_URLS[index];
