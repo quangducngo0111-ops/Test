@@ -192,7 +192,7 @@ const groups=[
   ['🎙️','Luyện nghe Pre-IELTS','Practice/Listening/Intensive%20Listening/'],
   ['🌍','Nghe chép chính tả theo chủ đề','Foundations/Topic-based-Listening/'],
   ['📰','Thư viện Đọc','Foundations/Reading-Library/'],
-  ['📗','Ngữ pháp','Practice/Ngữ pháp/'],['🧠','Từ vựng','Practice/Từ vựng/'],
+  ['📗','Ngữ pháp','Practice/Grammar/'],['🧠','Từ vựng','Practice/Vocabulary/'],
   ['✍️','Luyện Viết','Foundations/Writing/',[
    ['📖','Tổng quan luyện Viết','Foundations/Writing/'],
    ['✍️','Writing Task 1','Foundations/Writing/Task1/'],
@@ -207,8 +207,8 @@ const groups=[
   ]]
  ]},
  {heading:'Study Tools',links:[
-  ['📒','Sổ tay từ vựng','Từ vựng-Notebook/'],
-  ['⏰','Nhắc từ vựng','Từ vựng-Notebook/#vocabReminder']
+  ['📒','Sổ tay từ vựng','Vocabulary-Notebook/'],
+  ['⏰','Nhắc từ vựng','Vocabulary-Notebook/#vocabReminder']
  ]},
  {heading:'Progress',links:[
   ['📊','Tiến độ học tập','Progress/'],['📋','Lịch sử làm bài','Progress/#historyBody']
