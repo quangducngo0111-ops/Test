@@ -673,16 +673,16 @@ const VOCAB_STAGE_PHOTOS={"07":["https://www.expoegypt.gov.eg/uploads/2020/08/5f
 /* Manufacturing Bricks: one photo for each of the ten vocabulary terms.
    Never fall back to the generic bricks cover for these vocabulary cards. */
 const BRICKS_VOCAB_PHOTOS=[
- [ENGINE_ASSET_BASE+'bricks-ai/01-clay-excavation.svg?v=20261128',"Máy xúc khai thác đất sét",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/02-clay-crushing.svg?v=20261128',"Đất sét đi qua lưới và trục nghiền",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/03-sand-water-mixing.svg?v=20261128',"Trộn đất sét với nước và cát",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/04-brick-shaping.svg?v=20261128',"Cắt và tạo hình viên gạch",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/10-brick-moulding.svg?v=20261128',"Tạo hình gạch bằng khuôn",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/05-brick-drying.svg?v=20261128',"Sấy khô những viên gạch",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/06-kiln-firing.svg?v=20261128',"Nung gạch trong lò",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/07-brick-cooling.svg?v=20261128',"Làm nguội gạch",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/08-brick-packaging.svg?v=20261128',"Đóng gói trên pallet",'','🧱'],
- [ENGINE_ASSET_BASE+'bricks-ai/09-brick-delivery.svg?v=20261128',"Vận chuyển gạch bằng xe tải",'','🧱']
+ [ENGINE_ASSET_BASE+'bricks-ai/01-clay-excavation.webp?v=20261130-ai-photo',"AI photo: clay excavation",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/02-clay-crushing.webp?v=20261130-ai-photo',"AI photo: clay crushing",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/03-sand-water-mixing.webp?v=20261130-ai-photo',"AI photo: mixing sand and water",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/04-brick-shaping.webp?v=20261130-ai-photo',"AI photo: cutting bricks",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/04-brick-shaping.webp?v=20261130-ai-photo',"AI photo: moulding bricks",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/05-brick-drying.webp?v=20261130-ai-photo',"AI photo: brick drying",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/06-kiln-firing.webp?v=20261130-ai-photo',"AI photo: kiln firing",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/07-brick-cooling.webp?v=20261130-ai-photo',"AI photo: brick cooling",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/08-brick-packaging.webp?v=20261130-ai-photo',"AI photo: packaging bricks",'','🧱'],
+ [ENGINE_ASSET_BASE+'bricks-ai/09-brick-delivery.webp?v=20261130-ai-photo',"AI photo: transporting bricks",'','🧱']
 ];
 
 /* Tomato ketchup: ten self-contained 4:3 illustrations, one per vocabulary stage.
