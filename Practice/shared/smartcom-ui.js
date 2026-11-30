@@ -174,41 +174,41 @@ const quickIconPaths={
 };
 const groups=[
  {heading:'Mock Tests',links:[
-  ['🎧','Listening Test','Tests/?skill=listening'],['📖','Reading Test','Tests/?skill=reading'],
-  ['✍️','Writing Test','Tests/?skill=writing'],['🎙️','Speaking Test','Tests/?skill=speaking']
+  ['🎧','Thi thử Nghe','Tests/?skill=listening'],['📖','Thi thử Đọc','Tests/?skill=reading'],
+  ['✍️','Thi thử Viết','Tests/?skill=writing'],['🎙️','Thi thử Nói','Tests/?skill=speaking']
  ]},
  {heading:'Skill Practice',links:[
-  ['🎧','Listening Practice','Practice/Listening/'],
-  ['📖','Reading Practice','Practice/Reading/'],
-  ['✍️','Writing Practice','Practice/Writing/',[
-   ['📖','Tổng quan Writing','Practice/Writing/'],
+  ['🎧','Luyện Nghe','Practice/Listening/'],
+  ['📖','Luyện Đọc','Practice/Reading/'],
+  ['✍️','Luyện Viết','Practice/Writing/',[
+   ['📖','Tổng quan luyện Viết','Practice/Writing/'],
    ['✍️','Writing Task 1','Practice/WritingTask1/'],
    ['📝','Writing Task 2','Practice/WritingTask2/']
   ]],
-  ['💬','Speaking Practice','Practice/Speaking/']
+  ['💬','Luyện Nói','Practice/Speaking/']
  ]},
  {heading:'Foundations',links:[
   ['🧩','Tổng quan kiến thức bổ trợ','Foundations/'],
-  ['🎙️','Pre-IELTS Listening','Practice/Listening/Intensive%20Listening/'],
-  ['🌍','Topic-based Dictation','Foundations/Topic-based-Listening/'],
-  ['📰','Reading Library','Foundations/Reading-Library/'],
-  ['📗','Grammar','Practice/Grammar/'],['🧠','Vocabulary','Practice/Vocabulary/'],
-  ['✍️','Writing','Foundations/Writing/',[
-   ['📖','Tổng quan Writing','Foundations/Writing/'],
+  ['🎙️','Luyện nghe Pre-IELTS','Practice/Listening/Intensive%20Listening/'],
+  ['🌍','Nghe chép chính tả theo chủ đề','Foundations/Topic-based-Listening/'],
+  ['📰','Thư viện Đọc','Foundations/Reading-Library/'],
+  ['📗','Ngữ pháp','Practice/Ngữ pháp/'],['🧠','Từ vựng','Practice/Từ vựng/'],
+  ['✍️','Luyện Viết','Foundations/Writing/',[
+   ['📖','Tổng quan luyện Viết','Foundations/Writing/'],
    ['✍️','Writing Task 1','Foundations/Writing/Task1/'],
    ['📝','Writing Task 2','Foundations/Writing/Task2/',[
     ['📖','Tổng quan Task 2','Foundations/Writing/Task2/'],
     ['🌍','Luyện dịch thông thường','Practice/WritingTask2/TranslationPractice/'],
-    ['✍️','Nominalisation · Danh từ hóa','Foundations/Writing/Task2/Nominalisation/']
+    ['✍️','Danh từ hóa (Nominalisation)','Foundations/Writing/Task2/Nominalisation/']
    ]]
   ]],
-  ['💬','Speaking','Foundations/Speaking/',[
+  ['💬','Luyện Nói','Foundations/Speaking/',[
    ['🌍','English Abroad','Practice/Speaking/english-abroad/']
   ]]
  ]},
  {heading:'Study Tools',links:[
-  ['📒','Sổ tay từ vựng','Vocabulary-Notebook/'],
-  ['⏰','Nhắc từ vựng','Vocabulary-Notebook/#vocabReminder']
+  ['📒','Sổ tay từ vựng','Từ vựng-Notebook/'],
+  ['⏰','Nhắc từ vựng','Từ vựng-Notebook/#vocabReminder']
  ]},
  {heading:'Progress',links:[
   ['📊','Tiến độ học tập','Progress/'],['📋','Lịch sử làm bài','Progress/#historyBody']
@@ -227,7 +227,7 @@ const tools=document.createElement('div');
 tools.className='sc-capsule-list';
 tools.id='sc-quick-panel';
 tools.setAttribute('aria-label','Các lối tắt');
-const categoryTitles={'Mock Tests':'TEST','Skill Practice':'PRACTICE','Foundations':'KIẾN THỨC BỔ TRỢ','Study Tools':'CÔNG CỤ','Progress':'PROGRESS','Trang chủ':'TRANG CHỦ'};
+const categoryTitles={'Mock Tests':'THI THỬ','Skill Practice':'LUYỆN TẬP','Foundations':'KIẾN THỨC BỔ TRỢ','Study Tools':'CÔNG CỤ','Progress':'TIẾN ĐỘ','Trang chủ':'TRANG CHỦ'};
 const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Study Tools':'📒','Progress':'📊','Trang chủ':'🏠'};
 const categoryClasses={'Mock Tests':'sc-quick-test','Skill Practice':'sc-quick-practice','Foundations':'sc-quick-foundations','Study Tools':'sc-quick-tools','Progress':'sc-quick-nav','Trang chủ':'sc-quick-nav'};
 function quickSvg(icon){
@@ -249,7 +249,7 @@ childHeader.className='sc-quick-children-header';
 const backButton=document.createElement('button');
 backButton.type='button';
 backButton.className='sc-quick-back-button';
-backButton.textContent='← Back';
+backButton.textContent='← Quay lại';
 backButton.setAttribute('aria-label','Quay về menu cấp trước');
 childHeader.append(backButton,childTitle);
 childSection.append(childHeader,childGrid);
