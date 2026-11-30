@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="practice-title" content="Translation Practice">
-<meta name="practice-description" content="24 câu mới · 9 tầng kiểm tra">
-<meta name="practice-questions" content="24">
+<meta name="practice-description" content="8 chủ đề IELTS Writing Task 2, 96 câu và hơn 20 cách diễn đạt học thuật, chấm chữa theo câu">
+<meta name="practice-questions" content="96">
 <title>Writing Task 2 · Translation Practice</title>
 <style>
 :root{
@@ -40,6 +40,9 @@ button{cursor:pointer}
 @media(max-width:620px){.student{display:none}.question-list{grid-template-columns:1fr}.main{padding:17px}.actions{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.summary-grid{grid-template-columns:1fr 1fr}.vi{font-size:14px}}
 
 .tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.tier{display:flex;flex-direction:column;gap:4px;border:1px solid #e1e5ee;border-radius:10px;padding:10px;background:white;font-size:11px}.tier b{color:#33245e}.tier span{font-weight:800}.tier small{color:#6b7280;line-height:1.4}.tier.pass{border-color:#b9e4d0;background:#f4fcf7}.tier.pass span{color:#16845b}.tier.fail{border-color:#f0d0d2;background:#fff8f8}.tier.fail span{color:#b83345}@media(max-width:700px){.tier-grid{grid-template-columns:1fr}}
+.topics-section{margin:16px 0 21px}.topic-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}.topic-head h2{font-size:19px;margin:0;color:#254d7e}.topic-head span{font-size:12px;color:#6f7890;font-weight:750}
+.topics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.topic-card{border:1px solid #e0e3f0;border-radius:17px;background:#fff;padding:15px 17px;min-height:134px;display:flex;flex-direction:column;gap:4px;text-align:left;box-shadow:0 8px 20px #2e236e0b;color:#251e4f}.topic-card.active{border:2px solid #1479e6;background:#f1f9ff;padding:14px 16px}.topic-card:hover{border-color:#9dc8ed}.topic-icon{display:grid;place-items:center;width:42px;height:42px;font-size:22px;background:#eeeaff;border-radius:12px;margin-bottom:5px}.topic-card strong{font-size:14px;line-height:1.3}.topic-card small{font-size:11px;color:#6c7991}.topic-meter{height:5px;margin-top:auto;border-radius:999px;background:#e6ebf4;overflow:hidden}.topic-meter span{display:block;height:100%;background:linear-gradient(90deg,#6341c6,#3f83ee)}
+@media(max-width:850px){.topics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.topic-card{padding:12px;min-height:125px}.topic-card.active{padding:11px}}
 </style>
 <link data-sc-writing-task2-palette="1" rel="stylesheet" href="../shared/task2-palette.css?v=20261121-practice-blue21"><style data-task2-critical>:root{--p:#174D7C;--a:#176FAF;--purple:#176FAF;--purple2:#56A4DC;--line:#D6E7F5}body.sc-writing-task2{background:#F3F9FF!important;color:#173B60!important}body.sc-writing-task2>header,body.sc-writing-task2>header:not(.sc-unified-header){background:linear-gradient(105deg,#236391,#398EC5)!important;border-bottom:2px solid #74B9E8!important;color:#fff!important}body.sc-writing-task2>header :is(a,span,strong,b){color:#fff!important}</style></head>
 <body class="sc-writing-task2">
@@ -57,14 +60,15 @@ button{cursor:pointer}
 <header class="top"><div class="topin"><div class="left"><a class="back" href="../../../Foundations/Writing/Task2/">← Writing Task 2 · Kiến thức bổ trợ</a><div class="brand">✍️ Translation Practice · Sentence Builder · Practice</div></div><div id="studentInfo" class="student"></div></div></header>
 <main class="page">
   <section class="hero">
-    <div><h1>Translation Practice · Sentence Builder · Practice</h1><p>24 câu dịch hoàn toàn mới, bám sát Sentence Builder cập nhật · 9 tầng kiểm tra và góp ý.</p></div>
-    <div class="progress-wrap"><div class="progress-row"><span>Tiến độ</span><span id="progressText">0/24 câu hoàn thành</span></div><div class="progress"><i id="progressBar"></i></div></div>
+    <div><h1>Luyện dịch Writing Task 2</h1><p>8 chủ đề · 96 câu · trên 20 hướng diễn đạt. Không bắt buộc theo đúng một cấu trúc mẫu: ưu tiên đúng nghĩa, đúng quan hệ logic và tiếng Anh tự nhiên.</p></div>
+    <div class="progress-wrap"><div class="progress-row"><span>Tiến độ chủ đề</span><span id="progressText">0/12 câu đã luyện</span></div><div class="progress"><i id="progressBar"></i></div></div>
   </section>
+  <section class="topics-section" aria-label="Chủ đề luyện dịch"><div class="topic-head"><h2>Chọn chủ đề luyện dịch</h2><span>8 chủ đề · 12 câu/chủ đề</span></div><div class="topics-grid" id="topicGrid"></div></section>
   <section class="workspace">
-    <aside class="sidebar"><div class="side-head"><b>24 câu mới · 14 nhóm cấu trúc</b><span>Chấp nhận nhiều cách diễn đạt tương đương. Câu hoàn thành khi vượt qua cả 9 tầng kiểm tra tự động. Kết quả chỉ có tính chất hỗ trợ học tập.</span></div><div id="questionList" class="question-list"></div></aside>
+    <aside class="sidebar"><div class="side-head"><b id="sideHeading">Câu luyện dịch</b><span>Bài tập đa dạng cấu trúc; mẫu câu chỉ mang tính gợi ý, không bắt buộc. Kết quả kiểm tra tự động có thể bỏ sót cách viết tương đương.</span></div><div id="questionList" class="question-list"></div></aside>
     <section class="main">
       <div class="eyebrow"><span id="structureChip" class="chip"></span><span id="counter" class="counter"></span></div>
-      <div class="prompt-box"><div class="prompt-label">Dịch sang tiếng Anh</div><div id="viPrompt" class="vi"></div><div class="structure-hint"><b>Cấu trúc mục tiêu:</b> <span id="formula"></span></div></div>
+      <div class="prompt-box"><div class="prompt-label">Dịch sang tiếng Anh</div><div id="viPrompt" class="vi"></div><div class="structure-hint"><b>Gợi ý cách diễn đạt (không bắt buộc):</b> <span id="formula"></span></div></div>
       <div class="answer-label">Câu trả lời của em <span id="attemptText">Chưa nộp</span></div>
       <textarea id="answer" class="answer" lang="en" spellcheck="true" autocapitalize="sentences" placeholder="Viết câu tiếng Anh ở đây..."></textarea>
       <div class="actions"><button id="prevBtn" class="btn">← Câu trước</button><button id="checkBtn" class="btn primary">Kiểm tra câu ✓</button><button id="nextBtn" class="btn">Câu tiếp →</button></div>
@@ -73,12 +77,13 @@ button{cursor:pointer}
     </section>
   </section>
 </main>
+<script src="./topic-exercises.js?v=20261130-translation-topics01"></script>
 <script>
 const STORAGE_KEY='WT2_TRANSLATION_SENTENCE_BUILDER_V5_NEW_24';
 const LEGACY_STORAGE_KEYS=[];
 const STUDENT_KEY='IELTS_PRACTICE_STUDENT';
 
-const QUESTIONS=[
+const LEGACY_QUESTIONS=[
   {
     "id": 1,
     "structure": "By + V-ing",
@@ -687,7 +692,48 @@ const QUESTIONS=[
   }
 ];
 
-QUESTIONS.forEach(q=>{q.patterns=q.patterns.map(p=>new RegExp(p,"i"));});
+const DATA=window.SC_TASK2_TRANSLATION_TOPICS;
+const TOPICS=DATA?.topics||[];
+const LEGACY_TOPIC_MAP={
+ 'Kinh tế':'economy','Tài chính':'economy','Du lịch':'economy',
+ 'Giáo dục':'education',
+ 'Môi trường':'environment','Năng lượng':'environment',
+ 'Công nghệ':'technology',
+ 'Y tế':'health','Sức khỏe':'health',
+ 'Công việc':'work','Việc làm':'work',
+ 'Gia đình':'society','Văn hóa':'society',
+ 'Đô thị':'transport','Giao thông':'transport'
+};
+const old=LEGACY_QUESTIONS.map(q=>({...q,topicId:LEGACY_TOPIC_MAP[q.topic],flexible:true,oldExercise:true}));
+let freshId=25;
+const added=TOPICS.flatMap(t=>t.rows.map(([key,vi,reference,concepts])=>{
+ const spec=DATA.structures[key];
+ if(!spec)throw Error('Unknown translation structure: '+key);
+ return {id:freshId++,topic:t.vi,topicId:t.id,structure:spec[0],formula:spec[1],vi,reference,concepts:concepts.split('|').map(g=>g.split('~')),patterns:[spec[2]],structureTip:'Cấu trúc này chỉ là một hướng diễn đạt; có thể dùng cấu trúc khác nếu giữ đúng nghĩa và logic.',flexible:true,newExercise:true};
+}));
+const QUESTIONS=[...old,...added];
+QUESTIONS.forEach(q=>{q.patterns=q.patterns.map(p=>p instanceof RegExp?p:new RegExp(p,"i"));});
+let activeTopic=new URLSearchParams(location.search).get('topic')||'economy';
+if(!TOPICS.some(x=>x.id===activeTopic))activeTopic='economy';
+function topicQuestions(){return QUESTIONS.filter(x=>x.topicId===activeTopic)}
+function topicMeta(){return TOPICS.find(x=>x.id===activeTopic)}
+function renderTopics(){
+ const done=completedSet();
+ const grid=document.getElementById('topicGrid');
+ grid.innerHTML=TOPICS.map(t=>{
+  const list=QUESTIONS.filter(x=>x.topicId===t.id),count=list.filter(x=>done.has(x.id)).length;
+  return '<button type="button" class="topic-card '+(t.id===activeTopic?'active':'')+'" data-topic="'+t.id+'" aria-pressed="'+(t.id===activeTopic)+'"><span class="topic-icon">'+t.icon+'</span><strong>'+t.vi+'</strong><small>'+list.length+' câu · '+count+' đã luyện</small><span class="topic-meter"><span style="width:'+(count/list.length*100)+'%"></span></span></button>';
+ }).join('');
+ grid.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>selectTopic(b.dataset.topic)));
+}
+function selectTopic(name){
+ if(!TOPICS.some(x=>x.id===name))return;
+ if(topicQuestions()[currentIndex])state.answers[q().id]=answer.value;
+ save();activeTopic=name;currentIndex=0;
+ const next=new URL(location.href);next.searchParams.set('topic',name);history.replaceState({},'',next);
+ renderQuestion();
+}
+
 
 let currentIndex=0;
 let state={answers:{},attempts:{},completed:[],scores:{}};
