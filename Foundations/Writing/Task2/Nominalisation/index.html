@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="practice-title" content="Nominalisation · Writing Task 2">
-<meta name="practice-description" content="Education: 12 Guided Practice và 12 Independent Practice, kèm chấm chữa theo câu">
+<meta name="practice-description" content="8 chủ đề IELTS Writing Task 2, mỗi chủ đề 12 Guided và 12 Independent Practice, có chấm chữa">
 <meta name="practice-questions" content="192">
 <title>Writing Task 2 · Nominalisation | Kiến thức bổ trợ</title>
 <link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261130">
@@ -45,7 +45,7 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 </style></head>
 <body><header><div class="top"><a class="back" href="../">← Writing Task 2</a><span class="logo">IELTS Writing · Nominalisation</span></div></header>
 <main>
-<section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2 · EDUCATION</small><h1>Nominalisation – Luyện danh từ hóa</h1>
+<section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2 · 8 CHỦ ĐỀ</small><h1>Nominalisation – Luyện danh từ hóa</h1>
 <p>8 chủ đề IELTS Writing Task 2: Kinh tế, Giáo dục, Môi trường, Công nghệ, Sức khỏe, Việc làm &amp; Nghề nghiệp, Xã hội và Giao thông &amp; Đô thị. Mỗi chủ đề có 12 câu Guided Practice và 12 câu Independent Practice với nhận xét và đáp án tham khảo.</p>
 <div class="prompt"><b>Đề bài theo chủ đề:</b> <span id="essayPrompt"></span></div>
 </section>
@@ -108,7 +108,7 @@ function countCompleted(t){
 }
 function nomFound(a){
  const noun='provision|reduction|expansion|participation|organisation|organization|clarification|development|enrolment|enrollment|availability|access|reliance|interaction|design|increase|decrease|restriction|barriers|opportunities|constraints|investment|awareness|implementation|education|detection|consumption|preservation|training|adoption|automation|protection|regulation|management|collaboration|communication|prevention|expenditure|shortage|enforcement|transition|absorption|wastage|supervision|monitoring|improvement|absence|acceptance|replacement|disruption|flexibility|recovery|incidence|collection|loss|introduction|emissions|dependence|efficiency|employment|transport|screening|construction|discharge|cost|use|spread|improvements?|responsiveness|affordability|return|advantages?|personalisation|personalization|limits?|reductions?|expansions?|widening|pressure|retention|feedback|guidance|subsidies|wastage|lack|growth|decline|support|creation|relocation|benefits?|accessibility|fundraising|discrimination|congestion|coordination|savings|inequality|mobility|revenue|profits?|charges|purchasing|funding';
- return new RegExp('\\b(?:the|a|an|this|greater|reduced|limited|effective|heavy|remote|potential|increased|broader|direct|online|regular|government|public|complete|poor|frequent|some|large-scale|water|long-term|early|greater|timely|personal|high|low|convenient|strict|urban|responsible|excessive|unequal|digital|staff|employee|workplace|professional|healthcare|improved|strong)\\s+(?:[a-z-]+\\s+){0,6}(?:'+noun+')\\b').test(a)||
+ return new RegExp('\\b(?:the|a|an|this|greater|reduced|limited|effective|heavy|remote|potential|increased|broader|direct|online|regular|government|public|complete|poor|frequent|some|large-scale|water|long-term|early|greater|timely|personal|high|low|convenient|strict|urban|responsible|excessive|unequal|digital|staff|employee|workplace|professional|healthcare|improved|strong|uneven|slow|severe)\\s+(?:[a-z-]+\\s+){0,6}(?:'+noun+')\\b').test(a)||
  new RegExp('\\b(?:'+noun+')\\s+(?:of|in|to|on|for|by|among|against|from|through|at|between)\\b').test(a);
 }
 function verbFound(a){return /\b(?:is|are|was|were|be|can|may|might|could|will|would|has|have|had|does|do|offers|enables|facilitates|allows|leads|requires|limits|creates|benefits|provides|reduces|expands|helps|outweighs|lies|facilitate|addresses|find|becomes|reaches|gives|makes|increase|decrease|participate|receive|ask|remain|remains|restricts|contributes|contribute|raises|should|outweigh|outweighs|supports|support|causes|cause|helps|improves|improve)\b/.test(a)}
