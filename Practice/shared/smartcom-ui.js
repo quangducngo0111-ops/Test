@@ -80,6 +80,8 @@ const relativePage=decodeURIComponent(location.pathname.slice(root.pathname.leng
 const exercisePage=/^(?:Wri\d+|Rea\d+|Lis\d+|Spe\d+)\/(?:index\.html)?$/i.test(relativePage) ||
  /^(?:Practice|Foundations)\/.+\/index\.html$/i.test(relativePage);
 function safeBackTarget(){
+ // Translation Practice is taught under supplementary Task 2, even though its legacy URL lives in Practice.
+ if(/^Practice\/WritingTask2\/TranslationPractice(?:\/|$)/i.test(relativePage))return url('Foundations/Writing/Task2/');
  if(/^Practice\/Speaking\/mock-test\//i.test(relativePage))return url('Tests/?skill=speaking');
  if(/^Practice\/Speaking\/english-abroad\//i.test(relativePage))return url('Foundations/Speaking/');
  if(/^Wri\d+\//i.test(relativePage))return url('Tests/?skill=writing');
@@ -186,11 +188,20 @@ const groups=[
   ['💬','Speaking Practice','Practice/Speaking/']
  ]},
  {heading:'Foundations',links:[
-  ['🧩','Tổng quan nền tảng','Foundations/'],
+  ['🧩','Tổng quan kiến thức bổ trợ','Foundations/'],
   ['🎙️','Pre-IELTS Listening','Practice/Listening/Intensive%20Listening/'],
   ['🌍','Topic-based Dictation','Foundations/Topic-based-Listening/'],
   ['📰','Reading Library','Foundations/Reading-Library/'],
   ['📗','Grammar','Practice/Grammar/'],['🧠','Vocabulary','Practice/Vocabulary/'],
+  ['✍️','Writing','Foundations/Writing/',[
+   ['📖','Tổng quan Writing','Foundations/Writing/'],
+   ['✍️','Writing Task 1','Foundations/Writing/Task1/'],
+   ['📝','Writing Task 2','Foundations/Writing/Task2/',[
+    ['📖','Tổng quan Task 2','Foundations/Writing/Task2/'],
+    ['🌍','Luyện dịch thông thường','Practice/WritingTask2/TranslationPractice/'],
+    ['✍️','Nominalisation · Danh từ hóa','Foundations/Writing/Task2/Nominalisation/']
+   ]]
+  ]],
   ['💬','Speaking','Foundations/Speaking/',[
    ['🌍','English Abroad','Practice/Speaking/english-abroad/']
   ]]
@@ -216,7 +227,7 @@ const tools=document.createElement('div');
 tools.className='sc-capsule-list';
 tools.id='sc-quick-panel';
 tools.setAttribute('aria-label','Các lối tắt');
-const categoryTitles={'Mock Tests':'TEST','Skill Practice':'PRACTICE','Foundations':'FOUNDATIONS','Study Tools':'CÔNG CỤ','Progress':'PROGRESS','Trang chủ':'TRANG CHỦ'};
+const categoryTitles={'Mock Tests':'TEST','Skill Practice':'PRACTICE','Foundations':'KIẾN THỨC BỔ TRỢ','Study Tools':'CÔNG CỤ','Progress':'PROGRESS','Trang chủ':'TRANG CHỦ'};
 const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Study Tools':'📒','Progress':'📊','Trang chủ':'🏠'};
 const categoryClasses={'Mock Tests':'sc-quick-test','Skill Practice':'sc-quick-practice','Foundations':'sc-quick-foundations','Study Tools':'sc-quick-tools','Progress':'sc-quick-nav','Trang chủ':'sc-quick-nav'};
 function quickSvg(icon){
@@ -282,8 +293,11 @@ backButton.addEventListener('click',()=>{
  renderQuickLevel();
  if(quickStack.length===0)categoryGrid.querySelector('button')?.focus();
 });
+function mapQuickItems(links){
+ return links.map(([icon,label,path,nested])=>({icon,label,path,children:nested?.length?mapQuickItems(nested):undefined}));
+}
 function selectQuickGroup(group){
- const items=group.links.map(([icon,label,path,nested])=>({icon,label,path,children:nested?.map(([icon,label,path])=>({icon,label,path}))}));
+ const items=mapQuickItems(group.links);
  quickStack.length=0;
  quickStack.push({title:categoryTitles[group.heading],heading:group.heading,items});
  renderQuickLevel();
