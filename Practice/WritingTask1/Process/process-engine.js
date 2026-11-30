@@ -725,9 +725,12 @@ function tomatoStageScene(index){
 /* Water Cycle: eight distinct, locally hosted 4:3 educational photos. */
 const WATER_VOCAB_FILES=["01-evaporation.webp","02-condensation.webp","03-precipitation.webp","04-surface-runoff.webp","05-infiltration.webp","06-collection.webp","07-transpiration.webp","08-groundwater.webp"];
 function waterVocabPhotoUrl(i){return ENGINE_ASSET_BASE+'vocab-water-hq/'+WATER_VOCAB_FILES[i];}
+const TOMATO_AI_PHOTOS=['01-picking-tomatoes.webp','02-sorting-tomatoes.webp','03-removing-seeds-skin.webp','04-crushing-tomatoes.webp','05-adding-ingredients.webp','06-boiling-mixture.webp'];
 function vocabVisual(index,term){
  if(ID==='03'&&TOMATO_STEPS[index]){
-   return '<span class="vocab-picture vocab-tomato-stage-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo tomato-stage-photo" src="'+esc(TOMATO_PHOTO_URLS[index])+'" alt="'+esc(TOMATO_STEPS[index][0])+'" loading="eager" decoding="async" width="780" height="580" referrerpolicy="no-referrer" onerror="this.outerHTML=this.parentNode.dataset.fallbackSvg"><span class="vocab-image-label">'+esc(TOMATO_STEPS[index][0])+'</span></span>'.replace('<span class="vocab-picture vocab-tomato-stage-picture">','<span class="vocab-picture vocab-tomato-stage-picture" data-fallback-svg="'+esc(tomatoStageScene(index))+'">');
+   const localName=TOMATO_AI_PHOTOS[index];
+   const source=localName?ENGINE_ASSET_BASE+'vocab-tomato-ai/'+localName+'?v=20261130-ai-v1':TOMATO_PHOTO_URLS[index];
+   return '<span class="vocab-picture vocab-tomato-stage-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo tomato-stage-photo" src="'+esc(source)+'" alt="'+esc(TOMATO_STEPS[index][0])+'" loading="eager" decoding="async" width="780" height="580" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add(\'photo-unavailable\')"></span>';
  }
 
  if(ID==='01'&&BRICKS_VOCAB_PHOTOS[index]){
