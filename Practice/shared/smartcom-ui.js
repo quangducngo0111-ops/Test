@@ -174,27 +174,27 @@ const quickIconPaths={
 };
 const groups=[
  {heading:'Mock Tests',links:[
-  ['🎧','Thi thử Nghe','Tests/?skill=listening'],['📖','Thi thử Đọc','Tests/?skill=reading'],
-  ['✍️','Thi thử Viết','Tests/?skill=writing'],['🎙️','Thi thử Nói','Tests/?skill=speaking']
+  ['🎧','Thi thử nghe','Tests/?skill=listening'],['📖','Thi thử đọc','Tests/?skill=reading'],
+  ['✍️','Thi thử viết','Tests/?skill=writing'],['🎙️','Thi thử nói','Tests/?skill=speaking']
  ]},
  {heading:'Skill Practice',links:[
-  ['🎧','Luyện Nghe','Practice/Listening/'],
-  ['📖','Luyện Đọc','Practice/Reading/'],
-  ['✍️','Luyện Viết','Practice/Writing/',[
-   ['📖','Tổng quan luyện Viết','Practice/Writing/'],
+  ['🎧','Luyện nghe','Practice/Listening/'],
+  ['📖','Luyện đọc','Practice/Reading/'],
+  ['✍️','Luyện viết','Practice/Writing/',[
+   ['📖','Tổng quan luyện viết','Practice/Writing/'],
    ['✍️','Writing Task 1','Practice/WritingTask1/'],
    ['📝','Writing Task 2','Practice/WritingTask2/']
   ]],
-  ['💬','Luyện Nói','Practice/Speaking/']
+  ['💬','Luyện nói','Practice/Speaking/']
  ]},
  {heading:'Foundations',links:[
   ['🧩','Tổng quan kiến thức bổ trợ','Foundations/'],
   ['🎙️','Luyện nghe Pre-IELTS','Practice/Listening/Intensive%20Listening/'],
   ['🌍','Nghe chép chính tả theo chủ đề','Foundations/Topic-based-Listening/'],
-  ['📰','Thư viện Đọc','Foundations/Reading-Library/'],
+  ['📰','Thư viện đọc','Foundations/Reading-Library/'],
   ['📗','Ngữ pháp','Practice/Grammar/'],['🧠','Từ vựng','Practice/Vocabulary/'],
-  ['✍️','Luyện Viết','Foundations/Writing/',[
-   ['📖','Tổng quan luyện Viết','Foundations/Writing/'],
+  ['✍️','Luyện viết','Foundations/Writing/',[
+   ['📖','Tổng quan luyện viết','Foundations/Writing/'],
    ['✍️','Writing Task 1','Foundations/Writing/Task1/'],
    ['📝','Writing Task 2','Foundations/Writing/Task2/',[
     ['📖','Tổng quan Task 2','Foundations/Writing/Task2/'],
@@ -202,7 +202,7 @@ const groups=[
     ['✍️','Danh từ hóa (Nominalisation)','Foundations/Writing/Task2/Nominalisation/']
    ]]
   ]],
-  ['💬','Luyện Nói','Foundations/Speaking/',[
+  ['💬','Luyện nói','Foundations/Speaking/',[
    ['🌍','English Abroad','Practice/Speaking/english-abroad/']
   ]]
  ]},
