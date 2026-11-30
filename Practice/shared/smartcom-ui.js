@@ -532,7 +532,7 @@ document.body.append(shell);
 
 // Shared writing assistant for every Writing Task 1 / Task 2 lesson.
 if(/\/Practice\/WritingTask[12]\//.test(location.pathname)){
- if(!document.querySelector('script[data-sc-writing-assistant]')){
+ if(!document.querySelector('script[data-sc-writing-assistant], script[src*="/shared/writing-assistant.js"]')){
   const waCss=document.createElement('link');
   waCss.rel='stylesheet';
   waCss.href=url('Practice/shared/writing-assistant.css?v=20261118-01');
