@@ -729,7 +729,7 @@ const TOMATO_AI_PHOTOS=['01-picking-tomatoes.webp','02-sorting-tomatoes.webp','0
 const GLASS_AI_PHOTOS=['01-raw-materials.webp','02-mixing.webp','03-melting.webp','04-molten-glass.webp','05-glass-gobs.webp','06-mould-bottles.webp','07-cool-bottles.webp','08-inspect-pack.webp'];
 function vocabVisual(index,term){
  if(ID==='07'&&GLASS_AI_PHOTOS[index]){
-   const src=ENGINE_ASSET_BASE+'vocab-glass-ai/'+GLASS_AI_PHOTOS[index]+'?v=20261130-realistic-v1';
+   const src=ENGINE_ASSET_BASE+'vocab-glass-ai/'+GLASS_AI_PHOTOS[index]+'?v=20261130-fit-frame-v2';
    return '<span class="vocab-picture vocab-glass-stage-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(src)+'" alt="'+esc('Ảnh chân thực: '+term)+'" width="780" height="580" loading="eager" decoding="async"></span>';
  }
 
