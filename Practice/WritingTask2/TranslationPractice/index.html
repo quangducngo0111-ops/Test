@@ -1098,10 +1098,13 @@ function grammarIssues(q,text){
 
 function grade(q,text){
  const s=String(text||'').trim(), n=normalize(s);
- const structureOK=structureScore(q,s), meaning=conceptScore(q,s);
+ const suggestedStructure=structureScore(q,s), meaning=conceptScore(q,s);
  const allGrammar=grammarIssues(q,s), spelling=spellingIssues(q,s);
+ // A suggestion is not a compulsory sentence template.
+ const coherent=s.split(/\s+/).length>=7&&meaning.ratio>=.75&&!allGrammar.some(x=>x.severity==='major');
+ const structureOK=suggestedStructure||(q.flexible&&coherent);
  const tests=[
-  {name:'1. Cấu trúc mục tiêu',ok:structureOK,reason:structureOK?'Đúng cấu trúc yêu cầu.':q.structureTip},
+  {name:'1. Cấu trúc diễn đạt',ok:structureOK,reason:suggestedStructure?'Nhận diện được cấu trúc gợi ý.':structureOK?'Đã dùng cách viết khác; cần tự đối chiếu độ tự nhiên, mối quan hệ logic và ngữ pháp.':'Chưa xác minh được cấu trúc. Có thể dùng cách khác với gợi ý nhưng phải đúng và đủ ý.'},
   {name:'2. Nội dung và đủ ý',ok:meaning.ratio>=.75,reason:meaning.ratio>=.75?'Đã nhận diện được phần lớn ý chính.':'Cần kiểm tra ý: '+q.concepts.filter((_,i)=>!meaning.hits[i]).map(x=>x[0]).join(', ')},
   {name:'3. Hòa hợp chủ–vị',ok:!allGrammar.some(x=>/sva|this-allows|this-enables/.test(x.code)),reason:'Kiểm tra chia động từ theo chủ ngữ.'},
   {name:'4. Dạng động từ',ok:!allGrammar.some(x=>/modal-base|to-base|allows-to|enables-to|parallelism/.test(x.code)),reason:'Kiểm tra V-ing, to V và cấu trúc song song.'},
@@ -1114,7 +1117,7 @@ function grade(q,text){
  // A rule-based checker: flag likely problems, not a definitive language examiner.
  const passed=tests.filter(x=>x.ok).length;
  const total=Math.round(passed/9*100);
- const completed=structureOK && meaning.ratio>=.75 && tests.every(x=>x.ok);
+ const completed=meaning.ratio>=.75 && structureOK && !allGrammar.some(x=>x.severity==='major') && tests.filter(x=>x.ok).length>=7;
  const issues=[];
  tests.filter(x=>!x.ok).forEach(x=>issues.push(x.name+': '+x.reason));
  allGrammar.filter(x=>!['capital','punct-end','spaces'].includes(x.code)).forEach(x=>{if(!issues.some(y=>y.includes(x.message)))issues.push('Lưu ý ngữ pháp: '+x.message)});
@@ -1145,20 +1148,27 @@ function load(){
     }
   }catch(e){}
 }
-function q(){return QUESTIONS[currentIndex]}
+function q(){return topicQuestions()[currentIndex]}
 function attemptsFor(id){return Number(state.attempts[id]||0)}
 function completedSet(){return new Set(state.completed.map(Number))}
 
 function renderList(){
-  const done=completedSet();
-  questionList.innerHTML=QUESTIONS.map((x,i)=>`<button class="qitem ${i===currentIndex?'active':''} ${done.has(x.id)?'done':''}" onclick="go(${i})"><span class="n">${x.id}</span><span><strong>${x.structure}</strong><small>${done.has(x.id)?'✓ Hoàn thành':(state.answers[x.id]?'Có câu đã viết':'Chưa làm')}</small></span></button>`).join('');
+ const done=completedSet();
+ questionList.innerHTML=topicQuestions().map((x,i)=>`<button class="qitem ${i===currentIndex?'active':''} ${done.has(x.id)?'done':''}" onclick="go(${i})"><span class="n">${i+1}</span><span><strong>${x.structure}</strong><small>${done.has(x.id)?'✓ Đã luyện':(state.answers[x.id]?'Đang viết':'Chưa làm')}</small></span></button>`).join('');
 }
-function renderProgress(){const done=completedSet().size;progressText.textContent=`${done}/${QUESTIONS.length} câu hoàn thành`;progressBar.style.width=`${done/QUESTIONS.length*100}%`;if(done===QUESTIONS.length) renderSummary();else summary.classList.add('hidden')}
+function renderProgress(){
+ const list=topicQuestions(),done=list.filter(x=>completedSet().has(x.id)).length;
+ progressText.textContent=`${done}/${list.length} câu đã luyện`;
+ progressBar.style.width=(done/list.length*100)+'%';
+ document.getElementById('sideHeading').textContent=topicMeta().vi+' · 12 câu';
+ if(done===list.length)renderSummary();else summary.classList.add('hidden');
+ renderTopics();
+}
 function renderQuestion(){
-  const x=q(); structureChip.textContent=x.structure; counter.textContent=`Câu ${x.id}/${QUESTIONS.length}${x.topic?' · '+x.topic:''}`; viPrompt.textContent=x.vi; formula.textContent=x.formula; answer.value=state.answers[x.id]||''; attemptText.textContent=attemptsFor(x.id)?`${attemptsFor(x.id)} lần đã kiểm tra`:'Chưa nộp'; feedback.className='feedback';feedback.innerHTML=''; prevBtn.disabled=currentIndex===0; nextBtn.disabled=currentIndex===QUESTIONS.length-1; renderList();renderProgress();
+  const x=q(),list=topicQuestions(); structureChip.textContent=x.structure; counter.textContent=`Câu ${currentIndex+1}/${list.length} · ${topicMeta().vi}`; viPrompt.textContent=x.vi; formula.textContent=x.formula; answer.value=state.answers[x.id]||''; attemptText.textContent=attemptsFor(x.id)?`${attemptsFor(x.id)} lần đã kiểm tra`:'Chưa nộp'; feedback.className='feedback';feedback.innerHTML=''; prevBtn.disabled=currentIndex===0; nextBtn.disabled=currentIndex===list.length-1; renderList();renderProgress();
   if(state.scores[x.id]) renderFeedback(state.scores[x.id],false);
 }
-function go(i){state.answers[q().id]=answer.value;save();currentIndex=Math.max(0,Math.min(QUESTIONS.length-1,i));renderQuestion();mainScrollTop()}
+function go(i){state.answers[q().id]=answer.value;save();currentIndex=Math.max(0,Math.min(topicQuestions().length-1,i));renderQuestion();mainScrollTop()}
 function mainScrollTop(){document.querySelector('.main')?.scrollTo({top:0,behavior:'smooth'})}
 
 function renderFeedback(result,afterCheck=true){
@@ -1166,7 +1176,7 @@ function renderFeedback(result,afterCheck=true){
  const safe=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const tiers=(result.tests||[]).map(t=>`<div class="tier ${t.ok?'pass':'fail'}"><b>${safe(t.name)}</b><span>${t.ok?'✓ Đạt':'! Cần xem lại'}</span><small>${safe(t.reason)}</small></div>`).join('');
  const details=result.issues.length?`<div class="detail ${cls}"><b>Gợi ý sửa:</b><ul>${result.issues.map(x=>`<li>${safe(x)}</li>`).join('')}</ul></div>`:`<div class="detail good"><b>Đã vượt qua các phép kiểm tra tự động.</b></div>`;
- feedback.innerHTML=`<div class="scorebar"><div><div class="scorebig">${result.total}/100</div><div class="status ${cls}">${result.completed?'✓ Đạt 9/9 tầng':'Cần xem các tầng chưa đạt'}</div></div><div class="counter">Bộ kiểm tra dựa trên quy tắc; học sinh vẫn cần giáo viên đánh giá nghĩa tự nhiên.</div></div><div class="tier-grid">${tiers}</div>${details}${!result.completed&&a>=2?`<div class="reference"><b>Câu tham khảo (sau 2 lần kiểm tra):</b><br>${safe(x.reference)}</div>`:''}`;
+ feedback.innerHTML=`<div class="scorebar"><div><div class="scorebig">${result.total}/100</div><div class="status ${cls}">${result.completed?'✓ Đã đáp ứng tiêu chí tham khảo':'Cần xem các tiêu chí chưa đạt'}</div></div><div class="counter">Kiểm tra dựa trên quy tắc, không thể xác nhận toàn bộ nghĩa và độ tự nhiên; cách dịch khác đúng vẫn được chấp nhận khi tự đối chiếu.</div></div><div class="tier-grid">${tiers}</div>${details}${a>=1?`<div class="reference"><b>Câu viết tham khảo (không phải đáp án duy nhất):</b><br>${safe(x.reference)}</div>`:''}`;
  feedback.className='feedback show';
 }
 function checkCurrent(){
@@ -1175,9 +1185,9 @@ function checkCurrent(){
   state.answers[x.id]=text;state.attempts[x.id]=attemptsFor(x.id)+1;const result=grade(x,text);state.scores[x.id]=result;if(result.completed&&!completedSet().has(x.id))state.completed=[...state.completed,x.id];save();attemptText.textContent=`${state.attempts[x.id]} lần đã kiểm tra`;renderFeedback(result,true);renderList();renderProgress();
 }
 function renderSummary(){
-  const vals=QUESTIONS.map(x=>state.scores[x.id]).filter(Boolean); if(!vals.length)return;
+  const vals=topicQuestions().map(x=>state.scores[x.id]).filter(Boolean); if(!vals.length)return;
   const avg=key=>Math.round(vals.reduce((s,v)=>s+(v[key]||0),0)/vals.length);
-  summary.innerHTML=`<h3>Hoàn thành bộ Sentence Builder · Practice 🎉</h3><div class="summary-grid"><div class="summary-cell"><span>Hoàn thành</span><b>${completedSet().size}/${QUESTIONS.length}</b></div><div class="summary-cell"><span>Điểm TB</span><b>${avg('total')}</b></div><div class="summary-cell"><span>Ý chính</span><b>${avg('meaningPct')}%</b></div><div class="summary-cell"><span>Ngữ pháp</span><b>${avg('grammarPts')}/25</b></div><div class="summary-cell"><span>Chính tả</span><b>${avg('spellingPts')}/10</b></div></div>`;summary.classList.remove('hidden')
+  summary.innerHTML=`<h3>Đã luyện xong chủ đề · ${topicMeta().vi} 🎉</h3><div class="summary-grid"><div class="summary-cell"><span>Hoàn thành</span><b>${topicQuestions().filter(x=>completedSet().has(x.id)).length}/${topicQuestions().length}</b></div><div class="summary-cell"><span>Điểm TB</span><b>${avg('total')}</b></div><div class="summary-cell"><span>Ý chính</span><b>${avg('meaningPct')}%</b></div><div class="summary-cell"><span>Ngữ pháp</span><b>${avg('grammarPts')}/25</b></div><div class="summary-cell"><span>Chính tả</span><b>${avg('spellingPts')}/10</b></div></div>`;summary.classList.remove('hidden')
 }
 function startPractice(){const name=studentName.value.trim(),cls=studentClass.value.trim();if(!name||!cls){startError.textContent='Vui lòng nhập đầy đủ họ tên và lớp.';return}localStorage.setItem(STUDENT_KEY,JSON.stringify({name,className:cls}));studentInfo.textContent=`${name} · ${cls}`;startOverlay.classList.add('hidden');renderQuestion()}
 function restoreStudent(){try{const s=JSON.parse(localStorage.getItem(STUDENT_KEY)||'null');if(s?.name)studentName.value=s.name;if(s?.className)studentClass.value=s.className;if(s?.name&&s?.className)studentInfo.textContent=`${s.name} · ${s.className}`}catch(e){}}
