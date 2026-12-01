@@ -80,6 +80,16 @@ const relativePage=decodeURIComponent(location.pathname.slice(root.pathname.leng
 const exercisePage=/^(?:Wri\d+|Rea\d+|Lis\d+|Spe\d+)\/(?:index\.html)?$/i.test(relativePage) ||
  /^(?:Practice|Foundations)\/.+\/index\.html$/i.test(relativePage);
 function safeBackTarget(){
+ // Nominalisation uses four separate pages: topic list -> essay list -> two modes -> individual exercise.
+ const nominalBase='Foundations/Writing/Task2/Nominalisation/';
+ const nom=new URLSearchParams(location.search);
+ const selectedTopic=nom.get('topic');
+ const selectedEssay=nom.get('essay');
+ if(/^Foundations\/Writing\/Task2\/Nominalisation\/topic\.html$/i.test(relativePage))return url(nominalBase);
+ if(/^Foundations\/Writing\/Task2\/Nominalisation\/essay\.html$/i.test(relativePage))
+   return url(nominalBase+'topic.html'+(selectedTopic?'?topic='+encodeURIComponent(selectedTopic):''));
+ if(/^Foundations\/Writing\/Task2\/Nominalisation\/practice\.html$/i.test(relativePage))
+   return url(nominalBase+'essay.html'+(selectedTopic?'?topic='+encodeURIComponent(selectedTopic)+(selectedEssay?'&essay='+encodeURIComponent(selectedEssay):''):''));
  // Translation Practice is taught under supplementary Task 2, even though its legacy URL lives in Practice.
  if(/^Practice\/WritingTask2\/TranslationPractice(?:\/|$)/i.test(relativePage))return url('Foundations/Writing/Task2/');
  if(/^Practice\/Speaking\/mock-test\//i.test(relativePage))return url('Tests/?skill=speaking');
