@@ -93,12 +93,39 @@ const TOPICS=[{
  focus:[...t.guided.map(row=>row[1]),...t.independent.map(row=>row[2])],
  checks:null
 }))];
-// Match the eight topic cards and their order in the IELTS vocabulary library.
+// Original exercise sets become the first essay in each subject; preserve all original localStorage keys.
 const TOPIC_ORDER=['economy','education','environment','technology','health','work','society','transport'];
 TOPICS.sort((a,b)=>TOPIC_ORDER.indexOf(a.id)-TOPIC_ORDER.indexOf(b.id));
-const selectedTopic=new URLSearchParams(location.search).get('topic')||'education';
-let topic=TOPICS.findIndex(x=>x.id===selectedTopic);
+const ORIGINAL_LABELS={
+ economy:['Tăng trưởng kinh tế và bất bình đẳng','Opinion essay'],
+ education:['Học online và học trực tiếp','Advantages outweigh disadvantages'],
+ environment:['Giao thông công cộng và bảo vệ môi trường','Opinion essay'],
+ technology:['AI trong giáo dục và công việc','Advantages outweigh disadvantages'],
+ health:['Phòng bệnh và chữa bệnh','Opinion essay'],
+ work:['Làm việc tại nhà và tại văn phòng','Advantages outweigh disadvantages'],
+ society:['Hoạt động tình nguyện của giới trẻ','Advantages outweigh disadvantages'],
+ transport:['Hạn chế ô tô và giao thông công cộng','Opinion essay']
+};
+const ADDITIONAL_ESSAYS=window.SC_NOMINALISATION_ESSAYS||[];
+TOPICS.forEach(t=>{
+ const [title,type]=ORIGINAL_LABELS[t.id];
+ const original={id:'original',title,type,question:t.essay,lessons:t.lessons,focus:t.focus,checks:t.checks,legacy:true};
+ const others=ADDITIONAL_ESSAYS.filter(x=>x.topic===t.id).map(x=>({
+   id:x.id,title:x.title,type:x.type,question:x.question,legacy:false,checks:null,
+   lessons:[
+     x.guided.map(row=>({prompt:row[0],starter:row[1],answer:row[2]})),
+     x.independent.map(row=>({prompt:row[0],starter:'',answer:row[1]}))
+   ],
+   focus:[...x.guided.map(row=>row[1]),...x.independent.map(row=>row[2])]
+ }));
+ t.essays=[original,...others];
+});
+const params=new URLSearchParams(location.search);
+const requestedTopic=params.get('topic')||'education';
+let topic=TOPICS.findIndex(x=>x.id===requestedTopic);
 if(topic<0)topic=TOPICS.findIndex(x=>x.id==='education');
+const requestedEssay=params.get('essay');
+let essay=Math.max(0,TOPICS[topic].essays.findIndex(x=>x.id===requestedEssay));
 const STORAGE='SC_TASK2_NOMINALISATION_EDUCATION_V1';
 let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch(e){}
 let group=0,index=0;
@@ -106,19 +133,27 @@ const $=id=>document.getElementById(id);
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').trim()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(saved))}catch(e){$('draftStatus').textContent='Không lưu được trên thiết bị'}}
-function id(){return ((TOPICS[topic].id==='education')?'':TOPICS[topic].id+'|')+String(group)+'-'+String(index)}
+function currentEssay(){return TOPICS[topic].essays[essay]}
+function entryKey(t,e,g,i){
+ const subject=TOPICS[t],item=subject.essays[e];
+ return item.legacy?(subject.id==='education'?'':subject.id+'|')+g+'-'+i:subject.id+'|'+item.id+'|'+g+'-'+i;
+}
+function id(){return entryKey(topic,essay,group,index)}
 function get(){return saved[id()]||{answer:'',checked:false}}
-function current(){return TOPICS[topic].lessons[group][index]}
-function navigate(g,i){group=Math.max(0,Math.min(1,g));index=Math.max(0,Math.min(TOPICS[topic].lessons[group].length-1,i));render()}
-function selectTopic(i){
- topic=i;group=0;index=0;
- const u=new URL(location.href);u.searchParams.set('topic',TOPICS[i].id);
+function current(){return currentEssay().lessons[group][index]}
+function navigate(g,i){group=Math.max(0,Math.min(1,g));index=Math.max(0,Math.min(currentEssay().lessons[group].length-1,i));render()}
+function updateUrl(){
+ const u=new URL(location.href);u.searchParams.set('topic',TOPICS[topic].id);
+ if(essay===0)u.searchParams.delete('essay');
+ else u.searchParams.set('essay',currentEssay().id);
  history.replaceState({},'',u);
- render();
 }
-function countCompleted(t){
- return TOPICS[t].lessons.reduce((count,questions,g)=>count+questions.filter((_,i)=>saved[((TOPICS[t].id==='education')?'':TOPICS[t].id+'|')+g+'-'+i]?.checked).length,0);
+function selectTopic(i){topic=i;essay=0;group=0;index=0;updateUrl();render()}
+function selectEssay(i){essay=i;group=0;index=0;updateUrl();render()}
+function countEssayCompleted(t,e){
+ return TOPICS[t].essays[e].lessons.reduce((count,questions,g)=>count+questions.filter((_,i)=>saved[entryKey(t,e,g,i)]?.checked).length,0);
 }
+function countCompleted(t){return TOPICS[t].essays.reduce((sum,_,e)=>sum+countEssayCompleted(t,e),0)}
 function nomFound(a){
  const noun='provision|reduction|expansion|participation|organisation|organization|clarification|development|enrolment|enrollment|availability|access|reliance|interaction|design|increase|decrease|restriction|barriers|opportunities|constraints|investment|awareness|implementation|education|detection|consumption|preservation|training|adoption|automation|protection|regulation|management|collaboration|communication|prevention|expenditure|shortage|enforcement|transition|absorption|wastage|supervision|monitoring|improvement|absence|acceptance|replacement|disruption|flexibility|recovery|incidence|collection|loss|introduction|emissions|dependence|efficiency|employment|transport|screening|construction|discharge|cost|use|spread|improvements?|responsiveness|affordability|return|advantages?|personalisation|personalization|limits?|reductions?|expansions?|widening|pressure|retention|feedback|guidance|subsidies|wastage|lack|growth|decline|support|creation|relocation|benefits?|accessibility|fundraising|discrimination|congestion|coordination|savings|inequality|mobility|revenue|profits?|charges|purchasing|funding';
  return new RegExp('\\b(?:the|a|an|this|greater|reduced|limited|effective|heavy|remote|potential|increased|broader|direct|online|regular|government|public|complete|poor|frequent|some|large-scale|water|long-term|early|greater|timely|personal|high|low|convenient|strict|urban|responsible|excessive|unequal|digital|staff|employee|workplace|professional|healthcare|improved|strong|uneven|slow|severe)\\s+(?:[a-z-]+\\s+){0,6}(?:'+noun+')\\b').test(a)||
@@ -129,7 +164,7 @@ function showFeedback(){
  const entry=get(),raw=entry.answer.trim(),model=current().answer,box=$('feedback');box.hidden=false;
  if(!raw){box.innerHTML='<h3>Chưa có nội dung để chấm</h3><p>Hãy viết bản viết lại trước khi chọn Chấm & chữa.</p>';return}
  const a=norm(raw),src=norm(current().prompt),nom=nomFound(a),copy=a===src;
- const concepts=TOPICS[topic].checks?.[group*12+index]||null;
+ const concepts=currentEssay().checks?.[group*12+index]||null;
  const matched=concepts?concepts.map(groupOf=>groupOf.some(t=>a.includes(norm(t)))):[];
  const missing=concepts?matched.map((ok,i)=>ok?-1:i).filter(i=>i>=0):[];
  const grammar=verbFound(a)&&a.split(/\s+/).length>=7;
@@ -147,22 +182,35 @@ function showFeedback(){
  else remarks.push('• Hãy kiểm tra xem câu có giữ đúng các ý chính, sắc thái và quan hệ logic của câu gốc; phần chấm tự động chưa xác minh đầy đủ ý nghĩa.');
  if(group===0)remarks.push(startUsed?'✓ Bản viết có sử dụng phần mở đầu được gợi ý.':'• Gợi ý mở đầu của bài này là: "'+starter+'". Có thể dùng cách tương đương nếu vẫn giữ logic.');
  remarks.push('• Rà lại giới từ sau danh từ (reduction in, expansion of, access to, reliance on) và mối quan hệ nhân–quả hoặc đối lập của câu gốc.');
- box.innerHTML='<h3>'+esc(status)+'</h3><p>Nhận xét sơ bộ theo cấu trúc, không quy đổi band IELTS:</p><ul>'+remarks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p><strong>Cụm danh từ hóa tham khảo:</strong> '+esc(TOPICS[topic].focus[group*12+index])+'</p><p><strong>Câu trả lời tham khảo:</strong></p><div class="answer-key">'+esc(model)+'</div><p><strong>Cách tự sửa:</strong> So sánh câu của mình với câu tham khảo theo bốn điểm: ý nghĩa, cụm danh từ hóa, giới từ/động từ, và logic lập luận. Nếu có một cách diễn đạt khác tự nhiên và đúng ý, không bắt buộc giống đáp án.</p>';
+ box.innerHTML='<h3>'+esc(status)+'</h3><p>Nhận xét sơ bộ theo cấu trúc, không quy đổi band IELTS:</p><ul>'+remarks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p><strong>Cụm danh từ hóa tham khảo:</strong> '+esc(currentEssay().focus[group===0?index:currentEssay().lessons[0].length+index])+'</p><p><strong>Câu trả lời tham khảo:</strong></p><div class="answer-key">'+esc(model)+'</div><p><strong>Cách tự sửa:</strong> So sánh câu của mình với câu tham khảo theo bốn điểm: ý nghĩa, cụm danh từ hóa, giới từ/động từ, và logic lập luận. Nếu có một cách diễn đạt khác tự nhiên và đúng ý, không bắt buộc giống đáp án.</p>';
 }
 function render(){
- const t=TOPICS[topic];
- $('essayPrompt').textContent=t.essay;
- $('topics').innerHTML=TOPICS.map((item,i)=>'<button type="button" class="topic-btn '+(i===topic?'active':'')+'" data-topic="'+i+'" aria-pressed="'+(i===topic)+'"><span class="topic-icon" aria-hidden="true">'+item.icon+'</span><strong>'+esc(item.vi)+'</strong><small>'+esc(item.name)+'</small><span class="topic-progress">'+countCompleted(i)+'/24 câu đã chấm</span></button>').join('');
+ const t=TOPICS[topic],e=currentEssay();
+ $('essayPrompt').textContent=e.question;
+ $('topics').innerHTML=TOPICS.map((item,i)=>{
+  const max=item.essays.reduce((n,x)=>n+x.lessons[0].length+x.lessons[1].length,0);
+  return '<button type="button" class="topic-btn '+(i===topic?'active':'')+'" data-topic="'+i+'" aria-pressed="'+(i===topic)+'"><span class="topic-icon" aria-hidden="true">'+item.icon+'</span><strong>'+esc(item.vi)+'</strong><small>'+item.essays.length+' đề bài</small><span class="topic-progress">'+countCompleted(i)+'/'+max+' câu đã chấm</span></button>';
+ }).join('');
  $('topics').querySelectorAll('button').forEach(b=>b.onclick=()=>selectTopic(Number(b.dataset.topic)));
+ $('essaySectionTitle').textContent='Chọn đề bài · '+t.vi;
+ $('essaySectionStats').textContent=t.essays.length+' đề bài';
+ $('essays').innerHTML=t.essays.map((item,i)=>{
+  const max=item.lessons[0].length+item.lessons[1].length;
+  return '<button type="button" class="essay-card '+(i===essay?'active':'')+'" data-essay="'+i+'" aria-pressed="'+(i===essay)+'"><span class="type">'+esc(item.type)+'</span><strong>'+esc(item.title)+'</strong><span class="details">'+countEssayCompleted(topic,i)+'/'+max+' câu đã chấm · '+(item.legacy?'24 câu':'12 câu')+'</span></button>';
+ }).join('');
+ $('essays').querySelectorAll('button').forEach(b=>b.onclick=()=>selectEssay(Number(b.dataset.essay)));
+ const len0=e.lessons[0].length,len1=e.lessons[1].length;
+ $('mode0').textContent='Bài 1 · Có gợi ý ('+len0+' câu)';
+ $('mode1').textContent='Bài 2 · Tự viết ('+len1+' câu)';
  $('mode0').classList.toggle('active',group===0);$('mode1').classList.toggle('active',group===1);
  $('mode0').setAttribute('aria-selected',String(group===0));$('mode1').setAttribute('aria-selected',String(group===1));
- $('sideTitle').textContent=t.vi+' · Bài '+(group+1);
- $('sideSub').textContent='12 câu · '+(group?'Không có gợi ý mở đầu':'Có gợi ý mở đầu');
- const questions=t.lessons[group];
- const counts=questions.filter((_,i)=>saved[((TOPICS[topic].id==='education')?'':t.id+'|')+group+'-'+i]?.checked).length;
- $('progressText').textContent='Đã chấm '+counts+'/'+questions.length+' câu trong bài. Bản nháp lưu riêng theo từng chủ đề.';
- $('nums').innerHTML=questions.map((_,i)=>'<button type="button" data-i="'+i+'" class="'+(i===index?'active':'')+' '+(saved[((TOPICS[topic].id==='education')?'':t.id+'|')+group+'-'+i]?.checked?'done':'')+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>').join('');
- $('nums').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(group,+b.dataset.i));
+ $('sideTitle').textContent=e.title+' · Bài '+(group+1);
+ $('sideSub').textContent=e.lessons[group].length+' câu · '+(group?'Tự viết':'Có gợi ý mở đầu');
+ const questions=e.lessons[group];
+ const counts=questions.filter((_,i)=>saved[entryKey(topic,essay,group,i)]?.checked).length;
+ $('progressText').textContent='Đã chấm '+counts+'/'+questions.length+' câu trong bài. Bản nháp được lưu riêng cho từng đề.';
+ $('nums').innerHTML=questions.map((_,i)=>'<button type="button" data-i="'+i+'" class="'+(i===index?'active':'')+' '+(saved[entryKey(topic,essay,group,i)]?.checked?'done':'')+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>').join('');
+ $('nums').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(group,Number(b.dataset.i)));
  $('eyebrow').textContent=(group?'INDEPENDENT PRACTICE':'GUIDED PRACTICE')+' · '+t.name.toUpperCase();
  $('counter').textContent='Câu '+(index+1)+' / '+questions.length;
  $('lessonTitle').textContent=group?'Tự chuyển câu thành cấu trúc danh từ hóa':'Viết lại câu theo gợi ý';
@@ -172,7 +220,7 @@ function render(){
  $('hintText').textContent=current().starter;
  $('answer').value=get().answer||'';
  $('feedback').hidden=true;
- if(get().checked)showFeedback();
+ if(get().checked)showFeedback(false);
  $('prev').disabled=group===0&&index===0;
  $('next').disabled=group===1&&index===questions.length-1;
  $('draftStatus').textContent='Tự động lưu';
@@ -185,7 +233,7 @@ $('answer').oninput=()=>{
 };
 $('check').onclick=()=>{const prev=get();saved[id()]={...prev,answer:$('answer').value,checked:!!$('answer').value.trim()};persist();render();showFeedback();};
 $('clear').onclick=()=>{delete saved[id()];persist();render();$('answer').focus();};
-$('prev').onclick=()=>index>0?navigate(group,index-1):navigate(0,TOPICS[topic].lessons[0].length-1);
-$('next').onclick=()=>index<TOPICS[topic].lessons[group].length-1?navigate(group,index+1):navigate(1,0);
+$('prev').onclick=()=>index>0?navigate(group,index-1):navigate(0,currentEssay().lessons[0].length-1);
+$('next').onclick=()=>index<currentEssay().lessons[group].length-1?navigate(group,index+1):navigate(1,0);
 render();
 </script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261130-quick-task2-01"></script></body></html>
