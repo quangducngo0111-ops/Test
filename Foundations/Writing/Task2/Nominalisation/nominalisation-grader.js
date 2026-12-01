@@ -100,8 +100,48 @@ const RULES=[
 ];
 const CATEGORY_LABELS={grammar:'Ngữ pháp',spelling:'Chính tả',collocation:'Collocations',naturalness:'Độ tự nhiên'};
 const norm=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+
+function incompleteSentenceIssue(text){
+ const raw=String(text||'').trim();
+ const body=raw.replace(/[\s.!?;:,]+$/g,'').trim();
+ if(!body)return null;
+ let fragment='',explanation='';
+ const clause=body.match(/\b(?:is|are|was|were|means|shows|suggests|indicates|believes|argues|claims|states|fact|claim|reason|concern)\s+(that)$/i);
+ if(clause){
+  fragment=clause[1];
+  explanation='Câu dừng ở “that”, chưa có mệnh đề phía sau. Hãy viết tiếp chủ ngữ và động từ để hoàn thành ý.';
+ }
+ if(!explanation){
+  const subject=body.match(/\b(?:is|are|was|were|means|shows|suggests|indicates|believes|argues|claims|states|because|although|whereas)\s+(that\s+)?((?:the|a|an|some|many|these|those)\s+)?([A-Za-z'-]+)$/i);
+  if(subject&&subject[3]&&(subject[1]||/\b(?:because|although|whereas)\s/i.test(subject[0]))){
+   fragment=subject[0];
+   explanation='Mệnh đề phía sau mới có chủ ngữ, chưa có vị ngữ. Hãy viết tiếp động từ và phần còn thiếu.';
+  }
+ }
+ if(!explanation){
+  const last=body.match(/\b(because|although|whereas|unless|whether|if|when|while|which|who|whose|whom|and|or|but|to|of|for|from|in|on|with|by|the|a|an|can|could|may|might|must|should|would|will|has|have|had|is|are|was|were|be|been|being|not)\s*$/i);
+  if(last){
+   fragment=last[1];
+   const w=fragment.toLowerCase();
+   if(/^(because|although|whereas|unless|whether|if|when|while|which|who|whose|whom|and|or|but)$/.test(w))
+    explanation='Câu kết thúc bằng “'+fragment+'” nhưng thiếu mệnh đề hoặc ý tiếp theo.';
+   else if(/^(can|could|may|might|must|should|would|will|has|have|had|is|are|was|were|be|been|being|not)$/.test(w))
+    explanation='Câu kết thúc ở “'+fragment+'”, thiếu phần bổ nghĩa hoặc động từ cần thiết.';
+   else if(/^(the|a|an)$/.test(w))
+    explanation='Câu dừng ở “'+fragment+'”, thiếu danh từ hoặc cụm danh từ theo sau.';
+   else explanation='Câu kết thúc bằng “'+fragment+'”, có dấu hiệu thiếu phần tiếp theo. Hãy hoàn chỉnh ý trước khi chấm.';
+  }
+ }
+ if(!explanation)return null;
+ const start=Math.max(0,raw.toLowerCase().lastIndexOf(fragment.toLowerCase()));
+ return {kind:'grammar',ruleId:'incomplete-sentence',offset:start,length:fragment.length,original:fragment,
+  suggestions:[],message:'Câu chưa hoàn chỉnh. '+explanation,source:'Kiểm tra cấu trúc câu'};
+}
+
 function localReview(text){
  const issues=[];
+ const unfinished=incompleteSentenceIssue(text);
+ if(unfinished)issues.push(unfinished);
  for(const m of String(text).matchAll(/\b[A-Za-z][A-Za-z'-]*\b/g)){
   const word=m[0],fixed=SPELLINGS[word.toLowerCase()];
   if(fixed)issues.push({kind:'spelling',offset:m.index,length:word.length,original:word,
@@ -154,5 +194,5 @@ function suggestExample(original,reference,issues){
  const first=issues.find(x=>x.suggestions?.length);
  return first?{before:first.original,after:first.suggestions[0],note:first.message}:null;
 }
-root.SCNominalisationGrader={localReview,remoteReview,review,suggestExample,CATEGORY_LABELS};
+root.SCNominalisationGrader={localReview,remoteReview,review,suggestExample,incompleteSentenceIssue,CATEGORY_LABELS};
 })(window);
