@@ -23,10 +23,10 @@ const SPELLINGS={
  misundertandings:'misunderstandings',responsiblity:'responsibility'
 };
 const RULES=[
- {kind:'grammar',rx:/\ba\s+(?=increase\b|improvement\b|expansion\b|advantage\b|investment\b|opportunity\b)/gi,
-  message:'Mạo từ trước danh từ mở đầu bằng âm nguyên âm: dùng “an”.',replacement:'an '},
- {kind:'grammar',rx:/\ban\s+(?=reduction\b|decrease\b|decline\b|development\b|student\b|benefit\b|government\b)/gi,
-  message:'Kiểm tra mạo từ “a/an” trước danh từ bắt đầu bằng âm phụ âm.',replacement:'a '},
+ {kind:'grammar',rx:/\ba\s+(?:increase|improvement|expansion|advantage|investment|opportunity)\b/gi,
+  message:'Mạo từ trước danh từ mở đầu bằng âm nguyên âm: dùng “an”.',replacement:m=>m.replace(/^a\s+/i,'an ')},
+ {kind:'grammar',rx:/\ban\s+(?:reduction|decrease|decline|development|student|benefit|government)\b/gi,
+  message:'Kiểm tra mạo từ “a/an” trước danh từ bắt đầu bằng âm phụ âm.',replacement:m=>m.replace(/^an\s+/i,'a ')},
  {kind:'grammar',rx:/\b(?:students|learners|workers|teachers|employees)\s+has\b/gi,
   message:'Chủ ngữ số nhiều cần “have”, không dùng “has”.',replacement:m=>m.replace(/has$/i,'have')},
  {kind:'grammar',rx:/\b(?:students|learners|workers|teachers|employees)\s+was\b/gi,
@@ -37,7 +37,7 @@ const RULES=[
   message:'Sau “many/several/few”, danh từ đếm được thường ở dạng số nhiều.',replacement:m=>m.replace(/\b(student|teacher|worker|employee)\b$/i,x=>x+'s')},
  {kind:'grammar',rx:/\b(?:students|learners|workers|teachers|employees)\s+is\b/gi,
   message:'Chủ ngữ số nhiều cần “are”, không dùng “is”.',replacement:m=>m.replace(/is$/i,'are')},
- {kind:'grammar',rx:/\b(?:student|teacher|government|school)\s+have\b/gi,
+ {kind:'grammar',rx:/\b(?:a|the)\s+(?:student|teacher)\s+have\b/gi,
   message:'Kiểm tra hòa hợp chủ–vị: chủ ngữ số ít thường đi với “has”.',replacement:m=>m.replace(/have$/i,'has')},
  {kind:'grammar',rx:/\b(?:can|could|may|might|should|would|must|will)\s+(?:helps|allows|enables|provides|results|leads|increases|reduces|improves|creates|decreases|contributes)\b/gi,
   message:'Sau động từ khuyết thiếu cần động từ nguyên mẫu (không thêm -s).',
@@ -58,7 +58,7 @@ const RULES=[
  {kind:'collocation',rx:/\b(?:provide|provides)\s+students\s+to\b/gi,
   message:'Có thể dùng “provide students with ...” hoặc “allow students to ...”.',replacement:m=>m.replace(/\bto$/i,'with')},
  {kind:'collocation',rx:/\b(?:have|has|had)\s+difficulty\s+to\s+(?:understand|learn|access|adapt|communicate)\b/gi,
-  message:'Cách nói tự nhiên hơn: “have difficulty + V-ing”.',replacement:null},
+  message:'Cách nói tự nhiên hơn: “have difficulty + V-ing”.',replacement:m=>m.replace(/\bto\s+(understand|learn|access|adapt|communicate)\b/i,(_,v)=>({understand:'understanding',learn:'learning',access:'accessing',adapt:'adapting',communicate:'communicating'}[v.toLowerCase()]))},
  {kind:'collocation',rx:/\b(?:give|gives|gave)\s+a\s+feedback\b/gi,
   message:'“Feedback” thường không đếm được; dùng “give feedback” thay vì “give a feedback”.',replacement:m=>m.replace(/\ba\s+feedback\b/i,'feedback')},
  {kind:'collocation',rx:/\bdepend(?:s|ed|ing)?\s+of\b/gi,
