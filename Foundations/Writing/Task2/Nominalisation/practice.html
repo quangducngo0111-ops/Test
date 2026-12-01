@@ -158,7 +158,6 @@ function nomFound(a){
  return new RegExp('\\b(?:the|a|an|this|greater|reduced|limited|effective|heavy|remote|potential|increased|broader|direct|online|regular|government|public|complete|poor|frequent|some|large-scale|water|long-term|early|greater|timely|personal|high|low|convenient|strict|urban|responsible|excessive|unequal|digital|staff|employee|workplace|professional|healthcare|improved|strong|uneven|slow|severe|fair|foreign-language)\\s+(?:[a-z-]+\\s+){0,6}(?:'+noun+')\\b').test(a)||
  new RegExp('\\b(?:'+noun+')\\s+(?:of|in|to|on|for|by|among|against|from|through|at|between)\\b').test(a);
 }
-function verbFound(a){return /\b(?:is|are|was|were|be|can|may|might|could|will|would|has|have|had|does|do|offers|enables|facilitates|allows|leads|requires|limits|creates|benefits|provides|reduces|expands|helps|outweighs|lies|facilitate|addresses|find|becomes|reaches|gives|makes|increase|decrease|participate|receive|ask|remain|remains|restricts|contributes|contribute|raises|should|outweigh|outweighs|supports|support|causes|cause|helps|improves|improve|depends|suggests|threatens|promotes|discourages|generates|allows|maintains|removes|facilitates|continues|strengthens|undermines|informs|diminishes|offers|supports)\b/.test(a)}
 let reviewSequence=0;
 function feedbackIssue(x){
  const orig=x.original?'<span class="original">'+esc(x.original)+'</span>':'';
@@ -176,7 +175,6 @@ function showFeedback(full=false){
  const incomplete=grader?.incompleteSentenceIssue?.(raw)||null;
  if(incomplete&&!issues.some(issue=>issue.ruleId==='incomplete-sentence'))issues.unshift(incomplete);
  const a=norm(raw),src=norm(current().prompt),nom=nomFound(a),copy=a===src;
- const hasSentence=verbFound(a)&&raw.trim().split(/\s+/).length>=7;
  const starter=current().starter;
  const examples=currentEssay().focus;
  const goal=examples[group===0?index:currentEssay().lessons[0].length+index]||'';
@@ -186,7 +184,6 @@ function showFeedback(full=false){
  const errors=[];
  if(copy)errors.push('<li><b>Chưa viết lại câu:</b> Cần chuyển ít nhất một hành động hoặc mệnh đề thành cụm danh từ.</li>');
  else if(!nom)errors.push('<li><b>Chưa nhận diện được danh từ hóa.</b> '+(goal?'Cụm tham khảo: <b>'+esc(goal)+'</b>.':'Hãy dùng một cụm danh từ hóa phù hợp.')+'</li>');
- if(!hasSentence&&!incomplete)errors.push('<li><b>Câu có thể chưa hoàn chỉnh.</b> Kiểm tra chủ ngữ và động từ chính.</li>');
  for(const issue of issues||[])errors.push(feedbackIssue(issue));
  const checking=/Đang kiểm tra/i.test(remoteNote||'');
  const limited=/không truy cập|không hỗ trợ|gặp lỗi|chưa tải/i.test(remoteNote||'');
