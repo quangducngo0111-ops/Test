@@ -74,7 +74,7 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 <p>8 chủ đề IELTS Writing Task 2: Kinh tế, Giáo dục, Môi trường, Công nghệ, Sức khỏe, Việc làm &amp; Nghề nghiệp, Xã hội và Giao thông &amp; Đô thị. Mỗi chủ đề gồm 3 đề Writing Task 2 riêng, có luyện Guided Practice và Independent Practice, kèm nhận xét và đáp án tham khảo.</p>
 <div class="prompt">Chọn chủ đề lớn, chọn đề bài cụ thể, sau đó luyện danh từ hóa theo từng câu.</div>
 </section>
-<section class="topic-section" aria-label="Chọn chủ đề"><div class="topic-heading"><h2>Chọn chủ đề luyện tập</h2><span>8 chủ đề · 192 câu</span></div><div class="topics" id="topics"></div><p class="topic-note">Mỗi chủ đề có 3 đề bài riêng theo cấu trúc IELTS Writing Task 2.</p></section>
+<section class="topic-section" aria-label="Chọn chủ đề"><div class="topic-heading"><h2>Chọn chủ đề luyện tập</h2><span>8 chủ đề · 24 đề · 384 câu</span></div><div class="topics" id="topics"></div><p class="topic-note">Mỗi chủ đề có 3 đề bài riêng theo cấu trúc IELTS Writing Task 2.</p></section>
 <section class="essay-section" aria-label="Chọn đề bài"><div class="essay-heading"><h2 id="essaySectionTitle">Chọn đề bài cụ thể</h2><span id="essaySectionStats">3 đề bài</span></div><div id="essays" class="essay-grid"></div><div class="essay-prompt"><span class="ey">ĐỀ BÀI ĐANG LUYỆN · IELTS WRITING TASK 2</span><p id="essayPrompt"></p></div></section>
 <div class="mode" role="tablist" aria-label="Chọn bài luyện"><button id="mode0" role="tab" aria-selected="true">Bài 1 · Có gợi ý</button><button id="mode1" role="tab" aria-selected="false">Bài 2 · Tự viết</button></div>
 <div class="layout"><aside class="sidebar"><h2 id="sideTitle">Chọn câu</h2><p id="sideSub"></p><div class="num-grid" id="nums"></div><div class="sidebar-note" id="progressText"></div></aside>
@@ -213,7 +213,7 @@ function showFeedback(full=false){
    (group===0?'<p><b>Gợi ý mở đầu:</b> '+esc(starter)+' — không bắt buộc giống nguyên văn nếu có cách khác đúng.</p>':'')+'</div>';
   const grammar=reviewSection('2. Ngữ pháp','grammar',issues,'Chưa phát hiện lỗi ngữ pháp bằng các phép kiểm tra hiện có; đây không phải chứng nhận câu hoàn toàn đúng.');
   const spelling=reviewSection('3. Chính tả','spelling',issues,'Chưa phát hiện lỗi chính tả; vẫn nên đọc lại các từ ít gặp và từ chuyên ngành.');
-  const collocations=reviewSection('4. Collocations – cách kết hợp từ','collocation',issues,'Chưa phát hiện collocation đáng nghi trong bộ quy tắc. So sánh giới từ và các cặp động từ–danh từ với câu tham khảo.');
+  const collocations=reviewSection('4. Collocations – cách kết hợp từ','collocation',issues,'Chưa phát hiện collocation đáng nghi trong bộ quy tắc. Ghi nhớ cụm danh từ hóa/giới từ tham khảo: '+goal+'.');
   const natural=reviewSection('5. Độ tự nhiên và văn phong học thuật','naturalness',issues,'Chưa có cảnh báo về độ tự nhiên. Cách diễn đạt khác với mẫu không nhất thiết sai; cần cân nhắc mức độ súc tích và logic.');
   return first+nominal+grammar+spelling+collocations+natural+
    '<div class="review-section"><h4>6. Gợi ý viết lại</h4><p>Ưu tiên sửa lỗi có ví dụ cụ thể ở trên, sau đó so sánh chủ ngữ → danh từ hóa → động từ → giới từ → logic của câu.</p><p><b>Câu tham khảo:</b></p><div class="review-sample">'+esc(model)+'</div>'+
