@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="practice-title" content="Nominalisation · Writing Task 2"><meta name="description" content="Chọn Guided Practice hoặc Independent Practice cho đề IELTS Writing Task 2."><title>Nominalisation · Chọn bài luyện</title><link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261201"><style>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="practice-title" content="Danh từ hóa · Writing Task 2"><meta name="description" content="Chọn hình thức luyện tập cho đề IELTS Writing Task 2."><title>Danh từ hóa · Chọn bài luyện</title><link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261201-vi-layout"><style>
 :root{--blue:#1678d5;--ink:#173e67;--muted:#6f859c;--line:#d8e6f4}
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#f6fcff,#edf6fc)}
 a{text-decoration:none;color:inherit}a:focus-visible{outline:3px solid #6ac0ee;outline-offset:3px}
@@ -20,7 +20,19 @@ main{max-width:1160px;margin:0 auto;padding:28px 20px 70px}
 .note{margin:15px 2px 0;color:#788aa2;font-size:12px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){main{padding:18px 12px 56px}.top{padding:10px 12px}.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.card{min-height:160px}.brand{font-size:12px}}
-</style></head><body><header><div class="top"><a id="back" class="back" href="./">← Các đề bài</a><span class="brand">NOMINALISATION · CHỌN BÀI</span></div></header><main><section class="hero"><small id="topicTitle">WRITING TASK 2</small><h1 id="title">Chọn bài luyện</h1><p>Mỗi dạng bài mở thành một trang làm bài riêng. Tiến độ của các bài được lưu độc lập.</p></section><section class="question"><small>IELTS WRITING TASK 2 · ĐỀ BÀI</small><p id="question"></p></section><div class="title-row"><h2>Chọn hình thức luyện tập</h2><span>2 bài luyện</span></div><div id="cards" class="grid"></div></main><script src="./catalog.js?v=20261201-page-routing"></script>
+
+/* Bố cục thẻ cân đối cho luồng danh từ hóa */
+.hero{padding:27px 32px}.hero h1{font-size:clamp(26px,3.2vw,34px)}.hero p{line-height:1.6}
+.title-row{margin:25px 0 14px}.grid{gap:18px;align-items:stretch}
+.card{padding:20px 22px;min-height:178px;gap:7px;justify-content:flex-start}
+.card .name{font-size:18px;line-height:1.4}.card .sub{font-size:13px;line-height:1.45}
+.card .kind{font-size:12px;line-height:1.45;letter-spacing:0;text-transform:none}
+.card .more{font-size:13px;line-height:1.5;padding-top:4px}.meter{margin-top:7px}
+.grid--essays{grid-template-columns:repeat(3,minmax(0,1fr))}.grid--essays .card{min-height:200px}
+.grid--modes{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:960px;margin:0 auto}.grid--modes .card{min-height:206px}
+@media(max-width:960px){.grid--essays{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid--essays,.grid--modes{grid-template-columns:1fr}.grid--modes{max-width:none}.card,.grid--essays .card,.grid--modes .card{min-height:0}}
+</style></head><body><header><div class="top"><a id="back" class="back" href="./">← Các đề bài</a><span class="brand">DANH TỪ HÓA · BÀI LUYỆN</span></div></header><main><section class="hero"><small id="topicTitle">WRITING TASK 2</small><h1 id="title">Chọn bài luyện</h1><p>Chọn cách luyện tập phù hợp.</p></section><section class="question"><small>IELTS WRITING TASK 2 · ĐỀ BÀI</small><p id="question"></p></section><div class="title-row"><h2>Hình thức luyện tập</h2><span>2 bài luyện</span></div><div id="cards" class="grid grid--modes"></div></main><script src="./catalog.js?v=20261201-page-routing"></script>
 <script>
 const CATALOG=window.SC_NOMINALISATION_CATALOG||[];
 let saved={};try{saved=JSON.parse(localStorage.getItem('SC_TASK2_NOMINALISATION_EDUCATION_V1')||'{}')||{}}catch(e){}
@@ -48,7 +60,7 @@ else{
  document.getElementById('question').textContent=e.question;
  document.getElementById('cards').innerHTML=[0,1].map(g=>{
   const n=e.counts[g],done=completed(t,e,g);
-  return '<a class="card" href="'+hrefPractice(t,e,g)+'"><span class="ico">'+(g===0?'✍️':'📝')+'</span><span class="kind">BÀI '+(g+1)+'</span><strong class="name">'+(g===0?'Guided Practice – Có gợi ý':'Independent Practice – Tự viết')+'</strong><span class="sub">'+n+' câu · '+(g===0?'Gợi ý phần mở đầu, viết lại bằng danh từ hóa':'Không có gợi ý, tự lựa chọn cấu trúc')+'</span><span class="meter"><i style="width:'+(done/n*100)+'%"></i></span><span class="more">'+done+'/'+n+' câu đã chấm · Vào bài →</span></a>';
+  return '<a class="card" href="'+hrefPractice(t,e,g)+'"><span class="ico">'+(g===0?'✍️':'📝')+'</span><span class="kind">Bài '+(g+1)+'</span><strong class="name">'+(g===0?'Luyện tập có gợi ý':'Tự luyện tập')+'</strong><span class="sub">'+n+' câu · '+(g===0?'Có gợi ý mở đầu':'Tự chọn cấu trúc, không có gợi ý')+'</span><span class="meter"><i style="width:'+(done/n*100)+'%"></i></span><span class="more">'+done+'/'+n+' câu đã chấm</span></a>';
  }).join('');
 }
 </script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261201-nom-pages"></script></body></html>

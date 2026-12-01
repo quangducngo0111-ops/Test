@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="practice-title" content="Writing Task 2 · Nominalisation"><title>Thực hành danh từ hóa · Writing Task 2</title><link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261201"><style>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="practice-title" content="Writing Task 2 · Danh từ hóa"><title>Thực hành danh từ hóa · Writing Task 2</title><link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261201"><style>
 :root{--blue:#1479e6;--navy:#123c6b;--light:#e7f3ff;--muted:#617e97;--line:#d8e6f4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:linear-gradient(140deg,#f8fcff,#edf6ff);color:#1a3957}
 button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #88bff5;outline-offset:2px}
@@ -60,9 +60,9 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 .review-section .new{display:inline;background:#e5f8ee;color:#166747;padding:2px 5px;font-weight:750;font-size:13px}
 .review-sample{font-size:14px;line-height:1.7;border-left:3px solid #1479e6;background:#f3faff;padding:12px 15px;border-radius:8px;margin:10px 0}
 .review-limit{font-size:11.5px;color:#6c849d;line-height:1.65}
-</style></head><body><header><div class="top"><a id="backToEssay" class="back" href="./essay.html">← Chọn bài luyện</a><span class="logo">Nominalisation · Writing Task 2</span></div></header><main><section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2</small><h1 id="exerciseTitle">Luyện danh từ hóa</h1><p id="exerciseMeta"></p></section><div class="layout"><aside class="sidebar"><h2 id="sideTitle">Chọn câu</h2><p id="sideSub"></p><div class="num-grid" id="nums"></div><div class="sidebar-note" id="progressText"></div></aside>
+</style></head><body><header><div class="top"><a id="backToEssay" class="back" href="./essay.html">← Chọn bài luyện</a><span class="logo">Danh từ hóa · Writing Task 2</span></div></header><main><section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2</small><h1 id="exerciseTitle">Luyện danh từ hóa</h1><p id="exerciseMeta"></p></section><div class="layout"><aside class="sidebar"><h2 id="sideTitle">Chọn câu</h2><p id="sideSub"></p><div class="num-grid" id="nums"></div><div class="sidebar-note" id="progressText"></div></aside>
 <section class="workspace"><div class="row"><span class="ey" id="eyebrow"></span><span class="counter" id="counter"></span></div><h2 id="lessonTitle"></h2><p class="instruction" id="instruction"></p>
-<div class="original"><b>CÂU GỐC · ORIGINAL SENTENCE</b><p id="sourceSentence"></p></div>
+<div class="original"><b>CÂU GỐC</b><p id="sourceSentence"></p></div>
 <div class="hint" id="hintBox"><small>PHẦN MỞ ĐẦU GỢI Ý</small><strong id="hintText"></strong></div>
 <label class="input-label" for="answer"><span>Bản viết lại của học viên</span><span id="draftStatus">Tự động lưu</span></label>
 <textarea id="answer" spellcheck="true" placeholder="Viết lại bằng ít nhất một cụm danh từ hóa..."></textarea>
@@ -229,7 +229,7 @@ function render(){
  $('progressText').textContent='Đã chấm '+counts+'/'+questions.length+' câu. Bài làm được lưu riêng theo từng đề.';
  $('nums').innerHTML=questions.map((_,i)=>'<button type="button" data-i="'+i+'" class="'+(i===index?'active':'')+' '+(saved[entryKey(topic,essay,group,i)]?.checked?'done':'')+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>').join('');
  $('nums').querySelectorAll('button').forEach(b=>b.onclick=()=>navigate(group,Number(b.dataset.i)));
- $('eyebrow').textContent=(group?'INDEPENDENT PRACTICE':'GUIDED PRACTICE')+' · '+t.name.toUpperCase();
+ $('eyebrow').textContent=(group?'TỰ LUYỆN TẬP':'LUYỆN TẬP CÓ GỢI Ý')+' · '+t.vi.toUpperCase();
  $('counter').textContent='Câu '+(index+1)+' / '+questions.length;
  $('lessonTitle').textContent=group?'Tự chuyển câu thành cấu trúc danh từ hóa':'Viết lại câu theo gợi ý';
  $('instruction').textContent=group?'Viết lại câu bằng ít nhất một cụm danh từ hóa. Tự chọn từ vựng và cấu trúc; không có gợi ý mở đầu.':'Dùng phần mở đầu gợi ý để viết lại câu, giữ nguyên ý nghĩa và logic của câu gốc.';
