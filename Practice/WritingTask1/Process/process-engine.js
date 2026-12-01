@@ -27,6 +27,31 @@ const FALLBACK_TASKS={
 };
 
 const task={...(FALLBACK_TASKS[ID]||FALLBACK_TASKS['01']),...((window.PROCESS_TASKS||{})[ID]||{})};
+/* Photo error fallback: never leave a wrong or broken flashcard image. */
+document.addEventListener('error',event=>{
+ const img=event.target;
+ if(!img||img.tagName!=='IMG'||!img.classList?.contains('vocab-photo'))return;
+ const diagram=ENGINE_ASSET_BASE+String(task.image||'').split('?')[0];
+ const box=img.closest('.vocab-picture'),label=box?.querySelector('.vocab-image-label');
+ if(!img.dataset.processDiagramFallback){
+   img.dataset.processDiagramFallback='1';
+   img.classList.add('vocab-diagram-fallback');
+   box?.classList.add('vocab-diagram-stage');
+   if(label)label.textContent='Sơ đồ bài học';
+   img.alt='Sơ đồ của bài '+task.title;
+   img.src=diagram;
+ }else{
+   img.hidden=true;
+   if(box&&!box.querySelector('.vocab-image-unavailable')){
+     const warning=document.createElement('span');
+     warning.className='vocab-image-unavailable';
+     warning.textContent='Không tải được hình minh họa';
+     box.appendChild(warning);
+   }
+ }
+ event.stopImmediatePropagation();
+},true);
+
 const STEP_NAMES=['Phân tích sơ đồ','Học từ vựng','Introduction','Overview','Body Paragraph 1','Body Paragraph 2','Bài hoàn chỉnh','Mini game: Chọn nghĩa'];
 // Pass at 91+/100; feedback is shown but minor language comments do not block progress.
 const WRITING_PASS_SCORE=90;
@@ -477,6 +502,8 @@ const CSS=`
  .vocab-flip-inner .vocab-face .vocab-picture{flex:0 0 58%;width:100%;max-width:100%;height:auto;min-height:0;align-self:stretch}
  .vocab-flip-inner .vocab-face .vocab-picture img.vocab-real-photo-hq{width:100%;height:100%;max-width:100%;object-fit:cover}
 }
+.vocab-flip-inner .vocab-face .vocab-picture.vocab-diagram-stage img.vocab-real-photo-hq{object-fit:contain;padding:6px;background:#f4f7fb}
+.vocab-image-unavailable{display:flex;align-items:center;justify-content:center;min-height:180px;padding:20px;font-weight:700;color:#63718a;text-align:center}
 
 `;
 
@@ -667,12 +694,10 @@ function vocabScene(index,term){
 /* All Process lessons use the same photo-first vocabulary card standard.
    Source images are already used by the course's category covers / photo diagrams.
    A failed external image falls back to the original local diagram (never broken). */
-const VOCAB_TOPIC_COVERS={"10":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Sunlight_in_forest.jpg?width=960","11":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Green_corn_plants_grow_in_rows_across_a_farm_field_during_daytime.jpg?width=960","12":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Boulders_in_Joshua_Tree_National_Park.JPG?width=960","13":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Monarch_butterfly_on_a_Daisy_flower3.jpg?width=960","14":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Mosquito_on_marigold_flower.JPG?width=960","15":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Sea_turtle_swimming.jpg?width=960","16":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Juvenile_Salmon_(51162380538).jpg?width=960","01":"https://static.wixstatic.com/media/3c9d79_077518200e96408a88fc70ba5eb50d4a~mv2.jpg/v1/fill/w_1000%2Ch_1000%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/3c9d79_077518200e96408a88fc70ba5eb50d4a~mv2.jpg","02":"instant-noodles.png","03":"https://shopcdnpro.grainajz.com/category/4956/1666/44d07b1765126975eb0f193fac1446dd/glass%20ketchup%20bottle%20%284%29.webp","07":"https://i.shgcdn.com/27d9b33f-5c07-4450-b2b4-0929e47c3941/-/format/auto/-/preview/3000x3000/-/quality/lighter/","08":"olive-oil-realistic-cover-20261127.webp?v=20261127-simple-v1","09":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Emerald_lake_trinity_alps.jpg?width=960","06":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Plastic_bottles_for_recycling.jpg?width=960","04":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Close-up_of_a_green_frog_sitting_on_reeds_in_a_pond.jpg?width=960","05":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Bumble_bee_on_butterfly_milkweed_(54699280126).jpg?width=960"};
 
 // Noodle production: one term-specific image per card; never reuse the finished-ramen cover.
 // When a remote stage photo cannot load, the flashcard falls back to the lesson's own process diagram.
 const NOODLE_STAGE_PHOTOS=["https://www.silosy-do-maki.pl/zdjecia/edytor/images/AMRA46.jpg","https://images.pexels.com/photos/5734741/pexels-photo-5734741.jpeg?auto=compress&cs=tinysrgb&w=900","https://www.watanabe-men.com/images/material/factory_img004.jpg","https://www.mens-aso.co.jp/global-image/units/img/1035-12-20201020095103_b5f8e347731ed8.png","https://www.watanabe-men.com/images/material/factory_img008.jpg","https://www.instantramen.or.jp/wp-content/uploads/2019/07/B17_03.jpg","https://channel.mediacdn.vn/2021/11/8/photo-1-16363600893161161805502.jpg","https://static.tuoitre.vn/tto/r/2016/08/27/image003-1472272126.jpg","https://projectramen.com/cdn/shop/files/Ramen-081.jpg?crop=center&height=2275&v=1772051550&width=3413","https://www.landpacking.com/d/pic/granule-packing-machine-20230814/food-packaging-machine/8/1.jpg"];
-const VOCAB_STAGE_PHOTOS={"07":["https://www.expoegypt.gov.eg/uploads/2020/08/5f4d435c91250.jpg","https://glassopenbook.com/img/products/eme-batch-dosing-weighting-mixing-1.jpg?v=1678898915","https://shopcdnpro.grainajz.com/category/24551/2249/7973d35509ab1e1c067002f79131ba59/glass%20furnace6.jpg","https://shopcdnpro.grainajz.com/category/24551/2249/7973d35509ab1e1c067002f79131ba59/glass%20furnace6.jpg","https://clyfglass.com/storage/1.webp","https://www.vitropackaging.com/media/1060/home1.jpg?height=600&mode=max&rnd=132108838280000000&width=1920","https://image.made-in-china.com/202f0j00oliuYysJGFcn/Annealing-Furnace-for-Glass-Bottles.webp","https://img.ihned.cz/attachment.php/550/77779550/zrho3BR2cT4Qajbx1dslOpJgyW0G9VSv/IMG_8083.jpg"],"08":["https://static.wixstatic.com/media/bb4843_ec06429d8e69444884943d96e849bc40~mv2.png/v1/fill/w_980%2Ch_980%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/bb4843_ec06429d8e69444884943d96e849bc40~mv2.png",null,"https://www.ozonotec.eu/images/blog/desinfeccion-ozono-almzara-aceitunas.webp","https://www.clementeindustry.com/wp-content/uploads/2024/04/clemente-frangitore-martelli.webp",null,null,"https://img.directindustry.com/ja/images_di/photo-g/34305-17024494.jpg","https://img.directindustry.com/ja/images_di/photo-g/34305-17024494.jpg","https://imagenes.elpais.com/resizer/v2/NWDBABZQYI2JCJ6PD3L3KTBYNY.jpg?auth=825a9fcc24091166820d32f69c5ab2bc5b7a66b716642d59d0c9aabdbd1849cd&width=1200",null]};
 
 /* Manufacturing Bricks: one photo for each of the ten vocabulary terms.
    Never fall back to the generic bricks cover for these vocabulary cards. */
@@ -691,7 +716,6 @@ const BRICKS_VOCAB_PHOTOS=[
 
 /* Tomato ketchup: ten self-contained 4:3 illustrations, one per vocabulary stage.
    These never fall back to the generic ketchup cover or any external source. */
-const TOMATO_PHOTO_URLS=["https://static-images.vnncdn.net/files/publish/2024/1/29/vn-warned-of-barriers-facing-farm-exports-told-to-improve-quality-8.jpg?s=x9oC9IWxyPuDClhG1B2g1Q&width=0","https://www.filtrade.co/inicio/images/demo/projects/i9.jpg","https://www.lonkiaru.com/dm-content/uploads/jt5dmxi47yfwozq3861nal2u.jpg","https://www.agrolink.com.br/upload/imagens-resizes/98e41889c1db44a3944197d4eecb1a02_1200x800.jpg","https://www.zfhd.co.jp/img/kv_pht0102.jpg","https://www.sgs.com/-/media/sgscorp/images/l-middleeast/gfi-improves-productivity-and-boosts-exports-with-certifications-by-sgs.cdn.en-LB.1.jpg","https://resourcewebsite.singoo.cc/attached/20240625052621_85496.jpg","https://investsaudi.sa/sectors/SectorsDetails/agriculture/blocks/5.webp","https://cdn.visiteliti.com/article/2022-12/29/sCOQziWvBz1iXhASmdkS_1672309908.jpeg","https://static.ssb.ee/images/universal/PALETTIVEDU-TURVALINE-JA-OIGEAEGNE-PALETTIDE-TRANSPORT-KOOS-FTL-LTL-JA-LAADIMIS-NING-MAHALAADIMISTEENUSTEGA_19153722_m_l.jpeg"];
 const TOMATO_STEPS=[
  ['Hái cà chua','🍅','pick'],
  ['Phân loại cà chua','🍅','sort'],
@@ -732,10 +756,16 @@ function waterVocabPhotoUrl(i){return ENGINE_ASSET_BASE+'vocab-water-hq/'+WATER_
 const TOMATO_AI_PHOTOS=['01-picking-tomatoes.webp','02-sorting-tomatoes.webp','03-removing-seeds-skin.webp','04-crushing-tomatoes.webp','05-adding-ingredients.webp','06-boiling-mixture.webp'];
 const GLASS_AI_PHOTOS=['01-raw-materials.webp','02-mixing.webp','03-melting.webp','04-molten-glass.webp','05-glass-gobs.webp','06-mould-bottles.webp','07-cool-bottles.webp','08-inspect-pack.webp'];
 const OLIVE_AI_PHOTOS=['01-collect-olives.webp','02-store-olives.webp','03-wash-olives.webp','04-crush-olives.webp','05-remove-stones.webp','06-hydraulic-press.webp','07-centrifuge.webp','08-separate-oil-water.webp','09-bottle-oil.webp','10-transport-to-stores.webp'];
+function diagramVocabVisual(term){
+ const diagram=ENGINE_ASSET_BASE+String(task.image||'').split('?')[0];
+ return '<span class="vocab-picture vocab-diagram-stage">'+
+ '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo vocab-diagram-fallback" src="'+esc(diagram)+'" alt="Sơ đồ của bài '+esc(task.title)+'" loading="eager" decoding="async">'+
+ '<span class="vocab-image-label">Sơ đồ bài học</span></span>';
+}
 function vocabVisual(index,term){
   if(ID==='02'){
     const stageUrl=NOODLE_STAGE_PHOTOS[index];
-    const diagram=ENGINE_ASSET_BASE+'instant-noodles.png';
+    const diagram=ENGINE_ASSET_BASE+String(task.image||'instant-noodles.png').split('?')[0];
     const stageName=vocabulary()[index]?.[0]||term;
     const photo=stageUrl||diagram;
     return '<span class="vocab-picture vocab-noodle-stage-picture">'+
@@ -755,7 +785,8 @@ function vocabVisual(index,term){
 
  if(ID==='03'&&TOMATO_STEPS[index]){
    const localName=TOMATO_AI_PHOTOS[index];
-   const source=localName?ENGINE_ASSET_BASE+'vocab-tomato-ai/'+localName+'?v=20261130-ai-v1':TOMATO_PHOTO_URLS[index];
+   if(!localName)return diagramVocabVisual(term);
+   const source=ENGINE_ASSET_BASE+'vocab-tomato-ai/'+localName+'?v=20261130-ai-v1';
    return '<span class="vocab-picture vocab-tomato-stage-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo tomato-stage-photo" src="'+esc(source)+'" alt="'+esc(TOMATO_STEPS[index][0])+'" loading="eager" decoding="async" width="780" height="580" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add(\'photo-unavailable\')"></span>';
  }
 
@@ -777,11 +808,8 @@ function vocabVisual(index,term){
    const name=names[index];
    if(name)return '<span class="vocab-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+ENGINE_ASSET_BASE+'vocab-plastic-hq/'+name+'" alt="Hình chụp minh họa '+esc(term)+'" width="780" height="580" loading="eager" decoding="async"><span class="vocab-image-label">Ảnh công đoạn</span></span>';
  }
- const stage=VOCAB_STAGE_PHOTOS[ID]?.[index],topic=VOCAB_TOPIC_COVERS[ID],src=stage||topic;
- const local=ENGINE_ASSET_BASE+String(task.image||'').split('?')[0];
- if(!src)return '<span class="vocab-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo vocab-diagram-fallback" src="'+esc(local)+'" alt="Sơ đồ học '+esc(term)+'" loading="eager" decoding="async"><span class="vocab-image-label">Sơ đồ học</span></span>';
- const url=src.startsWith('http')?src:ENGINE_ASSET_BASE+src;
- return '<span class="vocab-picture"><img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(url)+'" data-fallback="'+esc(local)+'" alt="Ảnh tham khảo chủ đề '+esc(task.title)+'" loading="eager" decoding="async" referrerpolicy="no-referrer">'+(stage?'':'<span class="vocab-term-symbol" aria-hidden="true">'+termVisual(term)+'</span>')+'<span class="vocab-image-label">'+(stage?'Ảnh công đoạn':'Ảnh theo chủ đề')+'</span></span>';
+ // Use the correct lesson diagram when a term-specific picture is unavailable.
+ return diagramVocabVisual(term);
 }
 
 function renderVocabulary(){
