@@ -1,0 +1,54 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="practice-title" content="Nominalisation · Writing Task 2"><meta name="description" content="Chọn Guided Practice hoặc Independent Practice cho đề IELTS Writing Task 2."><title>Nominalisation · Chọn bài luyện</title><link rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261201"><style>
+:root{--blue:#1678d5;--ink:#173e67;--muted:#6f859c;--line:#d8e6f4}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(135deg,#f6fcff,#edf6fc)}
+a{text-decoration:none;color:inherit}a:focus-visible{outline:3px solid #6ac0ee;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1160px;margin:auto;min-height:68px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.back{font-weight:800;font-size:13px;color:#236a9f;border:1px solid #d9e9f5;border-radius:10px;padding:10px 13px}.brand{font-weight:900;color:#164b80}
+main{max-width:1160px;margin:0 auto;padding:28px 20px 70px}
+.hero{padding:31px 32px;border-radius:23px;border:1px solid #d9ebf9;background:linear-gradient(112deg,#fff,#e8f4ff);box-shadow:0 12px 28px #2666a014}
+.hero small{font-size:11px;letter-spacing:.1em;font-weight:900;color:#2685b9}.hero h1{font-size:clamp(27px,4vw,38px);line-height:1.25;margin:7px 0;color:#154a7b}.hero p{color:#5a7895;max-width:800px;margin:0;line-height:1.75}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:24px 0 13px}.title-row h2{margin:0;font-size:21px;color:#184b7c}.title-row span{color:#6a859c;font-size:13px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{border:1px solid #dbe8f3;background:white;border-radius:19px;padding:19px;min-height:190px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 23px #1655920b;transition:border-color .15s,transform .15s}.card:hover{border-color:#86bbeb;transform:translateY(-2px)}
+.card .ico{display:grid;place-items:center;width:48px;height:48px;background:#eeeaff;border-radius:13px;font-size:25px}
+.card .name{font-size:17px;font-weight:900;color:#164877;line-height:1.35}
+.card .sub{font-size:12px;color:#6e879f}
+.card .kind{color:#2b7ab2;letter-spacing:.04em;font-size:11px;font-weight:900;text-transform:uppercase}
+.card .more{margin-top:auto;font-size:12px;color:#176bb4;font-weight:900}
+.meter{height:5px;border-radius:8px;background:#edf0f7;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#684aca,#3e8de8)}
+.question{margin-top:18px;padding:19px 22px;background:#fff;border:1px solid var(--line);border-radius:16px}.question small{font-size:11px;color:#2f7ca7;font-weight:900;letter-spacing:.06em}.question p{margin:6px 0 0;color:#254d75;line-height:1.75}
+.note{margin:15px 2px 0;color:#788aa2;font-size:12px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:18px 12px 56px}.top{padding:10px 12px}.hero{padding:24px 20px}.grid{grid-template-columns:1fr}.card{min-height:160px}.brand{font-size:12px}}
+</style></head><body><header><div class="top"><a id="back" class="back" href="./">← Các đề bài</a><span class="brand">NOMINALISATION · CHỌN BÀI</span></div></header><main><section class="hero"><small id="topicTitle">WRITING TASK 2</small><h1 id="title">Chọn bài luyện</h1><p>Mỗi dạng bài mở thành một trang làm bài riêng. Tiến độ của các bài được lưu độc lập.</p></section><section class="question"><small>IELTS WRITING TASK 2 · ĐỀ BÀI</small><p id="question"></p></section><div class="title-row"><h2>Chọn hình thức luyện tập</h2><span>2 bài luyện</span></div><div id="cards" class="grid"></div></main><script src="./catalog.js?v=20261201-page-routing"></script>
+<script>
+const CATALOG=window.SC_NOMINALISATION_CATALOG||[];
+let saved={};try{saved=JSON.parse(localStorage.getItem('SC_TASK2_NOMINALISATION_EDUCATION_V1')||'{}')||{}}catch(e){}
+const qs=new URLSearchParams(location.search);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function key(t,e,g,i){
+ if(e.legacy)return (t.id==='education'?'':t.id+'|')+g+'-'+i;
+ return t.id+'|'+e.id+'|'+g+'-'+i;
+}
+function completed(t,e,g){return Array.from({length:e.counts[g]},(_,i)=>saved[key(t,e,g,i)]?.checked).filter(Boolean).length}
+function totalCompleted(t){return t.essays.reduce((a,e)=>a+completed(t,e,0)+completed(t,e,1),0)}
+function totalCount(t){return t.essays.reduce((a,e)=>a+e.counts[0]+e.counts[1],0)}
+const hrefTopic=t=>'./topic.html?topic='+encodeURIComponent(t.id);
+const hrefEssay=(t,e)=>'./essay.html?topic='+encodeURIComponent(t.id)+'&essay='+encodeURIComponent(e.id);
+const hrefPractice=(t,e,g)=>'./practice.html?topic='+encodeURIComponent(t.id)+'&essay='+encodeURIComponent(e.id)+'&mode='+g;
+function byTopic(){return CATALOG.find(x=>x.id===qs.get('topic'))}
+function byEssay(t){return t?.essays.find(x=>x.id===(qs.get('essay')||'original'))}
+
+const t=byTopic(),e=byEssay(t);
+if(!t||!e)location.replace('./');
+else{
+ document.getElementById('back').href=hrefTopic(t);
+ document.getElementById('topicTitle').textContent=t.vi+' · '+e.type;
+ document.getElementById('title').textContent=e.title;
+ document.getElementById('question').textContent=e.question;
+ document.getElementById('cards').innerHTML=[0,1].map(g=>{
+  const n=e.counts[g],done=completed(t,e,g);
+  return '<a class="card" href="'+hrefPractice(t,e,g)+'"><span class="ico">'+(g===0?'✍️':'📝')+'</span><span class="kind">BÀI '+(g+1)+'</span><strong class="name">'+(g===0?'Guided Practice – Có gợi ý':'Independent Practice – Tự viết')+'</strong><span class="sub">'+n+' câu · '+(g===0?'Gợi ý phần mở đầu, viết lại bằng danh từ hóa':'Không có gợi ý, tự lựa chọn cấu trúc')+'</span><span class="meter"><i style="width:'+(done/n*100)+'%"></i></span><span class="more">'+done+'/'+n+' câu đã chấm · Vào bài →</span></a>';
+ }).join('');
+}
+</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261201-nom-pages"></script></body></html>
