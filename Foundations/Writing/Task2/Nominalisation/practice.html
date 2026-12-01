@@ -60,16 +60,15 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 .review-section .new{display:inline;background:#e5f8ee;color:#166747;padding:2px 5px;font-weight:750;font-size:13px}
 .review-sample{font-size:14px;line-height:1.7;border-left:3px solid #1479e6;background:#f3faff;padding:12px 15px;border-radius:8px;margin:10px 0}
 .review-limit{font-size:11.5px;color:#6c849d;line-height:1.65}
-</style></head><body><header><div class="top"><a id="backToEssay" class="back" href="./essay.html">← Chọn bài luyện</a><span class="logo">Danh từ hóa · Writing Task 2</span></div></header><main><section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2</small><h1 id="exerciseTitle">Luyện danh từ hóa</h1><p id="exerciseMeta"></p></section><div class="layout"><aside class="sidebar"><h2 id="sideTitle">Chọn câu</h2><p id="sideSub"></p><div class="num-grid" id="nums"></div><div class="sidebar-note" id="progressText"></div></aside>
+.result .review-section h3{font-size:17px;margin:0 0 9px;color:#174f7e}.result .review-section p{margin:5px 0}.result .review-section summary{cursor:pointer;color:#174f7e}.result .review-section li{margin:8px 0}.result .review-section{padding:13px 15px}.result .review-limit{margin:8px 0}</style></head><body><header><div class="top"><a id="backToEssay" class="back" href="./essay.html">← Chọn bài luyện</a><span class="logo">Danh từ hóa · Writing Task 2</span></div></header><main><section class="hero"><small>KIẾN THỨC BỔ TRỢ · WRITING TASK 2</small><h1 id="exerciseTitle">Luyện danh từ hóa</h1><p id="exerciseMeta"></p></section><div class="layout"><aside class="sidebar"><h2 id="sideTitle">Chọn câu</h2><p id="sideSub"></p><div class="num-grid" id="nums"></div><div class="sidebar-note" id="progressText"></div></aside>
 <section class="workspace"><div class="row"><span class="ey" id="eyebrow"></span><span class="counter" id="counter"></span></div><h2 id="lessonTitle"></h2><p class="instruction" id="instruction"></p>
 <div class="original"><b>CÂU GỐC</b><p id="sourceSentence"></p></div>
 <div class="hint" id="hintBox"><small>PHẦN MỞ ĐẦU GỢI Ý</small><strong id="hintText"></strong></div>
 <label class="input-label" for="answer"><span>Bản viết lại của học viên</span><span id="draftStatus">Tự động lưu</span></label>
 <textarea id="answer" spellcheck="true" placeholder="Viết lại bằng ít nhất một cụm danh từ hóa..."></textarea>
 <div class="actions"><button id="check" class="btn primary">Chấm &amp; chữa câu này</button><button id="clear" class="btn">Làm lại câu</button><button id="prev" class="btn">← Câu trước</button><button id="next" class="btn">Câu tiếp →</button></div>
-<p class="privacy-note">Khi nhấn <b>Chấm &amp; chữa</b>, bài viết có thể được gửi đến <b>LanguageTool</b> để kiểm tra ngữ pháp, chính tả và cách dùng từ. Nếu dịch vụ không khả dụng, hệ thống sẽ dùng bộ quy tắc nội bộ và thông báo giới hạn.</p><div class="result" id="feedback" hidden aria-live="polite"></div>
-<div class="rubric"><b>Nguyên tắc:</b> Dùng ít nhất một cụm danh từ hóa đúng cấu trúc; không làm sai ý, quan hệ nguyên nhân–kết quả hoặc mức độ của câu gốc. Danh từ hóa chỉ hữu ích khi giúp câu gọn và tự nhiên, không nhất thiết càng nhiều danh từ càng tốt.</div>
-<p class="foot">Phản hồi tự động dựa trên tín hiệu ngôn ngữ và các ý trọng tâm, không phải chấm điểm IELTS chính thức hoặc chấm ngữ nghĩa toàn diện. Có thể có nhiều câu viết đúng khác với đáp án mẫu.</p>
+<p class="privacy-note">Khi chấm, câu viết có thể được gửi đến LanguageTool để kiểm tra ngữ pháp và chính tả.</p><div class="result" id="feedback" hidden aria-live="polite"></div>
+<p class="foot">Chấm tự động có thể bỏ sót lỗi về ý nghĩa; học viên cần đối chiếu với câu gốc.</p>
 </section></div></main><script src="./topics-data.js?v=20261201-nom"></script>
 <script src="./essay-sets-1.js?v=20261201-nom"></script>
 <script src="./essay-sets-2.js?v=20261201-nom"></script>
@@ -163,12 +162,6 @@ function feedbackIssue(x){
  const suggestions=(x.suggestions||[]).length?'<span class="example">Gợi ý sửa: <span class="new">'+esc(x.suggestions[0])+'</span></span>':'';
  return '<li>'+orig+' <span>'+esc(x.message)+'</span>'+suggestions+'</li>';
 }
-function reviewSection(title,kind,issues,defaultText){
- const matches=issues.filter(x=>x.kind===kind);
- return '<div class="review-section '+(matches.length?'warn':'good')+'"><h4>'+title+'</h4>'+
- (matches.length?'<ul>'+matches.map(feedbackIssue).join('')+'</ul>':
- '<p class="status-note">'+esc(defaultText)+'</p>')+'</div>';
-}
 function showFeedback(full=false){
  const entry=get(),raw=entry.answer.trim(),model=current().answer,box=$('feedback'),key=id();
  box.hidden=false;
@@ -185,22 +178,18 @@ function showFeedback(full=false){
  const concepts=currentEssay().checks?.[group*12+index]||null;
  const coverage=concepts?concepts.filter(variants=>variants.some(x=>a.includes(norm(x)))).length+'/'+concepts.length+' nhóm từ khóa tham khảo':'Chưa xác minh tự động đầy đủ ý nghĩa';
  function format(issues,remoteNote){
-  const first='<div class="review-head"><div class="review-label">CHẤM & CHỮA · PHẢN HỒI THEO TỪNG TIÊU CHÍ</div><strong>Kiểm tra cấu trúc, ngữ pháp và cách diễn đạt</strong><p>'+esc(remoteNote)+'</p></div>';
-  const nominal='<div class="review-section '+(!nom||copy?'warn':'good')+'"><h4>1. Danh từ hóa & giữ đúng ý</h4>'+
-   '<ul><li>'+(copy?'Câu của bạn gần như giữ nguyên cấu trúc câu gốc. Hãy thử biến một hành động hoặc mệnh đề thành cụm danh từ.':nom?'Đã nhận diện dấu hiệu của danh từ hóa. Cần kiểm tra xem cụm danh từ có chính xác và tự nhiên trong ngữ cảnh hay không.':'Chưa nhận diện rõ cụm danh từ hóa. Hãy xem cụm mẫu và thử viết lại chủ ngữ hoặc quan hệ nguyên nhân–kết quả.')+'</li>'+
-   '<li>'+(hasSentence?'Nhận diện được dấu hiệu của mệnh đề hoàn chỉnh.':'Cần kiểm tra chủ ngữ, động từ chính và độ hoàn chỉnh của câu.')+'</li>'+
-   '<li>Đối chiếu ý chính với câu gốc (chủ thể, hành động, nguyên nhân, kết quả, mức độ). <b>'+esc(coverage)+'</b>. Từ đồng nghĩa có thể đúng dù chưa được nhận diện.</li></ul>'+
-   '<p><b>Cụm danh từ hóa tham khảo:</b> '+esc(goal)+'</p>'+
-   (group===0?'<p><b>Gợi ý mở đầu:</b> '+esc(starter)+' — không bắt buộc giống nguyên văn nếu có cách khác đúng.</p>':'')+'</div>';
-  const grammar=reviewSection('2. Ngữ pháp','grammar',issues,'Chưa phát hiện lỗi ngữ pháp bằng các phép kiểm tra hiện có; đây không phải chứng nhận câu hoàn toàn đúng.');
-  const spelling=reviewSection('3. Chính tả','spelling',issues,'Chưa phát hiện lỗi chính tả; vẫn nên đọc lại các từ ít gặp và từ chuyên ngành.');
-  const collocations=reviewSection('4. Collocations – cách kết hợp từ','collocation',issues,'Chưa phát hiện collocation đáng nghi trong bộ quy tắc. Ghi nhớ cụm danh từ hóa/giới từ tham khảo: '+goal+'.');
-  const natural=reviewSection('5. Độ tự nhiên và văn phong học thuật','naturalness',issues,'Chưa có cảnh báo về độ tự nhiên. Cách diễn đạt khác với mẫu không nhất thiết sai; cần cân nhắc mức độ súc tích và logic.');
-  return first+nominal+grammar+spelling+collocations+natural+
-   '<div class="review-section"><h4>6. Gợi ý viết lại</h4><p>Ưu tiên sửa lỗi có ví dụ cụ thể ở trên, sau đó so sánh chủ ngữ → danh từ hóa → động từ → giới từ → logic của câu.</p><p><b>Câu tham khảo:</b></p><div class="review-sample">'+esc(model)+'</div>'+
-   '<p><b>Tự kiểm tra:</b> Đã giữ đúng ý? Danh từ hóa có cần thiết không? Collocations và giới từ có tự nhiên không? Câu có quá dài hoặc rườm rà không?</p></div>'+
-   '<p class="review-limit">Các cảnh báo về ngữ pháp/chính tả dựa trên LanguageTool và bộ quy tắc tại chỗ. Hệ thống chưa đánh giá ngữ nghĩa, collocations và độ tự nhiên đầy đủ như giáo viên hoặc mô hình AI chuyên chấm bài; có thể bỏ sót hoặc báo nhầm lỗi.</p>';
- }
+ const errors=[];
+ if(copy)errors.push('<li><b>Chưa viết lại câu:</b> Cần chuyển ít nhất một hành động hoặc mệnh đề thành cụm danh từ.</li>');
+ else if(!nom)errors.push('<li><b>Chưa nhận diện được danh từ hóa.</b> '+(goal?'Cụm tham khảo: <b>'+esc(goal)+'</b>.':'Hãy dùng một cụm danh từ hóa phù hợp.')+'</li>');
+ if(!hasSentence)errors.push('<li><b>Câu có thể chưa hoàn chỉnh.</b> Kiểm tra chủ ngữ và động từ chính.</li>');
+ for(const issue of issues||[])errors.push(feedbackIssue(issue));
+ const checking=/Đang kiểm tra/i.test(remoteNote||'');
+ const limited=/không truy cập|không hỗ trợ|gặp lỗi|chưa tải/i.test(remoteNote||'');
+ const note=checking?'<p class="review-limit">Đang kiểm tra thêm...</p>':limited?'<p class="review-limit">Hiện chỉ kiểm tra được một phần; kết quả có thể bỏ sót lỗi.</p>':'';
+ if(!errors.length)return '<div class="review-section good"><h3>✓ Chưa phát hiện lỗi cụ thể</h3><p>Câu đã có dấu hiệu danh từ hóa. Kiểm tra tự động không thay thế việc đối chiếu ý nghĩa với câu gốc.</p></div>'+note;
+ return '<div class="review-section warn"><h3>'+errors.length+' điểm cần sửa</h3><ul>'+errors.join('')+'</ul></div>'+
+  '<details class="review-section"><summary><b>Xem câu tham khảo</b></summary><div class="review-sample">'+esc(model)+'</div></details>'+note;
+}
  let note=cached?.remoteMessage||'Đang hiển thị kết quả kiểm tra tại chỗ. Nhấn Chấm & chữa để kiểm tra chi tiết hơn.';
  box.innerHTML=format(issues,note);
  if(!full)return;
