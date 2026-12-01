@@ -52,6 +52,21 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 .essay-prompt{background:#fff;border:1px solid #d8e8f6;border-radius:15px;padding:17px 20px;margin-top:13px}
 .essay-prompt p{font-size:14px;line-height:1.7;color:#2c5076;margin:6px 0 0}
 @media(max-width:850px){.essay-grid{grid-template-columns:1fr}.essay-card{min-height:120px}}
+
+.privacy-note{font-size:11.5px;color:#587991;background:#f5faff;border:1px solid #d9e8f5;padding:10px 13px;border-radius:10px;margin:14px 0 0}
+.result{background:#fff;border-color:#caddf1}.result h3{color:#174f7e}.review-label{font-size:12px;color:#316d9d;font-weight:900;letter-spacing:.04em}
+.review-head{background:#f1f8ff;padding:13px 16px;border-radius:11px;margin-bottom:14px}.review-head strong{font-size:16px;color:#194a7a}
+.review-head p{margin:6px 0 0}.review-section{border:1px solid #e1eaf3;border-radius:13px;padding:14px 16px;margin:10px 0}
+.review-section h4{font-size:15px;color:#214e7a;margin:0 0 7px}.review-section ul{padding-left:18px;margin:8px 0}
+.review-section li{margin:9px 0;line-height:1.65}.review-section .example{display:block;margin-top:4px;color:#315a84}
+.review-section .status-note{color:#6e8395;font-size:12px}
+.review-section .suggested{font-weight:850;color:#175c92}
+.review-section.warn{border-color:#f6dcad;background:#fffaf1}
+.review-section.good{border-color:#d5e8dc;background:#f8fdf9}
+.review-section .original{display:inline;background:#ffe9e9;color:#8b3030;padding:2px 5px;font-weight:750;font-size:13px}
+.review-section .new{display:inline;background:#e5f8ee;color:#166747;padding:2px 5px;font-weight:750;font-size:13px}
+.review-sample{font-size:14px;line-height:1.7;border-left:3px solid #1479e6;background:#f3faff;padding:12px 15px;border-radius:8px;margin:10px 0}
+.review-limit{font-size:11.5px;color:#6c849d;line-height:1.65}
 </style></head>
 <body><header><div class="top"><a class="back" href="../">← Writing Task 2</a><span class="logo">IELTS Writing · Nominalisation</span></div></header>
 <main>
@@ -69,13 +84,14 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 <label class="input-label" for="answer"><span>Bản viết lại của học viên</span><span id="draftStatus">Tự động lưu</span></label>
 <textarea id="answer" spellcheck="true" placeholder="Viết lại bằng ít nhất một cụm danh từ hóa..."></textarea>
 <div class="actions"><button id="check" class="btn primary">Chấm &amp; chữa câu này</button><button id="clear" class="btn">Làm lại câu</button><button id="prev" class="btn">← Câu trước</button><button id="next" class="btn">Câu tiếp →</button></div>
-<div class="result" id="feedback" hidden aria-live="polite"></div>
+<p class="privacy-note">Khi nhấn <b>Chấm &amp; chữa</b>, bài viết có thể được gửi đến <b>LanguageTool</b> để kiểm tra ngữ pháp, chính tả và cách dùng từ. Nếu dịch vụ không khả dụng, hệ thống sẽ dùng bộ quy tắc nội bộ và thông báo giới hạn.</p><div class="result" id="feedback" hidden aria-live="polite"></div>
 <div class="rubric"><b>Nguyên tắc:</b> Dùng ít nhất một cụm danh từ hóa đúng cấu trúc; không làm sai ý, quan hệ nguyên nhân–kết quả hoặc mức độ của câu gốc. Danh từ hóa chỉ hữu ích khi giúp câu gọn và tự nhiên, không nhất thiết càng nhiều danh từ càng tốt.</div>
 <p class="foot">Phản hồi tự động dựa trên tín hiệu ngôn ngữ và các ý trọng tâm, không phải chấm điểm IELTS chính thức hoặc chấm ngữ nghĩa toàn diện. Có thể có nhiều câu viết đúng khác với đáp án mẫu.</p>
 </section></div></main>
 <script src="./topics-data.js?v=20261130-multi-topic-01"></script>
 <script src="./essay-sets-1.js?v=20261201-nominalisation-essays01"></script>
 <script src="./essay-sets-2.js?v=20261201-nominalisation-essays01"></script>
+<script src="./nominalisation-grader.js?v=20261201-nominalisation-feedback02"></script>
 <script>
 const LESSONS=[[{"prompt":"Universities offer online courses as an alternative to traditional face-to-face classes.","starter":"The provision of","answer":"The provision of online courses by universities offers an alternative to traditional face-to-face classes."},{"prompt":"When students study in a virtual classroom, they may interact less with their teachers.","starter":"Studying in a virtual classroom may lead to a reduction in","answer":"Studying in a virtual classroom may lead to a reduction in student–teacher interaction."},{"prompt":"Students have fewer opportunities to interact directly with their teachers in online classes.","starter":"Online classes may lead to a reduction in","answer":"Online classes may lead to a reduction in opportunities for direct student–teacher interaction."},{"prompt":"Students may receive less immediate feedback when courses rely heavily on recorded lectures.","starter":"Heavy reliance on","answer":"Heavy reliance on recorded lectures may limit students’ access to immediate feedback."},{"prompt":"Students may find it harder to clarify misunderstandings when they receive less immediate feedback.","starter":"Limited access to","answer":"Limited access to immediate feedback may create difficulties in the clarification of misunderstandings."},{"prompt":"Universities can address this limitation by organising live discussion sessions.","starter":"Universities can address this limitation through the organisation of","answer":"Universities can address this limitation through the organisation of live discussion sessions."},{"prompt":"Students can participate in lessons by accessing course materials remotely.","starter":"Remote access to","answer":"Remote access to course materials enables student participation in lessons."},{"prompt":"Students can participate in online lessons without travelling to a university campus.","starter":"Participation in","answer":"Participation in online lessons does not require travel to a university campus."},{"prompt":"Online courses reduce geographical barriers, allowing more students to enrol in university courses.","starter":"A reduction in","answer":"A reduction in geographical barriers through online courses enables greater enrolment in university courses."},{"prompt":"Online courses expand access to higher education for learners who live far from major cities.","starter":"The expansion of","answer":"The expansion of access to higher education through online courses benefits learners living far from major cities."},{"prompt":"Universities can partly overcome reduced interaction by designing online teaching effectively.","starter":"Effective design of","answer":"Effective design of online teaching can help universities partly overcome the reduction in interaction."},{"prompt":"Although online courses reduce direct interaction, they expand access to higher education.","starter":"Despite a reduction in","answer":"Despite a reduction in direct interaction, online courses facilitate the expansion of access to higher education."}],[{"prompt":"Nowadays, an increasing number of universities are offering online courses rather than traditional face-to-face classes.","starter":"","answer":"The provision of online courses as an alternative to traditional face-to-face classes is becoming increasingly common among universities."},{"prompt":"One major disadvantage of online education is that students may have fewer opportunities for direct interaction with their teachers.","starter":"","answer":"One major disadvantage of online education is a potential reduction in opportunities for direct student– teacher interaction."},{"prompt":"Because some online courses rely heavily on recorded lectures, students cannot always ask questions as soon as difficulties arise.","starter":"","answer":"Due to the heavy reliance of some online courses on recorded lectures, students cannot always ask questions as soon as difficulties arise."},{"prompt":"Consequently, they may receive less immediate feedback, making it harder to clarify misunderstandings and develop a sound understanding of the subject.","starter":"","answer":"Consequently, limited access to immediate feedback may create difficulties in the clarification of misunderstandings and the development of a sound understanding of the subject."},{"prompt":"However, universities can address this limitation by organising regular live discussion sessions in which students can ask questions and receive timely feedback.","starter":"","answer":"However, universities can address this limitation through the organisation of regular live discussion sessions in which students can ask questions and receive timely feedback."},{"prompt":"The more significant advantage of online courses is that they expand access to higher education.","starter":"","answer":"The more significant advantage of online courses lies in the expansion of access to higher education."},{"prompt":"By accessing course materials remotely, students can participate in lessons without travelling to a university campus.","starter":"","answer":"Remote access to course materials enables student participation in lessons without the need for travel to a university campus."},{"prompt":"This allows institutions to reach learners who live far from major cities or cannot relocate for personal reasons.","starter":"","answer":"This enables institutions to reach learners living far from major cities or facing personal constraints on relocation."},{"prompt":"As a result, geographical barriers become less restrictive, enabling more students to enrol in university courses.","starter":"","answer":"As a result, a reduction in geographical barriers facilitates greater student enrolment in university courses."},{"prompt":"Although this trend may reduce interaction between students and teachers, I believe the advantages outweigh the disadvantages because online learning can expand access to higher education.","starter":"","answer":"Despite a potential reduction in student–teacher interaction, I believe the advantages outweigh the disadvantages because of the expansion of access to higher education made possible by online learning."},{"prompt":"Therefore, this broader educational access is more valuable than the reduction in direct interaction, which universities can partly overcome through well-designed online teaching.","starter":"","answer":"Therefore, the expansion of educational access is more valuable than the reduction in direct interaction, which universities can partly overcome through the effective design of online teaching."},{"prompt":"Nevertheless, their ability to make higher education available to a wider range of learners outweighs this disadvantage, particularly when universities provide opportunities for live discussion.","starter":"","answer":"Nevertheless, the increased availability of higher education to a wider range of learners outweighs this disadvantage, particularly with the provision of opportunities for live discussion."}]];
 const CHECK_TERMS=[[["online","course"],["universit"],["face-to-face","traditional"]],[["virtual","online"],["student"],["teacher","interaction"]],[["online"],["student","teacher"],["interact","interaction","opportunit"]],[["recorded"],["lecture"],["feedback","immediate"]],[["feedback","immediate"],["clarif","misunderstand"],["student"]],[["universit"],["discussion","live"],["limitation","address"]],[["remote","course","material"],["student"],["participat","lesson"]],[["online"],["participat","lesson"],["travel","campus"]],[["geograph","barrier"],["online"],["enrol","universit"]],[["access","higher","education"],["online","course"],["city","cities","far"]],[["online","teach"],["design"],["interaction","reduction"]],[["interaction","reduction"],["online"],["access","higher","education"]],[["online","course"],["face-to-face","traditional"],["universit"]],[["online"],["direct","teacher"],["interaction","reduction"]],[["recorded","lecture"],["question","ask"],["difficult"]],[["feedback","immediate"],["misunderstand","clarif"],["understand","subject"]],[["universit"],["live","discussion"],["feedback","question"]],[["online"],["higher","education"],["access","expansion"]],[["remote","course","material"],["participat","lesson"],["travel","campus"]],[["institution","universit"],["far","cities","city"],["relocat","personal"]],[["geograph","barrier"],["enrol","student"],["course"]],[["interaction","student","teacher"],["advantage","disadvantage"],["higher","education","access"]],[["educat","access"],["direct","interaction"],["design","teach"]],[["higher","education","access"],["disadvantage"],["live","discussion"]]];
@@ -160,29 +176,66 @@ function nomFound(a){
  new RegExp('\\b(?:'+noun+')\\s+(?:of|in|to|on|for|by|among|against|from|through|at|between)\\b').test(a);
 }
 function verbFound(a){return /\b(?:is|are|was|were|be|can|may|might|could|will|would|has|have|had|does|do|offers|enables|facilitates|allows|leads|requires|limits|creates|benefits|provides|reduces|expands|helps|outweighs|lies|facilitate|addresses|find|becomes|reaches|gives|makes|increase|decrease|participate|receive|ask|remain|remains|restricts|contributes|contribute|raises|should|outweigh|outweighs|supports|support|causes|cause|helps|improves|improve)\b/.test(a)}
-function showFeedback(){
- const entry=get(),raw=entry.answer.trim(),model=current().answer,box=$('feedback');box.hidden=false;
- if(!raw){box.innerHTML='<h3>Chưa có nội dung để chấm</h3><p>Hãy viết bản viết lại trước khi chọn Chấm & chữa.</p>';return}
+let reviewSequence=0;
+function feedbackIssue(x){
+ const orig=x.original?'<span class="original">'+esc(x.original)+'</span>':'';
+ const suggestions=(x.suggestions||[]).length?'<span class="example">Gợi ý sửa: <span class="new">'+esc(x.suggestions[0])+'</span></span>':'';
+ return '<li>'+orig+' <span>'+esc(x.message)+'</span>'+suggestions+'</li>';
+}
+function reviewSection(title,kind,issues,defaultText){
+ const matches=issues.filter(x=>x.kind===kind);
+ return '<div class="review-section '+(matches.length?'warn':'good')+'"><h4>'+title+'</h4>'+
+ (matches.length?'<ul>'+matches.map(feedbackIssue).join('')+'</ul>':
+ '<p class="status-note">'+esc(defaultText)+'</p>')+'</div>';
+}
+function showFeedback(full=false){
+ const entry=get(),raw=entry.answer.trim(),model=current().answer,box=$('feedback'),key=id();
+ box.hidden=false;
+ if(!raw){box.innerHTML='<h3>Chưa có nội dung để chấm</h3><p>Hãy viết câu tiếng Anh trước khi bấm Chấm & chữa.</p>';return}
+ const grader=window.SCNominalisationGrader;
+ const cached=entry.review;
+ const local=grader?.localReview?grader.localReview(raw):[];
+ const issues=cached?.issues||local;
  const a=norm(raw),src=norm(current().prompt),nom=nomFound(a),copy=a===src;
- const concepts=currentEssay().checks?.[group*12+index]||null;
- const matched=concepts?concepts.map(groupOf=>groupOf.some(t=>a.includes(norm(t)))):[];
- const missing=concepts?matched.map((ok,i)=>ok?-1:i).filter(i=>i>=0):[];
- const grammar=verbFound(a)&&a.split(/\s+/).length>=7;
+ const hasSentence=verbFound(a)&&raw.trim().split(/\s+/).length>=7;
  const starter=current().starter;
- const startUsed=!starter||a.startsWith(norm(starter));
- const signals=[nom,!copy,grammar,concepts?missing.length===0:true];
- const strong=signals.filter(Boolean).length;
- const status=copy?'Chưa có sự chuyển đổi':(!nom?'Chưa rõ cấu trúc danh từ hóa':strong>=3?'Bản viết có tín hiệu phù hợp':'Cần rà soát thêm');
- const remarks=[];
- remarks.push(nom?'✓ Đã nhận diện được dấu hiệu của cụm danh từ hóa.':'• Chưa nhận diện rõ cụm danh từ hóa. Thử các cấu trúc như "a reduction in", "the expansion of" hoặc "the provision of" khi phù hợp ý nghĩa.');
- if(copy)remarks.push('• Câu hiện gần như trùng nguyên bản; nhiệm vụ là viết lại cấu trúc.');
- remarks.push(grammar?'✓ Có dấu hiệu của một mệnh đề hoàn chỉnh.':'• Kiểm tra chủ ngữ, động từ chính và cấu trúc câu hoàn chỉnh.');
- if(concepts&&missing.length)remarks.push('• Một số ý quan trọng chưa được nhận diện rõ: '+missing.map(i=>concepts[i].join(' / ')).join('; ')+'. Các cách diễn đạt tương đương vẫn có thể đúng.');
- else if(concepts)remarks.push('✓ Các nhóm ý trọng tâm được nhận diện ở mức từ khóa.');
- else remarks.push('• Hãy kiểm tra xem câu có giữ đúng các ý chính, sắc thái và quan hệ logic của câu gốc; phần chấm tự động chưa xác minh đầy đủ ý nghĩa.');
- if(group===0)remarks.push(startUsed?'✓ Bản viết có sử dụng phần mở đầu được gợi ý.':'• Gợi ý mở đầu của bài này là: "'+starter+'". Có thể dùng cách tương đương nếu vẫn giữ logic.');
- remarks.push('• Rà lại giới từ sau danh từ (reduction in, expansion of, access to, reliance on) và mối quan hệ nhân–quả hoặc đối lập của câu gốc.');
- box.innerHTML='<h3>'+esc(status)+'</h3><p>Nhận xét sơ bộ theo cấu trúc, không quy đổi band IELTS:</p><ul>'+remarks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p><strong>Cụm danh từ hóa tham khảo:</strong> '+esc(currentEssay().focus[group===0?index:currentEssay().lessons[0].length+index])+'</p><p><strong>Câu trả lời tham khảo:</strong></p><div class="answer-key">'+esc(model)+'</div><p><strong>Cách tự sửa:</strong> So sánh câu của mình với câu tham khảo theo bốn điểm: ý nghĩa, cụm danh từ hóa, giới từ/động từ, và logic lập luận. Nếu có một cách diễn đạt khác tự nhiên và đúng ý, không bắt buộc giống đáp án.</p>';
+ const examples=currentEssay().focus;
+ const goal=examples[group===0?index:currentEssay().lessons[0].length+index]||'';
+ const concepts=currentEssay().checks?.[group*12+index]||null;
+ const coverage=concepts?concepts.filter(variants=>variants.some(x=>a.includes(norm(x)))).length+'/'+concepts.length+' nhóm từ khóa tham khảo':'Chưa xác minh tự động đầy đủ ý nghĩa';
+ function format(issues,remoteNote){
+  const first='<div class="review-head"><div class="review-label">CHẤM & CHỮA · PHẢN HỒI THEO TỪNG TIÊU CHÍ</div><strong>Kiểm tra cấu trúc, ngữ pháp và cách diễn đạt</strong><p>'+esc(remoteNote)+'</p></div>';
+  const nominal='<div class="review-section '+(!nom||copy?'warn':'good')+'"><h4>1. Danh từ hóa & giữ đúng ý</h4>'+
+   '<ul><li>'+(copy?'Câu của bạn gần như giữ nguyên cấu trúc câu gốc. Hãy thử biến một hành động hoặc mệnh đề thành cụm danh từ.':nom?'Đã nhận diện dấu hiệu của danh từ hóa. Cần kiểm tra xem cụm danh từ có chính xác và tự nhiên trong ngữ cảnh hay không.':'Chưa nhận diện rõ cụm danh từ hóa. Hãy xem cụm mẫu và thử viết lại chủ ngữ hoặc quan hệ nguyên nhân–kết quả.')+'</li>'+
+   '<li>'+(hasSentence?'Nhận diện được dấu hiệu của mệnh đề hoàn chỉnh.':'Cần kiểm tra chủ ngữ, động từ chính và độ hoàn chỉnh của câu.')+'</li>'+
+   '<li>Đối chiếu ý chính với câu gốc (chủ thể, hành động, nguyên nhân, kết quả, mức độ). <b>'+esc(coverage)+'</b>. Từ đồng nghĩa có thể đúng dù chưa được nhận diện.</li></ul>'+
+   '<p><b>Cụm danh từ hóa tham khảo:</b> '+esc(goal)+'</p>'+
+   (group===0?'<p><b>Gợi ý mở đầu:</b> '+esc(starter)+' — không bắt buộc giống nguyên văn nếu có cách khác đúng.</p>':'')+'</div>';
+  const grammar=reviewSection('2. Ngữ pháp','grammar',issues,'Chưa phát hiện lỗi ngữ pháp bằng các phép kiểm tra hiện có; đây không phải chứng nhận câu hoàn toàn đúng.');
+  const spelling=reviewSection('3. Chính tả','spelling',issues,'Chưa phát hiện lỗi chính tả; vẫn nên đọc lại các từ ít gặp và từ chuyên ngành.');
+  const collocations=reviewSection('4. Collocations – cách kết hợp từ','collocation',issues,'Chưa phát hiện collocation đáng nghi trong bộ quy tắc. So sánh giới từ và các cặp động từ–danh từ với câu tham khảo.');
+  const natural=reviewSection('5. Độ tự nhiên và văn phong học thuật','naturalness',issues,'Chưa có cảnh báo về độ tự nhiên. Cách diễn đạt khác với mẫu không nhất thiết sai; cần cân nhắc mức độ súc tích và logic.');
+  return first+nominal+grammar+spelling+collocations+natural+
+   '<div class="review-section"><h4>6. Gợi ý viết lại</h4><p>Ưu tiên sửa lỗi có ví dụ cụ thể ở trên, sau đó so sánh chủ ngữ → danh từ hóa → động từ → giới từ → logic của câu.</p><p><b>Câu tham khảo:</b></p><div class="review-sample">'+esc(model)+'</div>'+
+   '<p><b>Tự kiểm tra:</b> Đã giữ đúng ý? Danh từ hóa có cần thiết không? Collocations và giới từ có tự nhiên không? Câu có quá dài hoặc rườm rà không?</p></div>'+
+   '<p class="review-limit">Các cảnh báo về ngữ pháp/chính tả dựa trên LanguageTool và bộ quy tắc tại chỗ. Hệ thống chưa đánh giá ngữ nghĩa, collocations và độ tự nhiên đầy đủ như giáo viên hoặc mô hình AI chuyên chấm bài; có thể bỏ sót hoặc báo nhầm lỗi.</p>';
+ }
+ let note=cached?.remoteMessage||'Đang hiển thị kết quả kiểm tra tại chỗ. Nhấn Chấm & chữa để kiểm tra chi tiết hơn.';
+ box.innerHTML=format(issues,note);
+ if(!full)return;
+ if(!grader?.review){box.innerHTML=format(issues,'Bộ chấm chi tiết chưa tải được. Chỉ hiển thị quy tắc kiểm tra tại chỗ.');return;}
+ const sequence=++reviewSequence;
+ box.innerHTML=format(local,'Đang kiểm tra bổ sung ngữ pháp, chính tả và cách dùng từ…');
+ return grader.review(raw).then(result=>{
+  if(sequence!==reviewSequence||id()!==key||$('answer').value.trim()!==raw)return;
+  const old=saved[key]||{};
+  saved[key]={...old,review:{issues:result.issues,remoteStatus:result.remoteStatus,remoteMessage:result.remoteMessage}};
+  persist();
+  box.innerHTML=format(result.issues,result.remoteMessage);
+ }).catch(()=>{
+  if(id()!==key)return;
+  box.innerHTML=format(local,'Dịch vụ kiểm tra chi tiết gặp lỗi. Hiển thị kết quả kiểm tra tại chỗ.');
+ });
 }
 function render(){
  const t=TOPICS[topic],e=currentEssay();
@@ -228,10 +281,10 @@ function render(){
 $('mode0').onclick=()=>navigate(0,0);
 $('mode1').onclick=()=>navigate(1,0);
 $('answer').oninput=()=>{
- const prev=get();saved[id()]={...prev,answer:$('answer').value,checked:false};persist();$('feedback').hidden=true;
+ const prev=get();saved[id()]={...prev,answer:$('answer').value,checked:false,review:null};persist();$('feedback').hidden=true;
  $('draftStatus').textContent='Đã lưu bản nháp';$('nums').querySelector('button.active')?.classList.remove('done');
 };
-$('check').onclick=()=>{const prev=get();saved[id()]={...prev,answer:$('answer').value,checked:!!$('answer').value.trim()};persist();render();showFeedback();};
+$('check').onclick=()=>{const text=$('answer').value.trim();if(!text){showFeedback(false);return}const prev=get();saved[id()]={...prev,answer:text,checked:true,review:null};persist();render();showFeedback(true);};
 $('clear').onclick=()=>{delete saved[id()];persist();render();$('answer').focus();};
 $('prev').onclick=()=>index>0?navigate(group,index-1):navigate(0,currentEssay().lessons[0].length-1);
 $('next').onclick=()=>index<currentEssay().lessons[group].length-1?navigate(group,index+1):navigate(1,0);
