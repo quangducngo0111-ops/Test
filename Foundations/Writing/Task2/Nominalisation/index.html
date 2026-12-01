@@ -33,9 +33,10 @@ main{max-width:1160px;margin:0 auto;padding:28px 20px 70px}
 @media(max-width:960px){.grid--essays{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid--essays,.grid--modes{grid-template-columns:1fr}.grid--modes{max-width:none}.card,.grid--essays .card,.grid--modes .card{min-height:0}}
 </style></head><body><header><div class="top"><a class="back" href="../">← Writing Task 2</a><span class="brand">KIẾN THỨC BỔ TRỢ · DANH TỪ HÓA</span></div></header><main><section class="hero"><small>IELTS WRITING TASK 2 · DANH TỪ HÓA</small><h1>Chủ đề luyện tập</h1><p>Chọn chủ đề để xem các đề bài.</p></section><div class="title-row"><h2>Chọn chủ đề</h2><span>8 chủ đề · 24 đề bài</span></div><div id="cards" class="grid"></div></main><script src="./catalog.js?v=20261201-page-routing"></script>
+<script src="./student-scope.js?v=20261201-student-scope-v1"></script>
 <script>
 const CATALOG=window.SC_NOMINALISATION_CATALOG||[];
-let saved={};try{saved=JSON.parse(localStorage.getItem('SC_TASK2_NOMINALISATION_EDUCATION_V1')||'{}')||{}}catch(e){}
+let saved={};try{saved=JSON.parse(localStorage.getItem(window.SC_NOMINALISATION_STORAGE_KEY)||'{}')||{}}catch(e){}
 const qs=new URLSearchParams(location.search);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function key(t,e,g,i){
@@ -62,4 +63,4 @@ document.getElementById('cards').innerHTML=CATALOG.map(t=>{
  const done=totalCompleted(t),n=totalCount(t);
  return '<a class="card" href="'+hrefTopic(t)+'"><span class="ico">'+t.icon+'</span><strong class="name">'+esc(t.vi)+'</strong><span class="sub">'+t.essays.length+' đề bài · '+n+' câu</span><span class="meter"><i style="width:'+(done/n*100)+'%"></i></span><span class="more">'+done+'/'+n+' câu đã chấm</span></a>';
 }).join('');
-</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261201-nom-pages"></script></body></html>
+</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261201-nom-pages"></script><script src="../../../../Practice/WritingTask2/shared/student-gate.js?v=20261201-nom-student-v1"></script></body></html>

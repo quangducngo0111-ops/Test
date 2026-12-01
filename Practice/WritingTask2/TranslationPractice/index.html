@@ -35,7 +35,7 @@ button{cursor:pointer}
 .feedback{margin-top:14px;display:none}.feedback.show{display:block}.scorebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.scorebig{font-size:24px;font-weight:950;color:#21164b}.status{font-size:11px;font-weight:900}.status.good{color:var(--good)}.status.warn{color:var(--warn)}.status.bad{color:var(--bad)}
 .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.metric{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}.metric span{display:block;color:#8a91a1;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}.metric b{display:block;margin-top:3px;color:#2a3040;font-size:13px}.detail{margin-top:8px;border-radius:12px;padding:12px 13px;border:1px solid #eadfc3;background:var(--warn-bg);font-size:10.7px;line-height:1.55}.detail.good{border-color:#bde5ce;background:var(--good-bg)}.detail.bad{border-color:#efc8ce;background:var(--bad-bg)}.detail ul{margin:6px 0 0;padding-left:18px}.detail li{margin:4px 0}.reference{margin-top:8px;padding:12px 13px;border-radius:12px;background:#f6f4ff;border:1px solid #ded7fb;font-size:10.8px;line-height:1.6}.reference b{color:#4b318e}.hidden{display:none!important}
 .summary{margin-top:14px;padding:14px;border:1px solid #d9d3f6;border-radius:13px;background:#faf9ff}.summary h3{margin:0 0 9px;color:#21164b;font-size:14px}.summary-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.summary-cell{padding:9px;border-radius:9px;background:#fff;border:1px solid #e7e4f2;text-align:center}.summary-cell span{display:block;font-size:8.5px;text-transform:uppercase;color:#8990a0;font-weight:900}.summary-cell b{font-size:14px;color:#29215a}
-.start-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,11,35,.62);display:grid;place-items:center;padding:18px}.start-card{width:min(470px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 70px rgba(18,10,53,.28)}.start-card h2{margin:7px 0;color:#21164b}.start-card p{font-size:11.5px;color:#6f7890;line-height:1.55}.field{margin:9px 0}.field label{display:block;margin-bottom:5px;font-size:10.5px;font-weight:900}.field input{width:100%;padding:10px;border:1px solid #d5d9e2;border-radius:9px}.start-card .btn{width:100%;margin-top:10px}
+.start-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,11,35,.62);display:grid;place-items:center;padding:18px}.start-card{width:min(470px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 24px 70px rgba(18,10,53,.28)}.start-card h2{margin:7px 0;color:#21164b}.start-card p{font-size:11.5px;color:#6f7890;line-height:1.55}.field{margin:9px 0}.field label{display:block;margin-bottom:5px;font-size:10.5px;font-weight:900}.field input,.field select{width:100%;padding:11px;border:1px solid #c7dced;border-radius:9px;font:inherit;min-height:44px;background:#fff;color:#174d7c}.start-card .btn{width:100%;margin-top:10px}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.sidebar{max-height:none;border-right:0;border-bottom:1px solid var(--line)}.question-list{grid-template-columns:repeat(2,1fr)}.main{max-height:none}.hero{flex-direction:column;align-items:stretch}.progress-wrap{min-width:0}}
 @media(max-width:620px){.student{display:none}.question-list{grid-template-columns:1fr}.main{padding:17px}.actions{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr 1fr}.summary-grid{grid-template-columns:1fr 1fr}.vi{font-size:14px}}
 
@@ -49,10 +49,10 @@ button{cursor:pointer}
 <div id="startOverlay" class="start-overlay">
   <div class="start-card">
     <div style="font-size:10px;font-weight:950;color:#6a4db4;letter-spacing:.08em">WRITING TASK 2 · TRANSLATION PRACTICE</div>
-    <h2>Sentence Builder · Practice</h2>
-    <p>Dịch câu Việt → Anh bằng cấu trúc phù hợp. Hệ thống kiểm tra cấu trúc mục tiêu, ý chính, hòa hợp chủ-vị, dạng động từ, mạo từ, số ít/số nhiều, đại từ, chính tả và cách trình bày câu.</p>
-    <div class="field"><label>Họ và tên</label><input id="studentName" placeholder="Nguyễn Văn A"></div>
-    <div class="field"><label>Lớp</label><input id="studentClass" placeholder="11A1"></div>
+    <h2>Thông tin học viên</h2>
+    <p>Nhập họ tên và chọn lớp để bắt đầu luyện viết câu. Bài làm được lưu riêng theo học viên.</p>
+    <div class="field"><label for="studentName">Họ và tên</label><input id="studentName" placeholder="Nguyễn Văn A" autocomplete="name" maxlength="100" required></div>
+    <div class="field"><label for="studentClass">Lớp học</label><select id="studentClass" required><option value="">-- Chọn lớp --</option><option value="XD25A02.1">XD25A02.1</option><option value="XD25A02.2">XD25A02.2</option><option value="XD26A03.1">XD26A03.1</option><option value="SS26.1">SS26.1</option><option value="SS25A01.1">SS25A01.1</option><option value="SS25IE2">SS25IE2</option><option value="OP.AD.07">OP.AD.07</option><option value="OP.ESS.11">OP.ESS.11</option><option value="TEST">TEST</option></select></div>
     <button class="btn primary" onclick="startPractice()">Bắt đầu luyện</button>
     <div id="startError" style="font-size:10px;color:#b83345;margin-top:7px"></div>
   </div>
@@ -79,9 +79,34 @@ button{cursor:pointer}
 </main>
 <script src="./topic-exercises.js?v=20261130-translation-topics01"></script>
 <script>
-const STORAGE_KEY='WT2_TRANSLATION_SENTENCE_BUILDER_V5_NEW_24';
+const STORAGE_BASE='WT2_TRANSLATION_SENTENCE_BUILDER_V5_NEW_24';
 const LEGACY_STORAGE_KEYS=[];
 const STUDENT_KEY='IELTS_PRACTICE_STUDENT';
+const VALID_CLASSES=Object.freeze(["XD25A02.1","XD25A02.2","XD26A03.1","SS26.1","SS25A01.1","SS25IE2","OP.AD.07","OP.ESS.11","TEST"]);
+const PROFILE_CONFIRM_KEY='SC_WT2_PROFILE_CONFIRMED:'+location.pathname;
+function getStudentProfile(){
+ try{
+  const old=JSON.parse(localStorage.getItem(STUDENT_KEY)||'null');
+  const name=String(old?.name||'').trim().replace(/\s+/g,' ');
+  const className=VALID_CLASSES.find(c=>c.toUpperCase()===String(old?.className||'').trim().toUpperCase());
+  return name&&className?{name,className}:null;
+ }catch(e){return null}
+}
+function studentToken(p){return p?p.name.toLocaleLowerCase('vi')+'|'+p.className:''}
+function storageFor(p){return p?STORAGE_BASE+'__learner__'+encodeURIComponent(studentToken(p)) : STORAGE_BASE+'__unidentified'}
+let STORAGE_KEY=storageFor(getStudentProfile());
+function migrateOldAnswers(){
+ const p=getStudentProfile();if(!p)return;
+ try{
+  const claim=STORAGE_BASE+'__legacy_claim';
+  if(localStorage.getItem(claim)||localStorage.getItem(STORAGE_KEY))return;
+  const previous=localStorage.getItem(STORAGE_BASE);
+  if(previous){localStorage.setItem(STORAGE_KEY,previous);localStorage.setItem(claim,studentToken(p))}
+ }catch(e){}
+}
+function isInternalNavigation(){try{return Boolean(document.referrer&&new URL(document.referrer).origin===location.origin)}catch(e){return false}}
+function profileAlreadyConfirmed(p){try{return sessionStorage.getItem(PROFILE_CONFIRM_KEY)===studentToken(p)}catch(e){return false}}
+
 
 const LEGACY_QUESTIONS=[
   {
@@ -1138,6 +1163,7 @@ function regradeSavedAnswers(){
   state.completed=completed;
 }
 function load(){
+ migrateOldAnswers();
   try{
     let x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
     if(!x) x=JSON.parse(LEGACY_STORAGE_KEYS.map(k=>localStorage.getItem(k)).find(Boolean)||'null');
@@ -1189,10 +1215,41 @@ function renderSummary(){
   const avg=key=>Math.round(vals.reduce((s,v)=>s+(v[key]||0),0)/vals.length);
   summary.innerHTML=`<h3>Đã luyện xong chủ đề · ${topicMeta().vi} 🎉</h3><div class="summary-grid"><div class="summary-cell"><span>Hoàn thành</span><b>${topicQuestions().filter(x=>completedSet().has(x.id)).length}/${topicQuestions().length}</b></div><div class="summary-cell"><span>Điểm TB</span><b>${avg('total')}</b></div><div class="summary-cell"><span>Ý chính</span><b>${avg('meaningPct')}%</b></div><div class="summary-cell"><span>Ngữ pháp</span><b>${avg('grammarPts')}/25</b></div><div class="summary-cell"><span>Chính tả</span><b>${avg('spellingPts')}/10</b></div></div>`;summary.classList.remove('hidden')
 }
-function startPractice(){const name=studentName.value.trim(),cls=studentClass.value.trim();if(!name||!cls){startError.textContent='Vui lòng nhập đầy đủ họ tên và lớp.';return}localStorage.setItem(STUDENT_KEY,JSON.stringify({name,className:cls}));studentInfo.textContent=`${name} · ${cls}`;startOverlay.classList.add('hidden');renderQuestion()}
-function restoreStudent(){try{const s=JSON.parse(localStorage.getItem(STUDENT_KEY)||'null');if(s?.name)studentName.value=s.name;if(s?.className)studentClass.value=s.className;if(s?.name&&s?.className)studentInfo.textContent=`${s.name} · ${s.className}`}catch(e){}}
+function startPractice(){
+ const name=studentName.value.trim().replace(/\s+/g,' ');
+ const cls=VALID_CLASSES.find(c=>c===studentClass.value);
+ if(!name||!cls){startError.textContent='Hãy nhập họ tên và chọn một lớp trong danh sách.';return}
+ const profile={name,className:cls};
+ try{
+   localStorage.setItem(STUDENT_KEY,JSON.stringify(profile));
+   localStorage.setItem('IELTS_STUDENT_NAME',name);
+   localStorage.setItem('IELTS_STUDENT_CLASS',cls);
+   sessionStorage.setItem('IELTS_STUDENT_NAME',name);
+   sessionStorage.setItem('IELTS_STUDENT_CLASS',cls);
+   sessionStorage.setItem(PROFILE_CONFIRM_KEY,studentToken(profile));
+ }catch(e){startError.textContent='Không thể lưu thông tin. Vui lòng kiểm tra cài đặt trình duyệt.';return}
+ const url=new URL(location.href);
+ url.searchParams.delete('changeStudent');
+ location.replace(url.href);
+}
+function restoreStudent(){
+ const p=getStudentProfile();
+ if(p){
+  studentName.value=p.name;studentClass.value=p.className;
+  studentInfo.textContent=p.name+' · '+p.className;
+ }
+ return p;
+}
+function startWithStudent(){
+ const profile=restoreStudent();
+ const force=new URLSearchParams(location.search).has('changeStudent');
+ if(!force&&profile&&(isInternalNavigation()||profileAlreadyConfirmed(profile))){
+  startOverlay.classList.add('hidden');
+  try{sessionStorage.setItem(PROFILE_CONFIRM_KEY,studentToken(profile))}catch(e){}
+ }
+}
 answer.addEventListener('input',()=>{const id=q().id;state.answers[id]=answer.value;delete state.scores[id];state.completed=state.completed.filter(v=>Number(v)!==id);save();renderList();renderProgress();feedback.className='feedback';});checkBtn.addEventListener('click',checkCurrent);prevBtn.addEventListener('click',()=>go(currentIndex-1));nextBtn.addEventListener('click',()=>go(currentIndex+1));
-load();restoreStudent();renderQuestion();
+startWithStudent();load();renderQuestion();
 </script>
 <link rel="stylesheet" href="../../shared/writing-assistant.css?v=20261118-01"><script src="../../shared/writing-assistant.js?v=20261118-01"></script>
 <script src="../../shared/smartcom-ui.js?v=20261130-quick-task2-01"></script></body>

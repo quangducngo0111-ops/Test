@@ -69,7 +69,7 @@ textarea:focus{outline:3px solid #d4edff;border-color:#1479e6}
 <div class="actions"><button id="check" class="btn primary">Chấm &amp; chữa câu này</button><button id="clear" class="btn">Làm lại câu</button><button id="prev" class="btn">← Câu trước</button><button id="next" class="btn">Câu tiếp →</button></div>
 <p class="privacy-note">Khi chấm, câu viết có thể được gửi đến LanguageTool để kiểm tra ngữ pháp và chính tả.</p><div class="result" id="feedback" hidden aria-live="polite"></div>
 <p class="foot">Chấm tự động có thể bỏ sót lỗi về ý nghĩa; học viên cần đối chiếu với câu gốc.</p>
-</section></div></main><script src="./topics-data.js?v=20261201-nom"></script>
+</section></div></main><script src="./student-scope.js?v=20261201-student-scope-v1"></script><script src="./topics-data.js?v=20261201-nom"></script>
 <script src="./essay-sets-1.js?v=20261201-nom"></script>
 <script src="./essay-sets-2.js?v=20261201-nom"></script>
 <script src="./nominalisation-grader.js?v=20261201-sentence-check-v1"></script><script>
@@ -122,7 +122,7 @@ let topic=TOPICS.findIndex(x=>x.id===requestedTopic);
 if(topic<0)topic=TOPICS.findIndex(x=>x.id==='education');
 const requestedEssay=params.get('essay');
 let essay=Math.max(0,TOPICS[topic].essays.findIndex(x=>x.id===requestedEssay));
-const STORAGE='SC_TASK2_NOMINALISATION_EDUCATION_V1';
+const STORAGE=window.SC_NOMINALISATION_STORAGE_KEY;
 let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE)||'{}')||{}}catch(e){}
 let group=params.get('mode')==='1'?1:0,index=0;
 const $=id=>document.getElementById(id);
@@ -244,4 +244,4 @@ $('prev').onclick=()=>navigate(group,index-1);
 $('next').onclick=()=>navigate(group,index+1);
 render();
 
-</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261201-nom-pages"></script></body></html>
+</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261201-nom-pages"></script><script src="../../../../Practice/WritingTask2/shared/student-gate.js?v=20261201-nom-student-v1"></script></body></html>
