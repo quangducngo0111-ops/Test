@@ -167,7 +167,20 @@ body.sc-writing-task2 :is(.nav button.active,.steps button.active){background:#1
 <script>
 'use strict';
 const C=__WT2_DATA__;
-const KEY='WT2_ORIGINAL_UI_V3_'+C.type+'_'+C.n;
+const LEGACY_KEY='WT2_ORIGINAL_UI_V3_'+C.type+'_'+C.n;
+const LEARNER=(()=>{try{const v=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');return v&&v.name&&v.className?{name:String(v.name).trim(),className:String(v.className).trim()}:null}catch(e){return null}})();
+const LEARNER_ID=LEARNER?encodeURIComponent((LEARNER.name.toLocaleLowerCase('vi')+'|'+LEARNER.className).normalize('NFC')):'guest';
+const KEY=LEGACY_KEY+'__learner__'+LEARNER_ID;
+// One-time recovery of an existing unsuffixed draft for the first identified learner.
+// A later learner never inherits that draft.
+try{
+ const marker=LEGACY_KEY+'__legacy_claim';
+ if(LEARNER&&!localStorage.getItem(KEY)&&!localStorage.getItem(marker)){
+  const previous=localStorage.getItem(LEGACY_KEY);
+  if(previous){localStorage.setItem(KEY,previous);localStorage.setItem(marker,LEARNER_ID)}
+ }
+}catch(e){}
+
 const VOCAB_QUIZ_VERSION=1;
 const KIND={discussion:['Discussion Essay','Quan điểm 1','Quan điểm 2'],advantages:['Advantages & Disadvantages','Lợi ích','Hạn chế'],problem:['Problem & Solution','Vấn đề','Giải pháp'],twopart:['Two-part Questions','Câu hỏi 1','Câu hỏi 2']}[C.type];
 const IS_OUTWEIGH=C.type==='advantages'&&C.outweigh===true;
@@ -175,6 +188,7 @@ if(IS_OUTWEIGH)KIND[0]='Advantages Outweigh Disadvantages';
 const OUTWEIGH_SAMPLE_POSITION=C.position==='disadvantages'?'the disadvantages outweigh the advantages':'the advantages outweigh the disadvantages';
 const OUTWEIGH_GUIDE='Đề hỏi lợi ích hay bất lợi có sức nặng lớn hơn. Hãy chọn một lập trường trong Thesis Statement, phân tích cả hai phía và so sánh mức độ ảnh hưởng trong hai Body. Cả hai lựa chọn đều có thể đúng nếu giải thích thuyết phục.';
 document.getElementById('currentLessonTitle').textContent=C.title;
+const learnerLabel=document.getElementById('userInfo');if(learnerLabel&&LEARNER)learnerLabel.textContent=LEARNER.name+' · '+LEARNER.className;
 document.getElementById('currentLessonType').textContent=KIND[0];
 document.getElementById('currentLessonQuestion').textContent=C.prompt;
 document.getElementById('currentLessonDock').textContent=C.prompt;
@@ -444,4 +458,4 @@ document.addEventListener('input',e=>{const el=e.target.closest('[data-chain-tex
 (()=>{const prompt=document.querySelector('.essay-question'),dock=document.getElementById('questionDock'),btn=document.getElementById('toggleQuestion');if(!prompt||!dock||!btn)return;
 const update=()=>{const bottom=prompt.getBoundingClientRect().bottom;dock.classList.toggle('visible',bottom<65);document.documentElement.style.setProperty('--logic-sticky-top',Math.ceil((document.querySelector('header')?.offsetHeight||59)+(bottom<65?dock.offsetHeight:0)+8)+'px');if(bottom>=65){document.body.classList.remove('question-open');btn.setAttribute('aria-expanded','false');btn.textContent='Xem toàn bộ đề ↓';}};
 window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});btn.addEventListener('click',()=>{const expanded=document.body.classList.toggle('question-open');btn.setAttribute('aria-expanded',String(expanded));btn.textContent=expanded?'Thu gọn ↑':'Xem toàn bộ đề ↓';requestAnimationFrame(update);});update();})();
-</script><script src="../../../../Practice/shared/writing-proofreader.js?v=20261120-grammar-agreement04"></script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261121-center-nav22"></script></body></html>
+</script><script src="../../../../Practice/shared/writing-proofreader.js?v=20261120-grammar-agreement04"></script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261121-center-nav22"></script><script src="../../shared/student-gate.js?v=20261201-wt2-student-v1"></script></body></html>
