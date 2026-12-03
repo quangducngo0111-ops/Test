@@ -60,13 +60,13 @@ function checkGrammarCue(t, answer){
  const rules=[
   ['after this stage',/after this stage/i],['before being',/before being/i],
   ['having been',/having been/i],['after which',/after which/i],
-  ['whose',/\\bwhose\\b/i],['where',/\\bwhere\\b/i],
-  ['following',/\\bfollowing\\b/i],['subsequently',/\\bsubsequently\\b/i],
-  ['once',/\\bonce\\b/i],['gradually',/\\bgradually\\b/i],
-  ['eventually',/\\beventually\\b/i],['the cycle repeats',/cycle repeats/i],
-  ['the cycle begins again',/cycle begins again/i],['hatch',/\\bhatch\\w*/i],
-  ['begins its life',/\\bbegins?\\b/i],['after +',/\\bafter\\b/i],
-  ['as +',/\\bas\\b/i],['then',/\\bthen\\b/i],['before',/\\bbefore\\b/i]
+  ['whose',/\bwhose\b/i],['where',/\bwhere\b/i],
+  ['following',/\bfollowing\b/i],['subsequently',/\bsubsequently\b/i],
+  ['once',/\bonce\b/i],['gradually',/\bgradually\b/i],
+  ['eventually',/\beventually\b/i],['the cycle repeats',/cycle repeats/i],
+  ['the cycle begins again',/cycle begins again/i],['hatch',/\bhatch\w*/i],
+  ['begins its life',/\bbegins?\b/i],['after +',/\bafter\b/i],
+  ['as +',/\bas\b/i],['then',/\bthen\b/i],['before',/\bbefore\b/i]
  ];
  const found=rules.find(([cue])=>structure.includes(cue));
  return found?{label:found[0],ok:found[1].test(answer)}:null;
@@ -74,7 +74,7 @@ function checkGrammarCue(t, answer){
 function renderFeedback(){
  const box=document.getElementById('feedback'),current=store[active]||{};
  if(!current.reviewed){box.classList.add('hidden');box.innerHTML='';return;}
- const t=tasks[active],answer=String(current.answer||'').trim(),norm=answer.toLowerCase().replace(/[–—]/g,'-').replace(/\\s+/g,' ');
+ const t=tasks[active],answer=String(current.answer||'').trim(),norm=answer.toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ');
  const groups=(Array.isArray(t.concepts)?t.concepts:[]).map(group=>({
   label:group[0],matched:group.some(c=>norm.includes(String(c).toLowerCase()))
  }));
