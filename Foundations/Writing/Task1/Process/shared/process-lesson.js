@@ -90,7 +90,8 @@ function renderFeedback(){
  const cue=checkGrammarCue(task,answer);
  const label=esc(task.structure);
  const found=cue?.ok===true;
- box.innerHTML='<div class="structure-result"><strong>Cấu trúc:</strong> <span class="'+(found?'success-text':'review-text')+'">'+(found?'✓ Đã sử dụng cấu trúc ':'△ Chưa nhận diện cấu trúc ')+'<strong>'+label+'</strong></span></div>';
+ box.innerHTML='<div class="structure-result"><strong>Cấu trúc:</strong> <span class="'+(found?'success-text':'review-text')+'">'+(found?'✓ Đã sử dụng cấu trúc ':'△ Chưa nhận diện cấu trúc ')+'<strong>'+label+'</strong></span></div>'
+  +'<div class="model"><strong>Câu tham khảo:</strong><p>'+esc(task.answer)+'</p></div>';
  box.classList.remove('hidden');
 }
 function renderQuestion(){
