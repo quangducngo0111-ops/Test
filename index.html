@@ -1881,56 +1881,43 @@ body.sc-test-route .test-card{border-color:#B3DADD!important}
 
 
     <section class="portal-main-grid" id="homeSkills" aria-label="Các khu vực của IELTS Practice Portal">
- <button class="portal-category mock" type="button" id="mockTestsDoor">
-  <span class="portal-card-header"><span class="portal-en">MOCK TESTS</span></span>
-  <span class="portal-card-body">
-   <span class="portal-copy">
-    <h3>Thi thử IELTS</h3>
-    <p>Listening · Reading · Writing · Speaking</p>
-    
-   </span>
-   <img class="portal-illustration" src="./assets/portal-mock-3d.svg" loading="lazy" alt="" aria-hidden="true">
-   <span class="portal-action">Bắt đầu bài thi →</span>
-  </span>
- </button>
- <button class="portal-category practice" type="button" id="practiceDoor">
-  <span class="portal-card-header"><span class="portal-en">SKILL PRACTICE</span></span>
-  <span class="portal-card-body">
-   <span class="portal-copy">
-    <h3>Luyện tập kỹ năng</h3>
-    <p>Listening · Reading · Writing Task 1 & 2 · Speaking</p>
-    <span class="portal-skill-tags"><span>Listening</span><span>Reading</span><span>Writing</span><span>Speaking</span></span>
-   </span>
-   <img class="portal-illustration" src="./assets/portal-practice-3d.svg" loading="lazy" alt="" aria-hidden="true">
-   <span class="portal-action">Khám phá bài luyện →</span>
-  </span>
- </button>
- <button class="portal-category foundation" type="button" id="foundationsDoor">
-  <span class="portal-card-header"><span class="portal-en">SUPPORT SKILLS</span></span>
-  <span class="portal-card-body">
-   <span class="portal-copy">
-    <h3>Kiến thức bổ trợ</h3>
-    <p>Listening · Reading · Grammar · Vocabulary · Writing</p>
-    <span class="portal-skill-tags"><span>Listening</span><span>Reading</span><span>Grammar</span><span>Vocabulary</span></span>
-   </span>
-   <img class="portal-illustration" src="./assets/portal-foundations-3d.svg" loading="lazy" alt="" aria-hidden="true">
-   <span class="portal-action">Khám phá kiến thức bổ trợ →</span>
-  </span>
- </button>
- <button class="portal-category progress" type="button" id="progressDoor">
-  <span class="portal-card-header"><span class="portal-en">MY LEARNING PROGRESS</span></span>
-  <span class="portal-card-body">
-   <span class="portal-copy">
-    <h3>Tiến độ học tập</h3>
-    <p id="portalProgressSummary">Tổng quan: —/25 bài</p>
-    <span class="portal-progress-track" aria-label="Tiến độ hoàn thành bài Test"><span class="portal-progress-fill" id="portalProgressFill"></span></span>
-   </span>
-   <img class="portal-illustration" src="./assets/portal-progress-3d.svg" loading="lazy" alt="" aria-hidden="true">
-   <span class="portal-band-circle" id="portalBandCircle" aria-label="Band IELTS dự báo">Band <b id="portalBandNumber">—</b></span>
-   <span class="portal-action">Xem chi tiết tiến độ →</span>
-  </span>
- </button>
-</section>
+      <button class="portal-category mock" type="button" id="mockTestsDoor">
+        <span class="portal-card-head">
+          <span class="portal-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M14 3l5 5v2M14 3v5h5M8.5 12h4M8.5 16h2"/><circle cx="17" cy="17" r="4.5"/><path d="M17 14.8V17l1.6 1"/></svg></span>
+          <span class="portal-head-copy"><h3>Thi thử IELTS</h3><p>Mock tests · Đề thi mô phỏng</p></span>
+        </span>
+        <span class="portal-card-badges"><span>🎧 Listening</span><span>📖 Reading</span><span>✍️ Writing</span><span>🎙️ Speaking</span></span>
+        <span class="portal-action">Bắt đầu bài thi →</span>
+      </button>
+      <button class="portal-category practice" type="button" id="practiceDoor">
+        <span class="portal-card-head">
+          <span class="portal-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.2"/><path d="M11 13l8.5-8.5M16 4.2V8h3.8"/></svg></span>
+          <span class="portal-head-copy"><h3>Luyện tập kỹ năng</h3><p>Skill practice · Luyện tập theo kỹ năng</p></span>
+        </span>
+        <span class="portal-card-badges"><span>🎧 Listening</span><span>📖 Reading</span><span>✍️ Writing</span><span>🎙️ Speaking</span></span>
+        <span class="portal-action">Khám phá bài luyện →</span>
+      </button>
+      <button class="portal-category foundation" type="button" id="foundationsDoor">
+        <span class="portal-card-head">
+          <span class="portal-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></svg></span>
+          <span class="portal-head-copy"><h3>Kiến thức bổ trợ</h3><p>Support skills · Nền tảng cho 4 kỹ năng</p></span>
+        </span>
+        <span class="portal-card-badges"><span>🎧 Listening</span><span>📖 Reading</span><span>🔤 Grammar</span><span>🗂️ Vocabulary</span><span>✍️ Writing</span></span>
+        <span class="portal-action">Khám phá kiến thức →</span>
+      </button>
+      <button class="portal-category progress" type="button" id="progressDoor">
+        <span class="portal-card-head">
+          <span class="portal-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><rect x="7.5" y="12" width="3" height="5" rx="1"/><rect x="12.5" y="9" width="3" height="8" rx="1"/><path d="M6 8l4-3 3 2 5-4M15.5 3H18v2.5"/></svg></span>
+          <span class="portal-head-copy"><h3>Tiến độ học tập</h3><p>My learning progress</p></span>
+        </span>
+        <span class="portal-card-metric">
+          <span id="portalProgressSummary">Tổng quan: —/25 bài</span>
+          <span class="portal-progress-track" role="progressbar" aria-label="Tiến độ hoàn thành bài Test"><span class="portal-progress-fill" id="portalProgressFill"></span></span>
+          <span class="portal-band-circle" id="portalBandCircle">Band dự kiến: <b id="portalBandNumber">—</b></span>
+        </span>
+        <span class="portal-action">Xem chi tiết tiến độ →</span>
+      </button>
+    </section>
 <section class="portal-mock-picker hidden" id="mockPicker" aria-label="Chọn kỹ năng thi thử">
  <div class="portal-mock-heading"><button type="button" id="closeMockPicker">← Trang chủ</button><h3>TEST · Chọn kỹ năng</h3></div>
  <div class="portal-skill-picks">
