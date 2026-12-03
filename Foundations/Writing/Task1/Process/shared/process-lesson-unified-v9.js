@@ -72,7 +72,7 @@ function renderNav(){
  const node=document.getElementById('question-nav');
  node.innerHTML=tasks.map((t,i)=>{
   const allowed=!checking&&reachable(i);
-  return '<button class="'+(i===active?'active ':'')+(canAdvance(i)?'done':'')+'" type="button" data-q="'+i+'"'+(allowed?'':' disabled aria-disabled="true"')+'>Câu '+String(i+1).padStart(2,'0')+(canAdvance(i)?' ✓':'')+'</button>';
+  return '<button class="'+(i===active?'active ':'')+(canAdvance(i)?'done':'')+'" type="button" data-q="'+i+'"'+(allowed?'':' disabled aria-disabled="true"')+'>Câu '+String(i+1).padStart(2,'0')+'</button>';
  }).join('');
  node.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
   const index=Number(button.dataset.q);
