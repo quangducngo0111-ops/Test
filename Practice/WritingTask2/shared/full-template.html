@@ -238,6 +238,42 @@ body.sc-writing-task2>header :is(a,span,strong,b){color:#fff!important}
 body.sc-writing-task2 :is(.nav button.active,.steps button.active){background:#176FAF!important;color:#fff!important}
 </style>
 <link data-sc-writing-task2-palette="1" rel="stylesheet" href="../../shared/task2-palette.css?v=20261121-practice-blue21">
+
+<style data-sc-writing-task2-nav-contrast="1">
+/* The shared header is blue: its navigation buttons must have dark icons and readable labels.
+   Explicit SVG strokes guard against theme selectors that force all header descendants white. */
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-button{
+ color:#124B78!important;
+ background:#F4FAFF!important;
+ border:2px solid #BADCF3!important;
+ box-shadow:0 2px 7px rgba(8,47,89,.16)!important;
+}
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-button svg,
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-button svg :is(path,line,polyline,rect,circle){
+ color:#124B78!important;
+ stroke:#124B78!important;
+ fill:none!important;
+ opacity:1!important;
+ visibility:visible!important;
+}
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-change{
+ color:#124B78!important;
+ background:#FFFFFF!important;
+ border:2px solid #C5E5FA!important;
+ font-weight:900!important;
+ text-shadow:none!important;
+}
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-button:hover,
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-change:hover{
+ background:#DFF2FF!important;
+ border-color:#87C4EA!important;
+}
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-button:focus-visible,
+html body.sc-writing-task2 header.sc-lesson-navigation-ready a.sc-lesson-nav-change:focus-visible{
+ outline:3px solid #FFD166!important;
+ outline-offset:2px!important;
+}
+</style>
 </head><body class="sc-writing-task2"><header><div class="top"><a href="../">← Danh sách bài</a><strong>✍️ Guided Writing · Writing Task 2</strong><span id="userInfo" class="small"></span></div></header><div class="wrap"><section class="hero"><span class="pill">IELTS WRITING TASK 2 · AGREE / DISAGREE</span><h1 id="currentLessonTitle">Writing Task 2</h1><p>Hiểu đề → Học collocations → Luyện từ → Logic chain → Dịch theo ý của em → Viết 4 đoạn → Chữa bài</p></section><section class="essay-question" aria-labelledby="essayPromptTitle">
   <div class="essay-question-top"><span class="essay-question-kicker">ĐỀ BÀI · IELTS WRITING TASK 2</span><span class="essay-question-kind"><span id="currentLessonType">IELTS Writing Task 2</span></span></div>
   <h2 id="essayPromptTitle">Read the question carefully</h2>
