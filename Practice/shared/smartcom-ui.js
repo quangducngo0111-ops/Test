@@ -2,7 +2,7 @@
    Uses script URL as base, so routes work at any GitHub Pages project path. */
 (function(){
 'use strict';
-if(document.getElementById('sc-quick-shell'))return;
+if(document.getElementById('sc-top-quick-nav')||document.getElementById('sc-quick-shell'))return;
 const current=document.currentScript;
 if(!current)return;
 const root=new URL('../../',current.src);
@@ -149,8 +149,6 @@ const backDestination=safeBackTarget();
   if(p?.name&&p?.className){
     const name=document.createElement('span');name.className='sc-lesson-nav-student';
     name.textContent=p.name+' · '+p.className;user.append(name);
-    const change=document.createElement('a');change.className='sc-lesson-nav-change';
-    change.href=url('?changeStudent=1');change.textContent='Đổi học sinh';user.append(change);
   }
  }catch(_){}
  // Keep the original Reading Practice timer visible inside the new toolbar.
@@ -239,233 +237,184 @@ const groups=[
  {heading:'Trang chủ',home:true,links:[]}
 ]
 
-/* One continuous capsule: the original round lightning button expands upward. */
-const shell=document.createElement('nav');
-shell.id='sc-quick-shell';
-shell.className='sc-capsule';
-shell.setAttribute('aria-label','Chuyển nhanh giữa các phần học');
-const capsule=document.createElement('div');
-capsule.className='sc-capsule-frame';
-const tools=document.createElement('div');
-tools.className='sc-capsule-list';
-tools.id='sc-quick-panel';
-tools.setAttribute('aria-label','Các lối tắt');
+/* One horizontal quick-access row at the top of the page. It replaces the floating AssistiveTouch button. */
 const categoryTitles={'Mock Tests':'THI THỬ','Skill Practice':'LUYỆN TẬP','Foundations':'KIẾN THỨC BỔ TRỢ','Study Tools':'CÔNG CỤ','Progress':'TIẾN ĐỘ','Trang chủ':'TRANG CHỦ'};
 const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Study Tools':'📒','Progress':'📊','Trang chủ':'🏠'};
-const categoryClasses={'Mock Tests':'sc-quick-test','Skill Practice':'sc-quick-practice','Foundations':'sc-quick-foundations','Study Tools':'sc-quick-tools','Progress':'sc-quick-nav','Trang chủ':'sc-quick-nav'};
 function quickSvg(icon){
  const svg=quickIconPaths[icon]||quickIconPaths['🎯'];
  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg>';
 }
-const categoryGrid=document.createElement('div');
-categoryGrid.className='sc-quick-categories';
-const childSection=document.createElement('section');
-childSection.className='sc-quick-children';
-childSection.hidden=true;
-childSection.id='sc-quick-children';
-const childTitle=document.createElement('div');
-childTitle.className='sc-quick-children-title';
-const childGrid=document.createElement('div');
-childGrid.className='sc-quick-children-grid';
-const childHeader=document.createElement('div');
-childHeader.className='sc-quick-children-header';
-const backButton=document.createElement('button');
-backButton.type='button';
-backButton.className='sc-quick-back-button';
-backButton.textContent='← Quay lại';
-backButton.setAttribute('aria-label','Quay về menu cấp trước');
-childHeader.append(backButton,childTitle);
-childSection.append(childHeader,childGrid);
-// A stack preserves all parent levels: level 3 backs to level 2, level 2 to level 1.
-const quickStack=[];
-function renderQuickLevel(){
- const current=quickStack[quickStack.length-1];
- categoryGrid.hidden=!!current;
- childSection.hidden=!current;
- tools.classList.toggle('sc-show-children',!!current);
- shell.classList.toggle('sc-level-test',!!current&&quickStack[0]?.heading==='Mock Tests');
- categoryGrid.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-expanded',String(!!current&&btn.dataset.group===quickStack[0]?.heading)));
- if(current){
-  childTitle.textContent=current.title;
-  childGrid.replaceChildren();
-  for(const item of current.items){
-   const entry=document.createElement(item.children?'button':'a');
-   if(item.children){entry.type='button';entry.setAttribute('aria-expanded','false');}
-   else entry.href=url(item.path);
-   entry.className='sc-capsule-link sc-quick-tile '+(categoryClasses[quickStack[0]?.heading]||'sc-quick-nav');
-   entry.title=item.label;
-   entry.setAttribute('aria-label',item.label);
-   const symbol=document.createElement('span');
-   symbol.className='sc-capsule-icon';
-   symbol.setAttribute('aria-hidden','true');
-   symbol.innerHTML=quickSvg(item.icon);
-   const name=document.createElement('span');
-   name.className='sc-capsule-tooltip';
-   name.textContent=item.label;
-   entry.append(symbol,name);
-   if(item.children)entry.addEventListener('click',()=>{quickStack.push({title:item.label,items:item.children,heading:current.heading});renderQuickLevel()});
-   childGrid.append(entry);
-  }
+const quickBar=document.createElement('nav');
+quickBar.id='sc-top-quick-nav';
+quickBar.setAttribute('aria-label','Truy cập nhanh');
+const quickInner=document.createElement('div');
+quickInner.className='sc-top-quick-inner';
+const barLabel=document.createElement('span');
+barLabel.className='sc-top-quick-caption';
+barLabel.textContent='TRUY CẬP NHANH';
+const quickRow=document.createElement('div');
+quickRow.className='sc-top-quick-scroll';
+quickRow.setAttribute('aria-label','Các mục truy cập nhanh');
+quickInner.append(barLabel,quickRow);
+quickBar.append(quickInner);
+// Keep the row just below the lesson header, never inside a clipped exercise panel.
+const headerForQuick=document.querySelector('header.sc-lesson-navigation-ready')||document.body.querySelector('header');
+if(headerForQuick){
+ headerForQuick.after(quickBar);
+ if(headerForQuick.classList.contains('sc-lesson-navigation-ready'))quickBar.classList.add('sc-top-quick-under-header');
+}else document.body.prepend(quickBar);
+const flyout=document.createElement('section');
+flyout.id='sc-top-quick-panel';
+flyout.hidden=true;
+flyout.setAttribute('aria-label','Liên kết truy cập nhanh');
+const flyHead=document.createElement('div');
+flyHead.className='sc-top-quick-panel-head';
+const flyBack=document.createElement('button');
+flyBack.type='button';flyBack.className='sc-top-quick-back';
+flyBack.textContent='← Trở về';
+flyBack.hidden=true;
+flyBack.setAttribute('aria-label','Trở về cấp menu trước');
+const flyTitle=document.createElement('strong');
+flyTitle.className='sc-top-quick-panel-title';
+const flyClose=document.createElement('button');
+flyClose.type='button';flyClose.className='sc-top-quick-close';
+flyClose.textContent='×';flyClose.setAttribute('aria-label','Đóng truy cập nhanh');
+flyHead.append(flyBack,flyTitle,flyClose);
+const flyItems=document.createElement('div');
+flyItems.className='sc-top-quick-items';
+flyout.append(flyHead,flyItems);
+document.body.append(flyout);
+
+const quickButtons=new Map();
+const quickGroups=new Map(groups.map(g=>[g.heading,g]));
+const quickLevels=[];
+let currentQuickGroup=null, currentQuickButton=null, closingQuickTimer=null;
+function quickItemsFromLinks(links){
+ return links.map(([icon,label,path,children])=>({icon,label,path,children:Array.isArray(children)?quickItemsFromLinks(children):null}));
+}
+function cancelQuickClose(){
+ if(closingQuickTimer!==null){clearTimeout(closingQuickTimer);closingQuickTimer=null;}
+}
+function closeQuickMenu(){
+ cancelQuickClose();
+ flyout.hidden=true;
+ quickBar.classList.remove('sc-top-quick-expanded');
+ for(const [heading,button] of quickButtons){
+  button.classList.remove('sc-top-quick-active');
+  if(heading!=='Trang chủ')button.setAttribute('aria-expanded','false');
  }
- tools.scrollTop=0;
- positionPanel();
+ currentQuickGroup=null;currentQuickButton=null;quickLevels.length=0;
 }
-function resetQuickLevel(){quickStack.length=0;renderQuickLevel()}
-backButton.addEventListener('click',()=>{
- if(quickStack.length)quickStack.pop();
- renderQuickLevel();
- if(quickStack.length===0)categoryGrid.querySelector('button')?.focus();
-});
-function mapQuickItems(links){
- return links.map(([icon,label,path,nested])=>({icon,label,path,children:nested?.length?mapQuickItems(nested):undefined}));
+function scheduleQuickClose(){
+ cancelQuickClose();
+ closingQuickTimer=setTimeout(closeQuickMenu,190);
 }
-function selectQuickGroup(group){
- const items=mapQuickItems(group.links);
- quickStack.length=0;
- quickStack.push({title:categoryTitles[group.heading],heading:group.heading,items});
- renderQuickLevel();
+function positionQuickPanel(){
+ if(flyout.hidden||!currentQuickButton)return;
+ const r=currentQuickButton.getBoundingClientRect();
+ const bar=quickBar.getBoundingClientRect();
+ const width=Math.min(440,Math.max(260,window.innerWidth-24));
+ const desiredLeft=r.left+r.width/2-width/2;
+ const left=Math.max(12,Math.min(window.innerWidth-width-12,desiredLeft));
+ const top=Math.max(8,Math.round(bar.bottom+5));
+ flyout.style.left=Math.round(left)+'px';
+ flyout.style.top=top+'px';
+ flyout.style.maxHeight=Math.max(140,window.innerHeight-top-12)+'px';
+}
+function renderQuickPanel(){
+ const level=quickLevels[quickLevels.length-1];
+ if(!level)return;
+ flyTitle.textContent=level.title;
+ flyBack.hidden=quickLevels.length===1;
+ flyItems.replaceChildren();
+ for(const item of level.items){
+  const nested=Array.isArray(item.children)&&item.children.length>0;
+  const element=document.createElement(nested?'button':'a');
+  element.className='sc-top-quick-item';
+  if(nested){element.type='button';element.setAttribute('aria-expanded','false');}
+  else element.href=url(item.path);
+  const glyph=document.createElement('span');
+  glyph.className='sc-top-quick-item-icon';
+  glyph.innerHTML=quickSvg(item.icon);
+  glyph.setAttribute('aria-hidden','true');
+  const text=document.createElement('span');
+  text.className='sc-top-quick-item-label';text.textContent=item.label;
+  element.append(glyph,text);
+  if(nested){
+   const more=document.createElement('span');more.className='sc-top-quick-more';more.textContent='›';more.setAttribute('aria-hidden','true');
+   element.append(more);
+   element.addEventListener('click',()=>{
+    quickLevels.push({title:item.label,items:item.children});
+    renderQuickPanel();
+   });
+  }
+  flyItems.append(element);
+ }
+ positionQuickPanel();
+ flyItems.scrollTop=0;
+}
+function openQuickGroup(group,button){
+ if(group.home)return;
+ cancelQuickClose();
+ if(!flyout.hidden&&currentQuickGroup===group.heading){positionQuickPanel();return;}
+ currentQuickGroup=group.heading;
+ currentQuickButton=button;
+ quickLevels.length=0;
+ quickLevels.push({title:categoryTitles[group.heading],items:quickItemsFromLinks(group.links)});
+ flyout.hidden=false;
+ quickBar.classList.add('sc-top-quick-expanded');
+ for(const [heading,btn] of quickButtons){
+  const active=heading===group.heading;
+  btn.classList.toggle('sc-top-quick-active',active);
+  if(heading!=='Trang chủ')btn.setAttribute('aria-expanded',String(active));
+ }
+ renderQuickPanel();
 }
 for(const group of groups){
- const button=document.createElement('button');
- button.type='button';
- button.className='sc-quick-category '+categoryClasses[group.heading];
- button.dataset.group=group.heading;
- button.setAttribute('aria-expanded','false');
- button.setAttribute('aria-controls','sc-quick-children');
- const symbol=document.createElement('span');
- symbol.className='sc-capsule-icon';
- symbol.setAttribute('aria-hidden','true');
- symbol.innerHTML=quickSvg(categoryIcons[group.heading]);
- const name=document.createElement('span');
- name.className='sc-quick-category-name';
- name.textContent=categoryTitles[group.heading];
- button.append(symbol,name);
- button.addEventListener('click',()=>{if(group.home)location.href=url('');else selectQuickGroup(group)});
- categoryGrid.append(button);
-}
-tools.append(categoryGrid,childSection);
-const backdrop=document.createElement('div');
-backdrop.className='sc-quick-backdrop';
-backdrop.setAttribute('aria-hidden','true');
-shell.append(backdrop);
-const modalHeader=document.createElement('div');
-modalHeader.className='sc-modal-heading';
-modalHeader.innerHTML='';
-const toggle=document.createElement('button');
-toggle.type='button';
-toggle.className='sc-capsule-trigger';
-toggle.setAttribute('aria-label','Mở menu truy cập nhanh');
-toggle.setAttribute('aria-controls','sc-quick-panel');
-toggle.setAttribute('aria-expanded','false');
-toggle.title='Truy cập nhanh';
-toggle.innerHTML='<svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 13h7l-1 9 10-12h-7l1-8z"/></svg>';
-// Keep menu outside the glass backdrop-filter container: fixed coordinates stay viewport-based.
-capsule.append(toggle);
-shell.append(capsule,tools);
-const floatingLabel=document.createElement('div');
-floatingLabel.className='sc-floating-label';
-floatingLabel.setAttribute('aria-hidden','true');
-shell.append(floatingLabel);
-function showLabel(link){
- const r=link.getBoundingClientRect();
- floatingLabel.textContent=link.getAttribute('aria-label')||'';
- floatingLabel.style.top=(r.top+r.height/2)+'px';
- floatingLabel.style.right=Math.max(78,window.innerWidth-r.left+13)+'px';
- floatingLabel.classList.add('visible');
-}
-function hideLabel(){floatingLabel.classList.remove('visible')}
-tools.querySelectorAll('.sc-capsule-link').forEach(link=>{
- link.addEventListener('mouseenter',()=>showLabel(link));
- link.addEventListener('mouseleave',hideLabel);
- link.addEventListener('focus',()=>showLabel(link));
- link.addEventListener('blur',hideLabel);
-});
-tools.addEventListener('scroll',hideLabel,{passive:true});
-function setOpen(value){
- if(value)positionPanel();
- shell.classList.toggle('sc-open',value);
- toggle.setAttribute('aria-expanded',String(value));
- toggle.setAttribute('aria-label',value?'Đóng menu truy cập nhanh':'Mở menu truy cập nhanh');
- if(!value){hideLabel();resetQuickLevel()}
-}
-/* AssistiveTouch drag: movable, edge-snapping, persists normalized vertical position.
-   A short tap opens the menu; dragging never accidentally opens it. */
-const touchPositionKey='SC_ASSISTIVE_TOUCH_V1';
-let launcherPosition={side:'right',y:.78};
-try{const stored=JSON.parse(localStorage.getItem(touchPositionKey)||'null');if(stored&&(stored.side==='left'||stored.side==='right')&&Number.isFinite(stored.y))launcherPosition={side:stored.side,y:Math.min(.94,Math.max(.06,stored.y))}}catch{}
-const launcherSize=()=>toggle.getBoundingClientRect().width||60;
-function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
-function setLauncher(side,y){
- const size=launcherSize(),margin=12;
- const top=clamp(y*(window.innerHeight-size),margin,Math.max(margin,window.innerHeight-size-margin));
- shell.style.setProperty('left',side==='left'?margin+'px':'auto','important');
- shell.style.setProperty('right',side==='right'?margin+'px':'auto','important');
- shell.style.setProperty('top',top+'px','important');
- shell.style.setProperty('bottom','auto','important');
- shell.classList.toggle('sc-side-left',side==='left');
- shell.classList.toggle('sc-side-right',side!=='left');
- positionPanel();
-}
-function positionPanel(){
- const rect=toggle.getBoundingClientRect();
- const w=Math.min(350,window.innerWidth-28),h=Math.min(465,Math.round(window.innerHeight*.78));
- const x=Math.round((window.innerWidth-w)/2);
- const y=Math.round((window.innerHeight-h)/2);
- shell.style.setProperty('--sc-origin-x',Math.round(rect.left+rect.width/2-x)+'px');
- shell.style.setProperty('--sc-origin-y',Math.round(rect.top+rect.height/2-y)+'px');
- shell.style.setProperty('--sc-panel-x',x+'px');
- shell.style.setProperty('--sc-panel-y',y+'px');
- shell.style.setProperty('--sc-panel-width',w+'px');
- shell.style.setProperty('--sc-panel-max-height',h+'px');
-}
-let drag=null,suppressClick=false;
-toggle.style.touchAction='none';
-toggle.addEventListener('pointerdown',e=>{
- if(e.button!==0||shell.classList.contains('sc-open'))return;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
- try{toggle.setPointerCapture(e.pointerId)}catch{}
-});
-toggle.addEventListener('pointermove',e=>{
- if(!drag||drag.id!==e.pointerId)return;
- if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7)drag.moved=true;
- if(!drag.moved)return;
- e.preventDefault();
- const size=launcherSize();
- const left=clamp(e.clientX-size/2,10,window.innerWidth-size-10);
- const top=clamp(e.clientY-size/2,10,window.innerHeight-size-10);
- shell.style.setProperty('left',left+'px','important');
- shell.style.setProperty('right','auto','important');
- shell.style.setProperty('top',top+'px','important');
- shell.style.setProperty('bottom','auto','important');
- shell.classList.add('sc-dragging');
-});
-function endDrag(e){
- if(!drag||drag.id!==e.pointerId)return;
- if(drag.moved){
-  suppressClick=true;
-  const side=e.clientX<window.innerWidth/2?'left':'right';
-  launcherPosition={side,y:clamp((e.clientY-launcherSize()/2)/Math.max(1,window.innerHeight-launcherSize()),0,1)};
-  setLauncher(side,launcherPosition.y);
-  try{localStorage.setItem(touchPositionKey,JSON.stringify(launcherPosition))}catch{}
+ const topItem=document.createElement(group.home?'a':'button');
+ topItem.className='sc-top-quick-link';
+ if(group.home)topItem.href=url('');
+ else {
+  topItem.type='button';
+  topItem.setAttribute('aria-haspopup','true');
+  topItem.setAttribute('aria-expanded','false');
+  topItem.setAttribute('aria-controls','sc-top-quick-panel');
  }
- shell.classList.remove('sc-dragging');
- drag=null;
+ const icon=document.createElement('span');icon.className='sc-top-quick-icon';icon.innerHTML=quickSvg(categoryIcons[group.heading]);icon.setAttribute('aria-hidden','true');
+ const label=document.createElement('span');label.textContent=categoryTitles[group.heading];
+ label.className='sc-top-quick-label';
+ topItem.append(icon,label);
+ topItem.title=categoryTitles[group.heading];
+ if(!group.home){
+  topItem.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')openQuickGroup(group,topItem);});
+  topItem.addEventListener('focus',()=>openQuickGroup(group,topItem));
+  topItem.addEventListener('click',()=>openQuickGroup(group,topItem));
+ }
+ quickRow.append(topItem);
+ quickButtons.set(group.heading,topItem);
 }
-toggle.addEventListener('pointerup',endDrag);
-toggle.addEventListener('pointercancel',endDrag);
-toggle.addEventListener('click',e=>{
- if(suppressClick){suppressClick=false;e.preventDefault();e.stopImmediatePropagation();return}
- setOpen(!shell.classList.contains('sc-open'));
-},true);
-window.addEventListener('resize',()=>setLauncher(launcherPosition.side,launcherPosition.y),{passive:true});
-requestAnimationFrame(()=>setLauncher(launcherPosition.side,launcherPosition.y));
-
-backdrop.addEventListener('click',()=>setOpen(false));
-document.addEventListener('pointerdown',e=>{if(!shell.contains(e.target))setOpen(false)});
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&shell.classList.contains('sc-open')){setOpen(false);toggle.focus()}
+flyBack.addEventListener('click',()=>{
+ if(quickLevels.length>1){quickLevels.pop();renderQuickPanel();}
 });
-document.body.append(shell);
+flyClose.addEventListener('click',closeQuickMenu);
+flyout.addEventListener('pointerenter',cancelQuickClose);
+flyout.addEventListener('pointerleave',scheduleQuickClose);
+quickBar.addEventListener('pointerenter',cancelQuickClose);
+quickBar.addEventListener('pointerleave',scheduleQuickClose);
+document.addEventListener('pointerdown',e=>{
+ if(!quickBar.contains(e.target)&&!flyout.contains(e.target))closeQuickMenu();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!flyout.hidden){
+  const focus=currentQuickButton;
+  closeQuickMenu();
+  focus?.focus();
+ }
+});
+window.addEventListener('resize',positionQuickPanel,{passive:true});
+window.addEventListener('scroll',positionQuickPanel,{passive:true});
+/* The panel is fixed to the viewport, so menu links stay accessible even while
+   the lesson page contains independent scrolling or clipped cards. */
 
 /* Student context: preserve Portal navigation, never require name/class again
    for students who arrived from the homepage. Direct standalone links keep
