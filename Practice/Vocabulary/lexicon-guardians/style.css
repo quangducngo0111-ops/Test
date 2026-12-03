@@ -141,3 +141,11 @@ body{background:radial-gradient(circle at 3% 3%,#D3E9F0 0,transparent 30%),linea
 #lexBattleScreen .rightbar{align-self:start}
 @media(max-width:920px){#lexBattleScreen .layout{grid-template-columns:minmax(0,1fr)}.lex-wizard-track{gap:5px}.lex-wizard-track span{font-size:10px}}
 @media(max-width:650px){.lex-wizard{margin:16px auto 40px}.lex-wizard-top{padding:19px 14px}.lex-wizard-panel{padding:18px 13px}.lex-guide-grid{grid-template-columns:1fr;gap:9px}.lex-guide-grid>div{padding:14px}.lex-wizard-track{display:flex;overflow-x:auto;scrollbar-width:thin}.lex-wizard-track span{min-width:95px}.lex-wizard-panel .difficulty-picker{grid-template-columns:1fr;gap:10px}.lex-wizard-panel .difficulty-picker button{min-height:80px;padding:17px}.lex-wizard-actions .btn{flex:1 1 100%}}
+
+/* Pointer-based tower placement. No native HTML drag image. */
+#towerList .tower-choice{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#towerList .tower-choice.armed{border-color:#228957;box-shadow:0 0 0 2px #72D79D inset;background:#E4F8EB}
+body.lex-dragging,body.lex-dragging #board,body.lex-dragging #towerList .tower-choice{cursor:grabbing!important}
+body.lex-dragging #padHoverTip{display:none!important}
+@media(max-width:1020px){#lexBattleScreen .layout{display:flex;flex-direction:column}#lexBattleScreen .rightbar{display:contents}#lexBattleScreen #arsenalPanel{order:-1;width:100%}#lexBattleScreen .arena-shell{width:100%}#lexBattleScreen #towerList{grid-template-columns:repeat(3,minmax(0,1fr))}#lexBattleScreen .rightbar>.panel{width:100%}}
+@media(max-width:660px){#lexBattleScreen #towerList{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#lexBattleScreen #towerList .tower-choice{grid-template-columns:1fr;justify-items:center;text-align:center;padding:5px;min-height:76px}#lexBattleScreen #towerList .tower-choice small{display:none}#lexBattleScreen #towerList .tower-choice strong{font-size:11px}#lexBattleScreen #towerList .tower-choice b{font-size:11px}#lexBattleScreen #towerList .tower-art{width:28px;height:28px;font-size:18px}}

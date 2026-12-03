@@ -231,15 +231,16 @@ function showWizardStage(stage){
   updateHUD();
   log("🏰 Chọn bệ trống, xây tháp và chuẩn bị cho đợt quái đầu tiên.");
  }
- if(stage!=="play"){clearPadHover();menuPad=null;renderArsenal();renderSelected()}
+ if(stage==="play")renderArsenal();
+ if(stage!=="play"){cancelPlacement();clearPadHover();menuPad=null;renderArsenal();renderSelected()}
  window.scrollTo({top:0,behavior:"instant"});
 }
 
 function padAtPoint(x,y){let index=-1,best=Infinity;pads.forEach((pad,i)=>{const d=Math.hypot(x-pad.x,y-pad.y);if(d<best){best=d;index=i}});return best<=43?index:-1}
 function canvasCoords(event){const r=canvas.getBoundingClientRect();return {x:(event.clientX-r.left)*canvas.width/r.width,y:(event.clientY-r.top)*canvas.height/r.height}}
-function setPadHover(event){if(tutorialOpen||S.challengeLock){clearPadHover();return}const pos=canvasCoords(event),i=padAtPoint(pos.x,pos.y);hoverPad=i;canvas.classList.toggle("pad-interactive",i>=0);if(i<0){hoverTip.hidden=true;return}const pad=pads[i],tower=S.towers.find(t=>t.pad===i);hoverTip.textContent=S.phase==="study"?"📖 Lật 8 thẻ để mở khóa":tower?"✦ Bấm để nâng cấp / bán tháp":pad.type==="locked"?"🔒 Bấm để giải mã bệ":"✦ Bấm để xây tháp";hoverTip.hidden=false;hoverTip.style.left=(pad.x/canvas.width*100)+"%";hoverTip.style.top=(pad.y/canvas.height*100)+"%";}
+function setPadHover(event){if(placement||tutorialOpen||S.challengeLock){clearPadHover();return}const pos=canvasCoords(event),i=padAtPoint(pos.x,pos.y);hoverPad=i;canvas.classList.toggle("pad-interactive",i>=0);if(i<0){hoverTip.hidden=true;return}const pad=pads[i],tower=S.towers.find(t=>t.pad===i);hoverTip.textContent=S.phase==="study"?"📖 Lật 8 thẻ để mở khóa":tower?"✦ Bấm để nâng cấp / bán tháp":pad.type==="locked"?"🔒 Bấm để giải mã bệ":"✦ Bấm để xây tháp";hoverTip.hidden=false;hoverTip.style.left=(pad.x/canvas.width*100)+"%";hoverTip.style.top=(pad.y/canvas.height*100)+"%";}
 function clearPadHover(){hoverPad=-1;canvas.classList.remove("pad-interactive");hoverTip.hidden=true}
-function openTutorial(){tutorialOpen=true;tutorial.hidden=false;S.paused=true;clearPadHover();$("lexTutorialStart").focus()}
+function openTutorial(){cancelPlacement();tutorialOpen=true;tutorial.hidden=false;S.paused=true;clearPadHover();$("lexTutorialStart").focus()}
 function closeTutorial(){tutorialOpen=false;tutorial.hidden=true;S.paused=false;showMode()}
 $("lexTutorialStart").addEventListener("click",closeTutorial);
 $("lexTutorialHelp").addEventListener("click",()=>{tutorial.querySelector(".lex-tutorial-steps").scrollIntoView({block:"nearest",behavior:"smooth"})});
@@ -305,13 +306,58 @@ $("nextWord").onclick=()=>{S.studyIndex=(S.studyIndex+1)%S.studySet.length;showW
 $("pronounceBtn").onclick=()=>speak(S.studySet[S.studyIndex].word);
 $("soundBtn").onclick=()=>{S.sound=!S.sound;window.LexGameAudio?.enable(S.sound);window.OriginalGameMusic?.setEnabled(S.sound);if(S.sound)window.OriginalGameMusic?.start("guardians");$("soundBtn").textContent=S.sound?"🔊":"🔇"};
 $("helpBtn").onclick=()=>{if(!modalActive)openTutorial()};
-function renderArsenal(){
-$("arsenalPanel").hidden=menuPad===null||!!S.towers.find(t=>t.pad===menuPad);
-if(menuPad===null||S.towers.find(t=>t.pad===menuPad))return;
-$("buildSlotName").textContent="Bệ #"+(menuPad+1);
-gamePanel.innerHTML=Object.entries(TOWERS).map(([id,t])=>'<button type="button" data-type="'+id+'" class="tower-choice '+(S.selectedType===id?"selected":"")+'"><span class="tower-art" style="color:'+t.color+'">'+t.symbol+'</span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small><small>'+(t.damage?'Tầm '+t.range+' · DMG '+t.damage+' · '+t.rate.toFixed(2)+'s':'Hỗ trợ · +35 năng lượng')+'</small></span><b>🖋️ '+t.price+'</b></button>').join("");
-gamePanel.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{S.selectedType=b.dataset.type;build(menuPad)});
+// Pointer-based drag/drop works for mouse, pen and touch. Only build() changes game state.
+let placement=null,drag=null,suppressClickUntil=0;
+function canPlace(type,i){
+ const p=pads[i];return !!p&&p.type!=="locked"&&!S.towers.some(t=>t.pad===i)&&canBuildOn(type,p)&&S.ink>=TOWERS[type].price;
 }
+function placementAllowed(){return wizardStage==="play"&&!tutorialOpen&&!S.challengeLock&&(S.phase==="build"||S.phase==="battle")}
+function cancelPlacement(){placement=null;drag=null;document.body.classList.remove("lex-dragging");clearPadHover();gamePanel.querySelectorAll("[data-type]").forEach(b=>b.classList.remove("armed"))}
+function selectPlacement(type){
+ if(!placementAllowed())return;
+ S.selectedType=type;placement={type,x:null,y:null,index:-1,inside:false};
+ menuPad=null;S.selectedPad=null;renderSelected();
+ gamePanel.querySelectorAll("[data-type]").forEach(b=>{b.classList.toggle("selected",b.dataset.type===type);b.classList.toggle("armed",b.dataset.type===type)});
+ log("Kéo "+TOWERS[type].name+" vào bệ sáng hoặc chạm bệ để xây. ESC để hủy.");
+}
+function pointerPlacement(e){
+ if(!placement)return;
+ const rect=canvas.getBoundingClientRect(),shell=canvas.parentElement.getBoundingClientRect();
+ const inside=e.clientX>=Math.max(rect.left,shell.left)&&e.clientX<=Math.min(rect.right,shell.right)&&e.clientY>=Math.max(rect.top,shell.top)&&e.clientY<=Math.min(rect.bottom,shell.bottom);
+ const pos=canvasCoords(e);placement.x=pos.x;placement.y=pos.y;placement.inside=inside;placement.index=inside?padAtPoint(pos.x,pos.y):-1;
+}
+function commitPlacement(i){
+ if(!placement||!placementAllowed())return false;
+ const type=placement.type;
+ if(!canPlace(type,i)){if(pads[i]?.type==="locked")log("Bệ khóa: bấm trực tiếp vào bệ để giải mã trước.");else log("Chọn bệ trống phù hợp và kiểm tra năng lượng.");return false}
+ cancelPlacement();S.selectedType=type;menuPad=i;S.selectedPad=i;build(i);return true;
+}
+function renderArsenal(){
+ $("arsenalPanel").hidden=wizardStage!=="play";
+ $("buildSlotName").textContent="KÉO THẢ";
+ gamePanel.innerHTML=Object.entries(TOWERS).map(([id,t])=>'<button type="button" data-type="'+id+'" class="tower-choice '+(S.selectedType===id?"selected":"")+'"><span class="tower-art" style="color:'+t.color+'">'+t.symbol+'</span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small><small>'+(t.damage?'Tầm '+t.range+' · DMG '+t.damage+' · '+t.rate.toFixed(2)+'s':'Hỗ trợ · +35 năng lượng')+'</small></span><b>🖋️ '+t.price+'</b></button>').join("");
+ gamePanel.querySelectorAll("[data-type]").forEach(btn=>{
+  btn.addEventListener("pointerdown",e=>{
+   if(e.button!==0||!placementAllowed())return;
+   e.preventDefault();selectPlacement(btn.dataset.type);drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false};document.body.classList.add("lex-dragging");
+   try{btn.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  btn.addEventListener("click",e=>{if(performance.now()<suppressClickUntil)return;selectPlacement(btn.dataset.type)});
+ });
+}
+document.addEventListener("pointermove",e=>{
+ if(!placement)return;
+ if(drag&&drag.id===e.pointerId){if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>5)drag.moved=true;pointerPlacement(e);if(e.cancelable)e.preventDefault()}
+ else if(!drag&&e.pointerType==="mouse")pointerPlacement(e);
+},{passive:false});
+document.addEventListener("pointerup",e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ pointerPlacement(e);const moved=drag.moved,i=placement?.index??-1;drag=null;document.body.classList.remove("lex-dragging");suppressClickUntil=performance.now()+350;
+ if(moved){if(i>=0&&commitPlacement(i))return; if(i<0){cancelPlacement();log("Đã hủy kéo tháp. Chọn lại tháp để xây.")}}
+});
+document.addEventListener("pointercancel",e=>{if(drag?.id===e.pointerId)cancelPlacement()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&placement)cancelPlacement()});
+window.addEventListener("blur",()=>{if(drag)cancelPlacement()});
 function selectedTower(){return S.towers.find(t=>t.pad===S.selectedPad)}
 function upgradeCost(t){return Math.round(TOWERS[t.type].price*(t.level===1?.8:1.15))}
 function renderSelected(){
@@ -339,6 +385,7 @@ function infoDialog(title,description){
 $("modal").hidden=false;modalActive=true;S.challengeLock=true;$("modalKicker").textContent="GRIMOIRE HELP";$("modalTitle").textContent=title;$("modalDesc").textContent=description;$("modalQuestion").innerHTML="";$("modalFeedback").innerHTML="";$("answerBtn").textContent="Đã hiểu";$("answerBtn").disabled=false;$("skipBtn").hidden=true;$("closeModal").hidden=false;$("answerBtn").onclick=modalClose;$("closeModal").onclick=modalClose;
 }
 function quiz(w,kind,onDone){
+ cancelPlacement();
 if(modalActive)return;modalActive=true;S.challengeLock=true;$("modal").hidden=false;
 let prompt="",answer=w.word,options=null,replayForThisQuiz=null;
 if(kind==="meaning"||((kind==="synonym"&&!w.syn)||(kind==="antonym"&&!w.ant))) {
@@ -392,8 +439,9 @@ addFX(pad.x,pad.y,good?"#fff4b8":"#c7c0d9",35);floater(pad.x,pad.y,good?"✨ SUM
 });
 }
 canvas.addEventListener("click",event=>{
-if(tutorialOpen||S.challengeLock)return;
+if(tutorialOpen||S.challengeLock||performance.now()<suppressClickUntil)return;
 const {x,y}=canvasCoords(event),index=padAtPoint(x,y);
+if(placement){if(index>=0&&pads[index].type==="locked"){cancelPlacement();menuPad=index;S.selectedPad=index;build(index);return}if(index>=0&&S.towers.some(t=>t.pad===index)){cancelPlacement()}else{if(index>=0)commitPlacement(index);else cancelPlacement();return}}
 if(index>=0){menuPad=index;S.selectedPad=index;if(pads[index].type==="locked")build(index);else{renderSelected();renderArsenal();log(selectedTower()?"Chọn nâng cấp, sửa hoặc bán tháp.":"Chọn loại tháp để xây trên bệ #"+(index+1)+".")}}else{menuPad=null;S.selectedPad=null;renderSelected();renderArsenal()}
 });
 $("waveBtn").onclick=()=>startWave();
@@ -492,6 +540,7 @@ $("modalFeedback").innerHTML="";$("skipBtn").hidden=true;$("closeModal").hidden=
 $("answerBtn").onclick=()=>{modalClose();restart();showWizardStage("guide")};
 }
 function restart(){
+ cancelPlacement();
 Object.assign(S,{phase:"study",paused:false,speed:1,wave:0,health:mode().hp,ink:mode().ink,score:0,combo:0,correct:0,attempts:0,studyIndex:0,studySet:shuffle(words).slice(0,10),seen:new Set(),selectedType:"quill",selectedPad:null,towers:[],enemies:[],bullets:[],fx:[],floating:[],misses:[],spawned:0,targetSpawn:0,spawnClock:0,reviewQueue:[],finished:false,challengeLock:false});
 if(pads[11])pads[11].type="locked";menuPad=null;showWord();renderArsenal();renderSelected();showMode();log("Lật 8 thẻ Sách Phép, rồi xây tháp chuẩn bị cho 5 đợt quái.");updateHUD();
 }
@@ -832,8 +881,20 @@ ctx.restore();
 function render(){
 S.time+=.016;window.LexiconSprites?.track(S.towers,S.enemies,realm().id,S.time,S.paused||S.challengeLock);if(realm().id==="forest"&&window.LexiconForest){LexiconForest.draw(ctx,paths,pads,S.time)}else{drawBackdrop();drawIsland();drawWater();drawPath();drawStructures();}
 const hoverIndex=hoverPad>=0?hoverPad:S.selectedPad;
-if(hoverIndex!==null&&hoverIndex>=0&&pads[hoverIndex]){const p=pads[hoverIndex],t=S.towers.find(t=>t.pad===hoverIndex),d=TOWERS[t?.type||S.selectedType];if(d?.range){const rr=d.range*(p.type==="hill"?1.25:1)*(1+((t?.level||1)-1)*.12);ctx.save();ctx.globalAlpha=.12;ellipse(p.x,p.y,rr,rr,d.color);ctx.globalAlpha=.68;strokeCircle(p.x,p.y,rr,d.color,1.5);ctx.restore()}}
+if(!placement&&hoverIndex!==null&&hoverIndex>=0&&pads[hoverIndex]){const p=pads[hoverIndex],t=S.towers.find(t=>t.pad===hoverIndex),d=TOWERS[t?.type||S.selectedType];if(d?.range){const rr=d.range*(p.type==="hill"?1.25:1)*(1+((t?.level||1)-1)*.12);ctx.save();ctx.globalAlpha=.12;ellipse(p.x,p.y,rr,rr,d.color);ctx.globalAlpha=.68;strokeCircle(p.x,p.y,rr,d.color,1.5);ctx.restore()}}
 for(let i=0;i<pads.length;i++)drawPad(pads[i],i);
+if(placement&&placementAllowed()){
+ const type=placement.type,d=TOWERS[type];ctx.save();
+ for(let i=0;i<pads.length;i++){const p=pads[i],ok=canPlace(type,i);if(ok){ctx.globalAlpha=.6;strokeCircle(p.x,p.y,29,"#D6FF91",3)}}
+ if(placement.inside&&Number.isFinite(placement.x)){
+  const i=placement.index,p=i>=0?pads[i]:null,ok=canPlace(type,i),x=p?.x??placement.x,y=p?.y??placement.y,rr=d.range*(p?.type==="hill"?1.25:1),col=ok?"#80F0A2":"#FF7777";
+  if(rr){ctx.globalAlpha=.16;ellipse(x,y,rr,rr,col);ctx.globalAlpha=.95;strokeCircle(x,y,rr,col,2)}
+  ctx.globalAlpha=.8;window.LexiconSprites?.tower(ctx,{type,level:1,pad:-1,faded:false,glow:0},x,y-5,S.time);
+  ctx.globalAlpha=1;ctx.font="900 15px Nunito, sans-serif";ctx.textAlign="center";ctx.lineWidth=4;ctx.strokeStyle="#243044";ctx.fillStyle=col;const label=ok?"THẢ ĐỂ XÂY · "+d.price+" NL":p?"BỆ KHÔNG PHÙ HỢP":"CHỌN BỆ SÁNG";ctx.strokeText(label,x,y+35);ctx.fillText(label,x,y+35);
+  if(rr){ctx.font="800 12px Nunito, sans-serif";ctx.strokeText("Tầm bắn "+Math.round(rr),x,y+51);ctx.fillText("Tầm bắn "+Math.round(rr),x,y+51)}
+ }
+ ctx.restore();
+}
 drawCastle();const enemies=[...S.enemies].sort((a,b)=>a.y-b.y);for(const e of enemies)drawEnemy(e);
 window.LexiconSprites?.aftermath(ctx,S.time);
 for(const b of S.bullets){if(window.LexiconSprites){LexiconSprites.projectile(ctx,b,S.time);continue;}ctx.save();ctx.shadowBlur=18;ctx.shadowColor=TOWERS[b.type].color;ctx.fillStyle=TOWERS[b.type].color;ellipse(b.x,b.y,b.type==="ice"?8:5,b.type==="ice"?8:5,TOWERS[b.type].color);ctx.restore()}

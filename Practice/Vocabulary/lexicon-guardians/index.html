@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#142940">
 <meta name="description" content="Lexicon Guardians — game chiến thuật phòng thủ học từ vựng tiếng Anh">
 <title>Lexicon Guardians — Vệ Binh Từ Vựng</title>
-<link rel="stylesheet" href="./style.css?v=20261121-wizard-flow02">
+<link rel="stylesheet" href="./style.css?v=20261203-drag01">
 </head>
 <body>
 <div class="app">
@@ -74,7 +74,7 @@
 <div class="layout">
  <section class="arena-shell">
   <div class="arena-head"><div><span class="eyebrow" id="arenaBiome">ANCIENT FOREST</span><h2 id="arenaMapTitle">🌲 Rừng Cổ Đại</h2></div><div class="arena-controls"><span class="battle-state" id="phaseText">Đang nghiên cứu phép thuật</span><button id="pauseBtn" class="iconbtn" title="Tạm dừng" disabled>Ⅱ</button><button id="speedBtn" class="iconbtn" title="Tốc độ">1×</button></div></div>
-  <div class="canvas-shell"><canvas id="board" width="1120" height="660" aria-label="Bản đồ phòng thủ. Di chuột hoặc chạm vào bệ tròn có viền sáng, rồi bấm để xây hoặc nâng cấp tháp."></canvas><div class="pad-hover-tip" id="padHoverTip" hidden role="status">✦ Bấm để chọn bệ</div><div id="floatingNotice" class="floating-notice">Chọn bản đồ, lật thẻ từ và xây phòng tuyến để bắt đầu!</div><div id="waveNotice" class="wave-notice" aria-live="polite" hidden></div></div>
+  <div class="canvas-shell"><canvas id="board" width="1120" height="660" aria-label="Bản đồ phòng thủ. Kéo tháp từ kho vào bệ sáng để xây; chạm tháp đã xây để nâng cấp."></canvas><div class="pad-hover-tip" id="padHoverTip" hidden role="status">✦ Bấm để chọn bệ</div><div id="floatingNotice" class="floating-notice">Chọn bản đồ, lật thẻ từ và xây phòng tuyến để bắt đầu!</div><div id="waveNotice" class="wave-notice" aria-live="polite" hidden></div></div>
   <div class="arena-bottom">
    <div class="legend"><span><i class="legend-dot normal"></i> Bệ phòng thủ</span><span><i class="legend-dot hill"></i> Vị trí cao</span><span><i class="legend-dot water"></i> Bệ nguyên tố</span><span><i class="legend-dot well"></i> Lõi năng lượng</span></div>
    <div class="arena-buttons"><button id="criticalBtn" class="btn critical" disabled>⚡ Phép chí mạng <small>SPACE</small></button><button id="waveBtn" class="btn primary" disabled>▶ Bắt đầu đợt 1</button></div>
@@ -90,7 +90,7 @@
    <div class="study-bar"><i id="studyFill"></i></div><div class="tiny" id="studyHint">Lật 8 thẻ để mở khóa phòng thủ</div>
   </section>
   <section class="panel arsenal-panel" id="arsenalPanel" hidden>
-   <div class="panel-title"><h2>🏰 Xây tháp tại bệ này</h2><span class="tiny" id="buildSlotName">BỆ TRỐNG</span></div><p class="hint">Tháp mạnh hay yếu phụ thuộc vào câu trả lời của bạn.</p>
+   <div class="panel-title"><h2>🏰 Kho tháp phòng thủ</h2><span class="tiny" id="buildSlotName">BỆ TRỐNG</span></div><p class="hint">Kéo tháp vào bệ sáng để xem tầm bắn và xây. Trên điện thoại có thể chạm tháp rồi chạm bệ.</p>
    <div class="tower-list" id="towerList"></div>
   </section>
   <section class="panel selected-panel" id="selectedPanel" hidden><div class="panel-title"><h2>🛡️ Tháp đang chọn</h2><span id="slotTitle">Chưa chọn bệ</span></div><div id="towerDetails" class="hint">Chạm một bệ trên bản đồ để xây tháp. Chạm tháp đã xây để nâng cấp hoặc bán.</div><div class="upgrade-actions"><button id="upgradeBtn" class="btn secondary" disabled>⬆ Nâng cấp</button><button id="repairBtn" class="btn secondary" disabled>✨ Sửa tháp Mờ</button><button id="sellBtn" class="btn secondary danger" disabled>Bán 70%</button><button id="closeSelectionBtn" class="btn secondary">✕ Đóng</button></div></section>
@@ -129,7 +129,7 @@
 <script src="./art/lexicon-art.js?v=20261203-asset01" defer></script>
 <script src="./art/lexicon-sprites.js?v=20261203-towers02" defer></script>
 <script src="./art/forest-map.js?v=20261203-forest01" defer></script>
-<script src="./game.js?v=20261203-towers02" defer></script>
+<script src="./game.js?v=20261203-drag01" defer></script>
 
 <script src="../audio/original-game-music.js?v=20261203-music02"></script>
 <script src="../audio/standalone-game-audio.js?v=20261203-music02" data-game="guardians"></script>
