@@ -1120,3 +1120,49 @@ html body #sc-top-quick-panel .sc-top-quick-more{margin-left:auto!important;colo
  html body #sc-top-quick-nav .sc-top-quick-link,
  html body #sc-top-quick-panel .sc-top-quick-item{transition:none!important;transform:none!important}
 }
+
+
+/* On portal or custom-header pages, place all seven icons AT TOP.
+   This overlays the existing blue strip and avoids a second bar below it. */
+html body .sc-top-quick-fallback{
+ position:fixed!important;top:0!important;left:0!important;right:0!important;
+ bottom:auto!important;z-index:2147482000!important;
+ width:100%!important;max-width:none!important;height:66px!important;
+ min-height:0!important;margin:0!important;padding:0 12px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;pointer-events:none!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+html body .sc-top-quick-fallback #sc-top-quick-nav{
+ position:static!important;top:auto!important;z-index:auto!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:transparent!important;box-shadow:none!important;
+ border:0!important;margin:0!important;padding:0!important;
+ height:100%!important;min-height:0!important;
+ width:max-content!important;max-width:100%!important;
+ pointer-events:auto!important;
+}
+html body .sc-top-quick-fallback #sc-top-quick-nav .sc-top-quick-scroll{
+ min-height:0!important;padding:0!important;margin:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-wrap:nowrap!important;gap:10px!important;
+ width:max-content!important;max-width:100%!important;
+ overflow-x:auto!important;scrollbar-width:none!important;
+}
+html body .sc-top-quick-fallback #sc-top-quick-nav .sc-top-quick-link{
+ background:transparent!important;border:0!important;border-radius:50%!important;
+ box-shadow:none!important;flex:0 0 43px!important;min-width:43px!important;
+ width:43px!important;height:43px!important;
+}
+html body .sc-top-quick-fallback #sc-top-quick-nav .sc-top-quick-link.sc-top-quick-core{
+ margin-right:3px!important;
+}
+@media(max-width:540px){
+ html body .sc-top-quick-fallback{height:57px!important;padding:0 5px!important}
+ html body .sc-top-quick-fallback #sc-top-quick-nav .sc-top-quick-scroll{
+  gap:4px!important;justify-content:flex-start!important;
+ }
+ html body .sc-top-quick-fallback #sc-top-quick-nav .sc-top-quick-link{
+  flex:0 0 36px!important;min-width:36px!important;width:36px!important;height:38px!important;min-height:38px!important;
+ }
+}
