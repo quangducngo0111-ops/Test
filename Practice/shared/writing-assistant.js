@@ -53,7 +53,7 @@ renderIssues(target,issues,'full');
 finally{button.disabled=false;button.textContent='Kiểm tra chính tả & ngữ pháp'}
 }
 function setup(target){
-if(isProcessAnalysisField(target))return;
+if(isProcessAnalysisField(target)||target.closest('.logic-chain-workarea,.logic-after-chain'))return;
 if(target.dataset.scWaAttached||target.disabled||target.readOnly||target.closest('#sc-quick-shell'))return;
 target.dataset.scWaAttached='1';target.setAttribute('spellcheck','true');target.setAttribute('lang','en-GB');
 const toolbar=document.createElement('div');toolbar.className='sc-wa-toolbar';
