@@ -99,7 +99,7 @@ function renderQuestion(){
  document.getElementById('question-title').textContent='Câu '+String(i+1).padStart(2,'0')+' / '+tasks.length;
  document.getElementById('question-body').innerHTML=formatQuestion(i);
  const input=document.getElementById('student-answer');input.value=store[i]?.answer||'';
- input.oninput=()=>{store[i]={answer:input.value,reviewed:false};persist();renderNav();renderFeedback();const lang=document.getElementById('language-feedback');lang.hidden=true;lang.innerHTML='';};
+ input.oninput=(event)=>{store[i]={answer:input.value,reviewed:false};persist();renderNav();renderFeedback();const lang=document.getElementById('language-feedback');if(event&&!event.isTrusted){lang.hidden=false;lang.textContent='Đã áp dụng gợi ý sửa. Bấm “Chấm & chữa câu viết” để kiểm tra lại.';}else{lang.hidden=true;lang.innerHTML='';}};
  document.getElementById('hint-panel').classList.add('hidden');document.getElementById('hint-panel').innerHTML=hintFor(t);
  document.getElementById('prev').disabled=i===0;
  document.getElementById('next').disabled=i===tasks.length-1;
