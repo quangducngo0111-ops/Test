@@ -34,18 +34,23 @@ window.SC_FOUNDATION_PROCESS_DATA = {
         "sourceTaskId": "02",
         "sourceTitle": "Manufacturing Instant Noodles",
         "structure": "S + is/are + subsequently + V3",
-        "explanation": "Dùng subsequently khi chuyển sang bước mới.",
+        "explanation": "Dùng subsequently ngay trước động từ bị động ở công đoạn tiếp theo (are subsequently cut). Không cần dùng After being.",
         "example": "The glass containers are subsequently packed.",
-        "prompt": "Sau khi được cán thành tấm mỏng, hỗn hợp mì tiếp đó được cắt thành các dải dài.",
-        "answer": "After being rolled into thin sheets, the noodle dough is subsequently cut into long strips.",
+        "prompt": "Hỗn hợp bột mì được cán thành các tấm mỏng. Các tấm mì này tiếp đó được cắt thành những dải dài.",
+        "answer": "The noodle dough is rolled into thin sheets. These sheets are subsequently cut into long strips.",
         "concepts": [
           [
             "noodle",
-            "dough"
+            "dough",
+            "sheet"
           ],
           [
-            "sheet",
-            "roll"
+            "roll",
+            "sheet"
+          ],
+          [
+            "subsequently",
+            "then"
           ],
           [
             "cut",
@@ -272,18 +277,22 @@ window.SC_FOUNDATION_PROCESS_DATA = {
         "sourceTaskId": "01",
         "sourceTitle": "Manufacturing Bricks",
         "structure": "S + is/are + V3 + into + noun, which + is/are + then + V3",
-        "explanation": "Nối sản phẩm trung gian với bước xử lý tiếp.",
+        "explanation": "Nhóm nguyên liệu được kết hợp thành sản phẩm trung gian; mệnh đề which tiếp tục mô tả cách xử lý hỗn hợp đó.",
         "example": "The pulp is formed into sheets, which are then dried.",
-        "prompt": "Đất sét được trộn với cát và nước thành một hỗn hợp, sau đó hỗn hợp này được tạo hình thành gạch.",
-        "answer": "The clay is mixed with sand and water into a mixture, which is then shaped into bricks.",
+        "prompt": "Đất sét, cát và nước được kết hợp thành một hỗn hợp, sau đó hỗn hợp này được tạo hình thành gạch.",
+        "answer": "Clay, sand and water are combined into a mixture, which is then shaped into bricks.",
         "concepts": [
           [
             "clay"
           ],
           [
             "sand",
-            "water",
-            "mix"
+            "water"
+          ],
+          [
+            "combin",
+            "mix",
+            "mixture"
           ],
           [
             "brick",
@@ -746,10 +755,10 @@ window.SC_FOUNDATION_PROCESS_DATA = {
         "sourceTaskId": "11",
         "sourceTitle": "The Nitrogen Cycle",
         "structure": "After + V-ing, S + V(s/es)",
-        "explanation": "Liên kết hai biến đổi có cùng chủ ngữ.",
+        "explanation": "After + V-ing diễn đạt công đoạn trước của cùng chủ thể (plants), tránh gán hành động ăn/uống của động vật cho thực vật.",
         "example": "After filtering through rocks, water reaches the ground.",
-        "prompt": "Sau khi hấp thụ các hợp chất nitrogen, thực vật truyền nitrogen cho động vật qua quá trình ăn uống.",
-        "answer": "After absorbing nitrogen compounds, plants transfer nitrogen to animals through feeding.",
+        "prompt": "Sau khi hấp thụ các hợp chất nitrogen từ đất, cây xanh đưa nitrogen vào mô của mình.",
+        "answer": "After absorbing nitrogen compounds from the soil, plants incorporate nitrogen into their tissues.",
         "concepts": [
           [
             "plant"
@@ -759,8 +768,11 @@ window.SC_FOUNDATION_PROCESS_DATA = {
             "absorb"
           ],
           [
-            "animal",
-            "feed"
+            "soil"
+          ],
+          [
+            "tissue",
+            "incorporat"
           ]
         ]
       },
@@ -970,7 +982,7 @@ window.SC_FOUNDATION_PROCESS_DATA = {
           "Ammonium → convert to nitrites",
           "Nitrites → convert to nitrates"
         ],
-        "answer": "Ammonium is converted into nitrites, which are then converted into nitrates.",
+        "answer": "Ammonium is converted into nitrites. The nitrites are then converted into nitrates.",
         "concepts": [
           [
             "ammonium"
@@ -982,7 +994,8 @@ window.SC_FOUNDATION_PROCESS_DATA = {
             "nitrate",
             "convert"
           ]
-        ]
+        ],
+        "explanation": "Dùng then ở công đoạn thứ hai để nhấn rõ trình tự bị động."
       },
       {
         "id": 5,
