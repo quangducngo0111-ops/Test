@@ -783,16 +783,16 @@
       ]
     },
     "tower/quill/1": {
-      "src": "sprites/towers-level1-v2.svg",
+      "src": "sprites/buildings-v3/quill.svg",
       "frame": [
         0,
         0,
-        128,
-        172
+        144,
+        184
       ],
       "anchor": [
-        64,
-        157
+        72,
+        165
       ]
     },
     "tower/quill/2": {
@@ -822,16 +822,16 @@
       ]
     },
     "tower/spell/1": {
-      "src": "sprites/towers-level1-v2.svg",
+      "src": "sprites/buildings-v3/spell.svg",
       "frame": [
-        128,
         0,
-        128,
-        172
+        0,
+        144,
+        184
       ],
       "anchor": [
-        64,
-        157
+        72,
+        165
       ]
     },
     "tower/spell/2": {
@@ -861,16 +861,16 @@
       ]
     },
     "tower/echo/1": {
-      "src": "sprites/towers-level1-v2.svg",
+      "src": "sprites/buildings-v3/echo.svg",
       "frame": [
-        256,
         0,
-        128,
-        172
+        0,
+        144,
+        184
       ],
       "anchor": [
-        64,
-        157
+        72,
+        165
       ]
     },
     "tower/echo/2": {
@@ -900,16 +900,16 @@
       ]
     },
     "tower/ice/1": {
-      "src": "sprites/towers-level1-v2.svg",
+      "src": "sprites/buildings-v3/ice.svg",
       "frame": [
-        384,
         0,
-        128,
-        172
+        0,
+        144,
+        184
       ],
       "anchor": [
-        64,
-        157
+        72,
+        165
       ]
     },
     "tower/ice/2": {
@@ -939,16 +939,16 @@
       ]
     },
     "tower/fire/1": {
-      "src": "sprites/towers-level1-v2.svg",
+      "src": "sprites/buildings-v3/fire.svg",
       "frame": [
-        512,
         0,
-        128,
-        172
+        0,
+        144,
+        184
       ],
       "anchor": [
-        64,
-        157
+        72,
+        165
       ]
     },
     "tower/fire/2": {
@@ -978,16 +978,16 @@
       ]
     },
     "tower/well/1": {
-      "src": "sprites/towers-level1-v2.svg",
+      "src": "sprites/buildings-v3/well.svg",
       "frame": [
-        640,
         0,
-        128,
-        172
+        0,
+        144,
+        184
       ],
       "anchor": [
-        64,
-        157
+        72,
+        165
       ]
     },
     "tower/well/2": {

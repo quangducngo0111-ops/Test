@@ -149,3 +149,9 @@ body.lex-dragging,body.lex-dragging #board,body.lex-dragging #towerList .tower-c
 body.lex-dragging #padHoverTip{display:none!important}
 @media(max-width:1020px){#lexBattleScreen .layout{display:flex;flex-direction:column}#lexBattleScreen .rightbar{display:contents}#lexBattleScreen #arsenalPanel{order:-1;width:100%}#lexBattleScreen .arena-shell{width:100%}#lexBattleScreen #towerList{grid-template-columns:repeat(3,minmax(0,1fr))}#lexBattleScreen .rightbar>.panel{width:100%}}
 @media(max-width:660px){#lexBattleScreen #towerList{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#lexBattleScreen #towerList .tower-choice{grid-template-columns:1fr;justify-items:center;text-align:center;padding:5px;min-height:76px}#lexBattleScreen #towerList .tower-choice small{display:none}#lexBattleScreen #towerList .tower-choice strong{font-size:11px}#lexBattleScreen #towerList .tower-choice b{font-size:11px}#lexBattleScreen #towerList .tower-art{width:28px;height:28px;font-size:18px}}
+
+/* Exact level-one building art, shared with the battlefield manifest. */
+#towerList .tower-choice{grid-template-columns:64px minmax(0,1fr) auto;min-height:84px}
+#towerList .tower-art{width:64px;height:72px;background:radial-gradient(ellipse at 50% 65%,#E5F0DB,#E1E6F0 75%);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#towerList .tower-art img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+@media(max-width:660px){#lexBattleScreen #towerList .tower-choice{grid-template-columns:1fr;min-height:100px}#lexBattleScreen #towerList .tower-art{width:48px;height:56px}}

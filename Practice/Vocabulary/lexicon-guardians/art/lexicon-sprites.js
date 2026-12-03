@@ -8,7 +8,7 @@ let manifest={},images=new Map(),ready=false,quality="high",ART_MODE="assets";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
 const clock=()=>performance.now()/1000;
 const imageFor=src=>{let url=new URL(src,root).href;if(!images.has(url)){const im=new Image();im.src=url;images.set(url,im)}return images.get(url)};
-const loading=fetch(new URL("assets.json?v=2",root)).then(r=>{if(!r.ok)throw Error("Asset manifest "+r.status);return r.json()}).then(m=>{manifest=m.assets||{};ART_MODE=m.ART_MODE||"assets";for(const v of Object.values(manifest))imageFor(v.src);ready=true;return m}).catch(e=>{console.warn("Lexicon assets unavailable; using local art",e);ART_MODE="procedural";return null});
+const loading=fetch(new URL("assets.json?v=3",root)).then(r=>{if(!r.ok)throw Error("Asset manifest "+r.status);return r.json()}).then(m=>{manifest=m.assets||{};ART_MODE=m.ART_MODE||"assets";for(const v of Object.values(manifest))imageFor(v.src);ready=true;return m}).catch(e=>{console.warn("Lexicon assets unavailable; using local art",e);ART_MODE="procedural";return null});
 function get(id){let s=manifest[id];if(ART_MODE!=="assets"||!s)return null;let im=imageFor(s.src);return im.complete&&im.naturalWidth?{s,im}:null}
 function paint(c,a,x,y,scale=1){const {s,im}=a,[sx,sy,w,h]=s.frame,[ax,ay]=s.anchor;c.drawImage(im,sx,sy,w,h,x-ax*scale,y-ay*scale,w*scale,h*scale)}
 function oval(c,x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,TAU);c.fillStyle=col;c.fill()}

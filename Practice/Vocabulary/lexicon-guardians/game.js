@@ -335,7 +335,7 @@ function commitPlacement(i){
 function renderArsenal(){
  $("arsenalPanel").hidden=wizardStage!=="play";
  $("buildSlotName").textContent="KÉO THẢ";
- gamePanel.innerHTML=Object.entries(TOWERS).map(([id,t])=>'<button type="button" data-type="'+id+'" class="tower-choice '+(S.selectedType===id?"selected":"")+'"><span class="tower-art" style="color:'+t.color+'">'+t.symbol+'</span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small><small>'+(t.damage?'Tầm '+t.range+' · DMG '+t.damage+' · '+t.rate.toFixed(2)+'s':'Hỗ trợ · +35 năng lượng')+'</small></span><b>🖋️ '+t.price+'</b></button>').join("");
+ gamePanel.innerHTML=Object.entries(TOWERS).map(([id,t])=>'<button type="button" data-type="'+id+'" class="tower-choice '+(S.selectedType===id?"selected":"")+'"><span class="tower-art"><img src="./art/sprites/buildings-v3/'+id+'.svg" alt="" draggable="false"></span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small><small>'+(t.damage?'Tầm '+t.range+' · DMG '+t.damage+' · '+t.rate.toFixed(2)+'s':'Hỗ trợ · +35 năng lượng')+'</small></span><b>🖋️ '+t.price+'</b></button>').join("");
  gamePanel.querySelectorAll("[data-type]").forEach(btn=>{
   btn.addEventListener("pointerdown",e=>{
    if(e.button!==0||!placementAllowed())return;
