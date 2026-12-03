@@ -74,6 +74,8 @@ button.disabled=false;button.textContent=originalLabel;
 if(textarea.value!==initial){host.textContent='Nội dung đã thay đổi trong lúc kiểm tra. Hãy kiểm tra lại.';return}
 draw(host,textarea,issues,status);
 }
+/* Allow other Writing exercises to reuse the same local rules, LanguageTool check and actionable corrections. */
+window.SmartcomWritingProofreaderAPI=Object.freeze({check,inspect});
 const isProcessAnalysisField=area=>/\/Practice\/WritingTask1\/Process\//i.test(location.pathname)&&Boolean(area.closest('#main .formgrid'));
 function attach(){
 // Outweigh lessons review language after completing each Body via their own writing controls.
