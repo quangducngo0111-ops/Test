@@ -1618,16 +1618,20 @@ body.sc-test-route .test-card{border-color:#B3DADD!important}
 @media(max-width:600px){body.sc-test-route .portal-mock-picker{margin:14px 10px!important;padding:15px!important}body.sc-test-route .portal-skill-picks{gap:8px!important}body.sc-test-route .portal-skill-picks button{min-height:88px!important;font-size:14px!important}}
 </style>
 <link data-sc-unified-style rel="stylesheet" href="Practice/shared/smartcom-ui.css?v=20261121-unified-head18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/portal-reference-redesign-v1.css?v=20261203-portal-ref01">
 </head>
 
 
-<body class="sc-hub-refresh">
+<body class="sc-hub-refresh sc-portal-redesign">
 
 
 <header class="sc-unified-header"><div class="sc-unified-inner">
 <div class="sc-unified-brand"><span class="sc-unified-brand-mark" aria-hidden="true">I</span><span class="sc-unified-brand-copy"><strong>IELTS PRACTICE</strong><small>Test · Practice · Progress</small></span></div>
 <button type="button" id="installAppBtn" class="sc-unified-install hidden" aria-label="Cài IELTS Test lên điện thoại">⬇ Cài ứng dụng</button>
-<div class="sc-unified-user student-mini hidden" id="studentMini"><span id="miniInfo" class="sc-unified-user-name"></span><button id="changeStudentTop" class="sc-unified-change" type="button">Đổi học sinh</button></div>
+<div class="sc-unified-user student-mini hidden" id="studentMini"><span id="miniInfo" class="sc-unified-user-name"></span></div>
 </div></header>
 
 
@@ -1761,7 +1765,7 @@ body.sc-test-route .test-card{border-color:#B3DADD!important}
   >
 
 
-    <section class="hero" id="homeHero">
+    <section class="hero" id="homeHero"><span class="sc-hero-blob" aria-hidden="true"></span>
 
       <div class="hero-main">
 
@@ -1781,11 +1785,14 @@ body.sc-test-route .test-card{border-color:#B3DADD!important}
         </p>
 
 
-        <div class="hero-bottom">
-
-          <div class="hero-chip">
-            🎧 Listening
-          </div>
+        <div class="hero-bottom" aria-label="Lối tắt luyện tập">
+          <a class="hero-chip" href="./Practice/Listening/">🎧 Listening</a>
+          <a class="hero-chip" href="./Practice/Reading/">📖 Reading</a>
+          <a class="hero-chip" href="./Practice/Speaking/">🎙️ Speaking</a>
+          <a class="hero-chip" href="./Practice/Writing/">✍️ Writing</a>
+          <a class="hero-chip sc-hero-cta" href="./Practice/">🎯 Luyện tập</a>
+          <span class="hero-chip sc-chip-note" title="Đề được bổ sung khi kho học liệu cập nhật">🔄 Auto cập nhật đề mới</span>
+        </div>
 
           <div class="hero-chip">
             📖 Reading
@@ -2512,8 +2519,11 @@ function showDashboard(){
     .slice(-1)[0];
 
 
-  $('welcomeTitle').textContent=
-    `Xin chào, ${first}!`;
+  const welcome=$('welcomeTitle');
+  welcome.replaceChildren(document.createTextNode('Xin chào, '));
+  const firstName=document.createElement('em');
+  firstName.textContent=first+'!';
+  welcome.append(firstName);
 
 
   $('profileName').textContent=
@@ -3484,7 +3494,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   window.addEventListener('appinstalled',()=>button.classList.add('hidden'));
 })();
 </script>
-<script src="Practice/shared/smartcom-ui.js?v=20261203-top-overlay-backhome01"></script>
+<script src="Practice/shared/smartcom-ui.js?v=20261203-portal-ref01"></script>
 <script>
 /* Home card shows genuine locally known TEST activity only; no fictional IELTS band. */
 (function(){
