@@ -126,21 +126,39 @@ body.sc-portal-redesign #dashboardView #homeHero.hero{
  background:linear-gradient(120deg,#4a1fd1 0%,#7b3cf0 48%,#ff4d8d 100%)!important;
  box-shadow:0 30px 60px -24px rgba(109,61,245,.57)!important;color:#fff!important;
 }
+/* Ambient shapes move slowly and continuously; no short bouncing cycle. */
 body.sc-portal-redesign #homeHero::before,
 body.sc-portal-redesign #homeHero::after{
- content:"";position:absolute;pointer-events:none;border-radius:50%;opacity:.48!important;
+ content:"";position:absolute;pointer-events:none;border-radius:50%;opacity:.46!important;
+ transform:translate3d(0,0,0);
 }
 body.sc-portal-redesign #homeHero::before{
  width:250px;height:250px;top:-90px;right:25%;background:#ffb627;
+ animation:sc-ambient-float-gold 28s ease-in-out infinite;
 }
 body.sc-portal-redesign #homeHero::after{
  width:185px;height:185px;bottom:-105px;left:-50px;background:#2bb8ff;
+ animation:sc-ambient-float-blue 32s ease-in-out infinite;
 }
 body.sc-portal-redesign #homeHero .sc-hero-blob{
  position:absolute;z-index:0;left:48%;bottom:30px;width:90px;height:90px;
- border-radius:50%;background:#18d6a4;opacity:.5;animation:sc-blob-bob 5s ease-in-out infinite;pointer-events:none;
+ border-radius:50%;background:#18d6a4;opacity:.48;
+ transform:translate3d(0,0,0);
+ animation:sc-ambient-float-mint 24s ease-in-out infinite;
+ pointer-events:none;
 }
-@keyframes sc-blob-bob{50%{transform:translateY(-18px)}}
+@keyframes sc-ambient-float-mint{
+ 0%,100%{transform:translate3d(0,0,0);opacity:.48}
+ 50%{transform:translate3d(4px,-7px,0);opacity:.57}
+}
+@keyframes sc-ambient-float-gold{
+ 0%,100%{transform:translate3d(0,0,0);opacity:.46}
+ 50%{transform:translate3d(-7px,5px,0);opacity:.54}
+}
+@keyframes sc-ambient-float-blue{
+ 0%,100%{transform:translate3d(0,0,0);opacity:.46}
+ 50%{transform:translate3d(6px,-5px,0);opacity:.53}
+}
 body.sc-portal-redesign #homeHero .hero-main,
 body.sc-portal-redesign #homeHero .hero-side{position:relative;z-index:1}
 body.sc-portal-redesign #homeHero .hero-main{min-height:0!important}
