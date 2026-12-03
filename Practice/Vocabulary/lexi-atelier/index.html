@@ -256,5 +256,7 @@ const config={type:Phaser.AUTO,parent:"game",width:1080,height:1920,backgroundCo
 try{new Phaser.Game(config);window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)closeModal()});setTimeout(()=>{if(!$("modal").hidden)return;tutorial()},550)}catch(e){console.error(e);$("fallback").style.display="grid"}
 })();
 </script>
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
 </body>
 </html>

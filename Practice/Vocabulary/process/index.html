@@ -10,4 +10,6 @@ function testRecord(key){try{const store=JSON.parse(localStorage.getItem('VOCABU
 function phase3Count(key){try{const x=JSON.parse(localStorage.getItem('PROCESS_SENTENCE_V1_'+scope()+'::'+key)||'null');return Array.isArray(x?.completed)?x.completed.length:0}catch(e){return 0}}
 const grid=document.getElementById('grid');
 grid.innerHTML=Object.entries(SETS).map(([key,s])=>{const rec=testRecord(key);const passed=!!rec?.passed;const done=phase3Count(key);return `<a class="card" href="../index.html?skill=writing-task-1&set=${encodeURIComponent(key)}"><div class="toprow"><div style="font-size:30px">${s.icon}</div><span class="badge">BỘ ${s.number}</span></div><h2>${s.title}</h2><div class="meta">${s.count} từ/cụm từ · 3 giai đoạn</div><div class="groups">${s.groups.map(g=>`<span>${g}</span>`).join('')}</div><div class="status ${passed?'pass':''}">${passed?'✓ Đã đạt kiểm tra · Phase 3: '+done+' câu hoàn thành':'Mở bộ từ vựng →'}</div></a>`}).join('');
-</script></body></html>
+</script>
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</body></html>

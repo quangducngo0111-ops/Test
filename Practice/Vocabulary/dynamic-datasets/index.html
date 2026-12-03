@@ -130,4 +130,6 @@ function move(delta){if(!current)return;if(delta<0){if(factIndex>0){factIndex--;
 $('taskGrid').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)openTask(c.dataset.id)});$('backCatalog').onclick=()=>{$('workspaceArea').classList.add('hidden');$('catalog').classList.remove('hidden');current=null;window.scrollTo({top:0,behavior:'smooth'})};$('submitBtn').onclick=submit;$('essay').addEventListener('input',()=>{count();$('saveStatus').textContent='' });$('prevSentence').onclick=()=>move(-1);$('nextSentence').onclick=()=>move(1);$('zoomBtn').onclick=()=>{$('modalImage').src=svgData(current);$('chartModalTitle').textContent=current.title+' · '+current.period;$('chartModal').showModal()};$('closeZoom').onclick=()=>$('chartModal').close();$('chartModal').addEventListener('click',e=>{if(e.target===$('chartModal'))$('chartModal').close()});fillStudent();renderCatalog();
 })();
 </script>
+
+<script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
 </body></html>
