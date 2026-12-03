@@ -63,7 +63,7 @@ if(!document.querySelector('style[data-sc-critical-nav]')){
  `;
  document.head.append(critical);
 }
-const asset=new URL('./smartcom-ui.css?v=20261203-portal-dock04',current.src);
+const asset=new URL('./smartcom-ui.css?v=20261203-interior-all01',current.src);
 if(!document.querySelector('link[data-sc-quick-theme]')){const link=document.createElement('link');link.rel='stylesheet';link.dataset.scQuickTheme='1';link.href=asset.href;document.head.append(link);}
 const url=path=>new URL(path,root).href;
 if(!window.SmartcomHistory&&!document.querySelector('script[data-sc-attempt-history]')){
@@ -90,6 +90,20 @@ const nestedHub=(
 if(pathname===root.pathname||nestedHub||hubPaths.some(p=>pathname.endsWith(p)||pathname.endsWith(p.slice(0,-1))))document.body.classList.add('sc-hub-refresh');
 // Universal exit for individual exercises: one reliable escape even on fullscreen tasks.
 const relativePage=decodeURIComponent(location.pathname.slice(root.pathname.length));
+
+/* Use a single, versioned interior theme throughout the repo tree.
+   Never apply exercise styles to the landing page. */
+const interiorRoute=relativePage!==''&&!/^index\.html$/i.test(relativePage);
+if(interiorRoute){
+ document.body.classList.add('sc-interior-redesign');
+ if(!document.querySelector('link[data-sc-interior-theme]')){
+  const ui=document.createElement('link');
+  ui.rel='stylesheet';ui.dataset.scInteriorTheme='1';
+  ui.href=url('assets/portal-interior-v1.css?v=20261203-interior-all01');
+  document.head.append(ui);
+ }
+}
+
 const exercisePage=/^(?:Wri\d+|Rea\d+|Lis\d+|Spe\d+)\/(?:index\.html)?$/i.test(relativePage) ||
  /^(?:Practice|Foundations)\/.+\/index\.html$/i.test(relativePage);
 function safeBackTarget(){
@@ -258,7 +272,7 @@ function quickSvg(icon,category){
 }
 const quickBar=document.createElement('nav');
 quickBar.id='sc-top-quick-nav';
-quickBar.className='sc-top-quick-inline';
+quickBar.className='sc-top-quick-inline sc-home-dock';
 quickBar.setAttribute('aria-label','Truy cập nhanh');
 const quickRow=document.createElement('div');
 quickRow.className='sc-top-quick-scroll';
@@ -300,6 +314,7 @@ if(headerControls){
   const user=portalControls.querySelector('.sc-unified-user');
   portalControls.insertBefore(quickBar,user||null);
  }else{
+  document.body.classList.add('sc-no-header-nav');
   const fallback=document.createElement('div');
   fallback.className='sc-top-quick-fallback';
   fallback.setAttribute('role','navigation');
