@@ -20,7 +20,7 @@ function initIdentity(){
  login.innerHTML='<h2>Thông tin học viên</h2><p class="note">Điền tên và chọn lớp theo danh sách để lưu riêng bản dịch và tiến độ trên thiết bị này.</p><form id="identity-form"><label for="student-name">Họ tên học viên</label><input id="student-name" maxlength="110" required autocomplete="name" placeholder="Nhập họ và tên"><label for="student-class">Lớp</label><select id="student-class" required><option value="">Chọn lớp</option>'+CLASSES.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'</select><button class="btn" type="submit">Bắt đầu học</button><small>Học viên có thể đổi thông tin trong Trang chủ. Bản làm ở đây không làm thay đổi các bài Practice.</small></form>';
  login.classList.remove('hidden');root.classList.add('hidden');
  document.getElementById('identity-form').addEventListener('submit',e=>{
-   e.preventDefault();const name=document.getElementById('student-name').value.trim().replace(/\\s+/g,' '),className=document.getElementById('student-class').value;
+   e.preventDefault();const name=document.getElementById('student-name').value.trim().replace(/\s+/g,' '),className=document.getElementById('student-class').value;
    if(!name||!CLASSES.includes(className))return;
    student={name,className};
    try{localStorage.setItem(KEY_STUDENT,JSON.stringify(student));}catch(e){}
