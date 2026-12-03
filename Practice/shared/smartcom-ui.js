@@ -6,6 +6,19 @@ if(document.getElementById('sc-quick-shell'))return;
 const current=document.currentScript;
 if(!current)return;
 const root=new URL('../../',current.src);
+
+/* Task 2 uses its own feedback at the finished Body stage, not inside Logic Chain.
+   Older inline lessons load a small UI bridge; new template lessons already implement it. */
+if(/\/Practice\/WritingTask2\/(?:OpinionEssay|DiscussionEssay|AdvantagesDisadvantages|ProblemSolution|TwoPartQuestions)\/Practice\d{2}\/?/i.test(location.pathname)){
+ document.body.dataset.scProofAfterBodyOnly='1';
+ if(!document.querySelector('script[data-sc-legacy-wt2-logic]')){
+  const bridge=document.createElement('script');
+  bridge.dataset.scLegacyWt2Logic='1';
+  bridge.src=new URL('task2-legacy-logic.js?v=20261203-unified01',current.src).href;
+  document.body.append(bridge);
+ }
+}
+
 /* The primary-area header reads the same signed-in student as the home portal. */
 const unifiedStudent=document.querySelector('[data-sc-shared-student]');
 if(unifiedStudent){
