@@ -1,0 +1,52 @@
+/* Reading Test 01 pilot — same mint/pastel design language as Tests/index.html.
+   Only visual presentation; original exam DOM, scripts, timer and submission untouched. */
+html body.sc-reading-pilot{--navy:#125e69;--navy2:#104f5c;--blue:#247e89;--line:#dce9ec;--text:#243b48;--muted:#627985;--accent:#147d7c;--good:#23784e;--bad:#b54446;background:#f3f8fa!important;background-image:radial-gradient(ellipse at 0 5%,#e0f6f3,transparent 55%),radial-gradient(ellipse at 100% 0,#eee7ff,transparent 48%)!important;color:var(--text)!important}
+html body.sc-reading-pilot .start{background:transparent!important}
+html body.sc-reading-pilot .start-card{border:1px solid #dce9ec!important;border-radius:30px!important;padding:clamp(24px,4vw,44px)!important;box-shadow:0 12px 0 #b7dedb55,0 22px 45px #396b791c!important}
+html body.sc-reading-pilot .start-card h1{color:#12616c!important;font-size:clamp(25px,4vw,38px);line-height:1.16}
+html body.sc-reading-pilot .start-card .eyebrow{color:#187b83;background:#e5f6f3;border-radius:999px;padding:8px 13px;display:inline-block}
+html body.sc-reading-pilot .start-card .field input{border:1px solid #dbe7eb!important;border-radius:14px!important;background:#f9fcfd!important;padding:13px 15px}
+html body.sc-reading-pilot .start .btn,html body.sc-reading-pilot .exam .submit{background:#147c7c!important;color:white!important;border:0!important;border-radius:15px!important;box-shadow:0 5px 12px #16847c25!important}
+html body.sc-reading-pilot #exam{background:transparent!important;padding:12px clamp(12px,2.1vw,30px) 14px;gap:10px;grid-template-rows:auto auto auto minmax(0,1fr) auto!important;min-height:0}
+html body.sc-reading-pilot #exam .top{background:#ffffffed!important;color:#175d68!important;border:1px solid #dcebed!important;border-radius:21px!important;box-shadow:0 4px 0 #c4e5e2aa,0 8px 25px #2364760e!important;padding:10px 18px!important;min-height:58px}
+html body.sc-reading-pilot #exam .timer{background:#dff4ef!important;color:#125d65!important;border:1px solid #c5e9e2!important;border-radius:13px!important;padding:9px 17px!important;font-size:19px}
+html body.sc-reading-pilot #exam .timer.warning{background:#fff0c7!important;color:#795510!important;border-color:#edcc80!important}
+html body.sc-reading-pilot #exam .timer.danger{background:#ffe4e1!important;color:#9c252c!important;border-color:#efaaa8!important}
+html body.sc-reading-pilot #exam .reading-test-guide{margin:0!important;background:#eaf7f5!important;color:#385f67!important;border:1px solid #d5ebe6!important;border-radius:16px!important;padding:10px 15px!important;font-size:12px!important;line-height:1.55!important}
+html body.sc-reading-pilot #exam .reading-test-guide strong{color:#125d69!important}
+html body.sc-reading-pilot #exam .tabs{background:#fff!important;border:1px solid #dfebee!important;border-radius:16px!important;padding:7px!important;gap:6px!important}
+html body.sc-reading-pilot #exam .tab{border:1px solid transparent!important;border-radius:11px!important;color:#2e6671!important;background:#f0f7f8!important;padding:9px 18px!important;transition:background .15s}
+html body.sc-reading-pilot #exam .tab.active{background:#d3efeb!important;color:#105b65!important;border-color:#a6d8d2!important}
+html body.sc-reading-pilot #exam .workspace{border:0!important;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html body.sc-reading-pilot #exam #passage,html body.sc-reading-pilot #exam #questions{min-width:0;min-height:0;height:auto!important;overflow:auto;background:#fff!important;border:1px solid #dce8ec!important;border-radius:23px!important;padding:24px clamp(16px,2vw,28px)!important;box-shadow:0 5px 0 #c5e4e255,0 8px 23px #355e7010;scrollbar-width:thin;scrollbar-color:#a9d5d9 #eff7f7}
+html body.sc-reading-pilot #exam .passage h2,html body.sc-reading-pilot #exam .group h3,html body.sc-reading-pilot #exam .question-title{color:#12616c!important;font-weight:800}
+html body.sc-reading-pilot #exam .copy{font-size:16px;line-height:1.78;color:#263b47}
+html body.sc-reading-pilot #exam .group{margin-bottom:23px}
+html body.sc-reading-pilot #exam .inst{background:#eff7f7;border-radius:10px;padding:9px 12px;color:#426671;line-height:1.55}
+html body.sc-reading-pilot #exam .card,html body.sc-reading-pilot #exam .completion-box,html body.sc-reading-pilot #exam .bank,html body.sc-reading-pilot #exam .flow-step{border-radius:15px!important;border-color:#dce9eb!important;background:#fff!important;box-shadow:0 3px 9px #3c7b8210}
+html body.sc-reading-pilot #exam .bank{background:#f0f8f8!important}
+html body.sc-reading-pilot #exam .qnum,html body.sc-reading-pilot #exam .blank-num{background:#d9f1ee!important;color:#155e68!important;border:1px solid #b4dfd9!important}
+html body.sc-reading-pilot #exam .ans,html body.sc-reading-pilot #exam .option{border-radius:10px!important;border-color:#d8e6eb!important;background:#f9fcfd!important;color:#233b48}
+html body.sc-reading-pilot #exam .option:hover{background:#eaf7f4!important}
+html body.sc-reading-pilot #exam .ans:focus-visible,html body.sc-reading-pilot .start input:focus-visible{outline:2px solid #5db8af!important;outline-offset:1px}
+html body.sc-reading-pilot #exam .ans.correct,html body.sc-reading-pilot #exam .option.correct{border-color:#7ec69b!important;background:#e6f6ec!important}
+html body.sc-reading-pilot #exam .ans.wrong,html body.sc-reading-pilot #exam .option.wrong{border-color:#e7a1a0!important;background:#fff0ee!important}
+html body.sc-reading-pilot #exam .bottom{border:1px solid #deeaec!important;border-radius:19px!important;background:#fff!important;box-shadow:0 5px 17px #235f6d12!important;padding:8px 11px!important}
+html body.sc-reading-pilot #exam .reading-nav-group{background:#f5f9fa!important;border-color:#dce9ec!important;border-radius:12px!important}
+html body.sc-reading-pilot #exam .reading-nav-group.is-current{background:#e6f5f2!important;border-color:#99d1c9!important}
+html body.sc-reading-pilot #exam .reading-nav-title{color:#216773!important}
+html body.sc-reading-pilot #exam .reading-nav-buttons button{color:#255663!important;border-color:#d6e5e8!important}
+html body.sc-reading-pilot #exam .reading-nav-buttons button.answered{background:#d6eeec!important;border-color:#9bcfc9!important}
+html body.sc-reading-pilot #exam .reading-nav-buttons button.correct{background:#e0f4e9!important;border-color:#95d9b1!important}
+html body.sc-reading-pilot #exam .reading-nav-buttons button.wrong{background:#fde7e4!important;border-color:#e7aaaa!important}
+html body.sc-reading-pilot #exam .reading-nav-buttons button.reading-current-question{outline:2px solid #258e89!important}
+html body.sc-reading-pilot #exam .inline-review{background:#fff4f1!important;border-color:#efceca!important;border-left:4px solid #d48780!important;border-radius:14px!important}
+html body.sc-reading-pilot #exam .inline-review-evidence{background:#fff6d9!important;border-radius:10px!important}
+html body.sc-reading-pilot .reading-test-selection{background:#176c75!important;border-radius:13px!important}
+html body.sc-reading-pilot .reading-test-selection button{color:#17606a!important}
+html body.sc-reading-pilot #overlay .result{border-radius:26px!important;box-shadow:0 20px 60px #173e4d40!important}
+html body.sc-reading-pilot #overlay .score{color:#12616c!important}
+html body.sc-reading-pilot #overlay .break div{background:#e9f7f4!important;border-radius:13px}
+html body.sc-reading-pilot #overlay .btn{background:#157d7d!important;border-radius:13px!important}
+@media(max-width:850px){html body.sc-reading-pilot #exam{padding:8px;gap:7px;height:auto!important;min-height:100dvh;grid-template-rows:auto auto auto auto auto!important}html body.sc-reading-pilot #exam .workspace{grid-template-columns:1fr!important;grid-template-rows:minmax(220px,43dvh) minmax(250px,48dvh)!important;overflow:visible!important;gap:9px}html body.sc-reading-pilot #exam #passage,html body.sc-reading-pilot #exam #questions{padding:16px!important;border-radius:17px!important}html body.sc-reading-pilot #exam .bottom{position:sticky;bottom:0;z-index:8;min-height:70px!important}html body.sc-reading-pilot #exam .top{flex-wrap:wrap;padding:8px 12px!important}html body.sc-reading-pilot #exam .copy{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html body.sc-reading-pilot #exam *{scroll-behavior:auto!important;transition:none!important}}
