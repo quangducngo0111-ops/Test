@@ -256,7 +256,7 @@ function log(t){$("battleLog").textContent=t;$("floatingNotice").textContent=t}
 function announce(t){const element=$("waveNotice");element.textContent=t;element.hidden=false;clearTimeout(S.noticeTimeout);S.noticeTimeout=setTimeout(()=>element.hidden=true,1750)}
 function randWord(){return pick(S.studySet)}
 function multiplier(){return S.combo>=8?3:S.combo>=5?2:S.combo>=3?1.5:1}
-function sound(f=650,d=.13){if(!S.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;S.audio=S.audio||new C;let osc=S.audio.createOscillator(),vol=S.audio.createGain();osc.type="sine";osc.frequency.setValueAtTime(f,S.audio.currentTime);osc.frequency.exponentialRampToValueAtTime(f*.72,S.audio.currentTime+d);vol.gain.setValueAtTime(.035,S.audio.currentTime);vol.gain.exponentialRampToValueAtTime(.001,S.audio.currentTime+d);osc.connect(vol);vol.connect(S.audio.destination);osc.start();osc.stop(S.audio.currentTime+d)}catch{}}
+function sound(f=650,d=.13){if(!S.sound)return;if(window.LexGameAudio){LexGameAudio.play(f<300?"wrong":f===520?"kill":"correct");return;}try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;S.audio=S.audio||new C;let osc=S.audio.createOscillator(),vol=S.audio.createGain();osc.type="sine";osc.frequency.setValueAtTime(f,S.audio.currentTime);osc.frequency.exponentialRampToValueAtTime(f*.72,S.audio.currentTime+d);vol.gain.setValueAtTime(.035,S.audio.currentTime);vol.gain.exponentialRampToValueAtTime(.001,S.audio.currentTime+d);osc.connect(vol);vol.connect(S.audio.destination);osc.start();osc.stop(S.audio.currentTime+d)}catch{}}
 // Match Practice/Vocabulary/index.html pronunciation settings exactly.
 // Resolve voices at playback time: browsers may populate the voice list late.
 function speak(text){
@@ -270,7 +270,7 @@ function speak(text){
   const voices=synth.getVoices();
   const voice=voices.find(v=>v.lang.toLowerCase()==="en-gb")||voices.find(v=>v.lang.toLowerCase().startsWith("en-"));
   if(voice)u.voice=voice;
-  synth.speak(u);
+  window.LexGameAudio?.duck();u.onend=u.onerror=()=>window.LexGameAudio?.restore();synth.speak(u);
  }catch(error){console.warn("Lexicon pronunciation could not be played",error)}
 }
 function addFX(x,y,color,num=10){for(let i=0;i<num;i++){const a=rnd(0,Math.PI*2),v=rnd(40,200);S.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.35,.85),max:.85,color,size:rnd(1.8,5)})}}
@@ -307,7 +307,7 @@ $("flipCardBtn").onclick=flipCard;
 $("prevWord").onclick=()=>{S.studyIndex=(S.studyIndex-1+S.studySet.length)%S.studySet.length;showWord()};
 $("nextWord").onclick=()=>{S.studyIndex=(S.studyIndex+1)%S.studySet.length;showWord()};
 $("pronounceBtn").onclick=()=>speak(S.studySet[S.studyIndex].word);
-$("soundBtn").onclick=()=>{S.sound=!S.sound;$("soundBtn").textContent=S.sound?"🔊":"🔇"};
+$("soundBtn").onclick=()=>{S.sound=!S.sound;window.LexGameAudio?.enable(S.sound);window.OriginalGameMusic?.setEnabled(S.sound);if(S.sound)window.OriginalGameMusic?.start("guardians");$("soundBtn").textContent=S.sound?"🔊":"🔇"};
 $("helpBtn").onclick=()=>{if(!modalActive)openTutorial()};
 function renderArsenal(){
 $("arsenalPanel").hidden=menuPad===null||!!S.towers.find(t=>t.pad===menuPad);
@@ -403,7 +403,7 @@ if(index>=0){menuPad=index;S.selectedPad=index;if(pads[index].type==="locked")bu
 $("waveBtn").onclick=()=>startWave();
 function startWave(){
 if(S.phase!=="build"||!S.towers.some(t=>TOWERS[t.type].damage>0))return;
-S.phase="battle";S.paused=false;S.wave++;S.spawned=0;S.spawnClock=0;S.targetSpawn=Math.round((8+S.wave*3)*mode().enemyCount);S.progressWave=0;
+if(S.sound)window.LexGameAudio?.play("wave");S.phase="battle";S.paused=false;S.wave++;S.spawned=0;S.spawnClock=0;S.targetSpawn=Math.round((8+S.wave*3)*mode().enemyCount);S.progressWave=0;
 announce(S.wave===5?"FINAL WAVE · VUA QUÊN LÃNG":"WAVE "+S.wave+" · "+mode().name);
 log("⚔️ Quái đang tràn tới! Nhấn Phép Chí Mạng để giải khiên từ vựng.");
 updateHUD()
@@ -415,7 +415,7 @@ if(S.phase!=="battle"||S.challengeLock||!S.enemies.length||S.paused)return;
 const target=[...S.enemies].sort((a,b)=>b.distance-a.distance)[0];
 const w=target.word||randWord(),kind=pick(["spell","meaning","context","synonym"]);
 quiz(w,kind,good=>{
-if(good){target.hp-=target.boss?270:155;target.hit=1;addFX(target.x,target.y,"#ffe08a",40);floater(target.x,target.y,"⚡ CRITICAL!");log("⚡ Chính xác! Phép chí mạng phá khiên và gây sát thương lớn.");}
+if(good){if(S.sound)window.LexGameAudio?.play("critical");target.hp-=target.boss?270:155;target.hit=1;addFX(target.x,target.y,"#ffe08a",40);floater(target.x,target.y,"⚡ CRITICAL!");log("⚡ Chính xác! Phép chí mạng phá khiên và gây sát thương lớn.");}
 else log("Chưa kích hoạt được chí mạng. Hãy ghi nhớ từ này cho lần sau.");
 })
 }
@@ -444,7 +444,7 @@ e.hit=Math.max(0,e.hit-dt*4);e.freeze=Math.max(0,e.freeze-dt);e.slow=Math.max(0,
 const speed=e.stun>0?0:e.freeze>0?0:e.slow>0?e.speed*.46:e.speed;
 e.distance+=speed*dt;const p=coordAt(e.distance);e.x=p.x;e.y=p.y;
 if(e.burn>0){e.hp-=11*dt;e.burn=Math.max(0,e.burn-dt)}
-if(e.distance>=totalLength){e.escaped=true;e.hp=0;S.health-=E_TYPES[e.type].damage*(e.boss?1.3:1)*mode().enemyDamage;addFX(paths[paths.length-1][0]-80,paths[paths.length-1][1],"#fdaf89",22);log("💔 Quái lọt vào thành! Hãy thay đổi chiến thuật tháp.")}
+if(e.distance>=totalLength){e.escaped=true;e.hp=0;if(S.sound)window.LexGameAudio?.play("hurt");S.health-=E_TYPES[e.type].damage*(e.boss?1.3:1)*mode().enemyDamage;addFX(paths[paths.length-1][0]-80,paths[paths.length-1][1],"#fdaf89",22);log("💔 Quái lọt vào thành! Hãy thay đổi chiến thuật tháp.")}
 }
 for(const tower of S.towers){
 const def=TOWERS[tower.type];if(def.damage===0)continue;tower.cooldown-=dt;tower.glow=Math.max(0,tower.glow-dt*2);
@@ -455,13 +455,14 @@ const target=candidates[0],rate=def.rate/(1+.21*(tower.level-1));tower.cooldown=
 let damage=def.damage*(tower.faded?.30:1)*(1+(tower.level-1)*.75)*(pads[tower.pad].type==="water"?1.2:1);
 const resonance=S.towers.some(other=>other!==tower&&((tower.type==="ice"&&other.type==="fire")||(tower.type==="fire"&&other.type==="ice"))&&Math.hypot(other.x-tower.x,other.y-tower.y)<260);
 if(resonance)damage*=1.2;
+if(S.sound)window.LexGameAudio?.play("shot",tower.type);
 S.bullets.push({x:tower.x,y:tower.y-20,target,damage,speed:tower.type==="echo"?430:590,type:tower.type,life:2});
 }
 }
 for(const b of S.bullets){
 if(b.target.hp<=0){b.life=0;continue}
 const dx=b.target.x-b.x,dy=b.target.y-b.y,dist=Math.hypot(dx,dy);
-if(dist<18){b.target.hp-=b.damage;b.target.hit=1;b.life=0;
+if(dist<18){if(S.sound)window.LexGameAudio?.play("hit",b.type);b.target.hp-=b.damage;b.target.hit=1;b.life=0;
 if(b.type==="ice")b.target.slow=2.2;
 if(b.type==="echo"){b.target.distance=Math.max(0,b.target.distance-24);b.target.stun=.23}
 if(b.type==="fire")b.target.burn=3;

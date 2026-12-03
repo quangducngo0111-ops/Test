@@ -202,7 +202,7 @@ class DungeonScene extends Phaser.Scene{
    for(const e of this.enemies){if(e.hp<=0)continue;if(Phaser.Math.Distance.Between(b.sprite.x,b.sprite.y,e.sprite.x,e.sprite.y)<(e.boss?42:27)){this.hit(e,b.damage);b.sprite.destroy();this.projectiles.splice(this.projectiles.indexOf(b),1);break}}
   }
  }
- damage(n){if(profile.locked)return;profile.hp=Math.max(0,profile.hp-n);this.lastHurt=this.time.now;this.player.setTintFill(0xff6262);this.time.delayedCall(160,()=>this.player?.setTint(heroes[profile.classId].tint));hud();if(profile.hp<=0){this.enemies.forEach(e=>e.sprite.setVelocity(0));gameOver()}}
+ damage(n){if(profile.locked)return;window.LexGameAudio?.play("hurt");profile.hp=Math.max(0,profile.hp-n);this.lastHurt=this.time.now;this.player.setTintFill(0xff6262);this.time.delayedCall(160,()=>this.player?.setTint(heroes[profile.classId].tint));hud();if(profile.hp<=0){this.enemies.forEach(e=>e.sprite.setVelocity(0));gameOver()}}
  syncCombatHud(){
    $("castStatus").textContent="SPACE: đánh thường · Q: "+heroes[profile.classId].skill+" (1 mana) · R: học từ · Mana "+profile.mana+"/3";
  }
@@ -242,7 +242,7 @@ class DungeonScene extends Phaser.Scene{
    if(!e||!e.sprite.active||e.hp<=0)return;
    const absorbed=e.shield>0;
    const dealt=absorbed?Math.max(7,Math.round(damage*.45)):damage;
-   e.hp-=dealt;
+   window.LexGameAudio?.play("hit");e.hp-=dealt;if(e.hp<=0)window.LexGameAudio?.play("kill");
    this.flash(e.sprite.x,e.sprite.y,absorbed?0x7FC9F5:0xFFDC84,absorbed?64:45);
    this.floatText(e.sprite.x,e.sprite.y-30,"-"+dealt,absorbed?"#91DEFF":"#FFE8A6");
    e.sprite.setTintFill(0xFFFFFF);
@@ -296,7 +296,9 @@ if(phaserReady){
 $("help").onclick=chooseClass;
 $("chargeSpell").onclick=()=>profile.scene?.study();hud();chooseClass();
 })();
-</script><script src="../audio/original-game-music.js?v=20261114-v1"></script>
+</script><script src="../audio/original-game-music.js?v=20261203-music02"></script>
+<script src="../audio/standalone-game-audio.js?v=20261203-music02" data-game="dungeon"></script>
+
 <script>
 (function(){
  const music=window.OriginalGameMusic;
