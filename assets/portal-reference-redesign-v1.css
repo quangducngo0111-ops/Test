@@ -64,8 +64,7 @@ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock{
 body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{
  display:flex!important;align-items:center!important;justify-content:center!important;
  gap:4px!important;max-width:100%!important;width:auto!important;
- overflow-x:auto!important;overflow-y:visible!important;
- padding:0!important;scrollbar-width:none!important;
+ overflow:visible!important;padding:0!important;scrollbar-width:none!important;
 }
 body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll::-webkit-scrollbar{display:none!important}
 body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{
@@ -307,7 +306,7 @@ body.sc-portal-redesign .start-btn{background:linear-gradient(135deg,#6d3df5,#ff
  body.sc-portal-redesign header.sc-unified-header .sc-unified-brand{order:1}
  body.sc-portal-redesign header.sc-unified-header .sc-unified-user{order:2;flex:0 1 auto!important}
  body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock{order:3;flex:1 1 100%!important;max-width:100%!important;width:100%!important;margin:0!important;min-height:55px!important}
- body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{margin:auto!important}
+ body.sc-portal-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{margin:auto!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important}
  body.sc-portal-redesign #dashboardView #homeHero.hero{grid-template-columns:1fr!important;padding:34px 27px!important}
  body.sc-portal-redesign #homeHero .hero-side{flex-direction:row!important;justify-content:flex-start!important;flex-wrap:wrap!important;align-items:center!important}
  body.sc-portal-redesign #homeHero .hero-art-card{max-width:165px!important}
