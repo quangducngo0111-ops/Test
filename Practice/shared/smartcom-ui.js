@@ -53,7 +53,7 @@ if(!document.querySelector('style[data-sc-critical-nav]')){
  critical.textContent=`
  html body header.sc-lesson-navigation-ready .sc-lesson-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:56px;padding:6px 14px;gap:8px}
  html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls{display:flex;align-items:center;justify-content:center;gap:10px}
- html body header.sc-lesson-navigation-ready a.sc-lesson-nav-button{display:grid;place-items:center;flex:none;width:45px;height:43px;padding:9px;border-radius:12px;background:#fff;color:#175f93}
+ html body header.sc-lesson-navigation-ready a.sc-lesson-nav-button{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:7px;border:0;border-radius:50%;background:transparent;color:#cdf4ff}
  html body header.sc-lesson-navigation-ready a.sc-lesson-nav-button svg{display:block;width:23px;height:23px;max-width:23px;max-height:23px;fill:none;stroke:currentColor;flex:none}
  #sc-quick-shell.sc-capsule{position:fixed;right:18px;bottom:18px;width:66px;height:66px;z-index:2147483000;pointer-events:auto}
  #sc-quick-shell.sc-capsule .sc-capsule-frame{position:relative;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;width:66px;height:66px;border-radius:999px;background:#3b0e90;overflow:hidden}
@@ -63,7 +63,7 @@ if(!document.querySelector('style[data-sc-critical-nav]')){
  `;
  document.head.append(critical);
 }
-const asset=new URL('./smartcom-ui.css?v=20261203-top-quick-row01',current.src);
+const asset=new URL('./smartcom-ui.css?v=20261203-inline-multicolor-nav02',current.src);
 if(!document.querySelector('link[data-sc-quick-theme]')){const link=document.createElement('link');link.rel='stylesheet';link.dataset.scQuickTheme='1';link.href=asset.href;document.head.append(link);}
 const url=path=>new URL(path,root).href;
 if(!window.SmartcomHistory&&!document.querySelector('script[data-sc-attempt-history]')){
@@ -133,15 +133,15 @@ const backDestination=safeBackTarget();
  if(/^Tests\/?(?:index\.html)?$/i.test(route) && !new URLSearchParams(location.search).has('skill'))parent=url('');
  const currentHref=location.href.split('#')[0];
  if(parent===currentHref||parent===currentHref.split('?')[0])parent=url('');
- const makeLink=(href,label,svg)=>{
-  const link=document.createElement('a');link.className='sc-lesson-nav-button';
+ const makeLink=(href,label,svg,role)=>{
+  const link=document.createElement('a');link.className='sc-lesson-nav-button sc-nav-'+role;
   link.href=href;link.title=label;link.setAttribute('aria-label',label);
   link.innerHTML=svg;return link;
  };
- const backSvg='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5 3 12l7 7"/><path d="M3 12h11c4 0 7-2 7-6"/></svg>';
- const homeSvg='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/></svg>';
+ const backSvg='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="sc-nav-back-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#73E9FF"/><stop offset="1" stop-color="#E2B6FF"/></linearGradient></defs><path d="M10 5 3 12l7 7"/><path d="M3 12h11c4 0 7-2 7-6"/></svg>';
+ const homeSvg='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="sc-nav-home-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#FFE59C"/><stop offset="1" stop-color="#B4FFD2"/></linearGradient></defs><path d="m3 10 9-7 9 7v11H3z"/><path d="M9 21v-8h6v8"/></svg>';
  const controls=document.createElement('div');controls.className='sc-lesson-nav-controls';
- controls.append(makeLink(parent,'Quay lại cấp trước',backSvg),makeLink(url(''),'Trang chủ',homeSvg));
+ controls.append(makeLink(parent,'Quay lại cấp trước',backSvg,'back'),makeLink(url(''),'Trang chủ',homeSvg,'home'));
  const left=document.createElement('span');left.className='sc-lesson-nav-spacer';
  const user=document.createElement('div');user.className='sc-lesson-nav-user';
  try{
@@ -233,36 +233,46 @@ const groups=[
  ]},
  {heading:'Progress',links:[
   ['📊','Tiến độ học tập','Progress/'],['📋','Lịch sử làm bài','Progress/#historyBody']
- ]},
- {heading:'Trang chủ',home:true,links:[]}
+ ]}
+ // Trang chủ is already available as the Home icon in the lesson header.
 ]
 
-/* One horizontal quick-access row at the top of the page. It replaces the floating AssistiveTouch button. */
-const categoryTitles={'Mock Tests':'THI THỬ','Skill Practice':'LUYỆN TẬP','Foundations':'KIẾN THỨC BỔ TRỢ','Study Tools':'CÔNG CỤ','Progress':'TIẾN ĐỘ','Trang chủ':'TRANG CHỦ'};
-const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Study Tools':'📒','Progress':'📊','Trang chủ':'🏠'};
-function quickSvg(icon){
- const svg=quickIconPaths[icon]||quickIconPaths['🎯'];
- return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg>';
+/* Quick access shares the header row with Back & Home (icon-only). */
+const categoryTitles={'Mock Tests':'Thi thử','Skill Practice':'Luyện tập','Foundations':'Kiến thức bổ trợ','Study Tools':'Công cụ','Progress':'Tiến độ'};
+const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Study Tools':'📒','Progress':'📊'};
+const categoryColors={
+ 'Mock Tests':['#FFD26B','#FF6485'],
+ 'Skill Practice':['#67EFF5','#42B5FF'],
+ 'Foundations':['#E8AAFF','#9FC5FF'],
+ 'Study Tools':['#FFB66B','#FFF58D'],
+ 'Progress':['#A6FFB8','#2DE4CA']
+};
+function quickSvg(icon,category){
+ const path=quickIconPaths[icon]||quickIconPaths['🎯'];
+ if(!category)return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
+ const stops=categoryColors[category]||categoryColors['Mock Tests'];
+ const id='sc-grad-'+category.replace(/[^A-Za-z]/g,'');
+ return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="'+id+'" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="'+stops[0]+'"/><stop offset="1" stop-color="'+stops[1]+'"/></linearGradient></defs><g stroke="url(#'+id+')">'+path+'</g></svg>';
 }
 const quickBar=document.createElement('nav');
 quickBar.id='sc-top-quick-nav';
+quickBar.className='sc-top-quick-inline';
 quickBar.setAttribute('aria-label','Truy cập nhanh');
-const quickInner=document.createElement('div');
-quickInner.className='sc-top-quick-inner';
-const barLabel=document.createElement('span');
-barLabel.className='sc-top-quick-caption';
-barLabel.textContent='TRUY CẬP NHANH';
 const quickRow=document.createElement('div');
 quickRow.className='sc-top-quick-scroll';
-quickRow.setAttribute('aria-label','Các mục truy cập nhanh');
-quickInner.append(barLabel,quickRow);
-quickBar.append(quickInner);
-// Keep the row just below the lesson header, never inside a clipped exercise panel.
-const headerForQuick=document.querySelector('header.sc-lesson-navigation-ready')||document.body.querySelector('header');
-if(headerForQuick){
- headerForQuick.after(quickBar);
- if(headerForQuick.classList.contains('sc-lesson-navigation-ready'))quickBar.classList.add('sc-top-quick-under-header');
-}else document.body.prepend(quickBar);
+quickBar.append(quickRow);
+const headerControls=document.querySelector('header.sc-lesson-navigation-ready .sc-lesson-nav-controls');
+if(headerControls){
+ headerControls.append(quickBar);
+}else{
+ // For hubs without the shared Back/Home toolbar, use a compact icon row.
+ const fallback=document.createElement('div');
+ fallback.className='sc-top-quick-fallback';
+ fallback.append(quickBar);
+ const header=document.body.querySelector('header');
+ if(header)header.after(fallback);
+ else document.body.prepend(fallback);
+}
 const flyout=document.createElement('section');
 flyout.id='sc-top-quick-panel';
 flyout.hidden=true;
@@ -301,7 +311,7 @@ function closeQuickMenu(){
  quickBar.classList.remove('sc-top-quick-expanded');
  for(const [heading,button] of quickButtons){
   button.classList.remove('sc-top-quick-active');
-  if(heading!=='Trang chủ')button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-expanded','false');
  }
  currentQuickGroup=null;currentQuickButton=null;quickLevels.length=0;
 }
@@ -312,11 +322,11 @@ function scheduleQuickClose(){
 function positionQuickPanel(){
  if(flyout.hidden||!currentQuickButton)return;
  const r=currentQuickButton.getBoundingClientRect();
- const bar=quickBar.getBoundingClientRect();
+ const bar=(quickBar.closest('header.sc-lesson-navigation-ready,.sc-top-quick-fallback')||quickBar).getBoundingClientRect();
  const width=Math.min(440,Math.max(260,window.innerWidth-24));
  const desiredLeft=r.left+r.width/2-width/2;
  const left=Math.max(12,Math.min(window.innerWidth-width-12,desiredLeft));
- const top=Math.max(8,Math.round(bar.bottom+5));
+ const top=Math.max(8,Math.round(bar.bottom+7));
  flyout.style.left=Math.round(left)+'px';
  flyout.style.top=top+'px';
  flyout.style.maxHeight=Math.max(140,window.innerHeight-top-12)+'px';
@@ -354,7 +364,7 @@ function renderQuickPanel(){
  flyItems.scrollTop=0;
 }
 function openQuickGroup(group,button){
- if(group.home)return;
+ if(!group?.links?.length)return;
  cancelQuickClose();
  if(!flyout.hidden&&currentQuickGroup===group.heading){positionQuickPanel();return;}
  currentQuickGroup=group.heading;
@@ -366,30 +376,27 @@ function openQuickGroup(group,button){
  for(const [heading,btn] of quickButtons){
   const active=heading===group.heading;
   btn.classList.toggle('sc-top-quick-active',active);
-  if(heading!=='Trang chủ')btn.setAttribute('aria-expanded',String(active));
+  btn.setAttribute('aria-expanded',String(active));
  }
  renderQuickPanel();
 }
 for(const group of groups){
- const topItem=document.createElement(group.home?'a':'button');
- topItem.className='sc-top-quick-link';
- if(group.home)topItem.href=url('');
- else {
-  topItem.type='button';
-  topItem.setAttribute('aria-haspopup','true');
-  topItem.setAttribute('aria-expanded','false');
-  topItem.setAttribute('aria-controls','sc-top-quick-panel');
- }
- const icon=document.createElement('span');icon.className='sc-top-quick-icon';icon.innerHTML=quickSvg(categoryIcons[group.heading]);icon.setAttribute('aria-hidden','true');
- const label=document.createElement('span');label.textContent=categoryTitles[group.heading];
- label.className='sc-top-quick-label';
- topItem.append(icon,label);
+ const topItem=document.createElement('button');
+ topItem.className='sc-top-quick-link sc-quick-'+group.heading.replace(/[^A-Za-z]/g,'').toLowerCase();
+ topItem.type='button';
+ topItem.setAttribute('aria-haspopup','true');
+ topItem.setAttribute('aria-expanded','false');
+ topItem.setAttribute('aria-controls','sc-top-quick-panel');
+ topItem.setAttribute('aria-label',categoryTitles[group.heading]);
  topItem.title=categoryTitles[group.heading];
- if(!group.home){
-  topItem.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')openQuickGroup(group,topItem);});
-  topItem.addEventListener('focus',()=>openQuickGroup(group,topItem));
-  topItem.addEventListener('click',()=>openQuickGroup(group,topItem));
- }
+ const icon=document.createElement('span');
+ icon.className='sc-top-quick-icon';
+ icon.innerHTML=quickSvg(categoryIcons[group.heading],group.heading);
+ icon.setAttribute('aria-hidden','true');
+ topItem.append(icon);
+ topItem.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')openQuickGroup(group,topItem);});
+ topItem.addEventListener('focus',()=>openQuickGroup(group,topItem));
+ topItem.addEventListener('click',()=>{if(currentQuickGroup===group.heading&&!flyout.hidden)closeQuickMenu();else openQuickGroup(group,topItem);});
  quickRow.append(topItem);
  quickButtons.set(group.heading,topItem);
 }
