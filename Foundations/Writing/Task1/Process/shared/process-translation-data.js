@@ -204,7 +204,8 @@ window.SC_FOUNDATION_PROCESS_DATA = {
             "dye"
           ],
           [
-            "dry"
+            "dry",
+            "dried"
           ],
           [
             "room"
@@ -328,7 +329,8 @@ window.SC_FOUNDATION_PROCESS_DATA = {
             "herb"
           ],
           [
-            "dry"
+            "dry",
+            "dried"
           ],
           [
             "crush"
@@ -814,7 +816,8 @@ window.SC_FOUNDATION_PROCESS_DATA = {
             "orange peel"
           ],
           [
-            "dry"
+            "dry",
+            "dried"
           ],
           [
             "grind",
@@ -2524,7 +2527,7 @@ window.SC_FOUNDATION_PROCESS_DATA = {
             "adult"
           ]
         ],
-        "answer": "The beetle pupa gradually develops into an adult beetle.",
+        "answer": "A beetle larva becomes a pupa, which gradually develops into an adult beetle.",
         "steps": [
           "Beetle larva → become a pupa",
           "Pupa → develop into an adult beetle"
