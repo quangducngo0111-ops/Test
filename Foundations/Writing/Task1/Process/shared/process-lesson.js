@@ -13,7 +13,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const root=document.getElementById('work-root'), login=document.getElementById('student-login');
 let student=null,store={},active=0;
 try{const v=JSON.parse(localStorage.getItem(KEY_STUDENT)||'null');if(v&&String(v.name||'').trim()&&CLASSES.includes(v.className))student={name:String(v.name).trim(),className:v.className};}catch(e){}
-function storeKey(){return 'SC_FOUNDATIONS_WRITING_PROCESS_V2__'+kind+'__'+mode+'__'+encodeURIComponent(student.name.trim().toLowerCase()+'|'+student.className);}
+function storeKey(){const version=['linear','cyclical','life'].includes(kind)?'V2':'V1';return 'SC_FOUNDATIONS_WRITING_PROCESS_'+version+'__'+kind+'__'+mode+'__'+encodeURIComponent(student.name.trim().toLowerCase()+'|'+student.className);}
 function persist(){try{localStorage.setItem(storeKey(),JSON.stringify(store));}catch(e){}}
 function load(){try{store=JSON.parse(localStorage.getItem(storeKey())||'{}')||{};}catch(e){store={};}}
 function completed(){return tasks.filter((t,i)=>Boolean(String(store[i]?.answer||'').trim())).length;}
@@ -35,7 +35,8 @@ function htmlPage(){
 }
 function formatQuestion(i){
  const t=tasks[i],n=i+1;
- let h='<div class="source-pill">Bối cảnh: <strong>'+esc(t.sourceTitle||'Process')+'</strong> · <a href="../../../../../../Practice/WritingTask1/Process/'+({linear:'LinearProcess',cyclical:'CyclicalProcess',life:'LifeCycle'}[kind]||'LinearProcess')+'/'+esc(t.sourceTaskId||'01')+'/" target="_blank" rel="noopener noreferrer">Xem đề gốc trong Practice</a></div><div class="formulabox">'+esc(t.structure)+'</div>';
+ const sourceCategory={linear:'LinearProcess',cyclical:'CyclicalProcess',life:'LifeCycle'}[kind];
+ let h=(sourceCategory&&t.sourceTaskId?'<div class="source-pill">Bối cảnh: <strong>'+esc(t.sourceTitle||'Process')+'</strong> · <a href="../../../../../../Practice/WritingTask1/Process/'+sourceCategory+'/'+esc(t.sourceTaskId)+'/" target="_blank" rel="noopener noreferrer">Xem đề gốc trong Practice</a></div>':'')+'<div class="formulabox">'+esc(t.structure)+'</div>';
  if(mode==='guided'){
   h+='<div class="stage"><div class="stage-title">Giải thích cấu trúc</div><p>'+esc(t.explanation)+'</p></div><div class="stage"><div class="stage-title">Ví dụ tiếng Anh</div><div class="example">'+esc(t.example)+'</div></div><div class="stage"><div class="stage-title">Câu cần dịch Việt → Anh</div><p class="prompt">'+esc(t.prompt)+'</p></div>';
  }else{
