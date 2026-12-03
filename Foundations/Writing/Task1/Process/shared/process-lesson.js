@@ -31,7 +31,7 @@ function initIdentity(){
 }
 function htmlPage(){
  const m=mode==='guided',title=m?'Luyện dịch Việt → Anh':'Luyện viết câu từ các bước';
- return '<section class="hero"><span class="ey">'+esc(subject.category||'WRITING TASK 1 · PROCESS')+' · KIẾN THỨC BỔ TRỢ</span><h1>'+esc(subject.title)+' · '+title+'</h1><p>'+esc(m?'Vận dụng cấu trúc vào câu dịch Việt → Anh với từ vựng gợi ý.':'Viết câu theo các công đoạn và sử dụng từ vựng gợi ý.')+'</p><div class="tags"><span class="tag">'+tasks.length+' câu</span><span class="tag">'+esc(subject.vi)+'</span><span class="tag">Lưu nháp trên thiết bị</span><span class="tag" id="student-chip">'+esc(student.name)+' · '+esc(student.className)+'</span></div></section><div class="workarea"><aside class="sidebar"><div class="sidehead">DANH SÁCH CÂU · <span id="total-progress">0/'+tasks.length+'</span></div><nav id="question-nav" class="lesson-nav"></nav></aside><section class="workspace"><div class="workhead"><div><div class="ey">'+(m?'BÀI 01 · GUIDED TRANSLATION':'BÀI 02 · SENTENCE CONSTRUCTION')+'</div><h2 id="question-title"></h2></div><span id="review-progress" class="counter"></span></div><div id="question-body"></div><label for="student-answer">'+(m?'Bản dịch tiếng Anh':'Câu tiếng Anh hoàn chỉnh')+'</label><textarea id="student-answer" spellcheck="true" placeholder="'+(m?'Viết câu dịch tiếng Anh tại đây...':'Dựa vào các bước, tự viết thành một hoặc hai câu hoàn chỉnh...')+'"></textarea><div class="actions"><button class="btn" type="button" id="check-answer">Chấm & chữa câu viết</button><button class="btn secondary" type="button" id="show-hint">Gợi ý cách viết</button><button class="btn ghost" type="button" id="clear-answer">Làm lại câu này</button></div><div id="hint-panel" class="scaffold hidden"></div><div id="feedback" class="feedback hidden"></div><div id="language-feedback" class="sc-proof-result" hidden></div><div class="actions" style="margin-top:25px"><button class="btn secondary" type="button" id="prev">← Câu trước</button><span class="spacer"></span><button class="btn secondary" type="button" id="next">Câu tiếp →</button></div></section></div>';
+ return '<section class="hero"><span class="ey">'+esc(subject.category||'WRITING TASK 1 · PROCESS')+' · KIẾN THỨC BỔ TRỢ</span><h1>'+esc(subject.title)+' · '+title+'</h1><p>'+esc(m?'Vận dụng cấu trúc vào câu dịch Việt → Anh với từ vựng gợi ý.':'Viết câu theo các công đoạn và sử dụng từ vựng gợi ý.')+'</p><div class="tags"><span class="tag">'+tasks.length+' câu</span><span class="tag">'+esc(subject.vi)+'</span><span class="tag">Lưu nháp trên thiết bị</span><span class="tag" id="student-chip">'+esc(student.name)+' · '+esc(student.className)+'</span></div></section><div class="workarea"><aside class="sidebar"><div class="sidehead">DANH SÁCH CÂU · <span id="total-progress">0/'+tasks.length+'</span></div><nav id="question-nav" class="lesson-nav"></nav></aside><section class="workspace"><div class="workhead"><div><div class="ey">'+(m?'BÀI 01 · GUIDED TRANSLATION':'BÀI 02 · SENTENCE CONSTRUCTION')+'</div><h2 id="question-title"></h2></div><span id="review-progress" class="counter"></span></div><div id="question-body"></div><label for="student-answer">'+(m?'Bản dịch tiếng Anh':'Câu tiếng Anh hoàn chỉnh')+'</label><textarea id="student-answer" spellcheck="true" placeholder="'+(m?'Viết câu dịch tiếng Anh tại đây...':'Dựa vào các bước, tự viết thành một hoặc hai câu hoàn chỉnh...')+'"></textarea><div class="actions"><button class="btn" type="button" id="check-answer">Chấm & chữa câu viết</button><button class="btn secondary" type="button" id="show-hint">Gợi ý cách viết</button><button class="btn ghost" type="button" id="clear-answer">Làm lại câu này</button></div><div id="hint-panel" class="scaffold hidden"></div><div id="feedback" class="feedback hidden"></div><div id="language-feedback" class="sc-proof-result" data-sc-compact-proof="1" hidden></div><div class="actions" style="margin-top:25px"><button class="btn secondary" type="button" id="prev">← Câu trước</button><span class="spacer"></span><button class="btn secondary" type="button" id="next">Câu tiếp →</button></div></section></div>';
 }
 function formatQuestion(i){
  const t=tasks[i];
@@ -73,12 +73,12 @@ function checkGrammarCue(t, answer){
   ['after this stage',/after this stage/i],['before being',/before being/i],
   ['having been',/having been/i],['after which',/after which/i],
   ['whose',/\bwhose\b/i],['where',/\bwhere\b/i],
-  ['following',/\bfollowing\b/i],['subsequently',/\bsubsequently\b/i],
+  ['following',/\bfollowing\b/i],['subsequently',/\b(?:is|are|was|were)\s+subsequently\s+\w+(?:ed|en|t)\b/i],
   ['once',/\bonce\b/i],['gradually',/\bgradually\b/i],
   ['eventually',/\beventually\b/i],['the cycle repeats',/cycle repeats/i],
   ['the cycle begins again',/cycle begins again/i],['hatch',/\bhatch\w*/i],
   ['begins its life',/\bbegins?\b/i],['begins when',/\bbegins?\b[^.!?]*\bwhen\b/i],['after +',/\bafter\b/i],
-  ['as +',/\bas\b/i],['then',/\bthen\b/i],['before',/\bbefore\b/i]
+  ['as +',/\bas\b/i],['then',/\b(?:is|are|was|were)\s+then\s+\w+(?:ed|en|t)\b/i],['before',/\bbefore\b/i]
  ];
  const found=rules.find(([cue])=>structure.includes(cue));
  return found?{label:found[0],ok:found[1].test(answer)}:null;
@@ -86,23 +86,11 @@ function checkGrammarCue(t, answer){
 function renderFeedback(){
  const box=document.getElementById('feedback'),current=store[active]||{};
  if(!current.reviewed){box.classList.add('hidden');box.innerHTML='';return;}
- const t=tasks[active],answer=String(current.answer||'').trim(),norm=answer.toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ');
- const groups=(Array.isArray(t.concepts)?t.concepts:[]).map(group=>({
-  label:group[0],matched:group.some(c=>norm.includes(String(c).toLowerCase()))
- }));
- const present=groups.filter(g=>g.matched),missing=groups.filter(g=>!g.matched);
- const cue=checkGrammarCue(t,answer);
- const mechanics=[];
- if(answer&&!/^[A-Z]/.test(answer))mechanics.push('Kiểm tra chữ viết hoa ở đầu câu.');
- if(answer&&!/[.!?]$/.test(answer))mechanics.push('Kiểm tra dấu kết câu.');
- const matched='<p><strong>'+present.length+'/'+groups.length+'</strong> nhóm ý được hệ thống nhận diện trong câu viết (không phải điểm số).</p>';
- const details=missing.length?'<p><strong>Các ý nên đối chiếu:</strong> '+missing.map(x=>'<code>'+esc(x.label)+'</code>').join(' · ')+'</p>':'<p>Đã nhận diện đủ các nhóm ý chính theo đáp án tham khảo.</p>';
- const grammatical=cue?('<p>'+(cue.ok?'<span class="success-text">✓ Đã thấy dấu hiệu của cấu trúc trọng tâm: </span>':'<span class="review-text">△ Chưa nhận diện rõ cấu trúc trọng tâm: </span>')+'<strong>'+esc(t.structure)+'</strong></p>'):'<p>Hãy so sánh cách liên kết các bước với cấu trúc trọng tâm của bài.</p>';
- const mechan=mechanics.length?'<ul>'+mechanics.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
- box.innerHTML='<h3>1. Nội dung & cấu trúc câu</h3>'+matched+details+grammatical+mechan
-  +'<div class="model"><strong>Câu tham khảo:</strong><p>'+esc(t.answer)+'</p></div>'
-  +'<p class="note">Kiểm tra ý bằng từ khóa có thể bỏ sót cách diễn đạt đồng nghĩa; không kết luận sai chỉ vì khác câu mẫu. Nếu ý đã đúng nhưng chưa được nhận diện, giáo viên có thể xác nhận.</p>'
-  +'<h3 style="margin-top:19px">2. Chấm và chữa ngôn ngữ</h3>';
+ const task=tasks[active],answer=String(current.answer||'').trim();
+ const cue=checkGrammarCue(task,answer);
+ const label=esc(task.structure);
+ const found=cue?.ok===true;
+ box.innerHTML='<div class="structure-result"><strong>Cấu trúc:</strong> <span class="'+(found?'success-text':'review-text')+'">'+(found?'✓ Đã sử dụng cấu trúc ':'△ Chưa nhận diện cấu trúc ')+'<strong>'+label+'</strong></span></div>';
  box.classList.remove('hidden');
 }
 function renderQuestion(){
@@ -129,11 +117,11 @@ function run(){
   const question=active;
   store[question]={answer:input.value,reviewed:true};persist();renderNav();renderFeedback();
   const language=document.getElementById('language-feedback');
-  language.hidden=false;language.innerHTML='<p>Đang chuẩn bị kiểm tra chính tả và ngữ pháp…</p>';
+  language.hidden=false;language.innerHTML='<p>Đang kiểm tra ngữ pháp & chính tả…</p>';
   if(window.SmartcomWritingProofreaderAPI?.check){
    await window.SmartcomWritingProofreaderAPI.check(input,button,language);
   }else{
-   language.innerHTML='<p>Chưa tải được bộ kiểm tra ngôn ngữ. Nội dung, cấu trúc và câu tham khảo đã được đối chiếu phía trên. Hãy tải lại trang để thử kiểm tra chính tả – ngữ pháp.</p>';
+   language.innerHTML='<p>Chưa thể kiểm tra ngữ pháp & chính tả. Hãy tải lại trang và thử lại.</p>';
   }
 };
  renderQuestion();
