@@ -70,10 +70,10 @@ function renderNav(){
 function checkGrammarCue(t, answer){
  const structure=String(t.structure||'').toLowerCase();
  const rules=[
-  ['after this stage',/after this stage/i],['before being',/before being/i],
+  ['after this stage',/after this stage/i],['after being',/\bafter being\s+\w+(?:ed|en|t)\b/i],['before being',/before being/i],
   ['having been',/having been/i],['after which',/after which/i],
   ['whose',/\bwhose\b/i],['where',/\bwhere\b/i],
-  ['following',/\bfollowing\b/i],['subsequently',/\b(?:is|are|was|were)\s+subsequently\s+\w+(?:ed|en|t)\b/i],
+  ['following',/\bfollowing\b/i],['during',/^\s*during\b.+,\s*\w+/i],['through + machine, which',/\b(?:is|are|was|were)\s+\w+(?:ed|en|t)\s+through\b[^.!?]+,\s*which\s+\w+/i],['subsequently',/\b(?:is|are|was|were)\s+subsequently\s+\w+(?:ed|en|t)\b/i],
   ['once',/\bonce\b/i],['gradually',/\bgradually\b/i],
   ['eventually',/\beventually\b/i],['the cycle repeats',/cycle repeats/i],
   ['the cycle begins again',/cycle begins again/i],['hatch',/\bhatch\w*/i],
