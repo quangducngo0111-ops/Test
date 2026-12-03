@@ -163,6 +163,64 @@ body.question-open .question-dock-text{white-space:normal;overflow:visible;font-
 #nodes1 .logic-mid-text .node-custom-label,#nodes2 .logic-mid-text .node-custom-label{font-size:11px;color:#176b9c;font-weight:850;display:block;text-align:left}
 
 .node-custom-hint{display:block;text-align:left;color:#587da1;font-size:11px;line-height:1.45;margin:4px 0 7px;font-weight:500}
+
+/* Outweigh: compact vocabulary dock so the causal-chain cards remain visible. */
+body[data-sc-proof-after-body-only="1"] .logic-palette{
+  max-height:130px!important;
+  min-height:0!important;
+  padding:8px 11px!important;
+  margin:7px 0 12px!important;
+  overflow:hidden!important;
+  box-shadow:0 4px 12px rgba(32,84,127,.09)!important;
+  transition:max-height .16s ease;
+}
+body[data-sc-proof-after-body-only="1"] .logic-palette.is-expanded{
+  max-height:min(250px,43vh)!important;
+}
+body[data-sc-proof-after-body-only="1"] .logic-palette-top{
+  margin:0 0 5px!important;
+  gap:7px;
+  flex-wrap:nowrap;
+}
+body[data-sc-proof-after-body-only="1"] .logic-palette-top strong{font-size:12px;white-space:nowrap}
+body[data-sc-proof-after-body-only="1"] .palette-actions{
+  display:flex;align-items:center;justify-content:flex-end;
+  flex-wrap:wrap;gap:6px;min-width:0;
+}
+body[data-sc-proof-after-body-only="1"] .palette-actions small{font-size:10px;white-space:nowrap}
+body[data-sc-proof-after-body-only="1"] .palette-toggle{
+  padding:3px 8px;border-radius:7px;background:#fff;
+  color:#1e6c9e;border:1px solid #b8d9eb;font-size:10px;
+  font-weight:850;line-height:1.5;white-space:nowrap;
+}
+body[data-sc-proof-after-body-only="1"] .logic-palette-list{
+  gap:4px!important;
+  max-height:82px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  align-content:flex-start!important;
+  padding:0 3px 1px 0!important;
+  scrollbar-width:thin;
+}
+body[data-sc-proof-after-body-only="1"] .logic-palette.is-expanded .logic-palette-list{
+  max-height:min(193px,34vh)!important;
+}
+body[data-sc-proof-after-body-only="1"] .logic-palette .logic-term{
+  font-size:11px!important;
+  padding:4px 8px!important;
+  line-height:1.35!important;
+  border-radius:7px!important;
+}
+@media(max-width:690px){
+ body[data-sc-proof-after-body-only="1"] .logic-palette{
+  max-height:137px!important;padding:7px 9px!important;
+ }
+ body[data-sc-proof-after-body-only="1"] .logic-palette-top{
+  flex-wrap:wrap;
+ }
+ body[data-sc-proof-after-body-only="1"] .palette-actions{width:100%;justify-content:space-between}
+ body[data-sc-proof-after-body-only="1"] .logic-palette-list{max-height:70px!important}
+}
 /* One compact placeholder handles both drag/drop and direct student writing. */
 .logic-dual-slot{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:11px 15px;background:#f2faff;border:2px dashed #91bfe2;min-height:104px}
 .logic-dual-slot .logic-slot-title{display:block;text-align:center;font-size:12px;font-weight:850;color:#246a9a}
@@ -346,7 +404,7 @@ function renderVocab(){
  return `<p class="small">${summary}</p>${Object.entries(VOCAB_GROUPS).map(([key,g])=>`<section class="q"><h3 class="sub">${esc(g.title)}</h3>${IS_OUTWEIGH&&key!=='A'?'<div class="mark"><b>Luận điểm duy nhất:</b> '+esc(key==='B'?C.b1:C.b2)+'</div>':''}<table class="vocab"><thead><tr><th>Cụm từ tiếng Anh</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>${g.rows.map(row=>`<tr><td><b>${esc(row[0])}</b></td><td>${esc(row[1])}</td></tr>`).join('')}</tbody></table></section>`).join('')}`;
 }
 function renderQuiz(){return `<p>Kiểm tra nghĩa từ, collocation và điền từ vựng. Hãy làm đúng <b>12/12</b> câu để chuyển sang Logic Chain. Khi chấm, mỗi câu có nhận xét riêng.</p>${quizzes.map((q,i)=>`<div class="q"><b>Câu ${i+1}. ${esc(q.q)}</b>${q.type==='mc'?q.opts.map((op,j)=>`<label class="option"><input type="radio" name="quiz${i}" value="${j}" ${String(state.quiz[i])===String(j)?'checked':''}>${esc(op)}</label>`).join(''):`<input type="text" data-quiz="${i}" value="${esc(state.quiz[i]??'')}" placeholder="Điền một từ...">`}<div id="quizFeedback${i}" class="small"></div></div>`).join('')}<button class="btn" id="gradeQuiz">Kiểm tra 12 câu</button><div id="quizResult"></div>`}
-function renderLogic(){return `${IS_OUTWEIGH?'':'<p>Sắp xếp các cụm từ theo nguyên nhân → hành động → kết quả. Bấm hoặc kéo vào ô trống; dùng ↑ ↓ để thay đổi thứ tự.</p>'}${[1,2].map(i=>`<section class="q"><h3 class="sub">Logic Chain – Body ${i}</h3><div class="body-main-idea chain-idea"><span class="fixed-label">Ý CHÍNH</span><strong>${esc(MAIN_IDEAS[i])}</strong></div><div class="logic-chain-workarea"><div class="logic-palette"><div class="logic-palette-top"><strong>📚 Kho từ vựng nhóm ${i===1?'B':'C'}</strong><small><span id="logicPaletteCount${i}">${VOCAB_GROUPS[i===1?'B':'C'].rows.filter(([en])=>!logicUsedTerms(i).has(en.toLocaleLowerCase().trim())).length}/${VOCAB_GROUPS[i===1?'B':'C'].rows.length} cụm còn lại</span> · Bấm để thêm / kéo để thả</small></div><div class="logic-palette-list" id="logicPaletteTerms${i}">${renderLogicTerms(i)}</div></div>${IS_OUTWEIGH?'':'<div class="logic-start logic-fixed-node"><span class="fixed-label">ĐIỂM BẮT ĐẦU</span>'+esc(C.prompt)+'</div><div class="chain-arrow">↓</div>'}<div id="nodes${i}" data-drop-body="${i}">${renderNodeList(i)}</div><p class="small">${IS_OUTWEIGH?'Chỉ phát triển luận điểm đã chọn cho Body này. Sắp xếp mắt xích theo trình tự bối cảnh → cơ chế tác động → kết quả.':'Ưu tiên: trước hết có cơ hội/khả năng mới, sau đó thực hiện hành động và dẫn tới một lợi ích cụ thể. Bấm từ vựng để thêm, hoặc kéo vào đúng vị trí. Mỗi vị trí có ô trống cho đến mắt xích 5.'}</p></div><div class="logic-after-chain"><h4>${IS_OUTWEIGH?'Ví dụ minh họa':'Ví dụ và đánh giá'} · Body ${i}</h4><label>Ví dụ minh họa</label>${value('logic.b'+i+'example',i===1?IS_OUTWEIGH?C.e1:'Ví dụ: một người tiếp cận tài liệu gốc / tìm hiểu văn hóa...':IS_OUTWEIGH?C.e2:'Ví dụ: nhân viên giao tiếp với khách hàng quốc tế...',2)}<div class="logic-review-actions"><button type="button" class="btn alt" data-clear-nodes="${i}">Xóa chuỗi để làm lại</button>${IS_OUTWEIGH?'':'<button type="button" class="btn" data-evaluate-logic="'+i+'">Đánh giá Logic Chain</button>'}</div><div id="logicReview${i}" aria-live="polite"></div></div></section>`).join('')}`}
+function renderLogic(){return `${IS_OUTWEIGH?'':'<p>Sắp xếp các cụm từ theo nguyên nhân → hành động → kết quả. Bấm hoặc kéo vào ô trống; dùng ↑ ↓ để thay đổi thứ tự.</p>'}${[1,2].map(i=>`<section class="q"><h3 class="sub">Logic Chain – Body ${i}</h3><div class="body-main-idea chain-idea"><span class="fixed-label">Ý CHÍNH</span><strong>${esc(MAIN_IDEAS[i])}</strong></div><div class="logic-chain-workarea"><div class="logic-palette"><div class="logic-palette-top"><strong>📚 Kho từ vựng nhóm ${i===1?'B':'C'}</strong><div class="palette-actions"><small><span id="logicPaletteCount${i}">${VOCAB_GROUPS[i===1?'B':'C'].rows.filter(([en])=>!logicUsedTerms(i).has(en.toLocaleLowerCase().trim())).length}/${VOCAB_GROUPS[i===1?'B':'C'].rows.length} cụm còn lại</span>${IS_OUTWEIGH?'':' · Bấm để thêm / kéo để thả'}</small>${IS_OUTWEIGH?'<button class="palette-toggle" data-palette-toggle="'+i+'" type="button" aria-expanded="false" aria-controls="logicPaletteTerms'+i+'">Xem thêm ↓</button>':''}</div></div><div class="logic-palette-list" id="logicPaletteTerms${i}">${renderLogicTerms(i)}</div></div>${IS_OUTWEIGH?'':'<div class="logic-start logic-fixed-node"><span class="fixed-label">ĐIỂM BẮT ĐẦU</span>'+esc(C.prompt)+'</div><div class="chain-arrow">↓</div>'}<div id="nodes${i}" data-drop-body="${i}">${renderNodeList(i)}</div><p class="small">${IS_OUTWEIGH?'Chỉ phát triển luận điểm đã chọn cho Body này. Sắp xếp mắt xích theo trình tự bối cảnh → cơ chế tác động → kết quả.':'Ưu tiên: trước hết có cơ hội/khả năng mới, sau đó thực hiện hành động và dẫn tới một lợi ích cụ thể. Bấm từ vựng để thêm, hoặc kéo vào đúng vị trí. Mỗi vị trí có ô trống cho đến mắt xích 5.'}</p></div><div class="logic-after-chain"><h4>${IS_OUTWEIGH?'Ví dụ minh họa':'Ví dụ và đánh giá'} · Body ${i}</h4><label>Ví dụ minh họa</label>${value('logic.b'+i+'example',i===1?IS_OUTWEIGH?C.e1:'Ví dụ: một người tiếp cận tài liệu gốc / tìm hiểu văn hóa...':IS_OUTWEIGH?C.e2:'Ví dụ: nhân viên giao tiếp với khách hàng quốc tế...',2)}<div class="logic-review-actions"><button type="button" class="btn alt" data-clear-nodes="${i}">Xóa chuỗi để làm lại</button>${IS_OUTWEIGH?'':'<button type="button" class="btn" data-evaluate-logic="'+i+'">Đánh giá Logic Chain</button>'}</div><div id="logicReview${i}" aria-live="polite"></div></div></section>`).join('')}`}
 const logicPhases=rows=>IS_OUTWEIGH
  ?[0,1,2].map(phase=>rows.filter(row=>row[2]===phase).map(row=>row[0]))
  :[rows.slice(0,2).map(row=>row[0]),rows.slice(2,5).map(row=>row[0]),rows.slice(5).map(row=>row[0])];
@@ -558,6 +616,18 @@ document.addEventListener('input',e=>{
 document.addEventListener('compositionend',e=>{
  const t=e.target.closest('textarea[data-slot-write]');
  if(t)commitSlotText(t);
+});
+
+
+// Vocabulary dock can be expanded temporarily; collapsed mode stays short while typing.
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-palette-toggle]');
+ if(!button||!IS_OUTWEIGH)return;
+ const panel=button.closest('.logic-palette');
+ if(!panel)return;
+ const expanded=panel.classList.toggle('is-expanded');
+ button.setAttribute('aria-expanded',String(expanded));
+ button.textContent=expanded?'Thu gọn ↑':'Xem thêm ↓';
 });
 
 // Keep the question visible after students scroll past the full-width prompt.
