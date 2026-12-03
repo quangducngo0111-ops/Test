@@ -706,6 +706,7 @@ function drawPad(p,i){
  ctx.restore();
 }
 function drawTower(t,x,y){
+ if(window.LexiconSprites){LexiconSprites.tower(ctx,t,x,y,S.time);return;}
  const def=TOWERS[t.type],lvl=t.level,tm=S.time;ctx.save();ctx.translate(x,y);if(t.faded)ctx.globalAlpha=.64;
  const palette={quill:["#305a70","#85dddb","#dafaf1"],spell:["#55508b","#bdabff","#f1e1ff"],echo:["#3b6889","#92d7ff","#e3f9ff"],ice:["#3b8291","#a1efff","#f5ffff"],fire:["#88435b","#ffad6d","#fff2a0"],well:["#755175","#efd08e","#fff1b6"]}[t.type];
  const [base,bright,light]=palette;
@@ -758,6 +759,7 @@ function drawTower(t,x,y){
  ctx.restore();
 }
 function drawEnemy(e){
+ if(window.LexiconSprites){LexiconSprites.enemy(ctx,e,realm().id,S.time);return;}
 ctx.save();const bob=Math.sin(S.time*4+e.seed)*5;ctx.translate(e.x,e.y+bob);let scale=e.boss?1.45:1;ctx.scale(scale,scale);
 ellipse(0,21,29,9,"#294a5e55");const color=e.hit>0?"#fff5c7":E_TYPES[e.type].color;
 ctx.fillStyle=color;ctx.strokeStyle="#443e69";ctx.lineWidth=2;
@@ -814,10 +816,11 @@ ctx.fillStyle="#3a3458";rounded(-23,-38,46,6,3);ctx.fill();ctx.fillStyle="#9af3b
 ctx.restore();
 }
 function render(){
-S.time+=.016;drawBackdrop();drawIsland();drawWater();drawPath();drawStructures();
+S.time+=.016;window.LexiconSprites?.track(S.towers,S.enemies,realm().id,S.time,S.paused||S.challengeLock);drawBackdrop();drawIsland();drawWater();drawPath();drawStructures();
 for(let i=0;i<pads.length;i++)drawPad(pads[i],i);
 drawCastle();const enemies=[...S.enemies].sort((a,b)=>a.y-b.y);for(const e of enemies)drawEnemy(e);
-for(const b of S.bullets){ctx.save();ctx.shadowBlur=18;ctx.shadowColor=TOWERS[b.type].color;ctx.fillStyle=TOWERS[b.type].color;ellipse(b.x,b.y,b.type==="ice"?8:5,b.type==="ice"?8:5,TOWERS[b.type].color);ctx.restore()}
+window.LexiconSprites?.aftermath(ctx,S.time);
+for(const b of S.bullets){if(window.LexiconSprites){LexiconSprites.projectile(ctx,b,S.time);continue;}ctx.save();ctx.shadowBlur=18;ctx.shadowColor=TOWERS[b.type].color;ctx.fillStyle=TOWERS[b.type].color;ellipse(b.x,b.y,b.type==="ice"?8:5,b.type==="ice"?8:5,TOWERS[b.type].color);ctx.restore()}
 for(const p of S.fx){ctx.globalAlpha=clamp(p.life/p.max,0,1);ellipse(p.x,p.y,p.size,p.size,p.color)}ctx.globalAlpha=1;
 ctx.textAlign="center";ctx.font="800 16px Nunito";for(const p of S.floating){ctx.globalAlpha=clamp(p.life,0,1);ctx.fillStyle=p.color;ctx.shadowColor="#41305c";ctx.shadowBlur=8;ctx.fillText(p.text,p.x,p.y)}ctx.shadowBlur=0;ctx.globalAlpha=1;ctx.textAlign="left";
 }
