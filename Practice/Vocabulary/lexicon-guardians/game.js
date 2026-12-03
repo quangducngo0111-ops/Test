@@ -673,7 +673,7 @@ function drawStructures(){
  }
 }
 function drawCastle(){
- const x=1048,y=paths[paths.length-1][1],r=realm();ctx.save();ctx.translate(x,y);
+ const x=1048,y=paths[paths.length-1][1],r=realm();if(r.id==="forest"&&window.LexiconForest){LexiconForest.castle(ctx,x,y);return;}ctx.save();ctx.translate(x,y);
  ellipse(0,38,77,25,"#132D4666");
  const base=r.id==="volcano"?"#48364B":r.id==="desert"?"#C28B60":r.id==="moon"?"#6D7EAA":r.id==="glacier"?"#A4D5E6":r.id==="swamp"?"#4C7967":r.id==="islands"?"#7B8BA1":r.id==="cyber"?"#253F70":r.id==="crystal"?"#7E76B7":"#617E9E";
  polygon([[-62,20],[-55,-28],[-22,-49],[23,-49],[57,-28],[62,22]],"#244158");
@@ -700,6 +700,7 @@ function drawCastle(){
 }
 function drawPad(p,i){
  const tower=S.towers.find(t=>t.pad===i),active=S.selectedPad===i,hovered=hoverPad===i;
+ if(realm().id==="forest"&&window.LexiconForest){LexiconForest.pad(ctx,p,active,hovered,tower);if(tower){ctx.save();ctx.translate(p.x,p.y);drawTower(tower,0,-5);ctx.restore()}return;}
  ctx.save();ctx.translate(p.x,p.y);
  // Grounded hexagonal platforms, instead of hovering circular saucers.
  ellipse(0,24,36,11,"#142D4760");
@@ -833,7 +834,7 @@ ctx.fillStyle="#3a3458";rounded(-23,-38,46,6,3);ctx.fill();ctx.fillStyle="#9af3b
 ctx.restore();
 }
 function render(){
-S.time+=.016;window.LexiconSprites?.track(S.towers,S.enemies,realm().id,S.time,S.paused||S.challengeLock);drawBackdrop();drawIsland();drawWater();drawPath();drawStructures();
+S.time+=.016;window.LexiconSprites?.track(S.towers,S.enemies,realm().id,S.time,S.paused||S.challengeLock);if(realm().id==="forest"&&window.LexiconForest){LexiconForest.draw(ctx,paths,pads,S.time)}else{drawBackdrop();drawIsland();drawWater();drawPath();drawStructures();}
 for(let i=0;i<pads.length;i++)drawPad(pads[i],i);
 drawCastle();const enemies=[...S.enemies].sort((a,b)=>a.y-b.y);for(const e of enemies)drawEnemy(e);
 window.LexiconSprites?.aftermath(ctx,S.time);
