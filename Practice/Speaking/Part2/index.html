@@ -6,8 +6,8 @@ header a{color:white;font-weight:800}main{max-width:1120px;margin:auto;padding:2
 .filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:28px 0 18px}.filters input,.filters select{border:2px solid #ddd1f7;background:white;border-radius:13px;padding:11px 14px;min-height:47px}.filters input{flex:1;min-width:220px}.filters select{min-width:130px}.count{font-weight:900;color:#5b329d}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{display:flex;gap:14px;align-items:flex-start;border:2px solid #eee4ff;background:#fffdfa;border-radius:20px;padding:18px;box-shadow:0 6px 0 #d9c9eb70;transition:transform .18s}.card:hover{border-color:#8d6add;transform:translateY(-3px)}.number{flex:0 0 54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#ffcf74,#ff9c00);display:grid;place-items:center;color:#60357e;font-weight:900;font-size:17px}.content{flex:1}.content b{display:block;font-size:17px;color:#3a1a86}.content span{display:block;margin-top:5px;color:#7d7494;font-size:12px}.tag{font-weight:900;border-radius:30px;font-size:11px;background:#eee5ff;color:#5b3aa4;padding:5px 9px;margin-top:9px;display:inline-block}.arrow{font-size:23px;color:#794bbd}.note{background:#fff5d9;border:1px solid #f0d693;border-radius:14px;padding:13px;color:#765d2f;font-size:12px;margin-top:22px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:21px}.card{padding:14px}}
-</style></head>
-<body><header><a href="../">← Speaking Home</a><strong>SMARTCOM · SPEAKING PART 2</strong></header>
+</style><link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+<body class="sc-practice-catalog"><header><a href="../">← Speaking Home</a><strong>SMARTCOM · SPEAKING PART 2</strong></header>
 <main><section class="hero"><small>2025–2026 TOPIC BANK · PRACTICE</small><h1>🎙️ Speaking Part 2 · Cue Cards</h1><p>Chuẩn bị 1 phút, trình bày tối đa 2 phút; có hẹn giờ, ghi âm và transcript.</p></section>
 <section class="filters"><input id="search" type="search" aria-label="Tìm kiếm chủ đề" placeholder="🔍 Tìm chủ đề, từ khóa..."><select id="year" aria-label="Lọc theo năm"><option value="all">Tất cả năm</option><option value="2026">Năm 2026</option><option value="2025">Năm 2025</option></select><span class="count" id="count"></span></section>
 <section id="grid" class="grid"><p>Đang tải ngân hàng câu hỏi…</p></section>
@@ -25,5 +25,5 @@ function render(){
 async function load(){try{const r=await fetch('./topics/bank-2025-2026.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();topics=Array.isArray(data.topics)?data.topics:[];render()}catch(e){$('grid').textContent='Không tải được danh sách: '+e.message;}}
 $('search').addEventListener('input',render);$('year').addEventListener('change',render);load();
 })();
-</script><script src="../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+</script><script src="../../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
 </body></html>
