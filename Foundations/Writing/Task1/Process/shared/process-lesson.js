@@ -66,7 +66,7 @@ function checkGrammarCue(t, answer){
   ['once',/\bonce\b/i],['gradually',/\bgradually\b/i],
   ['eventually',/\beventually\b/i],['the cycle repeats',/cycle repeats/i],
   ['the cycle begins again',/cycle begins again/i],['hatch',/\bhatch\w*/i],
-  ['begins its life',/\bbegins?\b/i],['after +',/\bafter\b/i],
+  ['begins its life',/\bbegins?\b/i],['begins when',/\bbegins?\b[^.!?]*\bwhen\b/i],['after +',/\bafter\b/i],
   ['as +',/\bas\b/i],['then',/\bthen\b/i],['before',/\bbefore\b/i]
  ];
  const found=rules.find(([cue])=>structure.includes(cue));
