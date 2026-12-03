@@ -222,3 +222,7 @@ html body.sc-interior-redesign :is(a,button,[role="button"]):focus-visible{
  html body.sc-interior-redesign .portal-category,
  html body.sc-interior-redesign :is(.primary-btn,.btn-primary,.start-btn){transition:none!important;transform:none!important}
 }
+
+/* A single seven-icon dock, identical to the portal; keep labels expandable. */
+@media(max-width:1000px){html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{max-width:min(650px,78vw)!important}}
+@media(max-width:680px){html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{max-width:75vw!important}html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{width:auto!important;min-width:37px!important}}

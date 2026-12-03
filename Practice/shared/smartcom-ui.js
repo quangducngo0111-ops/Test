@@ -99,7 +99,7 @@ if(interiorRoute){
  if(!document.querySelector('link[data-sc-interior-theme]')){
   const ui=document.createElement('link');
   ui.rel='stylesheet';ui.dataset.scInteriorTheme='1';
-  ui.href=url('assets/portal-interior-v1.css?v=20261203-interior-all01');
+  ui.href=url('assets/portal-interior-v1.css?v=20261203-dock02');
   document.head.append(ui);
  }
 }
@@ -279,9 +279,7 @@ quickRow.className='sc-top-quick-scroll';
 quickBar.append(quickRow);
 const headerControls=document.querySelector('header.sc-lesson-navigation-ready .sc-lesson-nav-controls');
 const portalControls=document.querySelector('body.sc-portal-redesign header.sc-unified-header .sc-unified-inner');
-if(headerControls){
- headerControls.append(quickBar);
-}else{
+{
  // Overlay Back, Home and shortcuts inside the top blue header, not below it.
  const makeFallbackLink=(href,label,icon,category)=>{
   const link=document.createElement('a');
@@ -292,7 +290,7 @@ if(headerControls){
   glyph.innerHTML=quickSvg(icon,category);
   glyph.setAttribute('aria-hidden','true');
   link.append(glyph);
-  if(portalControls){
+  {
    const caption=document.createElement('span');
    caption.className='sc-top-quick-label';
    caption.textContent=label;
@@ -300,7 +298,7 @@ if(headerControls){
   }
   return link;
  };
- const back=makeFallbackLink(backDestination||url(''),'Quay lại','↩️','Back');
+ const back=makeFallbackLink(headerControls?.querySelector('.sc-nav-back')?.href||backDestination||url(''),'Quay lại','↩️','Back');
  const home=makeFallbackLink(url(''),'Trang chủ','🏠','Home');
  const cleanPath=value=>value.replace(/index\.html$/i,'').replace(/\/$/,'');
  if(cleanPath(location.pathname)===cleanPath(new URL(back.href).pathname)){
@@ -309,7 +307,10 @@ if(headerControls){
   });
  }
  quickRow.prepend(back,home);
- if(portalControls){
+ if(headerControls){
+  headerControls.querySelectorAll('.sc-lesson-nav-button').forEach(node=>node.remove());
+  headerControls.append(quickBar);
+ }else if(portalControls){
   quickBar.classList.add('sc-home-dock');
   const user=portalControls.querySelector('.sc-unified-user');
   portalControls.insertBefore(quickBar,user||null);
@@ -444,18 +445,22 @@ for(const group of groups){
  icon.innerHTML=quickSvg(categoryIcons[group.heading],group.heading);
  icon.setAttribute('aria-hidden','true');
  topItem.append(icon);
- if(portalControls){
+ {
   const caption=document.createElement('span');
   caption.className='sc-top-quick-label';
   caption.textContent=categoryTitles[group.heading];
   topItem.append(caption);
  }
  topItem.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')openQuickGroup(group,topItem);});
- topItem.addEventListener('focus',()=>openQuickGroup(group,topItem));
+ topItem.addEventListener('focus',()=>{if(!topItem.dataset.scSkipQuickFocus)openQuickGroup(group,topItem);});
  topItem.addEventListener('click',()=>openQuickGroup(group,topItem));
  quickRow.append(topItem);
  quickButtons.set(group.heading,topItem);
 }
+quickRow.querySelectorAll('.sc-top-quick-core').forEach(link=>{
+ link.addEventListener('pointerenter',closeQuickMenu);
+ link.addEventListener('focus',closeQuickMenu);
+});
 flyBack.addEventListener('click',()=>{
  if(quickLevels.length>1){quickLevels.pop();renderQuickPanel();}
 });
@@ -471,7 +476,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!flyout.hidden){
   const focus=currentQuickButton;
   closeQuickMenu();
-  focus?.focus();
+  if(focus){focus.dataset.scSkipQuickFocus='1';focus.focus();delete focus.dataset.scSkipQuickFocus;}
  }
 });
 window.addEventListener('resize',positionQuickPanel,{passive:true});

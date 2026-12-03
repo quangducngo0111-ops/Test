@@ -124,6 +124,19 @@ if(document.body?.dataset?.processKind){
   }
  }
 }
+
+// Conservative cross-clause pronoun agreement: only unambiguous singular activities
+// or plural subjects in a leading concessive clause, with no intervening noun phrase.
+const antecedent=/^\s*(?:although|even though|while)\s+((?:(?:online|remote|distance|digital|traditional|face-to-face)\s+)?(?:learning|education|training|working|shopping|technology)|(?:public|private)\s+transport|(?:online|remote|traditional|digital)\s+(?:classes|courses|lessons|services)|(?:private|electric)\s+cars)\s+(is|are|was|were)\s+(?:very\s+|quite\s+|relatively\s+)?[a-z-]+(?:\s+and\s+[a-z-]+)?\s*,\s*(they|it)\b/gi;
+for(const m of text.matchAll(antecedent)){
+ const plural=/^(?:are|were)$/i.test(m[2]);
+ const expected=plural?'they':'it';
+ const word=m[3];
+ if(word.toLowerCase()===expected)continue;
+ const start=m.index+m[0].lastIndexOf(word);
+ findings.push({start,end:start+word.length,original:word,fix:expected,message:'Đại từ phải phù hợp với chủ ngữ được thay thế: '+m[1]+' → '+expected+'.',kind:'Ngữ pháp',origin:'local',ruleId:'pronoun-antecedent-agreement'});
+}
+
 return findings;
 }
 function remoteIssues(json,text){
@@ -151,7 +164,7 @@ function draw(host,textarea,issues,status){
  let html='';
  if(compact){
   html='<p class="sc-proof-compact-line"><strong>Ngữ pháp & chính tả:</strong> '
-   +(issues.length?'<span class="review-text">△ '+issues.length+' lỗi cần sửa</span>':'<span class="success-text">✓ Đạt</span>')+'</p>';
+   +(issues.length?'<span class="review-text">△ '+issues.length+' lỗi cần sửa</span>':'<span class="success-text">✓ Chưa phát hiện lỗi</span>')+'</p>';
  }else{
   html='<h4>'+issues.length+' điểm cần xem lại</h4>';
   if(!issues.length)html+='<p>Chưa phát hiện lỗi theo các quy tắc khả dụng; điều này không đảm bảo bài viết hoàn toàn chính xác.</p>';
@@ -162,6 +175,7 @@ function draw(host,textarea,issues,status){
   +(compact?'<p>'+esc(issue.message)+'</p>':'')
   +(issue.fix?(!compact?'<p>Gợi ý: <strong>'+esc(issue.fix)+'</strong></p>':'')+'<button type="button" class="sc-proof-apply" data-sc-apply="'+i+'">Áp dụng sửa</button>':'')+'</div>').join('');
  }
+ if(compact)html+='<p class="sc-proof-small">'+esc(status)+' · Kết quả kiểm tra tham khảo.</p>';
  if(!compact)html+='<p class="sc-proof-small">'+esc(status)+' · Đây không phải đánh giá band IELTS.</p>';
  host.innerHTML=html;
  host.querySelectorAll('[data-sc-apply]').forEach(button=>button.onclick=()=>{

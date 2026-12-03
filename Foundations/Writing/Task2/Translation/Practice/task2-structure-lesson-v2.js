@@ -159,6 +159,7 @@ function renderQuestion(){
 }
 function run(){
  load();
+ if(window.SmartcomWritingProofreaderAPI?.inspect){for(let i=0;i<tasks.length;i++){const saved=store[i];if(!saved?.passed||!saved.answer)continue;const issues=window.SmartcomWritingProofreaderAPI.inspect(saved.answer,tasks[i].answer).filter(x=>x.ruleId==='pronoun-antecedent-agreement');if(issues.length){saved.passed=false;saved.proof={checked:true,issues,status:'Cần kiểm tra lại đại từ'};}}persist();}
  root.innerHTML=htmlPage();
  document.getElementById('prev').onclick=()=>{
   if(!checking&&active>0){active--;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
