@@ -709,7 +709,7 @@ window.SC_FOUNDATION_PROCESS_DATA = {
         "explanation": "Nối hai hiện tượng tuần hoàn theo trình tự.",
         "example": "Rainwater collects before it enters a river.",
         "prompt": "Năng lượng mặt trời làm nóng mặt nước trước khi nước bay hơi vào khí quyển.",
-        "answer": "Solar energy heats surface water before it evaporates into the atmosphere.",
+        "answer": "Solar energy heats surface water before the water evaporates into the atmosphere.",
         "concepts": [
           [
             "sun",
@@ -807,8 +807,8 @@ window.SC_FOUNDATION_PROCESS_DATA = {
         "structure": "As + S + V(s/es), S + V(s/es)",
         "explanation": "Diễn tả hai biến đổi có quan hệ thời gian.",
         "example": "As the liquid cools, crystals appear.",
-        "prompt": "Khi hơi nước bay lên và nguội đi, các giọt nước nhỏ ngưng tụ thành mây.",
-        "answer": "As water vapour rises and cools, tiny droplets condense into clouds.",
+        "prompt": "Khi hơi nước bay lên và nguội đi, nó ngưng tụ thành những giọt nước li ti tạo thành mây.",
+        "answer": "As water vapour rises and cools, it condenses into tiny droplets that form clouds.",
         "concepts": [
           [
             "water vapour",
@@ -1077,7 +1077,7 @@ window.SC_FOUNDATION_PROCESS_DATA = {
           "Recycled plastic → make into new containers",
           "New containers → enter recycling system again"
         ],
-        "answer": "The recycling cycle repeats when containers made from recycled plastic enter the collection system again.",
+        "answer": "The cycle repeats when containers made from recycled plastic enter the collection system again.",
         "concepts": [
           [
             "recycl",
@@ -1274,7 +1274,7 @@ window.SC_FOUNDATION_PROCESS_DATA = {
         "explanation": "Diễn đạt sự sinh sản và lặp lại của vòng đời.",
         "example": "The cycle begins again when the adult insect lays eggs.",
         "prompt": "Vòng đời cá hồi bắt đầu lại khi những con cá trưởng thành trở về sông và đẻ trứng trong sỏi.",
-        "answer": "The salmon life cycle begins again when mature fish return to rivers and lay eggs in gravel.",
+        "answer": "The cycle begins again when mature salmon return to rivers and lay eggs in gravel.",
         "concepts": [
           [
             "salmon",
@@ -1416,10 +1416,10 @@ window.SC_FOUNDATION_PROCESS_DATA = {
         "sourceTitle": "The Salmon Life Cycle",
         "structure": "S + gradually develops into + noun",
         "steps": [
-          "Young salmon → become parr",
-          "Parr → turn into silvery smolts"
+          "A young salmon → develop into a parr",
+          "The parr → transform into a silvery smolt"
         ],
-        "answer": "Young salmon develop into parr, which gradually turn into silvery smolts.",
+        "answer": "A young salmon gradually develops into a parr before transforming into a silvery smolt.",
         "concepts": [
           [
             "salmon"
