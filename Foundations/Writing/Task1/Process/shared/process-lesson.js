@@ -13,7 +13,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const root=document.getElementById('work-root'), login=document.getElementById('student-login');
 let student=null,store={},active=0;
 try{const v=JSON.parse(localStorage.getItem(KEY_STUDENT)||'null');if(v&&String(v.name||'').trim()&&CLASSES.includes(v.className))student={name:String(v.name).trim(),className:v.className};}catch(e){}
-function storeKey(){const version=['linear','cyclical','life'].includes(kind)?'V2':'V1';return 'SC_FOUNDATIONS_WRITING_PROCESS_'+version+'__'+kind+'__'+mode+'__'+encodeURIComponent(student.name.trim().toLowerCase()+'|'+student.className);}
+function storeKey(){const version=['linear','cyclical','life'].includes(kind)?'V3':'V1';return 'SC_FOUNDATIONS_WRITING_PROCESS_'+version+'__'+kind+'__'+mode+'__'+encodeURIComponent(student.name.trim().toLowerCase()+'|'+student.className);}
 function persist(){try{localStorage.setItem(storeKey(),JSON.stringify(store));}catch(e){}}
 function load(){try{store=JSON.parse(localStorage.getItem(storeKey())||'{}')||{};}catch(e){store={};}}
 function completed(){return tasks.filter((t,i)=>Boolean(String(store[i]?.answer||'').trim())).length;}
@@ -31,16 +31,27 @@ function initIdentity(){
 }
 function htmlPage(){
  const m=mode==='guided',title=m?'Luyện dịch Việt → Anh':'Luyện viết câu từ các bước';
- return '<section class="hero"><span class="ey">'+esc(subject.category||'WRITING TASK 1 · PROCESS')+' · KIẾN THỨC BỔ TRỢ</span><h1>'+esc(subject.title)+' · '+title+'</h1><p>'+esc(m?'Học cấu trúc, đọc ví dụ và dịch từng câu tiếng Việt sang tiếng Anh.':'Nhận các bước/công đoạn và cấu trúc gợi ý, sau đó tự kết hợp thành câu mô tả Process hoàn chỉnh.')+'</p><div class="tags"><span class="tag">'+tasks.length+' câu</span><span class="tag">'+esc(subject.vi)+'</span><span class="tag">Lưu nháp trên thiết bị</span><span class="tag" id="student-chip">'+esc(student.name)+' · '+esc(student.className)+'</span></div></section><div class="workarea"><aside class="sidebar"><div class="sidehead">DANH SÁCH CÂU · <span id="total-progress">0/'+tasks.length+'</span></div><nav id="question-nav" class="lesson-nav"></nav></aside><section class="workspace"><div class="workhead"><div><div class="ey">'+(m?'BÀI 01 · GUIDED TRANSLATION':'BÀI 02 · SENTENCE CONSTRUCTION')+'</div><h2 id="question-title"></h2></div><span id="review-progress" class="counter"></span></div><div id="question-body"></div><label for="student-answer">'+(m?'Bản dịch tiếng Anh':'Câu tiếng Anh hoàn chỉnh')+'</label><textarea id="student-answer" spellcheck="true" placeholder="'+(m?'Viết câu dịch tiếng Anh tại đây...':'Dựa vào các bước, tự viết thành một hoặc hai câu hoàn chỉnh...')+'"></textarea><div class="actions"><button class="btn" type="button" id="check-answer">Chấm & chữa câu viết</button><button class="btn secondary" type="button" id="show-hint">Gợi ý cách viết</button><button class="btn ghost" type="button" id="clear-answer">Làm lại câu này</button></div><div id="hint-panel" class="scaffold hidden"></div><div id="feedback" class="feedback hidden"></div><div id="language-feedback" class="sc-proof-result" hidden></div><div class="actions" style="margin-top:25px"><button class="btn secondary" type="button" id="prev">← Câu trước</button><span class="spacer"></span><button class="btn secondary" type="button" id="next">Câu tiếp →</button></div></section></div><p class="note" style="margin-top:16px">Hệ thống đối chiếu cấu trúc, các ý chính và dùng bộ kiểm tra chính tả – ngữ pháp đang dùng cho Writing. Phản hồi tự động không thay thế nhận xét của giáo viên hoặc điểm IELTS. Khi bấm chấm, câu tiếng Anh có thể được gửi tới LanguageTool để kiểm tra ngôn ngữ.</p>';
+ return '<section class="hero"><span class="ey">'+esc(subject.category||'WRITING TASK 1 · PROCESS')+' · KIẾN THỨC BỔ TRỢ</span><h1>'+esc(subject.title)+' · '+title+'</h1><p>'+esc(m?'Vận dụng cấu trúc vào câu dịch Việt → Anh với từ vựng gợi ý.':'Viết câu theo các công đoạn và sử dụng từ vựng gợi ý.')+'</p><div class="tags"><span class="tag">'+tasks.length+' câu</span><span class="tag">'+esc(subject.vi)+'</span><span class="tag">Lưu nháp trên thiết bị</span><span class="tag" id="student-chip">'+esc(student.name)+' · '+esc(student.className)+'</span></div></section><div class="workarea"><aside class="sidebar"><div class="sidehead">DANH SÁCH CÂU · <span id="total-progress">0/'+tasks.length+'</span></div><nav id="question-nav" class="lesson-nav"></nav></aside><section class="workspace"><div class="workhead"><div><div class="ey">'+(m?'BÀI 01 · GUIDED TRANSLATION':'BÀI 02 · SENTENCE CONSTRUCTION')+'</div><h2 id="question-title"></h2></div><span id="review-progress" class="counter"></span></div><div id="question-body"></div><label for="student-answer">'+(m?'Bản dịch tiếng Anh':'Câu tiếng Anh hoàn chỉnh')+'</label><textarea id="student-answer" spellcheck="true" placeholder="'+(m?'Viết câu dịch tiếng Anh tại đây...':'Dựa vào các bước, tự viết thành một hoặc hai câu hoàn chỉnh...')+'"></textarea><div class="actions"><button class="btn" type="button" id="check-answer">Chấm & chữa câu viết</button><button class="btn secondary" type="button" id="show-hint">Gợi ý cách viết</button><button class="btn ghost" type="button" id="clear-answer">Làm lại câu này</button></div><div id="hint-panel" class="scaffold hidden"></div><div id="feedback" class="feedback hidden"></div><div id="language-feedback" class="sc-proof-result" hidden></div><div class="actions" style="margin-top:25px"><button class="btn secondary" type="button" id="prev">← Câu trước</button><span class="spacer"></span><button class="btn secondary" type="button" id="next">Câu tiếp →</button></div></section></div>';
 }
 function formatQuestion(i){
- const t=tasks[i],n=i+1;
- const sourceCategory={linear:'LinearProcess',cyclical:'CyclicalProcess',life:'LifeCycle'}[kind];
- let h=(sourceCategory&&t.sourceTaskId?'<div class="source-pill">Bối cảnh: <strong>'+esc(t.sourceTitle||'Process')+'</strong> · <a href="../../../../../../Practice/WritingTask1/Process/'+sourceCategory+'/'+esc(t.sourceTaskId)+'/" target="_blank" rel="noopener noreferrer">Xem đề gốc trong Practice</a></div>':'')+'<div class="formulabox">'+esc(t.structure)+'</div>';
+ const t=tasks[i];
+ const vocab=Array.isArray(t.vocabulary)?t.vocabulary:[];
+ let h=(t.topic?'<div class="source-pill">Chủ đề: <strong>'+esc(t.topic)+'</strong></div>':'')
+   +'<div class="formulabox">'+esc(t.structure)+'</div>';
  if(mode==='guided'){
-  h+='<div class="stage"><div class="stage-title">Giải thích cấu trúc</div><p>'+esc(t.explanation)+'</p></div><div class="stage"><div class="stage-title">Ví dụ tiếng Anh</div><div class="example">'+esc(t.example)+'</div></div><div class="stage"><div class="stage-title">Câu cần dịch Việt → Anh</div><p class="prompt">'+esc(t.prompt)+'</p></div>';
+  h+='<div class="stage"><div class="stage-title">Giải thích cấu trúc</div><p>'+esc(t.explanation||'')+'</p></div>'
+    +'<div class="stage"><div class="stage-title">Ví dụ tiếng Anh</div><div class="example">'+esc(t.example||'')+'</div></div>'
+    +'<div class="stage"><div class="stage-title">Câu cần dịch Việt → Anh</div><p class="prompt">'+esc(t.prompt)+'</p></div>';
  }else{
-  h+='<div class="stage"><div class="stage-title">Các bước cần chuyển thành câu</div><ol class="steps">'+t.steps.map((s,j)=>'<li><span class="stepnum">'+(j+1)+'</span><span>'+esc(s)+'</span></li>').join('')+'</ol></div><div class="stage"><div class="stage-title">Yêu cầu</div><p class="prompt">Kết hợp các bước thành câu tiếng Anh, sử dụng cấu trúc gợi ý ở trên. Không thêm hoặc bỏ công đoạn.</p></div>';
+  h+='<div class="stage"><div class="stage-title">Các bước cần chuyển thành câu</div><ol class="steps">'
+   +t.steps.map((step,j)=>'<li><span class="stepnum">'+(j+1)+'</span><span>'+esc(step)+'</span></li>').join('')
+   +'</ol></div><div class="stage"><div class="stage-title">Yêu cầu</div>'
+   +'<p class="prompt">Viết câu hoàn chỉnh bằng cấu trúc trên và giữ đúng thứ tự các công đoạn.</p></div>';
+ }
+ if(vocab.length){
+  h+='<div class="vocab-hints"><div class="stage-title">TỪ VỰNG GỢI Ý</div><div class="vocab-hints-list">'
+   +vocab.map(v=>'<span class="vocab-hint"><strong>'+esc(v[0])+'</strong><span>'+esc(v[1])+'</span></span>').join('')
+   +'</div></div>';
  }
  return h;
 }
