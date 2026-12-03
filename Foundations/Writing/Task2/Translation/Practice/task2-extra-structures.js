@@ -580,6 +580,69 @@ const extras=[
     "topic": "Ứng dụng trong Writing Task 2"
   }
 ];
+const originalKeys=['contribute-to','although','by-ing','if','encouraged-to','likely-to','one-solution','lead-to'];
+const originalHints=[
+ [['excessive use','sử dụng quá mức'],['private vehicles','xe cá nhân'],['air pollution','ô nhiễm không khí']],
+ [['online learning','học trực tuyến'],['convenient','tiện lợi'],['face-to-face interaction','tương tác trực tiếp']],
+ [['invest in','đầu tư vào'],['public transport','giao thông công cộng'],['traffic congestion','ùn tắc giao thông']],
+ [['financial literacy','kiến thức tài chính'],['manage money','quản lý tiền'],['teach','giảng dạy']],
+ [['young people','giới trẻ'],['volunteer activities','hoạt động tình nguyện'],['take part in','tham gia']],
+ [['automation','tự động hóa'],['skills required','kỹ năng được yêu cầu'],['workers','người lao động']],
+ [['funding','ngân sách'],['public transport','phương tiện công cộng'],['increase','tăng']],
+ [['academic pressure','áp lực học tập'],['students','học sinh'],['increased','gia tăng']]
+];
+base.task2.guided.slice(0,8).forEach((item,i)=>{item.structureKey=originalKeys[i];item.vocabulary=originalHints[i];});
+const examples=[
+ 'Despite limited resources, small schools can provide effective support.',
+ 'Despite working long hours, many parents spend time with their children.',
+ 'In spite of traffic delays, the delivery service remains popular.',
+ 'Many jobs require digital skills. As a result, training is increasingly important.',
+ 'Recycling reduces household waste; therefore, it can protect natural resources.',
+ 'The government improved park facilities, thereby attracting more visitors.',
+ 'Public transport fares increased. Consequently, some passengers began cycling.',
+ 'As a result of better lighting, pedestrians feel safer after dark.',
+ 'Many employees experience fatigue due to irregular working hours.',
+ 'Owing to poor road conditions, buses often run late.',
+ 'Urban schools may be crowded, whereas rural schools often have smaller classes.',
+ 'While public transport is affordable, it may be less convenient in remote areas.',
+ 'Regular exercise not only strengthens the body but also improves mood.',
+ 'Libraries provide quiet rooms so that students can study effectively.',
+ 'In order to conserve water, households should repair leaking taps.',
+ 'Residents may use the facilities, provided that they follow safety rules.',
+ 'Unless factories reduce emissions, air quality will continue to worsen.',
+ 'Even though the scheme is expensive, it may provide long-term benefits.',
+ 'Rather than driving short distances, people should consider walking.',
+ 'Greater confidence encourages participation, which in turn improves communication.',
+ 'Schools can provide nutritious meals. By doing so, they support pupils’ health.',
+ 'Regardless of their location, students should have access to educational resources.',
+ 'Cities should install ramps so as to make stations more accessible.',
+ 'By improving waste collection, councils can cut pollution, thereby protecting wildlife.'
+];
+const descriptions={
+ 'despite':'Despite + danh từ/cụm danh từ hoặc V-ing; không dùng trực tiếp một mệnh đề hoàn chỉnh sau despite.',
+ 'in-spite-of':'In spite of + danh từ/cụm danh từ hoặc V-ing.',
+ 'as-a-result':'As a result nối kết quả với ý nguyên nhân đã nêu ở câu trước.',
+ 'therefore':'Therefore là trạng từ liên kết kết quả; cần ngăn cách hai mệnh đề đúng dấu câu.',
+ 'thereby':'Thereby + V-ing mô tả kết quả trực tiếp của hành động ở mệnh đề chính.',
+ 'consequently':'Consequently kết nối nguyên nhân và hệ quả.',
+ 'as-a-result-of':'As a result of + danh từ/cụm danh từ/V-ing diễn đạt nguyên nhân.',
+ 'due-to':'Due to + danh từ/cụm danh từ/V-ing, không đứng trực tiếp trước mệnh đề.',
+ 'owing-to':'Owing to + danh từ/cụm danh từ/V-ing.',
+ 'whereas':'Whereas nối hai mệnh đề có ý đối lập.',
+ 'while':'While + mệnh đề nhượng bộ, sau đó là mệnh đề chính.',
+ 'not-only':'Not only ... but also ... nối hai thành phần song song.',
+ 'so-that':'So that + mệnh đề diễn đạt mục đích.',
+ 'in-order-to':'In order to + động từ nguyên mẫu.',
+ 'provided-that':'Provided that + mệnh đề điều kiện.',
+ 'unless':'Unless + mệnh đề tương đương if ... not; không phủ định hai lần.',
+ 'even-though':'Even though + mệnh đề nhượng bộ.',
+ 'rather-than':'Rather than + V-ing/danh từ, diễn đạt lựa chọn thay thế.',
+ 'which-in-turn':'Which in turn diễn đạt hệ quả tiếp theo của ý trước.',
+ 'by-doing-so':'By doing so nhắc lại hành động trước đó, nêu hệ quả.',
+ 'regardless-of':'Regardless of + danh từ/cụm danh từ/V-ing.',
+ 'so-as-to':'So as to + động từ nguyên mẫu, nêu mục đích.'
+};
+extras.forEach((item,i)=>{item.example=examples[i];item.explanation=descriptions[item.structureKey];});
 for(const item of extras){if(!base.task2.guided.some(q=>q.id===item.id))base.task2.guided.push(item);}
 base.task2.title='Writing Task 2 · Luyện dịch cấu trúc câu';
 base.task2.source='Luyện diễn đạt lập luận bằng nhiều cấu trúc học thuật';
