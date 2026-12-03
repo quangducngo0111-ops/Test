@@ -145,6 +145,22 @@ body.question-open .question-dock-text{white-space:normal;overflow:visible;font-
  #nodes1 .logic-mid-text,#nodes2 .logic-mid-text{padding:3px 0 4px!important}
  #nodes1 .node-tools,#nodes2 .node-tools{justify-self:end}
 }
+
+/* Optional starting point and editable logic chain for Outweigh exercises */
+.logic-start-choice{background:#f0f9ff;border:1px solid #aad4ee;border-radius:13px;padding:15px;margin:12px 0}
+.logic-start-choice .choice-heading{font-weight:900;color:#185e91;font-size:12px;letter-spacing:.03em}
+.logic-start-choice .choice-description{font-size:12px;color:#527a99;margin:5px 0 10px}
+.logic-start-choice .choice-current{background:#fff;border:1px solid #cee5f6;border-radius:10px;padding:12px;color:#255b83;font-weight:750;overflow-wrap:anywhere}
+.logic-start-choice .choice-options{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.logic-start-choice .choice-options button{border:1px solid #bcd8ed;background:white;color:#246c9c;border-radius:9px;padding:8px 11px;font-size:12px;max-width:100%;text-align:left}
+.logic-start-choice .choice-options button:hover{background:#e2f2ff;border-color:#67ace0}
+.logic-start-choice .choice-options button[data-start-clear]{color:#a54b50;border-color:#efd7dc}
+.logic-start-choice label{color:#225f90;font-size:12px;margin-top:10px}
+.logic-start-choice textarea{min-height:65px;background:#fff;line-height:1.6}
+.logic-custom-add{display:block;width:calc(100% - 16px);margin:7px 8px 12px;padding:10px;background:#edf8ff;border:1px dashed #65aade;border-radius:11px;color:#156ba0;font-weight:900}
+.logic-custom-add:hover{background:#dff2ff}
+#nodes1 .logic-mid-text textarea,#nodes2 .logic-mid-text textarea{width:100%;min-height:65px;padding:8px;border:1px solid #c3ddec;border-radius:8px;font-size:12px;text-align:left;line-height:1.6;background:#fff}
+#nodes1 .logic-mid-text .node-custom-label,#nodes2 .logic-mid-text .node-custom-label{font-size:11px;color:#176b9c;font-weight:850;display:block;text-align:left}
 </style><script src="../../shared/discussion-vocab.js?v=20261113-discussion-20-v1"></script>
 <script src="../../shared/advantages-vocab.js?v=20261201-outweigh-specific-v2"></script>
 <script src="../../shared/problem-vocab.js?v=20261113-problem-20-v1"></script>
@@ -271,14 +287,45 @@ function flexNodes(i){
  return state.logic[k+'nodes'];
 }
 function persistNodes(i){state.translationGrades={};state.logic['b'+i+'nodes']=flexNodes(i);flexNodes(i).forEach((n,j)=>{state.logic['b'+i+(j+1)]=n.text||''});save();}
-function renderNodeList(i){
-  const nodes=flexNodes(i);
-  // Chỉ hiển thị vị trí thả tiếp theo ở cuối; không tạo ô thả xen giữa các mắt xích.
-  const slot=(at)=>`<div class="logic-drop-slot" data-slot-index="${at}" role="group" aria-label="Thả mắt xích vào vị trí ${at+1}"><span class="drop-icon">＋</span><span>Thả mắt xích ${at+1} vào đây</span></div>`;
-  const item=(node,j)=>`<div class="chain-node" draggable="true" data-node-body="${i}" data-node-index="${j}"><span class="drag-handle" title="Kéo để đổi thứ tự">☰</span><div class="logic-mid-text"><small>Mắt xích ${j+1}</small><strong>${esc(node.text||node.term||'Chọn một cụm từ')}</strong></div><div class="node-tools"><button type="button" data-node-move="up" data-body="${i}" data-index="${j}" title="Lên">↑</button><button type="button" data-node-move="down" data-body="${i}" data-index="${j}" title="Xuống">↓</button><button type="button" data-node-delete data-body="${i}" data-index="${j}" title="Xóa">×</button></div></div>`;
-  const filled=nodes.map((node,j)=>(j?'<div class="chain-arrow">↓</div>':'')+item(node,j)).join('');
-  if(nodes.length>=MAX_LOGIC_NODES)return filled;
-  return filled+(nodes.length?'<div class="chain-arrow">↓</div>':'')+slot(nodes.length);
+function startSuggestions(i){
+ const initial=String((i===1?C.logicStart1:C.logicStart2)||'').trim();
+ const group=VOCAB_GROUPS[i===1?'B':'C'];
+ const options=group.rows.filter(row=>row[2]===0).map(row=>String(row[0]||'').trim()).filter(Boolean);
+ return [...new Set([initial,...options].filter(Boolean))].slice(0,4);
+}
+function activeStart(i){return String(state.logic['b'+i+'start']||'').trim();}
+function renderStartChoice(i){
+ const suggestions=startSuggestions(i),selected=activeStart(i);
+ const shown=selected?esc(selected):'<span class="small">Chưa chọn điểm bắt đầu. Có thể bắt đầu trực tiếp từ mắt xích đầu tiên.</span>';
+ return `<div class="logic-start-choice">
+ <div class="choice-heading">GỢI Ý ĐIỂM BẮT ĐẦU · KHÔNG BẮT BUỘC</div>
+ <p class="choice-description">Học viên được chọn, bỏ gợi ý hoặc tự viết ý mở đầu. Nội dung này không cố định và không được tính là mắt xích bắt buộc.</p>
+ <div class="choice-current" id="startPreview${i}">${shown}</div>
+ <div class="choice-options">${suggestions.map((v,j)=>`<button type="button" data-start-pick="${i}" data-choice="${j}">${j===0?'Dùng gợi ý: ':'Chọn ý khác: '}${esc(v)}</button>`).join('')}
+ <button type="button" data-start-clear="${i}">× Bỏ điểm bắt đầu</button></div>
+ <label for="customStart${i}">Tự viết hoặc chỉnh sửa điểm bắt đầu</label>
+ <textarea id="customStart${i}" data-start-input="${i}" placeholder="Nhập ý mở đầu riêng (có thể bỏ trống)...">${esc(state.logic['b'+i+'start']||'')}</textarea>
+ </div>`;
+}
+function setStart(i,next){
+ state.logic['b'+i+'start']=String(next||'');
+ save();
+ const input=document.getElementById('customStart'+i);
+ if(input&&input.value!==state.logic['b'+i+'start'])input.value=state.logic['b'+i+'start'];
+ const view=document.getElementById('startPreview'+i);
+ if(view)view.innerHTML=activeStart(i)?esc(activeStart(i)):'<span class="small">Chưa chọn điểm bắt đầu. Có thể bắt đầu trực tiếp từ mắt xích đầu tiên.</span>';
+}
+function newRenderNodeList(i){
+ const nodes=flexNodes(i);
+ const slot=(at)=>`<div class="logic-drop-slot" data-slot-index="${at}" role="group" aria-label="Thả mắt xích vào vị trí ${at+1}"><span class="drop-icon">＋</span><span>Thả mắt xích ${at+1} vào đây</span></div>`;
+ const item=(node,j)=>{
+  const custom=Boolean(node.custom);
+  const mid=custom?`<span class="node-custom-label">✍️ Mắt xích tự viết ${j+1}</span><textarea draggable="false" data-chain-text="${i}" data-chain-index="${j}" rows="2" placeholder="Tự viết logic bằng tiếng Việt hoặc tiếng Anh...">${esc(node.text||'')}</textarea>`:`<small>Mắt xích ${j+1} · Từ gợi ý</small><strong>${esc(node.text||node.term||'Chọn một cụm từ')}</strong>`;
+  return `<div class="chain-node" draggable="true" data-node-body="${i}" data-node-index="${j}"><span class="drag-handle" title="Kéo để đổi thứ tự">☰</span><div class="logic-mid-text">${mid}</div><div class="node-tools">${!custom?'<button type="button" data-node-edit data-body="'+i+'" data-index="'+j+'" title="Tự sửa mắt xích">Sửa</button>':''}<button type="button" data-node-move="up" data-body="${i}" data-index="${j}" title="Lên">↑</button><button type="button" data-node-move="down" data-body="${i}" data-index="${j}" title="Xuống">↓</button><button type="button" data-node-delete data-body="${i}" data-index="${j}" title="Xóa">×</button></div></div>`;
+ };
+ const filled=nodes.map((node,j)=>(j?'<div class="chain-arrow">↓</div>':'')+item(node,j)).join('');
+ if(nodes.length>=MAX_LOGIC_NODES)return filled;
+ return filled+(nodes.length?'<div class="chain-arrow">↓</div>':'')+slot(nodes.length)+(IS_OUTWEIGH?'<button class="logic-custom-add" type="button" data-add-node="'+i+'">＋ Tự viết một mắt xích Logic Chain</button>':'');
 }
 
 // Từ đã dùng không còn nằm trong kho; khi xóa mắt xích, từ trở lại.
@@ -298,9 +345,9 @@ function refreshLogicPalette(i){
 }
 
 function refreshNodes(i){let e=document.getElementById('nodes'+i);if(e)e.innerHTML=renderNodeList(i);persistNodes(i);refreshLogicPalette(i)}
-function chainText(i){return flexNodes(i).map(n=>n.text.trim()).filter(Boolean);}
+function chainText(i){return flexNodes(i).map(n=>String(n.text||'').trim()).filter(Boolean);}
 function renderFrozenVocab(){return `<details class="vocab-freeze" open><summary>📚 Vocabulary Support · Nhóm B/C (cố định khi cuộn) · Bấm để thu gọn</summary><p class="small">Từ vựng theo handout, dùng lại trong các câu dịch. Không cần thuộc lòng một câu mẫu.</p><div class="support-grid">${['B','C'].map(g=>VOCAB_GROUPS[g].rows.map(([en,vi])=>`<div><strong>${esc(en)}</strong><span>${esc(vi)}</span></div>`).join('')).join('')}</div></details>`}
-function logicNote(i){return `<div class="logic-note"><h4>📝 Ghi chú Body ${i}</h4><div class="body-main-idea"><span class="fixed-label">Ý CHÍNH BODY ${i}</span><strong>${esc(MAIN_IDEAS[i])}</strong></div><div class="logic-start logic-fixed-node"><span class="fixed-label">ĐIỂM BẮT ĐẦU</span>${esc(C.prompt.split(/[.!?]/)[0])}</div>${chainText(i).map((t,j)=>`<div class="chain-part"><b>Mắt xích ${j+1}</b><p>${esc(t)}</p></div>`).join('')}<div class="body-example-note"><b>Ví dụ minh họa</b><p>${esc(state.logic['b'+i+'example']||'Chưa ghi')}</p></div></div>`}
+function logicNote(i){return `<div class="logic-note"><h4>📝 Ghi chú Body ${i}</h4><div class="body-main-idea"><span class="fixed-label">Ý CHÍNH BODY ${i}</span><strong>${esc(MAIN_IDEAS[i])}</strong></div><div class="logic-start logic-fixed-node"><span class="fixed-label">${IS_OUTWEIGH?'ĐIỂM BẮT ĐẦU ĐÃ CHỌN':'ĐIỂM BẮT ĐẦU'}</span>${esc(IS_OUTWEIGH?(activeStart(i)||'Không sử dụng điểm bắt đầu'):C.prompt.split(/[.!?]/)[0])}</div>${chainText(i).map((t,j)=>`<div class="chain-part"><b>Mắt xích ${j+1}</b><p>${esc(t)}</p></div>`).join('')}<div class="body-example-note"><b>Ví dụ minh họa</b><p>${esc(state.logic['b'+i+'example']||'Chưa ghi')}</p></div></div>`}
 function writingNote(i){return `<aside class="writing-note">${logicNote(i)}</aside>`}
 function noteHtml(){const n=state.step;if(n===5)return `<h4>Nhóm A – Paraphrase Introduction</h4>${VOCAB_GROUPS.A.rows.map(r=>`<p><b>${esc(r[0])}</b><br>${esc(r[1])}</p>`).join('')}`;if(n===6||n===7)return `<h4>Ghi chú Body ${n-5}</h4><div class="body-main-idea compact"><span class="fixed-label">Ý CHÍNH BODY ${n-5}</span><strong>${esc(MAIN_IDEAS[n-5])}</strong></div><p>Logic Chain và ví dụ đang hiển thị bên phải ô viết.</p>`;if(n===4)return `<h4>Ghi chú luyện dịch</h4><p>Từ vựng và các mắt xích được hiện riêng ở mỗi câu dịch.</p>`;return `<h4>Ghi chú ${esc(steps[n][0])}</h4><p>${n===3?'Nhóm B hỗ trợ Body 1; Nhóm C hỗ trợ Body 2.':n===2?'Kiểm tra từ vựng A/B/C, không kiểm tra công thức câu.':'Tập trung đúng nội dung của bước hiện tại.'}</p>`}
 function renderNav(){ $('#nav').innerHTML=steps.map((s,i)=>`<button data-step="${i}" class="${i===state.step?'active':''} ${i<state.step?'done':''}">${i+1}. ${esc(s[0])}</button>`).join('')};
@@ -312,7 +359,7 @@ function renderVocab(){
  return `<p class="small">${summary}</p>${Object.entries(VOCAB_GROUPS).map(([key,g])=>`<section class="q"><h3 class="sub">${esc(g.title)}</h3>${IS_OUTWEIGH&&key!=='A'?'<div class="mark"><b>Luận điểm duy nhất:</b> '+esc(key==='B'?C.b1:C.b2)+'</div>':''}<table class="vocab"><thead><tr><th>Cụm từ tiếng Anh</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>${g.rows.map(row=>`<tr><td><b>${esc(row[0])}</b></td><td>${esc(row[1])}</td></tr>`).join('')}</tbody></table></section>`).join('')}`;
 }
 function renderQuiz(){return `<p>Kiểm tra nghĩa từ, collocation và điền từ vựng. Hãy làm đúng <b>12/12</b> câu để chuyển sang Logic Chain. Khi chấm, mỗi câu có nhận xét riêng.</p>${quizzes.map((q,i)=>`<div class="q"><b>Câu ${i+1}. ${esc(q.q)}</b>${q.type==='mc'?q.opts.map((op,j)=>`<label class="option"><input type="radio" name="quiz${i}" value="${j}" ${String(state.quiz[i])===String(j)?'checked':''}>${esc(op)}</label>`).join(''):`<input type="text" data-quiz="${i}" value="${esc(state.quiz[i]??'')}" placeholder="Điền một từ...">`}<div id="quizFeedback${i}" class="small"></div></div>`).join('')}<button class="btn" id="gradeQuiz">Kiểm tra 12 câu</button><div id="quizResult"></div>`}
-function renderLogic(){return `<p>Sắp xếp các cụm từ theo <b>nguyên nhân → hành động → kết quả</b>. Bấm hoặc kéo vào ô trống; dùng ↑ ↓ để thay đổi thứ tự.</p>${[1,2].map(i=>`<section class="q"><h3 class="sub">Logic Chain – Body ${i}</h3><div class="body-main-idea chain-idea"><span class="fixed-label">Ý CHÍNH</span><strong>${esc(MAIN_IDEAS[i])}</strong></div><div class="logic-chain-workarea"><div class="logic-palette"><div class="logic-palette-top"><strong>📚 Kho từ vựng nhóm ${i===1?'B':'C'}</strong><small><span id="logicPaletteCount${i}">${VOCAB_GROUPS[i===1?'B':'C'].rows.filter(([en])=>!logicUsedTerms(i).has(en.toLocaleLowerCase().trim())).length}/${VOCAB_GROUPS[i===1?'B':'C'].rows.length} cụm còn lại</span> · Bấm để thêm / kéo để thả</small></div><div class="logic-palette-list" id="logicPaletteTerms${i}">${renderLogicTerms(i)}</div></div><div class="logic-start logic-fixed-node"><span class="fixed-label">ĐIỂM BẮT ĐẦU</span>${esc(IS_OUTWEIGH?(i===1?C.logicStart1:C.logicStart2)||C.prompt:'Consider the issue in the question.')}</div><div class="chain-arrow">↓</div><div id="nodes${i}" data-drop-body="${i}">${renderNodeList(i)}</div><p class="small">${IS_OUTWEIGH?'Chỉ phát triển luận điểm đã chọn cho Body này. Sắp xếp: bối cảnh → cơ chế tác động → kết quả. Cụm từ đã được xáo trộn để học viên tự xác lập logic.':'Ưu tiên: trước hết có cơ hội/khả năng mới, sau đó thực hiện hành động và dẫn tới một lợi ích cụ thể. Bấm từ vựng để thêm, hoặc kéo vào đúng vị trí. Mỗi vị trí có ô trống cho đến mắt xích 5.'}</p></div><div class="logic-after-chain"><h4>Ví dụ và đánh giá · Body ${i}</h4><label>Ví dụ minh họa</label>${value('logic.b'+i+'example',i===1?IS_OUTWEIGH?C.e1:'Ví dụ: một người tiếp cận tài liệu gốc / tìm hiểu văn hóa...':IS_OUTWEIGH?C.e2:'Ví dụ: nhân viên giao tiếp với khách hàng quốc tế...',2)}<div class="logic-review-actions"><button type="button" class="btn alt" data-clear-nodes="${i}">Xóa chuỗi để làm lại</button><button type="button" class="btn" data-evaluate-logic="${i}">Đánh giá Logic Chain</button></div><div id="logicReview${i}" aria-live="polite"></div></div></section>`).join('')}`}
+function renderLogic(){return `<p>Sắp xếp các cụm từ theo <b>nguyên nhân → hành động → kết quả</b>. Bấm hoặc kéo vào ô trống; dùng ↑ ↓ để thay đổi thứ tự.</p>${[1,2].map(i=>`<section class="q"><h3 class="sub">Logic Chain – Body ${i}</h3><div class="body-main-idea chain-idea"><span class="fixed-label">Ý CHÍNH</span><strong>${esc(MAIN_IDEAS[i])}</strong></div><div class="logic-chain-workarea"><div class="logic-palette"><div class="logic-palette-top"><strong>📚 Kho từ vựng nhóm ${i===1?'B':'C'}</strong><small><span id="logicPaletteCount${i}">${VOCAB_GROUPS[i===1?'B':'C'].rows.filter(([en])=>!logicUsedTerms(i).has(en.toLocaleLowerCase().trim())).length}/${VOCAB_GROUPS[i===1?'B':'C'].rows.length} cụm còn lại</span> · Bấm để thêm / kéo để thả</small></div><div class="logic-palette-list" id="logicPaletteTerms${i}">${renderLogicTerms(i)}</div></div>${IS_OUTWEIGH?renderStartChoice(i):'<div class="logic-start logic-fixed-node"><span class="fixed-label">ĐIỂM BẮT ĐẦU</span>'+esc(C.prompt)+'</div>'}<div class="chain-arrow">↓</div><div id="nodes${i}" data-drop-body="${i}">${renderNodeList(i)}</div><p class="small">${IS_OUTWEIGH?'Chỉ phát triển luận điểm đã chọn cho Body này. Sắp xếp: bối cảnh → cơ chế tác động → kết quả. Điểm bắt đầu có thể bỏ qua. Học viên có thể dùng cụm từ hoặc tự viết mắt xích.':'Ưu tiên: trước hết có cơ hội/khả năng mới, sau đó thực hiện hành động và dẫn tới một lợi ích cụ thể. Bấm từ vựng để thêm, hoặc kéo vào đúng vị trí. Mỗi vị trí có ô trống cho đến mắt xích 5.'}</p></div><div class="logic-after-chain"><h4>Ví dụ và đánh giá · Body ${i}</h4><label>Ví dụ minh họa</label>${value('logic.b'+i+'example',i===1?IS_OUTWEIGH?C.e1:'Ví dụ: một người tiếp cận tài liệu gốc / tìm hiểu văn hóa...':IS_OUTWEIGH?C.e2:'Ví dụ: nhân viên giao tiếp với khách hàng quốc tế...',2)}<div class="logic-review-actions"><button type="button" class="btn alt" data-clear-nodes="${i}">Xóa chuỗi để làm lại</button><button type="button" class="btn" data-evaluate-logic="${i}">Đánh giá Logic Chain</button></div><div id="logicReview${i}" aria-live="polite"></div></div></section>`).join('')}`}
 const logicPhases=rows=>IS_OUTWEIGH
  ?[0,1,2].map(phase=>rows.filter(row=>row[2]===phase).map(row=>row[0]))
  :[rows.slice(0,2).map(row=>row[0]),rows.slice(2,5).map(row=>row[0]),rows.slice(5).map(row=>row[0])];
@@ -323,7 +370,7 @@ function evaluateLogic(i){const nodes=chainText(i),messages=[];const norm=t=>Str
  if(labels.length&&labels[0]===2)messages.push({type:'warn',text:'Kết quả xuất hiện ngay từ đầu; nên giải thích hành động hoặc cơ hội dẫn đến kết quả.'});
  for(let j=1;j<labels.length;j++)if(labels[j]>=0&&labels[j-1]>=0&&labels[j]<labels[j-1])messages.push({type:'warn',text:'Mắt xích '+j+' → '+(j+1)+' có thể đang bị đảo trình tự.'});
  if(nodes.length>=2&&!labels.includes(1))messages.push({type:'warn',text:'Nên bổ sung một mắt xích trung gian, không chỉ nêu cơ hội rồi kết luận.'});
- if(nodes.some((x,j)=>labels[j]===-1))messages.push({type:'review',text:'Có mắt xích tự nhập; cần đối chiếu ngữ nghĩa và quan hệ nhân quả.'});
+ if(nodes.some((x,j)=>labels[j]===-1))messages.push({type:'review',text:'Có mắt xích tự viết. Bộ kiểm tra offline không xác minh đầy đủ mạch nhân quả; giáo viên nên đọc và nhận xét.'});
  if(!String(state.logic['b'+i+'example']||'').trim())messages.push({type:'warn',text:'Chưa thêm ví dụ minh họa.'});
  return {messages,good:!messages.some(m=>m.type==='warn')&&nodes.length>=2};
 }
@@ -492,12 +539,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy-vocab
 
 // Events for flexible, ordered logic nodes. Up/down buttons also work on touchscreens.
 let dragging=null;
-document.addEventListener('dragstart',e=>{const term=e.target.closest('[data-term-body]'),node=e.target.closest('[data-node-body]');if(term)dragging={kind:'term',body:+term.dataset.termBody,index:+term.dataset.termIndex};else if(node)dragging={kind:'node',body:+node.dataset.nodeBody,index:+node.dataset.nodeIndex};else return;if(e.dataTransfer)e.dataTransfer.setData('text/plain','logic-node');});
+document.addEventListener('dragstart',e=>{if(e.target.closest('textarea, input'))return;const term=e.target.closest('[data-term-body]'),node=e.target.closest('[data-node-body]');if(term)dragging={kind:'term',body:+term.dataset.termBody,index:+term.dataset.termIndex};else if(node)dragging={kind:'node',body:+node.dataset.nodeBody,index:+node.dataset.nodeIndex};else return;if(e.dataTransfer)e.dataTransfer.setData('text/plain','logic-node');});
 document.addEventListener('dragover',e=>{if(!dragging)return;const edge=64;if(e.clientY>innerHeight-edge)window.scrollBy(0,18);else if(e.clientY<edge)window.scrollBy(0,-18);const area=e.target.closest('[data-drop-body]');if(!area || +area.dataset.dropBody!==dragging.body)return;e.preventDefault();document.querySelectorAll('.logic-drop-slot.drag-hover').forEach(el=>el.classList.remove('drag-hover'));const slot=e.target.closest('[data-slot-index]');if(slot)slot.classList.add('drag-hover');});
 document.addEventListener('dragend',()=>{dragging=null;document.querySelectorAll('.logic-drop-slot.drag-hover').forEach(el=>el.classList.remove('drag-hover'));});
 document.addEventListener('drop',e=>{const area=e.target.closest('[data-drop-body]');if(!area||!dragging)return;e.preventDefault();const body=+area.dataset.dropBody;if(body!==dragging.body){dragging=null;return}const slot=e.target.closest('[data-slot-index]');const hit=e.target.closest('[data-node-index]');let at=slot?+slot.dataset.slotIndex:(hit?+hit.dataset.nodeIndex:flexNodes(body).length);const nodes=flexNodes(body);if(dragging.kind==='term'){if(nodes.length>=MAX_LOGIC_NODES){notify('Chuỗi đã có đủ 5 mắt xích. Xóa hoặc thay một mắt xích nếu cần chỉnh.');dragging=null;return;}const [en,vi]=VOCAB_GROUPS[body===1?'B':'C'].rows[dragging.index];if(logicUsedTerms(body).has(en.toLocaleLowerCase().trim())){dragging=null;return;}nodes.splice(at,0,{id:'term'+Date.now(),term:en,text:en});}else{const [n]=nodes.splice(dragging.index,1);if(dragging.index<at)at--;nodes.splice(at,0,n);}refreshNodes(body);dragging=null;document.querySelectorAll('.logic-drop-slot.drag-hover').forEach(el=>el.classList.remove('drag-hover'));});
-document.addEventListener('click',e=>{const clear=e.target.closest('[data-clear-nodes]'),add=e.target.closest('[data-add-node]'),term=e.target.closest('[data-term-body]'),del=e.target.closest('[data-node-delete]'),move=e.target.closest('[data-node-move]');const review=e.target.closest('[data-evaluate-logic]');if(review){const i=+review.dataset.evaluateLogic;document.getElementById('logicReview'+i).innerHTML=renderLogicEvaluation(i);return;}if(clear){const i=+clear.dataset.clearNodes;if(confirm('Xóa toàn bộ mắt xích của Body '+i+'? Điểm bắt đầu và ý chính Body vẫn giữ nguyên.')){state.logic['b'+i+'nodes']=[];refreshNodes(i)}return;}if(add){const i=+add.dataset.addNode;if(flexNodes(i).length>=MAX_LOGIC_NODES){notify('Mắt xích 5 là mắt xích cuối cùng.');return;}flexNodes(i).push({id:'new'+Date.now(),text:'',term:''});refreshNodes(i)}else if(term){const i=+term.dataset.termBody;if(flexNodes(i).length>=MAX_LOGIC_NODES){notify('Chuỗi đã đủ 5 mắt xích. Có thể đổi thứ tự hoặc xóa mắt xích.');return;}const [en,vi]=VOCAB_GROUPS[i===1?'B':'C'].rows[+term.dataset.termIndex];if(logicUsedTerms(i).has(en.toLocaleLowerCase().trim()))return;flexNodes(i).push({id:'term'+Date.now(),term:en,text:en});refreshNodes(i)}else if(del){const i=+del.dataset.body;flexNodes(i).splice(+del.dataset.index,1);refreshNodes(i)}else if(move){const i=+move.dataset.body,a=flexNodes(i),idx=+move.dataset.index,to=idx+(move.dataset.nodeMove==='up'?-1:1);if(to>=0&&to<a.length){[a[idx],a[to]]=[a[to],a[idx]];refreshNodes(i)}}});
+document.addEventListener('click',e=>{const clear=e.target.closest('[data-clear-nodes]'),add=e.target.closest('[data-add-node]'),term=e.target.closest('[data-term-body]'),del=e.target.closest('[data-node-delete]'),move=e.target.closest('[data-node-move]'),edit=e.target.closest('[data-node-edit]');const review=e.target.closest('[data-evaluate-logic]');if(review){const i=+review.dataset.evaluateLogic;document.getElementById('logicReview'+i).innerHTML=renderLogicEvaluation(i);return;}if(clear){const i=+clear.dataset.clearNodes;if(confirm('Xóa toàn bộ mắt xích của Body '+i+'? Điểm bắt đầu và ý chính Body vẫn giữ nguyên.')){state.logic['b'+i+'nodes']=[];refreshNodes(i)}return;}if(edit){const i=+edit.dataset.body,j=+edit.dataset.index,n=flexNodes(i)[j];if(n){n.custom=true;n.term='';refreshNodes(i);document.querySelector('[data-chain-text="'+i+'"][data-chain-index="'+j+'"]')?.focus();}return;}if(add){const i=+add.dataset.addNode;if(flexNodes(i).length>=MAX_LOGIC_NODES){notify('Mắt xích 5 là mắt xích cuối cùng.');return;}flexNodes(i).push({id:'new'+Date.now(),text:'',term:'',custom:true});refreshNodes(i);document.querySelector('[data-chain-text="'+i+'"][data-chain-index="'+(flexNodes(i).length-1)+'"]')?.focus();}else if(term){const i=+term.dataset.termBody;if(flexNodes(i).length>=MAX_LOGIC_NODES){notify('Chuỗi đã đủ 5 mắt xích. Có thể đổi thứ tự hoặc xóa mắt xích.');return;}const [en,vi]=VOCAB_GROUPS[i===1?'B':'C'].rows[+term.dataset.termIndex];if(logicUsedTerms(i).has(en.toLocaleLowerCase().trim()))return;flexNodes(i).push({id:'term'+Date.now(),term:en,text:en});refreshNodes(i)}else if(del){const i=+del.dataset.body;flexNodes(i).splice(+del.dataset.index,1);refreshNodes(i)}else if(move){const i=+move.dataset.body,a=flexNodes(i),idx=+move.dataset.index,to=idx+(move.dataset.nodeMove==='up'?-1:1);if(to>=0&&to<a.length){[a[idx],a[to]]=[a[to],a[idx]];refreshNodes(i)}}});
 document.addEventListener('input',e=>{const el=e.target.closest('[data-chain-text]');if(!el)return;const i=+el.dataset.chainText,j=+el.dataset.chainIndex;if(flexNodes(i)[j]){flexNodes(i)[j].text=el.value;persistNodes(i)}});
+
+document.addEventListener('click',e=>{
+ const pick=e.target.closest('[data-start-pick]'),clear=e.target.closest('[data-start-clear]');
+ if(pick){const i=Number(pick.dataset.startPick),choice=Number(pick.dataset.choice);setStart(i,startSuggestions(i)[choice]||'');}
+ if(clear){setStart(Number(clear.dataset.startClear),'');}
+});
+document.addEventListener('input',e=>{
+ const input=e.target.closest('[data-start-input]');
+ if(input)setStart(Number(input.dataset.startInput),input.value);
+});
 
 // Keep the question visible after students scroll past the full-width prompt.
 (()=>{const prompt=document.querySelector('.essay-question'),dock=document.getElementById('questionDock'),btn=document.getElementById('toggleQuestion');if(!prompt||!dock||!btn)return;
