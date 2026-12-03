@@ -8,7 +8,7 @@ let manifest={},images=new Map(),ready=false,quality="high",ART_MODE="assets";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
 const clock=()=>performance.now()/1000;
 const imageFor=src=>{let url=new URL(src,root).href;if(!images.has(url)){const im=new Image();im.src=url;images.set(url,im)}return images.get(url)};
-const loading=fetch(new URL("assets.json?v=3",root)).then(r=>{if(!r.ok)throw Error("Asset manifest "+r.status);return r.json()}).then(m=>{manifest=m.assets||{};ART_MODE=m.ART_MODE||"assets";for(const v of Object.values(manifest))imageFor(v.src);ready=true;return m}).catch(e=>{console.warn("Lexicon assets unavailable; using local art",e);ART_MODE="procedural";return null});
+const loading=fetch(new URL("assets.json?v=4",root)).then(r=>{if(!r.ok)throw Error("Asset manifest "+r.status);return r.json()}).then(m=>{manifest=m.assets||{};ART_MODE=m.ART_MODE||"assets";for(const v of Object.values(manifest))imageFor(v.src);ready=true;return m}).catch(e=>{console.warn("Lexicon assets unavailable; using local art",e);ART_MODE="procedural";return null});
 function get(id){let s=manifest[id];if(ART_MODE!=="assets"||!s)return null;let im=imageFor(s.src);return im.complete&&im.naturalWidth?{s,im}:null}
 function paint(c,a,x,y,scale=1){const {s,im}=a,[sx,sy,w,h]=s.frame,[ax,ay]=s.anchor;c.drawImage(im,sx,sy,w,h,x-ax*scale,y-ay*scale,w*scale,h*scale)}
 function oval(c,x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,TAU);c.fillStyle=col;c.fill()}
@@ -36,7 +36,7 @@ function tower(c,q,x,y,t,options={}){
  text(c,""+q.level,x+20,y-5,"#FFF0AA",12);if(q.faded)text(c,"MỜ",x,y-30,"#FFFFFF",11);if(p<1)effect(c,state?.upgrade?"upgrade":"build",x,y,p,col)
 }
 function enemy(c,e,realm,t,options={}){
- const a=get("enemy/"+realm+"/"+e.type),v=enemies.get(e.id),facing=options.facing||v?.facing||e.facing||1,p=options.death||0,scale=e.type==="boss"?1.22:e.type==="golem"?.82:e.type==="bat"?.64:e.type==="shade"?.61:.72,col=fallback?.enemies[e.type]?.accent||"#DBDBFF";
+ const a=get("enemy/"+realm+"/"+e.type),v=enemies.get(e.id),facing=options.facing||v?.facing||e.facing||1,p=options.death||0,scale=realm==="forest"?({shade:.67,worm:.66,bat:.67,spider:.65,golem:.76,boss:1.02}[e.type]||.68):e.type==="boss"?1.22:e.type==="golem"?.82:e.type==="bat"?.64:e.type==="shade"?.61:.72,col=fallback?.enemies[e.type]?.accent||"#DBDBFF";
  if(!a){fallback?.enemy(c,e.type,e.x,e.y,{time:t,scale:.67,facing,hit:e.hit,slow:e.slow,freeze:e.freeze,burn:e.burn,shield:!!e.word,hp:e.hp/e.maxHp,death:p});return}
  const walk=e.freeze||e.stun?0:Math.sin(t*(e.type==="bat"?10:9)+e.seed),bob=e.type==="bat"?-12+walk*4:walk*2.2;
  shadow(c,e.x,e.y+5,32*scale,9*scale);c.save();c.translate(e.x,e.y+bob-p*8);c.globalAlpha=1-p;c.scale(facing*scale*(1+walk*.045+p*.22),scale*(1-walk*.045-p*.3));paint(c,a,0,0);
@@ -46,7 +46,7 @@ function enemy(c,e,realm,t,options={}){
  c.restore();
  if(p){effect(c,"death",e.x,e.y,p,col);return}
  if(e.word){c.save();c.strokeStyle="#F6C45B";c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.ellipse(e.x,e.y-14,29,22,0,0,TAU);c.stroke();c.restore();text(c,"◆",e.x,e.y-38,"#F6C45B",13)}
- const hp=clamp(e.hp/e.maxHp,0,1);if(hp<1||e.boss){let w=e.type==="boss"?78:37,y=e.y-(e.type==="boss"?128:e.type==="golem"?79:e.type==="bat"?65:55);c.fillStyle="#253044";c.beginPath();c.roundRect(e.x-w/2,y,w,6,3);c.fill();if(hp>0){c.fillStyle=hp>.55?"#7DDD85":hp>.25?"#F6C45B":"#F56B68";c.beginPath();c.roundRect(e.x-w/2+1,y+1,(w-2)*hp,4,2);c.fill()}}
+ const hp=clamp(e.hp/e.maxHp,0,1);if(hp<1||e.boss){let w=e.type==="boss"?78:37,y=e.y-(realm==="forest"?({shade:65,worm:50,bat:76,spider:61,golem:103,boss:165}[e.type]||65):e.type==="boss"?128:e.type==="golem"?79:e.type==="bat"?65:55);c.fillStyle="#253044";c.beginPath();c.roundRect(e.x-w/2,y,w,6,3);c.fill();if(hp>0){c.fillStyle=hp>.55?"#7DDD85":hp>.25?"#F6C45B":"#F56B68";c.beginPath();c.roundRect(e.x-w/2+1,y+1,(w-2)*hp,4,2);c.fill()}}
 }
 function projectile(c,b,t){let a=get("projectile/"+b.type),angle=Math.atan2(b.target.y-b.y,b.target.x-b.x),col=fallback?.towers[b.type]?.accent||"#E8F8FF";if(!a){fallback?.projectile(c,b.type,b.x,b.y,angle,t);return}c.save();c.translate(b.x,b.y);c.rotate(angle);glow(c,0,0,15,col,.6);let g=c.createLinearGradient(-24,0,0,0);g.addColorStop(0,col+"00");g.addColorStop(1,col+"C0");c.fillStyle=g;c.beginPath();c.moveTo(-24,0);c.lineTo(0,-3);c.lineTo(0,3);c.closePath();c.fill();paint(c,a,0,0,.55);c.restore()}
 function aftermath(c,t){for(const r of remnants){const p=clamp((t-r.start)/.7,0,1);if(r.kind==="death")enemy(c,r.data,r.realm,t,{death:p,facing:r.data.facing});else{tower(c,r.data,r.data.x,r.data.y-15,t,{sell:p});effect(c,"sell",r.data.x,r.data.y,p,"#F6C45B")}}}

@@ -3,81 +3,81 @@
   "version": 1,
   "assets": {
     "enemy/forest/shade": {
-      "src": "sprites/forest.svg",
+      "src": "sprites/forest-v2/shade.svg",
       "frame": [
         0,
         0,
-        128,
-        128
+        176,
+        184
       ],
       "anchor": [
-        64,
-        112
+        88,
+        165
       ]
     },
     "enemy/forest/worm": {
-      "src": "sprites/forest.svg",
+      "src": "sprites/forest-v2/worm.svg",
       "frame": [
-        128,
         0,
-        128,
-        128
+        0,
+        176,
+        184
       ],
       "anchor": [
-        64,
-        112
+        88,
+        165
       ]
     },
     "enemy/forest/bat": {
-      "src": "sprites/forest.svg",
+      "src": "sprites/forest-v2/bat.svg",
       "frame": [
-        256,
         0,
-        128,
-        128
+        0,
+        176,
+        184
       ],
       "anchor": [
-        64,
-        112
+        88,
+        165
       ]
     },
     "enemy/forest/spider": {
-      "src": "sprites/forest.svg",
+      "src": "sprites/forest-v2/spider.svg",
       "frame": [
-        384,
         0,
-        128,
-        128
+        0,
+        176,
+        184
       ],
       "anchor": [
-        64,
-        112
+        88,
+        165
       ]
     },
     "enemy/forest/golem": {
-      "src": "sprites/forest.svg",
+      "src": "sprites/forest-v2/golem.svg",
       "frame": [
-        512,
         0,
-        128,
-        128
+        0,
+        176,
+        184
       ],
       "anchor": [
-        64,
-        112
+        88,
+        165
       ]
     },
     "enemy/forest/boss": {
-      "src": "sprites/forest.svg",
+      "src": "sprites/forest-v2/boss.svg",
       "frame": [
-        640,
         0,
-        128,
-        128
+        0,
+        176,
+        184
       ],
       "anchor": [
-        64,
-        112
+        88,
+        165
       ]
     },
     "enemy/volcano/shade": {
