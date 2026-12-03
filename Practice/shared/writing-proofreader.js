@@ -45,22 +45,35 @@ return out.sort((a,b)=>a.start-b.start);
 }
 function draw(host,textarea,issues,status){
 host.hidden=false;
-let html='<h4>'+issues.length+' điểm cần xem lại</h4>';
-if(!issues.length)html+='<p>Chưa phát hiện lỗi theo các quy tắc khả dụng; điều này không đảm bảo bài viết hoàn toàn chính xác.</p>';
-else html+=issues.map((issue,i)=>'<div class="sc-proof-item"><small>'+esc(issue.kind)+'</small><p>'+(issue.original?'<del>'+esc(issue.original)+'</del> ':'')+esc(issue.message)+'</p>'+(issue.fix?'<p>Gợi ý: <strong>'+esc(issue.fix)+'</strong></p><button type="button" class="sc-proof-apply" data-sc-apply="'+i+'">Áp dụng sửa này</button>':'')+'</div>').join('');
-html+='<p class="sc-proof-small">'+esc(status)+' · Đây không phải đánh giá band IELTS.</p>';host.innerHTML=html;
+const compact=host.dataset.scCompactProof==='1';
+let html='';
+if(compact){
+ const offline=status.startsWith('Không kết nối');
+ html='<p class="sc-proof-compact-line"><strong>Ngữ pháp & chính tả:</strong> ';
+ if(!issues.length)html+=offline?'<span class="review-text">Chưa kiểm tra đầy đủ. Hãy thử lại.</span>':'<span class="success-text">✓ Không phát hiện lỗi.</span>';
+ else html+='<span class="review-text">Phát hiện '+issues.length+' điểm cần sửa.</span>';
+ html+='</p>';
+}else{
+ html='<h4>'+issues.length+' điểm cần xem lại</h4>';
+ if(!issues.length)html+='<p>Chưa phát hiện lỗi theo các quy tắc khả dụng; điều này không đảm bảo bài viết hoàn toàn chính xác.</p>';
+}
+if(issues.length){
+ html+=issues.map((issue,i)=>'<div class="sc-proof-item">'+(compact?'':'<small>'+esc(issue.kind)+'</small>')+'<p>'+(issue.original?'<del>'+esc(issue.original)+'</del> ':'')+esc(issue.message)+'</p>'+(issue.fix?'<p>Gợi ý: <strong>'+esc(issue.fix)+'</strong></p><button type="button" class="sc-proof-apply" data-sc-apply="'+i+'">Áp dụng sửa</button>':'')+'</div>').join('');
+}
+if(!compact)html+='<p class="sc-proof-small">'+esc(status)+' · Đây không phải đánh giá band IELTS.</p>';
+host.innerHTML=html;
 host.querySelectorAll('[data-sc-apply]').forEach(button=>button.onclick=()=>{
-const issue=issues[Number(button.dataset.scApply)],value=textarea.value;
-if(value.slice(issue.start,issue.end)!==issue.original){host.textContent='Bài đã thay đổi. Vui lòng kiểm tra lại.';return}
-textarea.value=value.slice(0,issue.start)+issue.fix+value.slice(issue.end);
-textarea.dispatchEvent(new Event('input',{bubbles:true}));
-host.textContent='Đã áp dụng thay đổi. Bấm kiểm tra lại để cập nhật nhận xét.';
+ const issue=issues[Number(button.dataset.scApply)],value=textarea.value;
+ if(value.slice(issue.start,issue.end)!==issue.original){host.textContent='Nội dung đã thay đổi. Hãy kiểm tra lại.';return}
+ textarea.value=value.slice(0,issue.start)+issue.fix+value.slice(issue.end);
+ textarea.dispatchEvent(new Event('input',{bubbles:true}));
+ host.textContent=compact?'Đã sửa. Bấm chấm lại để kiểm tra.':'Đã áp dụng thay đổi. Bấm kiểm tra lại để cập nhật nhận xét.';
 });
 }
 async function check(textarea,button,host){
 const initial=textarea.value;
 if(!initial.trim()){draw(host,textarea,[], 'Hãy viết nội dung trước khi kiểm tra');return}
-const originalLabel=button.textContent;const local=inspect(initial);draw(host,textarea,local,'Đang kiểm tra mở rộng…');button.disabled=true;button.textContent='Đang kiểm tra…';
+const originalLabel=button.textContent;const local=inspect(initial);if(host.dataset.scCompactProof==='1'){host.hidden=false;host.innerHTML='<p>Đang kiểm tra ngữ pháp & chính tả…</p>';}else draw(host,textarea,local,'Đang kiểm tra mở rộng…');button.disabled=true;button.textContent='Đang kiểm tra…';
 let issues=local,status='Kiểm tra nội bộ (ngoại tuyến)';
 try{
 const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
