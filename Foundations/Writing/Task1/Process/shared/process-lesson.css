@@ -42,3 +42,23 @@ header.sc-lesson-navigation-ready .sc-lesson-nav-button svg{stroke:#175f93!impor
 .vocab-hint strong{color:#164c7b;font-weight:800}
 .vocab-hint span:before{content:"·";margin-right:6px;color:#8bacbf}
 @media(max-width:600px){.vocab-hints{padding:10px 11px}.vocab-hint{padding:5px 7px;font-size:11.5px}}
+
+
+/* One compact grading card: structure + language corrections + optional model. */
+#feedback.sc-process-unified-result{margin-top:17px;padding:14px 18px!important;border:1px solid #cbdfee!important;background:#eff8ff!important;border-radius:14px!important}
+#feedback.sc-process-unified-result #structure-feedback{margin:0!important;padding:0!important}
+#feedback.sc-process-unified-result .sc-process-status{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0!important;font-size:13px;line-height:1.6}
+#feedback.sc-process-unified-result .sc-process-target{color:#8a5b22;font-size:12px;margin:3px 0 0!important}
+#feedback.sc-process-unified-result #language-feedback{display:block;margin:8px 0 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;font:13px/1.55 Inter,system-ui,Arial,sans-serif!important;color:#183d61!important}
+#feedback.sc-process-unified-result #language-feedback[hidden]{display:none!important}
+#feedback.sc-process-unified-result #language-feedback .sc-proof-compact-line{margin:0!important;display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+#feedback.sc-process-unified-result #language-feedback .sc-proof-item{margin:10px 0 0!important;padding:8px 0 8px 13px!important;border:0!important;border-left:3px solid #e6a764!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;font-size:12px!important}
+#feedback.sc-process-unified-result #language-feedback .sc-proof-item p{margin:3px 0 6px!important}
+#feedback.sc-process-unified-result #language-feedback .sc-proof-item strong{color:#225c82!important}
+#feedback.sc-process-unified-result #language-feedback .sc-proof-item .sc-proof-apply{display:inline-flex!important;margin-top:4px!important;padding:6px 10px!important}
+#feedback.sc-process-unified-result .sc-process-reference{margin:11px 0 0!important;padding:9px 0 0!important;border:0!important;border-top:1px solid #cbdfee!important;background:transparent!important}
+#feedback.sc-process-unified-result .sc-process-reference summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:12px;font-weight:850;color:#176598;user-select:none}
+#feedback.sc-process-unified-result .sc-process-reference summary::-webkit-details-marker{display:none}
+#feedback.sc-process-unified-result .sc-process-reference summary::before{content:"▸";display:inline-block;font-size:14px;transition:transform .15s ease}
+#feedback.sc-process-unified-result .sc-process-reference[open] summary::before{transform:rotate(90deg)}
+#feedback.sc-process-unified-result .sc-process-reference p{font-size:13px;line-height:1.6;margin:7px 0 0!important;color:#315d7b}
