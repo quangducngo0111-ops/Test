@@ -104,7 +104,7 @@ if(interiorRoute){
  }
 }
 
-const exercisePage=/^(?:Wri\d+|Rea\d+|Lis\d+|Spe\d+)\/(?:index\.html)?$/i.test(relativePage) ||
+const exercisePage=/^(?:Wri\d+|Read?\d+|Lis\d+|Spe\d+|WritingTests)(?:\/|$)/i.test(relativePage) ||
  /^(?:Practice|Foundations)\/.+\/index\.html$/i.test(relativePage);
 function safeBackTarget(){
  // Nominalisation uses four separate pages: topic list -> essay list -> two modes -> individual exercise.
@@ -121,10 +121,12 @@ function safeBackTarget(){
  if(/^Practice\/WritingTask2\/TranslationPractice(?:\/|$)/i.test(relativePage))return url('Foundations/Writing/Task2/');
  if(/^Practice\/Speaking\/mock-test\//i.test(relativePage))return url('Tests/?skill=speaking');
  if(/^Practice\/Speaking\/english-abroad\//i.test(relativePage))return url('Foundations/Speaking/');
- if(/^Wri\d+\//i.test(relativePage))return url('Tests/?skill=writing');
- if(/^Rea\d+\//i.test(relativePage))return url('Tests/?skill=reading');
- if(/^Lis\d+\//i.test(relativePage))return url('Tests/?skill=listening');
- if(/^Spe\d+\//i.test(relativePage))return url('Tests/?skill=speaking');
+ // Logical test hierarchy differs from physical folder hierarchy.
+ if(/^(?:Wri\d+|WritingTests)(?:\/|$)/i.test(relativePage))return url('Tests/?skill=writing');
+ if(/^Read?\d+(?:\/|$)/i.test(relativePage))return url('Tests/?skill=reading');
+ if(/^Lis\d+(?:\/|$)/i.test(relativePage))return url('Tests/?skill=listening');
+ if(/^Spe\d+(?:\/|$)/i.test(relativePage))return url('Tests/?skill=speaking');
+ if(/^Tests(?:\/index\.html|\/)?$/i.test(relativePage))return nom.has('skill')?url('Tests/'):url('');
  const segments=relativePage.replace(/\/index\.html$/i,'').replace(/\/$/,'').split('/');
  segments.pop();
  return url(segments.length?segments.join('/')+'/':'');
@@ -300,12 +302,7 @@ const portalControls=document.querySelector('body.sc-portal-redesign header.sc-u
  };
  const back=makeFallbackLink(headerControls?.querySelector('.sc-nav-back')?.href||backDestination||url(''),'Quay lại','↩️','Back');
  const home=makeFallbackLink(url(''),'Trang chủ','🏠','Home');
- const cleanPath=value=>value.replace(/index\.html$/i,'').replace(/\/$/,'');
- if(cleanPath(location.pathname)===cleanPath(new URL(back.href).pathname)){
-  back.addEventListener('click',event=>{
-   if(history.length>1){event.preventDefault();history.back();}
-  });
- }
+ back.dataset.scLogicalBack='1';
  quickRow.prepend(back,home);
  if(headerControls){
   headerControls.querySelectorAll('.sc-lesson-nav-button').forEach(node=>node.remove());
