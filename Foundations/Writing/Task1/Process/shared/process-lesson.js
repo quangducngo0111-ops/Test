@@ -68,20 +68,57 @@ function renderNav(){
 }
 
 function checkGrammarCue(t, answer){
- const structure=String(t.structure||'').toLowerCase();
- const rules=[
-  ['after this stage',/after this stage/i],['after being',/\bafter being\s+\w+(?:ed|en|t)\b/i],['before being',/before being/i],
-  ['having been',/having been/i],['after which',/after which/i],
-  ['whose',/\bwhose\b/i],['where',/\bwhere\b/i],
-  ['following',/\bfollowing\b/i],['during',/^\s*during\b.+,\s*\w+/i],['through + machine, which',/\b(?:is|are|was|were)\s+\w+(?:ed|en|t)\s+through\b[^.!?]+,\s*which\s+\w+/i],['subsequently',/\b(?:is|are|was|were)\s+subsequently\s+\w+(?:ed|en|t)\b/i],
-  ['once',/\bonce\b/i],['gradually',/\bgradually\b/i],
-  ['eventually',/\beventually\b/i],['the cycle repeats',/cycle repeats/i],
-  ['the cycle begins again',/cycle begins again/i],['hatch',/\bhatch\w*/i],
-  ['begins its life',/\bbegins?\b/i],['begins when',/\bbegins?\b[^.!?]*\bwhen\b/i],['after +',/\bafter\b/i],
-  ['as +',/\bas\b/i],['then',/\b(?:is|are|was|were)\s+then\s+\w+(?:ed|en|t)\b/i],['before',/\bbefore\b/i]
- ];
- const found=rules.find(([cue])=>structure.includes(cue));
- return found?{label:found[0],ok:found[1].test(answer)}:null;
+ const structure=String(t.structure||'').toLowerCase(),text=String(answer||'').trim();
+ let rule=null;
+ const contains=s=>structure.includes(s);
+ if(contains('respectively'))rule=/\baccounted\s+for\b[\s\S]*\brespectively\b/i;
+ else if(contains('accounted for'))rule=/\baccounted\s+for\b/i;
+ else if(contains('most/least'))rule=/\b(?:most|least)\s+\w+/i;
+ else if(contains('twice as high as'))rule=/\btwice\s+as\s+high\s+as\b/i;
+ else if(contains('represented'))rule=/\brepresented\b[\s\S]*\bcompared\s+with\b/i;
+ else if(contains('similar proportion'))rule=/\bsimilar\s+proportion\s+to\b/i;
+ else if(contains('exceeded'))rule=/\bexceeded\b[\s\S]*\bby\b/i;
+ else if(contains('replaced by'))rule=/\b(?:was|were)\s+replaced\s+by\b/i;
+ else if(contains('demolished'))rule=/\b(?:was|were)\s+demolished\s+to\s+make\s+way\s+for\b/i;
+ else if(contains('built to the north'))rule=/\b(?:was|were)\s+built\s+to\s+the\s+north\s+of\b/i;
+ else if(contains('converted into'))rule=/\b(?:was|were)\s+converted\s+into\b/i;
+ else if(contains('expanded to include'))rule=/\b(?:was|were)\s+expanded\s+to\s+include\b/i;
+ else if(contains('remained unchanged'))rule=/\bremained\s+unchanged\b/i;
+ else if(contains('connected to'))rule=/\b(?:was|were)\s+connected\b[\s\S]*\bby\b/i;
+ else if(contains('relocated from'))rule=/\b(?:was|were)\s+relocated\s+from\b[\s\S]*\bto\b/i;
+ else if(contains('after this stage'))rule=/\bafter\s+this\s+stage\b/i;
+ else if(contains('after being'))rule=/\bafter\s+being\s+[a-z]+/i;
+ else if(contains('before being'))rule=/\bbefore\s+being\s+[a-z]+/i;
+ else if(contains('having been'))rule=/\bhaving\s+been\s+[a-z]+/i;
+ else if(contains('after which'))rule=/\bafter\s+which\b/i;
+ else if(contains('whose'))rule=/\bwhose\b/i;
+ else if(contains('where'))rule=/\bwhere\b/i;
+ else if(contains('following'))rule=/\bfollowing\b/i;
+ else if(contains('during'))rule=/\bduring\b/i;
+ else if(contains('through + machine, which'))rule=/\bthrough\b[^.!?]{1,90},\s*which\s+[a-z]/i;
+ else if(contains('subsequently'))rule=/\b(?:(?:is|are|was|were)\s+subsequently\s+|subsequently\s+(?:is|are|was|were)\s+)[a-z]+/i;
+ else if(contains('begins when'))rule=/\bbegins?\b[^.!?]*\bwhen\b/i;
+ else if(contains('begins its life'))rule=/\bbegins?\s+its\s+life\b/i;
+ else if(contains('cycle begins again'))rule=/\bcycle\s+begins\s+again\b/i;
+ else if(contains('cycle repeats'))rule=/\bcycle\s+repeats\b/i;
+ else if(contains('gradually'))rule=/\bgradually\b/i;
+ else if(contains('eventually'))rule=/\beventually\b/i;
+ else if(contains('hatch'))rule=/\bhatch(?:es|ed)?\s+into\b/i;
+ else if(contains('one possible solution'))rule=/\bone\s+possible\s+solution\s+is\s+to\b/i;
+ else if(contains('contribute to'))rule=/\bcontribut(?:e|es|ed|ing)\s+to\b/i;
+ else if(contains('although'))rule=/\balthough\b/i;
+ else if(contains('by + v-ing'))rule=/\bby\s+[a-z]+ing\b/i;
+ else if(contains('if +'))rule=/\bif\b/i;
+ else if(contains('encouraged to'))rule=/\bencouraged\s+to\b/i;
+ else if(contains('likely to'))rule=/\blikely\s+to\b/i;
+ else if(contains('lead to'))rule=/\blead\s+to\b/i;
+ else if(contains('while'))rule=/\bwhile\b/i;
+ else if(contains('once'))rule=/\bonce\b/i;
+ else if(contains('after +'))rule=/\bafter\b/i;
+ else if(contains('as +'))rule=/\bas\b/i;
+ else if(contains('then'))rule=/\b(?:(?:is|are|was|were)\s+then\s+|then\s+(?:is|are|was|were)\s+)[a-z]+/i;
+ else if(contains('before'))rule=/\bbefore\b/i;
+ return {label:t.structure||'',ok:!!text&&!!rule&&rule.test(text)};
 }
 function renderFeedback(){
  const box=document.getElementById('feedback'),current=store[active]||{};
