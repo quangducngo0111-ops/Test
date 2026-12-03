@@ -85,3 +85,34 @@ html body.sc-reading-pilot #exam :is(.pane,.passage-pane,.questions-pane){min-wi
 html body.sc-reading-pilot #exam :is(.passage-pane,.questions-pane) img{max-width:100%;height:auto}
 html body.sc-reading-pilot #exam :is(.passage-pane,.questions-pane) :is(.passage-title,.question-title){color:#12616c!important}
 html body.sc-reading-pilot #exam :is(.match-row,.diagram-answers,.completion){max-width:100%;min-width:0;border-radius:12px!important;border-color:#dce9eb!important}
+
+/* Reading-only compact chrome: reserve viewport height for actual test content. */
+html body.sc-reading-pilot.sc-interior-redesign.sc-no-header-nav{--sc-reading-dock-height:48px;padding-top:48px!important}
+html body.sc-reading-pilot.sc-interior-redesign .sc-top-quick-fallback{height:46px!important;min-height:46px!important;padding:2px 6px!important;box-sizing:border-box!important}
+html body.sc-reading-pilot.sc-interior-redesign .sc-top-quick-fallback #sc-top-quick-nav.sc-home-dock{height:40px!important;min-height:40px!important;padding:2px 5px!important;border-radius:14px!important;margin:0 auto!important;box-shadow:0 3px 10px #6d3df518!important}
+html body.sc-reading-pilot.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-scroll{gap:3px!important;padding:0!important;min-height:34px!important}
+html body.sc-reading-pilot.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{height:34px!important;min-height:34px!important;padding:4px 7px!important;border-radius:10px!important;min-width:34px!important}
+html body.sc-reading-pilot.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon,html body.sc-reading-pilot.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-icon svg{width:20px!important;height:20px!important;min-width:20px!important}
+html body.sc-reading-pilot.sc-interior-redesign #sc-top-quick-nav.sc-home-dock .sc-top-quick-link:is(:hover,:focus-visible,.sc-top-quick-active){transform:none!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam{gap:5px!important;padding:5px 10px 7px!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam :is(.top,.topbar){min-height:32px!important;height:auto!important;padding:3px 10px!important;border-radius:10px!important;font-size:12px!important;box-shadow:none!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .timer{font-size:14px!important;padding:3px 9px!important;border-radius:8px!important;line-height:1.25!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .reading-test-guide{padding:4px 9px!important;font-size:10.5px!important;line-height:1.35!important;border-radius:9px!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .tabs{padding:3px!important;gap:3px!important;border-radius:10px!important;min-height:0!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .tab{padding:4px 12px!important;font-size:12px!important;line-height:1.3!important;border-radius:7px!important;min-height:28px!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .workspace{gap:8px!important;min-height:0!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam :is(#passage,#passagePane,#questions,#questionsPane){padding:14px 17px!important;min-height:0!important;overflow:auto!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .bottom{min-height:0!important;padding:4px 7px!important;border-radius:11px!important;gap:6px!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .reading-nav-group{padding:3px 4px!important;min-width:0!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .reading-nav-title{font-size:10px!important;line-height:1.2!important;margin:0!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .reading-nav-buttons{gap:2px!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .reading-nav-buttons button{min-width:22px!important;width:22px!important;height:24px!important;min-height:24px!important;flex-basis:22px!important;padding:0!important}
+html body.sc-reading-pilot.sc-interior-redesign #exam .submit{padding:7px 12px!important;min-height:32px!important;border-radius:9px!important}
+@media(min-width:851px){
+ html body.sc-reading-pilot.sc-interior-redesign #exam{height:calc(100dvh - 48px)!important;max-height:calc(100dvh - 48px)!important}
+ html body.sc-reading-pilot.sc-interior-redesign #exam .nav{display:flex!important;align-items:stretch!important;gap:4px!important}
+}
+@media(max-width:850px){
+ html body.sc-reading-pilot.sc-interior-redesign #exam{height:auto!important;grid-template-rows:auto auto auto auto auto!important}
+ html body.sc-reading-pilot.sc-interior-redesign #exam .workspace{grid-template-rows:minmax(220px,48dvh) minmax(250px,48dvh)!important}
+}
