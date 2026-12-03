@@ -783,16 +783,16 @@
       ]
     },
     "tower/quill/1": {
-      "src": "sprites/towers.svg",
+      "src": "sprites/towers-level1-v2.svg",
       "frame": [
         0,
         0,
         128,
-        160
+        172
       ],
       "anchor": [
         64,
-        145
+        157
       ]
     },
     "tower/quill/2": {
@@ -822,16 +822,16 @@
       ]
     },
     "tower/spell/1": {
-      "src": "sprites/towers.svg",
+      "src": "sprites/towers-level1-v2.svg",
       "frame": [
         128,
         0,
         128,
-        160
+        172
       ],
       "anchor": [
         64,
-        145
+        157
       ]
     },
     "tower/spell/2": {
@@ -861,16 +861,16 @@
       ]
     },
     "tower/echo/1": {
-      "src": "sprites/towers.svg",
+      "src": "sprites/towers-level1-v2.svg",
       "frame": [
         256,
         0,
         128,
-        160
+        172
       ],
       "anchor": [
         64,
-        145
+        157
       ]
     },
     "tower/echo/2": {
@@ -900,16 +900,16 @@
       ]
     },
     "tower/ice/1": {
-      "src": "sprites/towers.svg",
+      "src": "sprites/towers-level1-v2.svg",
       "frame": [
         384,
         0,
         128,
-        160
+        172
       ],
       "anchor": [
         64,
-        145
+        157
       ]
     },
     "tower/ice/2": {
@@ -939,16 +939,16 @@
       ]
     },
     "tower/fire/1": {
-      "src": "sprites/towers.svg",
+      "src": "sprites/towers-level1-v2.svg",
       "frame": [
         512,
         0,
         128,
-        160
+        172
       ],
       "anchor": [
         64,
-        145
+        157
       ]
     },
     "tower/fire/2": {
@@ -978,16 +978,16 @@
       ]
     },
     "tower/well/1": {
-      "src": "sprites/towers.svg",
+      "src": "sprites/towers-level1-v2.svg",
       "frame": [
         640,
         0,
         128,
-        160
+        172
       ],
       "anchor": [
         64,
-        145
+        157
       ]
     },
     "tower/well/2": {

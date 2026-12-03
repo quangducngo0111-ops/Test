@@ -35,11 +35,11 @@ words=words.slice(0,50);
 const shuffle=a=>{const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
 words=shuffle(words);
 const TOWERS={
- quill:{name:"Nỏ Lôi Điện",short:"Nỏ Sét",price:50,damage:12,range:155,rate:.52,kind:"meaning",symbol:"⚡",color:"#6be1f0",desc:"Nỏ ma thuật bắn tia điện liên tục",special:"ink"},
- spell:{name:"Trụ Tinh Thể",short:"Tinh Thể",price:75,damage:23,range:125,rate:.9,kind:"spell",symbol:"💎",color:"#b9a0ff",desc:"Tinh thể xuyên giáp bằng năng lượng",special:"pierce"},
- echo:{name:"Pháo Thiên Lôi",short:"Thiên Lôi",price:100,damage:25,range:215,rate:1.28,kind:"pronounce",symbol:"🌀",color:"#92d7ff",desc:"Pháo tầm xa đẩy lùi kẻ địch",special:"push"},
- ice:{name:"Tháp Bão Tuyết",short:"Bão Tuyết",price:120,damage:10,range:185,rate:1.1,kind:"synonym",symbol:"❄",color:"#97efff",desc:"Đóng băng và làm chậm quái vật",special:"freeze"},
- fire:{name:"Pháo Dung Nham",short:"Dung Nham",price:150,damage:39,range:145,rate:1.25,kind:"antonym",symbol:"🔥",color:"#ffad67",desc:"Pháo lửa gây sát thương thiêu đốt",special:"burn"},
+ quill:{name:"Nỏ Lôi Điện",short:"Nỏ Sét",price:50,damage:12,range:125,rate:0.4,kind:"meaning",symbol:"⚡",color:"#6be1f0",desc:"Nỏ ma thuật bắn tia điện liên tục",special:"ink"},
+ spell:{name:"Trụ Tinh Thể",short:"Tinh Thể",price:75,damage:28,range:155,rate:0.95,kind:"spell",symbol:"💎",color:"#b9a0ff",desc:"Tinh thể xuyên giáp bằng năng lượng",special:"pierce"},
+ echo:{name:"Pháo Thiên Lôi",short:"Thiên Lôi",price:100,damage:35,range:245,rate:1.65,kind:"pronounce",symbol:"🌀",color:"#92d7ff",desc:"Pháo tầm xa đẩy lùi kẻ địch",special:"push"},
+ ice:{name:"Tháp Bão Tuyết",short:"Bão Tuyết",price:120,damage:10,range:105,rate:0.85,kind:"synonym",symbol:"❄",color:"#97efff",desc:"Đóng băng và làm chậm quái vật",special:"freeze"},
+ fire:{name:"Pháo Dung Nham",short:"Dung Nham",price:150,damage:45,range:95,rate:1.4,kind:"antonym",symbol:"🔥",color:"#ffad67",desc:"Pháo lửa gây sát thương thiêu đốt",special:"burn"},
  well:{name:"Lõi Năng Lượng",short:"Lõi Năng Lượng",price:90,damage:0,range:0,rate:99,kind:"meaning",symbol:"◈",color:"#ffe18d",desc:"+35 năng lượng mỗi đợt · chỉ ô lõi",special:"economy"}
 };
 const E_TYPES={
@@ -93,22 +93,18 @@ function distanceToRoute(x,y){
 }
 function choosePads(){
  const candidates=[];
- for(let row=0;row<9;row++)for(let col=0;col<13;col++){
-  const x=83+col*79+(row%2)*14,y=94+row*57;
-  if(distanceToRoute(x,y)>94&&x<1050&&y<595){
-   const key=(row*43+col*73+realmIndex*37)%117;
-   candidates.push({x,y,rank:key});
-  }
+ // Candidate centers sit outside the existing road; near-road pads favor short-range towers.
+ for(let y=76;y<=588;y+=22)for(let x=62;x<=1038;x+=22){
+  const d=distanceToRoute(x,y);
+  if(d<70||d>190||Math.hypot(x-1048,y-paths.at(-1)[1])<125)continue;
+  candidates.push({x,y,d,rank:((x*31+y*17+realmIndex*37)%113)});
  }
- candidates.sort((a,b)=>a.rank-b.rank);
  const out=[];
- for(const p of candidates){
-  if(out.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>111))out.push(p);
-  if(out.length===12)break;
- }
- if(out.length<12)for(const p of candidates){if(out.some(q=>q===p))continue;if(out.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>75))out.push(p);if(out.length===12)break}
- // Keep 12 strategic platforms: pad 6 provides income and pad 11 unlocks later.
- return out.slice(0,12).map((p,i)=>({x:p.x,y:p.y,type:i===6?"well":i===11?"locked":i%5===1?"hill":i%5===3?"water":"stone"}));
+ const near=candidates.filter(p=>p.d<=88).sort((a,b)=>a.d-b.d||a.rank-b.rank);
+ const far=candidates.filter(p=>p.d>105).sort((a,b)=>a.rank-b.rank);
+ const add=(list,target)=>{for(const p of list){if(out.length>=target)break;if(out.every(q=>Math.hypot(q.x-p.x,q.y-p.y)>=86))out.push(p)}};
+ add(near,16);add(far,22);add(candidates,22);
+ return out.map((p,i)=>({x:p.x,y:p.y,type:i===6?"well":i===11?"locked":p.d>105&&i%3===0?"hill":i%7===4?"water":"stone"}));
 }
 buildPath();pads=choosePads();
 const S={phase:"study",paused:false,speed:1,wave:0,maxWave:5,health:100,ink:220,score:0,combo:0,correct:0,attempts:0,studyIndex:0,studySet:words.slice(0,10),seen:new Set(),selectedType:"quill",selectedPad:null,towers:[],enemies:[],bullets:[],fx:[],floating:[],misses:[],nextEnemyId:1,spawned:0,targetSpawn:0,spawnClock:0,reviewQueue:[],last:0,time:0,challengeLock:false,sound:true,finished:false,progressWave:0};
@@ -239,7 +235,7 @@ function showWizardStage(stage){
  window.scrollTo({top:0,behavior:"instant"});
 }
 
-function padAtPoint(x,y){let index=-1,best=Infinity;pads.forEach((pad,i)=>{const d=Math.hypot(x-pad.x,y-pad.y);if(d<best){best=d;index=i}});return best<=53?index:-1}
+function padAtPoint(x,y){let index=-1,best=Infinity;pads.forEach((pad,i)=>{const d=Math.hypot(x-pad.x,y-pad.y);if(d<best){best=d;index=i}});return best<=43?index:-1}
 function canvasCoords(event){const r=canvas.getBoundingClientRect();return {x:(event.clientX-r.left)*canvas.width/r.width,y:(event.clientY-r.top)*canvas.height/r.height}}
 function setPadHover(event){if(tutorialOpen||S.challengeLock){clearPadHover();return}const pos=canvasCoords(event),i=padAtPoint(pos.x,pos.y);hoverPad=i;canvas.classList.toggle("pad-interactive",i>=0);if(i<0){hoverTip.hidden=true;return}const pad=pads[i],tower=S.towers.find(t=>t.pad===i);hoverTip.textContent=S.phase==="study"?"📖 Lật 8 thẻ để mở khóa":tower?"✦ Bấm để nâng cấp / bán tháp":pad.type==="locked"?"🔒 Bấm để giải mã bệ":"✦ Bấm để xây tháp";hoverTip.hidden=false;hoverTip.style.left=(pad.x/canvas.width*100)+"%";hoverTip.style.top=(pad.y/canvas.height*100)+"%";}
 function clearPadHover(){hoverPad=-1;canvas.classList.remove("pad-interactive");hoverTip.hidden=true}
@@ -313,7 +309,7 @@ function renderArsenal(){
 $("arsenalPanel").hidden=menuPad===null||!!S.towers.find(t=>t.pad===menuPad);
 if(menuPad===null||S.towers.find(t=>t.pad===menuPad))return;
 $("buildSlotName").textContent="Bệ #"+(menuPad+1);
-gamePanel.innerHTML=Object.entries(TOWERS).map(([id,t])=>'<button type="button" data-type="'+id+'" class="tower-choice '+(S.selectedType===id?"selected":"")+'"><span class="tower-art" style="color:'+t.color+'">'+t.symbol+'</span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small></span><b>🖋️ '+t.price+'</b></button>').join("");
+gamePanel.innerHTML=Object.entries(TOWERS).map(([id,t])=>'<button type="button" data-type="'+id+'" class="tower-choice '+(S.selectedType===id?"selected":"")+'"><span class="tower-art" style="color:'+t.color+'">'+t.symbol+'</span><span><strong>'+t.name+'</strong><small>'+t.desc+'</small><small>'+(t.damage?'Tầm '+t.range+' · DMG '+t.damage+' · '+t.rate.toFixed(2)+'s':'Hỗ trợ · +35 năng lượng')+'</small></span><b>🖋️ '+t.price+'</b></button>').join("");
 gamePanel.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{S.selectedType=b.dataset.type;build(menuPad)});
 }
 function selectedTower(){return S.towers.find(t=>t.pad===S.selectedPad)}
@@ -322,7 +318,7 @@ function renderSelected(){
 const t=selectedTower();$("selectedPanel").hidden=!(menuPad!==null&&t);const pad=S.selectedPad===null?null:pads[S.selectedPad];
 $("slotTitle").textContent=pad?"Bệ #"+String(S.selectedPad+1).padStart(2,"0"):"Chưa chọn bệ";
 if(t){
-$("towerDetails").innerHTML='<strong>'+TOWERS[t.type].name+' · Cấp '+t.level+'/3</strong><p>'+(t.faded?"🌫️ Tháp Mờ, chỉ còn 30% sức mạnh. Hãy sửa bằng từ vựng.":"✨ Tháp đã được kích hoạt.")+'</p><small>Đã đầu tư: '+t.spent+' Mực Phép</small>';
+$("towerDetails").innerHTML='<strong>'+TOWERS[t.type].name+' · Cấp '+t.level+'/3</strong><p>'+(t.faded?"🌫️ Tháp Mờ, chỉ còn 30% sức mạnh. Hãy sửa bằng từ vựng.":"✨ Tháp đã được kích hoạt.")+'</p><small>'+ (TOWERS[t.type].damage?'Tầm '+Math.round(TOWERS[t.type].range*(pad.type==='hill'?1.25:1)*(1+(t.level-1)*.12))+' · DMG '+Math.round(TOWERS[t.type].damage*(t.faded?.30:1)*(1+(t.level-1)*.75)*(pad.type==='water'?1.2:1))+' · '+(TOWERS[t.type].rate/(1+.21*(t.level-1))).toFixed(2)+'s<br>':'')+'Đã đầu tư: '+t.spent+' Mực Phép</small>';
 $("upgradeBtn").disabled=t.level>=3||S.ink<upgradeCost(t);$("upgradeBtn").textContent=t.level>=3?"Đã đạt cấp 3":"⬆ Nâng cấp "+upgradeCost(t)+" 🖋️";
 $("repairBtn").disabled=!t.faded;$("sellBtn").disabled=false;$("sellBtn").textContent="Bán 70% · +"+Math.floor(t.spent*.7)+" 🖋️";
 }else{
@@ -835,6 +831,8 @@ ctx.restore();
 }
 function render(){
 S.time+=.016;window.LexiconSprites?.track(S.towers,S.enemies,realm().id,S.time,S.paused||S.challengeLock);if(realm().id==="forest"&&window.LexiconForest){LexiconForest.draw(ctx,paths,pads,S.time)}else{drawBackdrop();drawIsland();drawWater();drawPath();drawStructures();}
+const hoverIndex=hoverPad>=0?hoverPad:S.selectedPad;
+if(hoverIndex!==null&&hoverIndex>=0&&pads[hoverIndex]){const p=pads[hoverIndex],t=S.towers.find(t=>t.pad===hoverIndex),d=TOWERS[t?.type||S.selectedType];if(d?.range){const rr=d.range*(p.type==="hill"?1.25:1)*(1+((t?.level||1)-1)*.12);ctx.save();ctx.globalAlpha=.12;ellipse(p.x,p.y,rr,rr,d.color);ctx.globalAlpha=.68;strokeCircle(p.x,p.y,rr,d.color,1.5);ctx.restore()}}
 for(let i=0;i<pads.length;i++)drawPad(pads[i],i);
 drawCastle();const enemies=[...S.enemies].sort((a,b)=>a.y-b.y);for(const e of enemies)drawEnemy(e);
 window.LexiconSprites?.aftermath(ctx,S.time);
