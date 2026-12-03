@@ -97,4 +97,4 @@ function gradeOne(i,scroll=true){
 }
 function choose(i){current=Math.max(0,Math.min(9,i));const u=new URL(location.href);u.searchParams.set('lesson',current+1);history.replaceState({},'',u);render();window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('prev').onclick=()=>choose(current-1);document.getElementById('next').onclick=()=>choose(current+1);document.getElementById('gradeAll').onclick=()=>{for(let i=0;i<5;i++)gradeOne(i,false)};render();
-</script><script src="../../../../../Practice/shared/smartcom-ui.js?v=20261127-writing-quick01"></script></body></html>
+</script><script src="../../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script></body></html>
