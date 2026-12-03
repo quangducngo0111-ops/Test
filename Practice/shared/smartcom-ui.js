@@ -63,7 +63,7 @@ if(!document.querySelector('style[data-sc-critical-nav]')){
  `;
  document.head.append(critical);
 }
-const asset=new URL('./smartcom-ui.css?v=20261203-inline-multicolor-nav02',current.src);
+const asset=new URL('./smartcom-ui.css?v=20261203-inline-topnav03',current.src);
 if(!document.querySelector('link[data-sc-quick-theme]')){const link=document.createElement('link');link.rel='stylesheet';link.dataset.scQuickTheme='1';link.href=asset.href;document.head.append(link);}
 const url=path=>new URL(path,root).href;
 if(!window.SmartcomHistory&&!document.querySelector('script[data-sc-attempt-history]')){
@@ -245,7 +245,9 @@ const categoryColors={
  'Skill Practice':['#67EFF5','#42B5FF'],
  'Foundations':['#E8AAFF','#9FC5FF'],
  'Study Tools':['#FFB66B','#FFF58D'],
- 'Progress':['#A6FFB8','#2DE4CA']
+ 'Progress':['#A6FFB8','#2DE4CA'],
+ 'Back':['#6AEAFF','#CEB9FF'],
+ 'Home':['#FFE596','#A0FFD9']
 };
 function quickSvg(icon,category){
  const path=quickIconPaths[icon]||quickIconPaths['🎯'];
@@ -265,13 +267,33 @@ const headerControls=document.querySelector('header.sc-lesson-navigation-ready .
 if(headerControls){
  headerControls.append(quickBar);
 }else{
- // For hubs without the shared Back/Home toolbar, use a compact icon row.
+ // Overlay Back, Home and shortcuts inside the top blue header, not below it.
+ const makeFallbackLink=(href,label,icon,category)=>{
+  const link=document.createElement('a');
+  link.className='sc-top-quick-link sc-top-quick-core';
+  link.href=href;link.title=label;link.setAttribute('aria-label',label);
+  const glyph=document.createElement('span');
+  glyph.className='sc-top-quick-icon';
+  glyph.innerHTML=quickSvg(icon,category);
+  glyph.setAttribute('aria-hidden','true');
+  link.append(glyph);
+  return link;
+ };
+ const back=makeFallbackLink(backDestination||url(''),'Quay lại','↩️','Back');
+ const home=makeFallbackLink(url(''),'Trang chủ','🏠','Home');
+ const cleanPath=value=>value.replace(/index\.html$/i,'').replace(/\/$/,'');
+ if(cleanPath(location.pathname)===cleanPath(new URL(back.href).pathname)){
+  back.addEventListener('click',event=>{
+   if(history.length>1){event.preventDefault();history.back();}
+  });
+ }
+ quickRow.prepend(back,home);
  const fallback=document.createElement('div');
  fallback.className='sc-top-quick-fallback';
+ fallback.setAttribute('role','navigation');
+ fallback.setAttribute('aria-label','Thanh điều hướng nhanh');
  fallback.append(quickBar);
- const header=document.body.querySelector('header');
- if(header)header.after(fallback);
- else document.body.prepend(fallback);
+ document.body.prepend(fallback);
 }
 const flyout=document.createElement('section');
 flyout.id='sc-top-quick-panel';
