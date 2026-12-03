@@ -396,7 +396,7 @@ for(const group of groups){
  topItem.append(icon);
  topItem.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')openQuickGroup(group,topItem);});
  topItem.addEventListener('focus',()=>openQuickGroup(group,topItem));
- topItem.addEventListener('click',()=>{if(currentQuickGroup===group.heading&&!flyout.hidden)closeQuickMenu();else openQuickGroup(group,topItem);});
+ topItem.addEventListener('click',()=>openQuickGroup(group,topItem));
  quickRow.append(topItem);
  quickButtons.set(group.heading,topItem);
 }
