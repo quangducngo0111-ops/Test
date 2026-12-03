@@ -91,7 +91,7 @@ function renderFeedback(){
  box.innerHTML='<h3>1. Nội dung & cấu trúc câu</h3>'+matched+details+grammatical+mechan
   +'<div class="model"><strong>Câu tham khảo:</strong><p>'+esc(t.answer)+'</p></div>'
   +'<p class="note">Kiểm tra ý bằng từ khóa có thể bỏ sót cách diễn đạt đồng nghĩa; không kết luận sai chỉ vì khác câu mẫu. Nếu ý đã đúng nhưng chưa được nhận diện, giáo viên có thể xác nhận.</p>'
-  +'<h3 style="margin-top:19px">2. Chấm và chữa ngôn ngữ</h3><p class="note">Các lỗi chính tả, hòa hợp chủ–vị, từ loại, mạo từ, giới từ và cách diễn đạt được kiểm tra bằng bộ quy tắc Writing và dịch vụ LanguageTool khi kết nối được. Có thể áp dụng sửa trực tiếp từng lỗi.</p>';
+  +'<h3 style="margin-top:19px">2. Chấm và chữa ngôn ngữ</h3>';
  box.classList.remove('hidden');
 }
 function renderQuestion(){
