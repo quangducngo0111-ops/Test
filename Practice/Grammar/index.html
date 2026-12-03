@@ -134,17 +134,14 @@ function incomingHandoff(){
     const a=new URL(r.target,location.origin),b=new URL(location.href);
     if(samePath(a.pathname)===samePath(b.pathname) && a.search===b.search){savedStudent(r.student);return true;}
   }
-  // Students entering from the Portal already have a confirmed profile.
-  // Direct standalone Grammar links keep the name/class gate.
-  if(new URLSearchParams(location.search).get('fromPortal')==='1'){
-    try{
-      const stored=JSON.parse(localStorage.getItem(USER_KEY)||'null');
-      if(stored?.name?.trim() && validGrammarClass(stored.className)){
-        savedStudent({name:stored.name,className:validGrammarClass(stored.className)});
-        return true;
-      }
-    }catch(e){}
-  }
+  // Reuse the shared student profile regardless of route or query string.
+  try{
+    const stored=JSON.parse(localStorage.getItem(USER_KEY)||'null');
+    if(typeof stored?.name==='string' && stored.name.trim() && typeof stored.className==='string' && stored.className.trim()){
+      savedStudent({name:stored.name,className:stored.className});
+      return true;
+    }
+  }catch(e){}
   return false;
 }
 function showStudent(){
@@ -1025,6 +1022,6 @@ function exportReportPng(){
  a.href=canvas.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
 }
 
-renderRoute();if(!incomingHandoff())showStudent();else renderRoute();
-</script><script src="../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+if(!incomingHandoff()){renderRoute();showStudent();}else{document.getElementById('nameModal').hidden=true;renderRoute();}
+</script><script src="../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
 </body></html>
