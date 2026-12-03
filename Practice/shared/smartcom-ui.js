@@ -63,7 +63,7 @@ if(!document.querySelector('style[data-sc-critical-nav]')){
  `;
  document.head.append(critical);
 }
-const asset=new URL('./smartcom-ui.css?v=20261203-inline-topnav03',current.src);
+const asset=new URL('./smartcom-ui.css?v=20261203-portal-dock04',current.src);
 if(!document.querySelector('link[data-sc-quick-theme]')){const link=document.createElement('link');link.rel='stylesheet';link.dataset.scQuickTheme='1';link.href=asset.href;document.head.append(link);}
 const url=path=>new URL(path,root).href;
 if(!window.SmartcomHistory&&!document.querySelector('script[data-sc-attempt-history]')){
@@ -264,6 +264,7 @@ const quickRow=document.createElement('div');
 quickRow.className='sc-top-quick-scroll';
 quickBar.append(quickRow);
 const headerControls=document.querySelector('header.sc-lesson-navigation-ready .sc-lesson-nav-controls');
+const portalControls=document.querySelector('body.sc-portal-redesign header.sc-unified-header .sc-unified-inner');
 if(headerControls){
  headerControls.append(quickBar);
 }else{
@@ -277,6 +278,12 @@ if(headerControls){
   glyph.innerHTML=quickSvg(icon,category);
   glyph.setAttribute('aria-hidden','true');
   link.append(glyph);
+  if(portalControls){
+   const caption=document.createElement('span');
+   caption.className='sc-top-quick-label';
+   caption.textContent=label;
+   link.append(caption);
+  }
   return link;
  };
  const back=makeFallbackLink(backDestination||url(''),'Quay lại','↩️','Back');
@@ -288,12 +295,18 @@ if(headerControls){
   });
  }
  quickRow.prepend(back,home);
- const fallback=document.createElement('div');
- fallback.className='sc-top-quick-fallback';
- fallback.setAttribute('role','navigation');
- fallback.setAttribute('aria-label','Thanh điều hướng nhanh');
- fallback.append(quickBar);
- document.body.prepend(fallback);
+ if(portalControls){
+  quickBar.classList.add('sc-home-dock');
+  const user=portalControls.querySelector('.sc-unified-user');
+  portalControls.insertBefore(quickBar,user||null);
+ }else{
+  const fallback=document.createElement('div');
+  fallback.className='sc-top-quick-fallback';
+  fallback.setAttribute('role','navigation');
+  fallback.setAttribute('aria-label','Thanh điều hướng nhanh');
+  fallback.append(quickBar);
+  document.body.prepend(fallback);
+ }
 }
 const flyout=document.createElement('section');
 flyout.id='sc-top-quick-panel';
@@ -416,6 +429,12 @@ for(const group of groups){
  icon.innerHTML=quickSvg(categoryIcons[group.heading],group.heading);
  icon.setAttribute('aria-hidden','true');
  topItem.append(icon);
+ if(portalControls){
+  const caption=document.createElement('span');
+  caption.className='sc-top-quick-label';
+  caption.textContent=categoryTitles[group.heading];
+  topItem.append(caption);
+ }
  topItem.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')openQuickGroup(group,topItem);});
  topItem.addEventListener('focus',()=>openQuickGroup(group,topItem));
  topItem.addEventListener('click',()=>openQuickGroup(group,topItem));
