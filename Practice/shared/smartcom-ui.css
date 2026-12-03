@@ -929,68 +929,117 @@ html body header.sc-lesson-navigation-ready a.sc-lesson-nav-change:hover{backgro
 }
 
 
-/* Smartcom horizontal quick-navigation dock. The previous movable round capsule is retired. */
-html body #sc-top-quick-nav{
- position:sticky!important;top:0!important;z-index:948!important;
- width:100%!important;max-width:none!important;min-height:65px!important;
- margin:0!important;padding:5px 14px!important;border:0!important;
- border-bottom:1px solid #c8e2f3!important;
- background:linear-gradient(110deg,#f3faff,#e7f4ff)!important;
- box-shadow:0 4px 14px rgba(25,81,124,.11)!important;
- isolation:isolate!important;
- font:800 12px/1.35 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
- color:#215b84!important;
+
+/* Shared Smartcom header: compact, colourful ICONS ONLY, no white button tiles.
+   Quick Access sits alongside Back/Home rather than on a second row. */
+html body header.sc-lesson-navigation-ready .sc-lesson-toolbar{
+ min-height:60px!important;padding:7px 16px!important;gap:9px!important;
 }
-html body #sc-top-quick-nav.sc-top-quick-under-header{top:61px!important}
-html body #sc-top-quick-nav .sc-top-quick-inner{
- display:flex!important;align-items:center!important;gap:15px!important;
- max-width:1480px!important;width:100%!important;margin:0 auto!important;
- background:transparent!important;padding:0!important;
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:10px!important;min-width:0!important;max-width:100%!important;
 }
-html body #sc-top-quick-nav .sc-top-quick-caption{
- flex:none!important;font-size:10px!important;font-weight:900!important;
- letter-spacing:.065em!important;color:#3c7fa9!important;white-space:nowrap!important;
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button{
+ width:43px!important;height:43px!important;min-width:43px!important;
+ display:grid!important;place-items:center!important;flex:none!important;
+ padding:7px!important;border:0!important;border-radius:50%!important;
+ background:transparent!important;color:#B5EFFF!important;
+ box-shadow:none!important;text-decoration:none!important;
+ transition:transform .22s cubic-bezier(.22,1.4,.36,1),background .2s ease,filter .2s ease!important;
+}
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button:hover,
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button:focus-visible{
+ transform:translateY(-5px) scale(1.16)!important;
+ background:rgba(255,255,255,.08)!important;
+ box-shadow:none!important;filter:drop-shadow(0 6px 5px rgba(0,35,80,.32))!important;
+}
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button svg{
+ display:block!important;width:29px!important;height:29px!important;
+ min-width:29px!important;max-width:29px!important;
+ stroke-width:2.4!important;fill:none!important;opacity:1!important;
+ filter:drop-shadow(0 2px 1px rgba(0,43,75,.20));
+}
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button.sc-nav-back svg :is(path,polyline,line,rect,circle){
+ stroke:url(#sc-nav-back-grad)!important;fill:none!important;opacity:1!important;
+}
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button.sc-nav-home svg :is(path,polyline,line,rect,circle){
+ stroke:url(#sc-nav-home-grad)!important;fill:none!important;opacity:1!important;
+}
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button:focus-visible{
+ outline:2px solid #FFE99A!important;outline-offset:1px!important;
+}
+html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-nav-home{
+ margin-right:4px!important;
+}
+/* Integrated quick icons, same height and baseline as Back/Home. */
+html body header.sc-lesson-navigation-ready #sc-top-quick-nav{
+ position:static!important;top:auto!important;z-index:auto!important;
+ display:flex!important;align-items:center!important;
+ min-height:0!important;width:auto!important;max-width:none!important;
+ flex:0 1 auto!important;padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ overflow:visible!important;
 }
 html body #sc-top-quick-nav .sc-top-quick-scroll{
- display:flex!important;align-items:center!important;justify-content:space-evenly!important;
- gap:10px!important;flex:1 1 auto!important;min-width:0!important;
- overflow-x:auto!important;overflow-y:hidden!important;
- scroll-behavior:smooth!important;scrollbar-width:thin!important;
- padding:10px 5px 11px!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:9px!important;min-width:0!important;width:auto!important;
+ overflow:visible!important;padding:0!important;margin:0!important;
+ scrollbar-width:none!important;
 }
+html body #sc-top-quick-nav .sc-top-quick-scroll::-webkit-scrollbar{display:none!important}
 html body #sc-top-quick-nav .sc-top-quick-link{
- appearance:none!important;display:inline-flex!important;align-items:center!important;
- justify-content:center!important;gap:8px!important;flex:1 0 auto!important;
- width:auto!important;min-height:40px!important;padding:8px 13px!important;
- border:1px solid #c8dfef!important;border-radius:12px!important;
- background:#fff!important;color:#195780!important;text-decoration:none!important;
- box-shadow:0 2px 5px rgba(15,66,108,.06)!important;
- font:850 12px/1.3 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
- white-space:nowrap!important;cursor:pointer!important;
- transition:transform .2s cubic-bezier(.2,.75,.25,1.2),background .15s ease,border-color .15s ease,box-shadow .2s ease!important;
- transform:translateY(0) scale(1)!important;transform-origin:center!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ display:grid!important;place-items:center!important;flex:none!important;
+ position:relative!important;width:43px!important;height:43px!important;
+ min-width:43px!important;min-height:43px!important;
+ padding:6px!important;margin:0!important;
+ border:0!important;outline:0!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:none!important;
+ cursor:pointer!important;color:#fff!important;
+ transition:transform .24s cubic-bezier(.22,1.4,.36,1),background .2s ease,filter .2s ease!important;
+ transform:translateY(0) scale(1)!important;
 }
 html body #sc-top-quick-nav .sc-top-quick-link:hover,
 html body #sc-top-quick-nav .sc-top-quick-link:focus-visible,
 html body #sc-top-quick-nav .sc-top-quick-link.sc-top-quick-active{
- transform:translateY(-5px) scale(1.035)!important;
- border-color:#66afe3!important;background:#e9f6ff!important;color:#0b4d7e!important;
- box-shadow:0 8px 19px rgba(20,83,133,.20)!important;
+ transform:translateY(-5px) scale(1.16)!important;
+ background:rgba(255,255,255,.09)!important;
+ border:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 5px 6px rgba(0,40,82,.3))!important;
 }
-html body #sc-top-quick-nav .sc-top-quick-link:focus-visible{outline:2px solid #f0af43!important;outline-offset:2px!important}
-html body #sc-top-quick-nav .sc-top-quick-icon{display:grid!important;place-items:center!important;width:19px!important;height:19px!important;flex:none!important}
+html body #sc-top-quick-nav .sc-top-quick-link:focus-visible{
+ outline:2px solid #FFE99A!important;outline-offset:1px!important;
+}
+html body #sc-top-quick-nav .sc-top-quick-icon{
+ width:29px!important;height:29px!important;display:grid!important;
+ place-items:center!important;flex:none!important;
+}
 html body #sc-top-quick-nav .sc-top-quick-icon svg{
- display:block!important;width:19px!important;height:19px!important;
- stroke:currentColor!important;fill:none!important;opacity:1!important;
+ width:28px!important;height:28px!important;
+ display:block!important;fill:none!important;stroke-width:2.3!important;
+ filter:drop-shadow(0 2px 1px rgba(0,43,75,.20));
 }
-html body #sc-top-quick-nav .sc-top-quick-label{white-space:nowrap!important}
+/* Fallback header for portal pages without an existing shared Back/Home toolbar. */
+html body .sc-top-quick-fallback{
+ position:sticky!important;top:0!important;z-index:949!important;
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ height:57px!important;max-width:none!important;width:100%!important;
+ background:linear-gradient(100deg,#256998,#398FC8)!important;
+ border-bottom:1px solid rgba(255,255,255,.23)!important;
+}
+html body .sc-top-quick-fallback #sc-top-quick-nav{
+ position:static!important;display:flex!important;align-items:center!important;
+ width:auto!important;max-width:100%!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+/* Flyout remains beneath the BLUE header and supports nested quick links. */
 html body #sc-top-quick-panel{
  position:fixed!important;z-index:2147482500!important;
  display:block!important;width:min(440px,calc(100vw - 24px))!important;
  margin:0!important;padding:15px!important;
  border:1px solid #b7d9ed!important;border-radius:17px!important;
  background:#fff!important;color:#1a4f7a!important;
- box-shadow:0 17px 45px rgba(16,61,103,.22)!important;
+ box-shadow:0 17px 45px rgba(16,61,103,.23)!important;
  overflow-y:auto!important;overscroll-behavior:contain!important;
  font:750 13px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
 }
@@ -1028,8 +1077,7 @@ html body #sc-top-quick-panel .sc-top-quick-item{
 html body #sc-top-quick-panel .sc-top-quick-item:hover,
 html body #sc-top-quick-panel .sc-top-quick-item:focus-visible{
  background:#e8f5ff!important;border-color:#8ac2e5!important;
- transform:translateY(-3px)!important;
- box-shadow:0 7px 16px rgba(31,100,149,.15)!important;
+ transform:translateY(-3px)!important;box-shadow:0 7px 16px rgba(31,100,149,.15)!important;
 }
 html body #sc-top-quick-panel .sc-top-quick-item-icon{display:grid!important;place-items:center!important;flex:none!important}
 html body #sc-top-quick-panel .sc-top-quick-item-icon svg{
@@ -1037,24 +1085,38 @@ html body #sc-top-quick-panel .sc-top-quick-item-icon svg{
 }
 html body #sc-top-quick-panel .sc-top-quick-item-label{min-width:0!important;overflow-wrap:anywhere!important}
 html body #sc-top-quick-panel .sc-top-quick-more{margin-left:auto!important;color:#4388b6!important;font-size:22px!important}
+/* Fit seven icons without losing the student name on desktop. Scroll the five
+   quick shortcuts at narrow widths while keeping Back/Home visible. */
 @media(max-width:900px){
- html body #sc-top-quick-nav{padding:3px 8px!important}
- html body #sc-top-quick-nav .sc-top-quick-inner{gap:8px!important}
- html body #sc-top-quick-nav .sc-top-quick-caption{display:none!important}
- html body #sc-top-quick-nav .sc-top-quick-scroll{justify-content:flex-start!important;gap:7px!important}
- html body #sc-top-quick-nav .sc-top-quick-link{flex:0 0 auto!important;padding:8px 11px!important;font-size:11px!important}
+ html body header.sc-lesson-navigation-ready .sc-lesson-toolbar{padding:6px 10px!important;gap:4px!important}
+ html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls{gap:5px!important}
+ html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button{
+  min-width:37px!important;width:37px!important;height:38px!important;
+ }
+ html body header.sc-lesson-navigation-ready #sc-top-quick-nav{max-width:min(230px,48vw)!important;overflow:hidden!important}
+ html body #sc-top-quick-nav .sc-top-quick-scroll{
+  justify-content:flex-start!important;gap:4px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  width:100%!important;max-width:100%!important;scroll-snap-type:x proximity!important;
+ }
+ html body #sc-top-quick-nav .sc-top-quick-link{min-width:36px!important;width:36px!important;height:37px!important;min-height:37px!important;scroll-snap-align:center!important}
+ html body #sc-top-quick-nav .sc-top-quick-icon svg{width:24px!important;height:24px!important}
 }
-@media(max-width:500px){
- html body #sc-top-quick-nav{min-height:56px!important;padding:1px 5px!important}
- html body #sc-top-quick-nav.sc-top-quick-under-header{top:59px!important}
- html body #sc-top-quick-nav .sc-top-quick-scroll{padding:8px 4px 9px!important}
- html body #sc-top-quick-nav .sc-top-quick-link{min-height:37px!important;gap:5px!important;padding:7px 9px!important}
- html body #sc-top-quick-nav .sc-top-quick-icon svg{width:17px!important;height:17px!important}
+@media(max-width:540px){
+ html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls{gap:3px!important}
+ html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button{
+  min-width:34px!important;width:34px!important;height:36px!important;
+ }
+ html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button svg{
+  width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;
+ }
+ html body header.sc-lesson-navigation-ready #sc-top-quick-nav{max-width:min(205px,52vw)!important}
+ html body .sc-top-quick-fallback{height:52px!important}
+ html body .sc-top-quick-fallback #sc-top-quick-nav{max-width:calc(100vw - 22px)!important}
  html body #sc-top-quick-panel .sc-top-quick-items{grid-template-columns:1fr!important}
 }
 @media(prefers-reduced-motion:reduce){
+ html body header.sc-lesson-navigation-ready .sc-lesson-nav-controls a.sc-lesson-nav-button,
  html body #sc-top-quick-nav .sc-top-quick-link,
- html body #sc-top-quick-panel .sc-top-quick-item{
-  transition:none!important;transform:none!important;
- }
+ html body #sc-top-quick-panel .sc-top-quick-item{transition:none!important;transform:none!important}
 }
