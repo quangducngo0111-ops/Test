@@ -1,544 +1,1475 @@
-/* Foundation Writing translation and sentence-building datasets. */
+/* Process foundation questions rewritten from the existing sixteen Smartcom Practice Process topics, 2026-12-03. Original handout phrasing not reused. */
 window.SC_FOUNDATION_PROCESS_DATA = {
   "linear": {
     "title": "Linear Process",
     "vi": "Quy trình tuyến tính",
     "subtitle": "Các bước sản xuất và xử lý theo thứ tự từ đầu vào đến sản phẩm cuối",
-    "source": "14 cấu trúc và 14 bài xây dựng câu từ tài liệu người dùng cung cấp",
+    "source": "60 câu biên soạn mới dựa trên bộ 16 đề Process có sẵn trong mục Luyện tập; không chép câu trong handout.",
     "guided": [
       {
         "id": 1,
+        "sourceTaskId": "01",
+        "sourceTitle": "Manufacturing Bricks",
         "structure": "S + is/are + then + V3",
-        "explanation": "Sau đó, chủ thể được thực hiện công đoạn tiếp theo.",
-        "example": "The coffee beans are then roasted at a high temperature.",
-        "prompt": "Hạt cacao sau đó được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "Cocoa beans are then dried in the sun."
+        "explanation": "Nối hai công đoạn sản xuất theo thứ tự.",
+        "example": "The raw materials are collected and then sorted.",
+        "prompt": "Đất sét được đưa qua lưới kim loại và sau đó được nghiền bằng con lăn.",
+        "answer": "The clay is passed through a metal grid and is then crushed by a roller.",
+        "concepts": [
+          [
+            "clay"
+          ],
+          [
+            "grid",
+            "screen"
+          ],
+          [
+            "roller",
+            "crush"
+          ]
+        ]
       },
       {
         "id": 2,
+        "sourceTaskId": "02",
+        "sourceTitle": "Manufacturing Instant Noodles",
         "structure": "S + is/are + subsequently + V3",
-        "explanation": "Chủ thể tiếp đó được thực hiện công đoạn kế tiếp.",
-        "example": "The paper pulp is subsequently pressed into thin sheets.",
-        "prompt": "Hạt cacao tiếp đó được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "Cocoa beans are subsequently dried in the sun."
+        "explanation": "Dùng subsequently khi chuyển sang bước mới.",
+        "example": "The glass containers are subsequently packed.",
+        "prompt": "Sau khi được cán thành tấm mỏng, hỗn hợp mì tiếp đó được cắt thành các dải dài.",
+        "answer": "After being rolled into thin sheets, the noodle dough is subsequently cut into long strips.",
+        "concepts": [
+          [
+            "noodle",
+            "dough"
+          ],
+          [
+            "sheet",
+            "roll"
+          ],
+          [
+            "cut",
+            "strip"
+          ]
+        ]
       },
       {
         "id": 3,
+        "sourceTaskId": "03",
+        "sourceTitle": "Manufacturing Tomato Ketchup",
         "structure": "After being + V3, S + is/are + V3",
-        "explanation": "Sau khi được thực hiện công đoạn thứ nhất, chủ thể được thực hiện công đoạn tiếp theo.",
-        "example": "After being washed, the oranges are squeezed to extract their juice.",
-        "prompt": "Sau khi được lên men, hạt cacao được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "After being fermented, cocoa beans are dried in the sun."
+        "explanation": "Nhấn mạnh bước xử lý đã hoàn tất trước công đoạn tiếp theo.",
+        "example": "After being cleaned, the containers are inspected.",
+        "prompt": "Sau khi được phân loại, những quả cà chua đạt yêu cầu được chuyển tới nhà máy.",
+        "answer": "After being sorted, the selected tomatoes are transported to a factory.",
+        "concepts": [
+          [
+            "tomato"
+          ],
+          [
+            "sort",
+            "select"
+          ],
+          [
+            "factory",
+            "transport"
+          ]
+        ]
       },
       {
         "id": 4,
+        "sourceTaskId": "07",
+        "sourceTitle": "Manufacturing Glass Bottles",
         "structure": "Once + S + has/have been + V3, S + is/are + V3",
-        "explanation": "Một khi công đoạn trước đã hoàn tất, công đoạn tiếp theo được thực hiện.",
-        "example": "Once the milk has been pasteurised, it is transferred to a cooling tank.",
-        "prompt": "Một khi hạt cacao đã được lên men, chúng được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "Once the cocoa beans have been fermented, they are dried in the sun."
+        "explanation": "Nêu điều kiện hoàn tất bước đầu rồi mới thực hiện bước sau.",
+        "example": "Once the rice has been washed, it is cooked.",
+        "prompt": "Một khi hỗn hợp nguyên liệu đã được nung chảy, thủy tinh lỏng được chia thành những phần nhỏ.",
+        "answer": "Once the mixture of ingredients has been melted, the molten glass is divided into small portions.",
+        "concepts": [
+          [
+            "ingredient",
+            "mixture"
+          ],
+          [
+            "melt",
+            "molten"
+          ],
+          [
+            "portion",
+            "divide"
+          ]
+        ]
       },
       {
         "id": 5,
+        "sourceTaskId": "08",
+        "sourceTitle": "Producing Olive Oil",
         "structure": "After + S + has/have been + V3, S + is/are + V3",
-        "explanation": "Sau khi công đoạn trước đã hoàn tất, công đoạn tiếp theo diễn ra.",
-        "example": "After the glass has been melted, it is poured into moulds.",
-        "prompt": "Sau khi hạt cacao đã được lên men, chúng được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "After the cocoa beans have been fermented, they are dried in the sun."
+        "explanation": "Dùng hiện tại hoàn thành bị động trong mệnh đề thời gian.",
+        "example": "After the bottles have been filled, they are sealed.",
+        "prompt": "Sau khi quả ô liu đã được rửa sạch, chúng được nghiền để tạo thành hỗn hợp sệt.",
+        "answer": "After the olives have been washed, they are crushed into a paste.",
+        "concepts": [
+          [
+            "olive"
+          ],
+          [
+            "wash",
+            "clean"
+          ],
+          [
+            "crush",
+            "paste"
+          ]
+        ]
       },
       {
         "id": 6,
+        "sourceTaskId": "01",
+        "sourceTitle": "Manufacturing Bricks",
         "structure": "S + is/are + V3 + before being + V3",
-        "explanation": "Chủ thể được thực hiện công đoạn thứ nhất trước khi được thực hiện công đoạn thứ hai.",
-        "example": "The tea leaves are dried before being packaged.",
-        "prompt": "Hạt cacao được lên men trước khi được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "Cocoa beans are fermented before being dried in the sun."
+        "explanation": "Ghép hai công đoạn bị động có cùng chủ thể.",
+        "example": "The fruit is sorted before being packed.",
+        "prompt": "Những viên gạch mới tạo hình được sấy khô trước khi được đưa vào lò nung.",
+        "answer": "The newly shaped bricks are dried before being fired in a kiln.",
+        "concepts": [
+          [
+            "brick"
+          ],
+          [
+            "dry"
+          ],
+          [
+            "kiln",
+            "fire",
+            "heat"
+          ]
+        ]
       },
       {
         "id": 7,
+        "sourceTaskId": "02",
+        "sourceTitle": "Manufacturing Instant Noodles",
         "structure": "S + is/are + V3, after which + S + is/are + V3",
-        "explanation": "Nối hai công đoạn bằng after which, thay cho after that.",
-        "example": "The coffee beans are washed, after which they are roasted at a high temperature.",
-        "prompt": "Hạt cacao được lên men, sau đó chúng được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "Cocoa beans are fermented, after which they are dried in the sun."
+        "explanation": "Dùng after which để nối các bước liên tiếp.",
+        "example": "The mixture is heated, after which it is cooled.",
+        "prompt": "Những miếng mì được nấu trong dầu, sau đó chúng được làm khô trên dây chuyền.",
+        "answer": "The noodle discs are cooked in oil, after which they are dried on the production line.",
+        "concepts": [
+          [
+            "noodle",
+            "disc"
+          ],
+          [
+            "oil",
+            "cook"
+          ],
+          [
+            "dry"
+          ]
+        ]
       },
       {
         "id": 8,
+        "sourceTaskId": "03",
+        "sourceTitle": "Manufacturing Tomato Ketchup",
         "structure": "Having been + V3, S + is/are + V3",
-        "explanation": "Sau khi đã được thực hiện công đoạn thứ nhất, chủ thể được xử lý tiếp.",
-        "example": "Having been cleaned, the cotton fibres are spun into yarn.",
-        "prompt": "Sau khi đã được lên men, hạt cacao được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "Having been fermented, cocoa beans are dried in the sun."
+        "explanation": "Dùng phân từ hoàn thành bị động để tránh lặp sau khi.",
+        "example": "Having been filtered, the liquid is stored.",
+        "prompt": "Sau khi được đun sôi, hỗn hợp cà chua được để yên trong hai giờ.",
+        "answer": "Having been boiled, the tomato mixture is left to stand for two hours.",
+        "concepts": [
+          [
+            "tomato",
+            "mixture"
+          ],
+          [
+            "boil"
+          ],
+          [
+            "two hours",
+            "two",
+            "hours"
+          ]
+        ]
       },
       {
         "id": 9,
+        "sourceTaskId": "08",
+        "sourceTitle": "Producing Olive Oil",
         "structure": "Following + noun phrase, S + is/are + V3",
-        "explanation": "Sau một giai đoạn/công đoạn danh từ, chủ thể được xử lý tiếp.",
-        "example": "Following the filtration stage, the drinking water is stored in tanks.",
-        "prompt": "Sau quá trình lên men, hạt cacao được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "Following fermentation, cocoa beans are dried in the sun."
+        "explanation": "Dùng danh từ chỉ công đoạn sau Following.",
+        "example": "Following inspection, the bottles are labelled.",
+        "prompt": "Sau khi được tách bằng máy ly tâm, dầu ô liu được đóng vào chai.",
+        "answer": "Following separation in a centrifuge, the olive oil is bottled.",
+        "concepts": [
+          [
+            "olive oil",
+            "oil"
+          ],
+          [
+            "centrifuge",
+            "separation",
+            "separat"
+          ],
+          [
+            "bottle"
+          ]
+        ]
       },
       {
         "id": 10,
+        "sourceTaskId": "07",
+        "sourceTitle": "Manufacturing Glass Bottles",
         "structure": "After this stage has been completed, S + is/are + V3",
-        "explanation": "Sau khi giai đoạn vừa đề cập hoàn tất, công đoạn tiếp theo diễn ra.",
-        "example": "The sugar cane is crushed to extract its juice. After this stage has been completed, the juice is filtered.",
-        "prompt": "Sau khi giai đoạn này đã hoàn tất, hạt cacao được phơi khô dưới ánh nắng mặt trời.",
-        "answer": "After this stage has been completed, cocoa beans are dried in the sun."
+        "explanation": "Dùng cụm chỉ bước trước đã hoàn thành.",
+        "example": "The fruit is washed. After this stage has been completed, it is sorted.",
+        "prompt": "Thủy tinh được làm nguội trong một đường hầm. Sau giai đoạn này, các chai được kiểm tra chất lượng.",
+        "answer": "The glass is cooled in a tunnel. After this stage has been completed, the bottles are checked for quality.",
+        "concepts": [
+          [
+            "glass",
+            "bottle"
+          ],
+          [
+            "cool",
+            "tunnel"
+          ],
+          [
+            "inspect",
+            "check",
+            "quality"
+          ]
+        ]
       },
       {
         "id": 11,
+        "sourceTaskId": "07",
+        "sourceTitle": "Manufacturing Glass Bottles",
         "structure": "S + is/are + V3 + to + place, where + S + is/are + V3",
-        "explanation": "Chủ thể được chuyển đến địa điểm để thực hiện công đoạn tiếp theo.",
-        "example": "The oranges are transported to a factory, where they are washed and sorted.",
-        "prompt": "Những quả cà chua được chuyển đến một nhà máy, nơi cuống, hạt và vỏ của chúng được loại bỏ.",
-        "answer": "Tomatoes are transported to a factory, where their stalks, seeds and skins are removed."
+        "explanation": "Diễn đạt nơi diễn ra công đoạn tiếp theo.",
+        "example": "The crops are sent to a facility, where they are washed.",
+        "prompt": "Những giọt thủy tinh nóng được đưa vào máy tạo hình, nơi chúng được ép thành chai.",
+        "answer": "The hot glass portions are fed into a forming machine, where they are shaped into bottles.",
+        "concepts": [
+          [
+            "glass",
+            "gob",
+            "portion"
+          ],
+          [
+            "forming machine",
+            "machine"
+          ],
+          [
+            "shape",
+            "bottle"
+          ]
+        ]
       },
       {
         "id": 12,
+        "sourceTaskId": "01",
+        "sourceTitle": "Manufacturing Bricks",
         "structure": "S + is/are + V3 + into + noun, which + is/are + then + V3",
-        "explanation": "Nguyên liệu biến thành sản phẩm trung gian và được xử lý tiếp.",
-        "example": "The cotton fibres are spun into yarn, which is then woven into fabric.",
-        "prompt": "Hạt cacao được nghiền thành một hỗn hợp sệt, sau đó hỗn hợp này được trộn với đường và sữa.",
-        "answer": "Cocoa beans are crushed into a thick paste, which is then mixed with sugar and milk."
+        "explanation": "Nối sản phẩm trung gian với bước xử lý tiếp.",
+        "example": "The pulp is formed into sheets, which are then dried.",
+        "prompt": "Đất sét được trộn với cát và nước thành một hỗn hợp, sau đó hỗn hợp này được tạo hình thành gạch.",
+        "answer": "The clay is mixed with sand and water into a mixture, which is then shaped into bricks.",
+        "concepts": [
+          [
+            "clay"
+          ],
+          [
+            "sand",
+            "water",
+            "mix"
+          ],
+          [
+            "brick",
+            "shape"
+          ]
+        ]
       },
       {
         "id": 13,
+        "sourceTaskId": "08",
+        "sourceTitle": "Producing Olive Oil",
         "structure": "S + is/are + V3 + through + machine, which + V(s/es) + O",
-        "explanation": "Chủ thể qua thiết bị; thiết bị thực hiện công đoạn tiếp theo.",
-        "example": "The wheat grains are passed through a machine, which removes unwanted materials.",
-        "prompt": "Những quả cam được đưa qua một chiếc máy, máy này ép chúng để lấy nước.",
-        "answer": "Oranges are passed through a machine, which squeezes them to extract their juice."
+        "explanation": "Thể hiện chức năng của máy móc bằng mệnh đề quan hệ.",
+        "example": "The plastic is fed through a shredder, which breaks it into pieces.",
+        "prompt": "Hỗn hợp dầu ô liu được đưa qua máy ly tâm, máy này tách dầu khỏi nước.",
+        "answer": "The olive mixture is passed through a centrifuge, which separates the oil from water.",
+        "concepts": [
+          [
+            "olive",
+            "mixture"
+          ],
+          [
+            "centrifuge"
+          ],
+          [
+            "separat",
+            "oil",
+            "water"
+          ]
+        ]
       },
       {
         "id": 14,
-        "structure": "S + whose + noun + has/have been + V3 + is/are + V3",
-        "explanation": "Mô tả bộ phận nguyên liệu đã được xử lý trước khi nguyên liệu được xử lý tiếp.",
-        "example": "The rice grains, whose outer husks have been removed, are subsequently polished.",
-        "prompt": "Những hạt cà phê, có lớp vỏ ngoài đã được loại bỏ, sau đó được rang ở nhiệt độ cao.",
-        "answer": "Coffee beans, whose outer husks have been removed, are subsequently roasted at a high temperature."
+        "sourceTaskId": "07",
+        "sourceTitle": "Manufacturing Glass Bottles",
+        "structure": "S, whose + noun + has/have been + V3, is/are + V3",
+        "explanation": "Miêu tả nguyên liệu đã được kiểm tra trước công đoạn tiếp.",
+        "example": "The products, whose labels have been checked, are packed.",
+        "prompt": "Những chai thủy tinh đã được kiểm tra chất lượng được đóng vào thùng để vận chuyển.",
+        "answer": "The glass bottles, whose quality has been checked, are packed into boxes for transport.",
+        "concepts": [
+          [
+            "glass",
+            "bottle"
+          ],
+          [
+            "quality",
+            "check",
+            "inspect"
+          ],
+          [
+            "pack",
+            "box"
+          ]
+        ]
       }
     ],
     "construction": [
       {
         "id": 1,
+        "sourceTaskId": "02",
+        "sourceTitle": "Manufacturing Instant Noodles",
         "structure": "S + is/are + then + V3",
         "steps": [
-          "Cocoa beans → ferment",
-          "Cocoa beans → dry in the sun"
+          "Flour → move from storage silos to a mixer",
+          "Flour → mix with water and oil"
         ],
-        "answer": "Cocoa beans are fermented. They are then dried in the sun."
+        "answer": "Flour is transferred from storage silos to a mixer and is then mixed with water and oil.",
+        "concepts": [
+          [
+            "flour"
+          ],
+          [
+            "silo",
+            "mixer"
+          ],
+          [
+            "water",
+            "oil",
+            "mix"
+          ]
+        ]
       },
       {
         "id": 2,
+        "sourceTaskId": "03",
+        "sourceTitle": "Manufacturing Tomato Ketchup",
         "structure": "S + is/are + subsequently + V3",
         "steps": [
-          "Cocoa beans → dry in the sun",
-          "Cocoa beans → pack into bags"
+          "Tomatoes → crush in a container",
+          "Sugar, vinegar and salt → add to the tomato mixture"
         ],
-        "answer": "Cocoa beans are dried in the sun and are subsequently packed into bags."
+        "answer": "Tomatoes are crushed in a container, and sugar, vinegar and salt are subsequently added to the mixture.",
+        "concepts": [
+          [
+            "tomato",
+            "crush"
+          ],
+          [
+            "sugar",
+            "vinegar",
+            "salt"
+          ],
+          [
+            "add"
+          ]
+        ]
       },
       {
         "id": 3,
-        "structure": "After being + V3, S + V",
+        "sourceTaskId": "01",
+        "sourceTitle": "Manufacturing Bricks",
+        "structure": "After being + V3, S + is/are + V3",
         "steps": [
-          "Cocoa beans → ferment",
-          "Cocoa beans → dry in the sun"
+          "Bricks → heat in a kiln",
+          "Bricks → cool in a cooling chamber"
         ],
-        "answer": "After being fermented, cocoa beans are dried in the sun."
+        "answer": "After being heated in a kiln, the bricks are cooled in a cooling chamber.",
+        "concepts": [
+          [
+            "brick"
+          ],
+          [
+            "kiln",
+            "heat"
+          ],
+          [
+            "cool",
+            "chamber"
+          ]
+        ]
       },
       {
         "id": 4,
-        "structure": "Once + S + has/have been + V3, S + V",
+        "sourceTaskId": "08",
+        "sourceTitle": "Producing Olive Oil",
+        "structure": "Once + S + has/have been + V3, S + is/are + V3",
         "steps": [
-          "Cocoa beans → dry in the sun",
-          "Cocoa beans → pack into bags"
+          "Olives → store for two to three days",
+          "Olives → wash with cool water"
         ],
-        "answer": "Once cocoa beans have been dried in the sun, they are packed into bags."
+        "answer": "Once the olives have been stored for two to three days, they are washed with cool water.",
+        "concepts": [
+          [
+            "olive"
+          ],
+          [
+            "store",
+            "day"
+          ],
+          [
+            "wash",
+            "water"
+          ]
+        ]
       },
       {
         "id": 5,
-        "structure": "After + S + has/have been + V3, S + V",
+        "sourceTaskId": "07",
+        "sourceTitle": "Manufacturing Glass Bottles",
+        "structure": "After + S + has/have been + V3, S + is/are + V3",
         "steps": [
-          "Cocoa beans → clean",
-          "Cocoa beans → roast at a high temperature"
+          "Glass bottles → shape using moulds",
+          "Glass bottles → move through a cooling tunnel"
         ],
-        "answer": "After cocoa beans have been cleaned, they are roasted at a high temperature."
+        "answer": "After the glass bottles have been shaped using moulds, they are moved through a cooling tunnel.",
+        "concepts": [
+          [
+            "bottle",
+            "glass"
+          ],
+          [
+            "mould",
+            "shape"
+          ],
+          [
+            "cool",
+            "tunnel"
+          ]
+        ]
       },
       {
         "id": 6,
-        "structure": "S + V + before being + V3",
+        "sourceTaskId": "02",
+        "sourceTitle": "Manufacturing Instant Noodles",
+        "structure": "S + is/are + V3 + before being + V3",
         "steps": [
-          "Cocoa beans → roast at a high temperature",
-          "Cocoa beans → crush"
+          "Noodle sheets → cut into strips",
+          "Strips → shape into round discs"
         ],
-        "answer": "Cocoa beans are roasted at a high temperature before being crushed."
+        "answer": "The noodle sheets are cut into strips before being shaped into round discs.",
+        "concepts": [
+          [
+            "noodle",
+            "sheet"
+          ],
+          [
+            "cut",
+            "strip"
+          ],
+          [
+            "disc",
+            "shape"
+          ]
+        ]
       },
       {
         "id": 7,
-        "structure": "after which + S + is/are + V3",
+        "sourceTaskId": "08",
+        "sourceTitle": "Producing Olive Oil",
+        "structure": "S + is/are + V3, after which + S + is/are + V3",
         "steps": [
-          "Cocoa beans → ferment",
-          "Cocoa beans → dry in the sun"
+          "Olives → crush with hammer-type machine",
+          "Stones → remove from fruit mixture"
         ],
-        "answer": "Cocoa beans are fermented, after which they are dried in the sun."
+        "answer": "The olives are crushed with a hammer-type machine, after which the stones are removed from the mixture.",
+        "concepts": [
+          [
+            "olive",
+            "crush"
+          ],
+          [
+            "hammer",
+            "machine"
+          ],
+          [
+            "stone",
+            "remove"
+          ]
+        ]
       },
       {
         "id": 8,
-        "structure": "Having been + V3, S + V",
+        "sourceTaskId": "03",
+        "sourceTitle": "Manufacturing Tomato Ketchup",
+        "structure": "Having been + V3, S + is/are + V3",
         "steps": [
-          "Cocoa beans → roast",
-          "Cocoa beans → crush to remove their outer shells"
+          "Ketchup bottles → label",
+          "Bottles → check for quality"
         ],
-        "answer": "Having been roasted, cocoa beans are crushed to remove their outer shells."
+        "answer": "Having been labelled, the ketchup bottles are checked for quality.",
+        "concepts": [
+          [
+            "ketchup",
+            "bottle"
+          ],
+          [
+            "label"
+          ],
+          [
+            "quality",
+            "check"
+          ]
+        ]
       },
       {
         "id": 9,
-        "structure": "Following + noun phrase, S + V",
+        "sourceTaskId": "07",
+        "sourceTitle": "Manufacturing Glass Bottles",
+        "structure": "Following + noun phrase, S + is/are + V3",
         "steps": [
-          "Cocoa beans → ferment",
-          "Cocoa beans → dry in the sun"
+          "Glass ingredients → weigh and mix",
+          "Mixture → heat in a furnace"
         ],
-        "answer": "Following fermentation, cocoa beans are dried in the sun."
+        "answer": "Following the weighing and mixing of the ingredients, the mixture is heated in a furnace.",
+        "concepts": [
+          [
+            "ingredient",
+            "mix",
+            "weigh"
+          ],
+          [
+            "heat",
+            "furnace"
+          ]
+        ]
       },
       {
         "id": 10,
-        "structure": "After this stage has been completed, S + V",
+        "sourceTaskId": "01",
+        "sourceTitle": "Manufacturing Bricks",
+        "structure": "After this stage has been completed, S + is/are + V3",
         "steps": [
-          "Cocoa paste → mix with sugar and milk",
-          "Mixture → pour into moulds"
+          "Bricks → cool for 48–72 hours",
+          "Finished bricks → pack onto pallets"
         ],
-        "answer": "Cocoa paste is mixed with sugar and milk. After this stage has been completed, the mixture is poured into moulds."
+        "answer": "The bricks are cooled for 48–72 hours. After this stage has been completed, they are packed onto pallets.",
+        "concepts": [
+          [
+            "brick"
+          ],
+          [
+            "cool",
+            "hour"
+          ],
+          [
+            "pallet",
+            "pack"
+          ]
+        ]
       },
       {
         "id": 11,
-        "structure": "where + S + is/are + V3",
+        "sourceTaskId": "02",
+        "sourceTitle": "Manufacturing Instant Noodles",
+        "structure": "S + is/are + V3 + to + place, where + S + is/are + V3",
         "steps": [
-          "Tomatoes → transport to a factory",
-          "Stalks, seeds and skins → remove at the factory"
+          "Flour → transfer to a mixer",
+          "Water and oil → add inside mixer"
         ],
-        "answer": "Tomatoes are transported to a factory, where their stalks, seeds and skins are removed."
+        "answer": "Flour is transferred to a mixer, where water and oil are added.",
+        "concepts": [
+          [
+            "flour"
+          ],
+          [
+            "mixer",
+            "transfer"
+          ],
+          [
+            "water",
+            "oil",
+            "add"
+          ]
+        ]
       },
       {
         "id": 12,
-        "structure": "which + is/are + then + V3",
+        "sourceTaskId": "07",
+        "sourceTitle": "Manufacturing Glass Bottles",
+        "structure": "S + is/are + V3 + into + noun, which + is/are + then + V3",
         "steps": [
-          "Cocoa beans → crush into a thick paste",
-          "Thick paste → mix with sugar and milk"
+          "Molten glass → divide into gobs",
+          "Gobs → feed into forming machine"
         ],
-        "answer": "Cocoa beans are crushed into a thick paste, which is then mixed with sugar and milk."
+        "answer": "Molten glass is divided into small gobs, which are then fed into a forming machine.",
+        "concepts": [
+          [
+            "glass",
+            "gob"
+          ],
+          [
+            "divide"
+          ],
+          [
+            "forming machine",
+            "feed"
+          ]
+        ]
       },
       {
         "id": 13,
-        "structure": "which + V(s/es) + O",
+        "sourceTaskId": "01",
+        "sourceTitle": "Manufacturing Bricks",
+        "structure": "S + is/are + V3 + through + machine, which + V(s/es) + O",
         "steps": [
-          "Oranges → pass through a machine",
-          "Machine → squeeze oranges to extract juice"
+          "Clay → pass through a metal grid",
+          "Grid → remove large pieces of unwanted material"
         ],
-        "answer": "Oranges are passed through a machine, which squeezes them to extract their juice."
+        "answer": "The clay is passed through a metal grid, which removes large unwanted pieces.",
+        "concepts": [
+          [
+            "clay"
+          ],
+          [
+            "metal grid",
+            "grid"
+          ],
+          [
+            "remove",
+            "piece"
+          ]
+        ]
       },
       {
         "id": 14,
-        "structure": "whose + noun + has/have been + V3",
+        "sourceTaskId": "03",
+        "sourceTitle": "Manufacturing Tomato Ketchup",
+        "structure": "S, whose + noun + has/have been + V3, is/are + V3",
         "steps": [
-          "Coffee beans → remove outer shells",
-          "Coffee beans → roast at a high temperature"
+          "Tomato bottles → check labels",
+          "Approved bottles → pack into boxes"
         ],
-        "answer": "Coffee beans, whose outer shells have been removed, are roasted at a high temperature."
+        "answer": "The tomato ketchup bottles, whose labels have been checked, are packed into boxes.",
+        "concepts": [
+          [
+            "bottle",
+            "ketchup"
+          ],
+          [
+            "label",
+            "check"
+          ],
+          [
+            "pack",
+            "box"
+          ]
+        ]
       }
-    ]
+    ],
+    "curriculumVersion": 2
   },
   "cyclical": {
     "title": "Cyclical Process",
     "vi": "Quy trình tuần hoàn",
     "subtitle": "Các giai đoạn lặp lại theo một vòng khép kín, ví dụ chu trình nước",
-    "source": "Bài thực hành bổ sung theo đặc trưng chu trình tuần hoàn",
+    "source": "60 câu biên soạn mới dựa trên bộ 16 đề Process có sẵn trong mục Luyện tập; không chép câu trong handout.",
     "guided": [
       {
         "id": 1,
+        "sourceTaskId": "09",
+        "sourceTitle": "The Water Cycle",
         "structure": "S + V(s/es) + before + S + V(s/es)",
-        "explanation": "Nối hai sự việc tự nhiên diễn ra theo thứ tự.",
-        "example": "Water evaporates before it condenses into clouds.",
-        "prompt": "Nước bốc hơi trước khi hơi nước ngưng tụ thành các đám mây.",
-        "answer": "Water evaporates before water vapour condenses into clouds."
+        "explanation": "Nối hai hiện tượng tuần hoàn theo trình tự.",
+        "example": "Rainwater collects before it enters a river.",
+        "prompt": "Năng lượng mặt trời làm nóng mặt nước trước khi nước bay hơi vào khí quyển.",
+        "answer": "Solar energy heats surface water before it evaporates into the atmosphere.",
+        "concepts": [
+          [
+            "sun",
+            "solar",
+            "energy"
+          ],
+          [
+            "heat",
+            "warm"
+          ],
+          [
+            "evaporat",
+            "water"
+          ]
+        ]
       },
       {
         "id": 2,
+        "sourceTaskId": "10",
+        "sourceTitle": "The Carbon Cycle",
         "structure": "Once + S + V(s/es), S + V(s/es)",
-        "explanation": "Miêu tả giai đoạn tiếp theo trong chu trình.",
-        "example": "Once the water vapour cools, it condenses into droplets.",
-        "prompt": "Một khi hơi nước nguội đi, nó ngưng tụ thành những giọt nước nhỏ.",
-        "answer": "Once water vapour cools, it condenses into small droplets."
+        "explanation": "Nêu bước tự nhiên diễn ra sau sự kiện trước.",
+        "example": "Once sediments settle, they form layers.",
+        "prompt": "Khi thực vật hấp thụ khí carbon dioxide, carbon bắt đầu tích tụ trong mô của chúng.",
+        "answer": "Once plants absorb carbon dioxide, carbon begins to accumulate in their tissues.",
+        "concepts": [
+          [
+            "plant"
+          ],
+          [
+            "carbon dioxide",
+            "co2",
+            "absorb"
+          ],
+          [
+            "carbon",
+            "tissue"
+          ]
+        ]
       },
       {
         "id": 3,
+        "sourceTaskId": "11",
+        "sourceTitle": "The Nitrogen Cycle",
         "structure": "After + V-ing, S + V(s/es)",
-        "explanation": "Liên kết hai quá trình tự nhiên có cùng chủ thể.",
-        "example": "After rising into the atmosphere, the vapour cools.",
-        "prompt": "Sau khi bay lên bầu khí quyển, hơi nước nguội đi.",
-        "answer": "After rising into the atmosphere, water vapour cools."
+        "explanation": "Liên kết hai biến đổi có cùng chủ ngữ.",
+        "example": "After filtering through rocks, water reaches the ground.",
+        "prompt": "Sau khi hấp thụ các hợp chất nitrogen, thực vật truyền nitrogen cho động vật qua quá trình ăn uống.",
+        "answer": "After absorbing nitrogen compounds, plants transfer nitrogen to animals through feeding.",
+        "concepts": [
+          [
+            "plant"
+          ],
+          [
+            "nitrogen",
+            "absorb"
+          ],
+          [
+            "animal",
+            "feed"
+          ]
+        ]
       },
       {
         "id": 4,
+        "sourceTaskId": "06",
+        "sourceTitle": "Recycling Plastic Bottles",
         "structure": "S + is/are + then + V3",
-        "explanation": "Dùng bị động khi chủ thể chịu tác động.",
-        "example": "The rainwater is then absorbed by the soil.",
-        "prompt": "Nước mưa sau đó được đất hấp thụ.",
-        "answer": "Rainwater is then absorbed by the soil."
+        "explanation": "Dùng bị động khi đối tượng được xử lý.",
+        "example": "The containers are then inspected.",
+        "prompt": "Các chai nhựa được nén thành những khối lớn trước khi được nghiền thành mảnh nhỏ.",
+        "answer": "The plastic bottles are compressed into large blocks before being crushed into small pieces.",
+        "concepts": [
+          [
+            "plastic",
+            "bottle"
+          ],
+          [
+            "compress",
+            "block"
+          ],
+          [
+            "crush",
+            "piece"
+          ]
+        ]
       },
       {
         "id": 5,
+        "sourceTaskId": "09",
+        "sourceTitle": "The Water Cycle",
         "structure": "As + S + V(s/es), S + V(s/es)",
-        "explanation": "Thể hiện hai biến đổi đồng thời.",
-        "example": "As the air cools, water vapour condenses.",
-        "prompt": "Khi không khí nguội đi, hơi nước ngưng tụ.",
-        "answer": "As the air cools, water vapour condenses."
+        "explanation": "Diễn tả hai biến đổi có quan hệ thời gian.",
+        "example": "As the liquid cools, crystals appear.",
+        "prompt": "Khi hơi nước bay lên và nguội đi, các giọt nước nhỏ ngưng tụ thành mây.",
+        "answer": "As water vapour rises and cools, tiny droplets condense into clouds.",
+        "concepts": [
+          [
+            "water vapour",
+            "vapor"
+          ],
+          [
+            "rise",
+            "cool"
+          ],
+          [
+            "condens",
+            "cloud"
+          ]
+        ]
       },
       {
         "id": 6,
+        "sourceTaskId": "12",
+        "sourceTitle": "The Rock Cycle",
         "structure": "S + V(s/es), after which + S + V(s/es)",
-        "explanation": "Nối công đoạn này với công đoạn tiếp theo.",
-        "example": "Water collects in lakes, after which it evaporates again.",
-        "prompt": "Nước tích tụ trong các hồ, sau đó nó lại bốc hơi.",
-        "answer": "Water collects in lakes, after which it evaporates again."
+        "explanation": "Nối hai giai đoạn tuần hoàn bằng after which.",
+        "example": "The lava cools, after which it hardens.",
+        "prompt": "Đá mắc-ma bị phong hóa thành trầm tích, sau đó các hạt này được vận chuyển và lắng đọng thành lớp.",
+        "answer": "Igneous rock undergoes weathering and forms sediments, after which the particles are transported and deposited in layers.",
+        "concepts": [
+          [
+            "igneous",
+            "rock"
+          ],
+          [
+            "weather",
+            "sediment"
+          ],
+          [
+            "transport",
+            "deposit"
+          ]
+        ]
       },
       {
         "id": 7,
+        "sourceTaskId": "11",
+        "sourceTitle": "The Nitrogen Cycle",
         "structure": "Eventually, S + V(s/es) + and + V(s/es)",
-        "explanation": "Mô tả giai đoạn kết thúc và quay lại đầu chu trình.",
-        "example": "Eventually, rainwater returns to rivers and enters the cycle again.",
-        "prompt": "Cuối cùng, nước mưa quay trở lại các con sông và tiếp tục chu trình.",
-        "answer": "Eventually, rainwater returns to rivers and enters the cycle again."
+        "explanation": "Diễn đạt đường quay lại của chu trình.",
+        "example": "Eventually, heat rises and warms the air.",
+        "prompt": "Cuối cùng, vi khuẩn phản nitrat hóa chuyển nitrate thành khí nitrogen và đưa chất này trở lại khí quyển.",
+        "answer": "Eventually, denitrifying bacteria convert nitrates into nitrogen gas and return it to the atmosphere.",
+        "concepts": [
+          [
+            "bacteria",
+            "denitrif"
+          ],
+          [
+            "nitrate",
+            "nitrogen gas"
+          ],
+          [
+            "atmosphere",
+            "air",
+            "return"
+          ]
+        ]
       },
       {
         "id": 8,
+        "sourceTaskId": "10",
+        "sourceTitle": "The Carbon Cycle",
         "structure": "The cycle repeats when + S + V(s/es)",
-        "explanation": "Nêu sự lặp lại của chu trình.",
-        "example": "The cycle repeats when water evaporates again.",
-        "prompt": "Chu trình lặp lại khi nước trên bề mặt tiếp tục bốc hơi.",
-        "answer": "The cycle repeats when surface water evaporates again."
+        "explanation": "Diễn đạt điều kiện chu trình bắt đầu lại.",
+        "example": "The cycle repeats when molten material cools again.",
+        "prompt": "Chu trình tiếp diễn khi khí carbon dioxide được giải phóng từ quá trình hô hấp lại được cây xanh hấp thụ.",
+        "answer": "The cycle repeats when carbon dioxide released through respiration is absorbed again by green plants.",
+        "concepts": [
+          [
+            "cycle",
+            "repeat"
+          ],
+          [
+            "respiration",
+            "carbon dioxide"
+          ],
+          [
+            "plant",
+            "absorb"
+          ]
+        ]
       }
     ],
     "construction": [
       {
         "id": 1,
-        "structure": "S + V(s/es) + before + S + V(s/es)",
+        "sourceTaskId": "06",
+        "sourceTitle": "Recycling Plastic Bottles",
+        "structure": "S + is/are + V3 + before + S + is/are + V3",
         "steps": [
-          "Water → evaporate",
-          "Water vapour → condense"
+          "Used plastic bottles → place in recycling bins",
+          "Bottles → collect by a truck"
         ],
-        "answer": "Water evaporates before water vapour condenses."
+        "answer": "Used plastic bottles are placed in recycling bins before they are collected by a truck.",
+        "concepts": [
+          [
+            "bottle",
+            "plastic"
+          ],
+          [
+            "bin",
+            "place"
+          ],
+          [
+            "truck",
+            "collect"
+          ]
+        ]
       },
       {
         "id": 2,
-        "structure": "Once + S + V(s/es), S + V(s/es)",
+        "sourceTaskId": "09",
+        "sourceTitle": "The Water Cycle",
+        "structure": "Once + S + V(s/es), S + V(s/es) ",
         "steps": [
-          "Water vapour → cool",
-          "Vapour → form tiny droplets"
+          "Water droplets → become sufficiently large",
+          "Droplets → fall as rain or snow"
         ],
-        "answer": "Once water vapour cools, it forms tiny droplets."
+        "answer": "Once water droplets become sufficiently large, they fall as rain or snow.",
+        "concepts": [
+          [
+            "droplet",
+            "water"
+          ],
+          [
+            "large"
+          ],
+          [
+            "rain",
+            "snow",
+            "fall"
+          ]
+        ]
       },
       {
         "id": 3,
+        "sourceTaskId": "10",
+        "sourceTitle": "The Carbon Cycle",
         "structure": "After + V-ing, S + V(s/es)",
         "steps": [
-          "Water vapour → rise",
-          "Water vapour → cool"
+          "Decomposers → break down dead organisms",
+          "Decomposers → release carbon dioxide to atmosphere"
         ],
-        "answer": "After rising into the atmosphere, water vapour cools."
+        "answer": "After breaking down dead organisms, decomposers release carbon dioxide to the atmosphere.",
+        "concepts": [
+          [
+            "decomposer"
+          ],
+          [
+            "break down",
+            "dead"
+          ],
+          [
+            "carbon dioxide",
+            "release"
+          ]
+        ]
       },
       {
         "id": 4,
+        "sourceTaskId": "11",
+        "sourceTitle": "The Nitrogen Cycle",
         "structure": "S + is/are + then + V3",
         "steps": [
-          "Rainwater → absorb by soil",
-          "Water → flow underground"
+          "Ammonium → convert to nitrites",
+          "Nitrites → convert to nitrates"
         ],
-        "answer": "Rainwater is then absorbed by the soil, and some of it flows underground."
+        "answer": "Ammonium is converted into nitrites, which are then converted into nitrates.",
+        "concepts": [
+          [
+            "ammonium"
+          ],
+          [
+            "nitrite"
+          ],
+          [
+            "nitrate",
+            "convert"
+          ]
+        ]
       },
       {
         "id": 5,
+        "sourceTaskId": "12",
+        "sourceTitle": "The Rock Cycle",
         "structure": "As + S + V(s/es), S + V(s/es)",
         "steps": [
-          "Air → cool",
-          "Water vapour → condense"
+          "Magma → cool",
+          "Magma → solidify into igneous rock"
         ],
-        "answer": "As the air cools, water vapour condenses."
+        "answer": "As magma cools, it solidifies into igneous rock.",
+        "concepts": [
+          [
+            "magma"
+          ],
+          [
+            "cool"
+          ],
+          [
+            "igneous",
+            "rock",
+            "solidif"
+          ]
+        ]
       },
       {
         "id": 6,
+        "sourceTaskId": "09",
+        "sourceTitle": "The Water Cycle",
         "structure": "S + V(s/es), after which + S + V(s/es)",
         "steps": [
-          "Water → collect in rivers",
-          "Water → flow back to sea"
+          "Rainwater → infiltrate the soil",
+          "Water → contribute to groundwater reserves"
         ],
-        "answer": "Water collects in rivers, after which it flows back to the sea."
+        "answer": "Rainwater infiltrates the soil, after which it contributes to groundwater reserves.",
+        "concepts": [
+          [
+            "rainwater",
+            "water"
+          ],
+          [
+            "soil",
+            "infiltrat"
+          ],
+          [
+            "groundwater"
+          ]
+        ]
       },
       {
         "id": 7,
+        "sourceTaskId": "12",
+        "sourceTitle": "The Rock Cycle",
         "structure": "Eventually, S + V(s/es) + and + V(s/es)",
         "steps": [
-          "Rainwater → return to sea",
-          "Water → enter cycle again"
+          "Metamorphic rock → melt",
+          "Magma → form again"
         ],
-        "answer": "Eventually, rainwater returns to the sea and enters the cycle again."
+        "answer": "Eventually, metamorphic rock melts and forms magma again.",
+        "concepts": [
+          [
+            "metamorphic",
+            "rock"
+          ],
+          [
+            "melt"
+          ],
+          [
+            "magma"
+          ]
+        ]
       },
       {
         "id": 8,
+        "sourceTaskId": "06",
+        "sourceTitle": "Recycling Plastic Bottles",
         "structure": "The cycle repeats when + S + V(s/es)",
         "steps": [
-          "Surface water → evaporate again",
-          "Water cycle → repeat"
+          "Recycled plastic → make into new containers",
+          "New containers → enter recycling system again"
         ],
-        "answer": "The cycle repeats when surface water evaporates again."
+        "answer": "The recycling cycle repeats when containers made from recycled plastic enter the collection system again.",
+        "concepts": [
+          [
+            "recycl",
+            "cycle",
+            "repeat"
+          ],
+          [
+            "container",
+            "plastic"
+          ],
+          [
+            "collect",
+            "system"
+          ]
+        ]
       }
-    ]
+    ],
+    "curriculumVersion": 2
   },
   "life": {
     "title": "Life Cycle",
     "vi": "Vòng đời sinh vật",
     "subtitle": "Miêu tả các giai đoạn phát triển, trưởng thành và sinh sản",
-    "source": "Bài thực hành bổ sung theo đặc trưng vòng đời sinh vật",
+    "source": "60 câu biên soạn mới dựa trên bộ 16 đề Process có sẵn trong mục Luyện tập; không chép câu trong handout.",
     "guided": [
       {
         "id": 1,
-        "structure": "S + begins as + noun phrase",
-        "explanation": "Giới thiệu giai đoạn đầu của vòng đời.",
-        "example": "A butterfly begins its life as an egg.",
-        "prompt": "Một con bướm bắt đầu vòng đời dưới dạng một quả trứng.",
-        "answer": "A butterfly begins its life as an egg."
+        "sourceTaskId": "13",
+        "sourceTitle": "The Butterfly Life Cycle",
+        "structure": "S + begins its life as + noun",
+        "explanation": "Miêu tả giai đoạn đầu tiên của sinh vật.",
+        "example": "A mosquito begins its life as an egg.",
+        "prompt": "Vòng đời của bướm bắt đầu khi con cái đẻ trứng trên lá cây chủ.",
+        "answer": "A butterfly's life cycle begins when the female lays eggs on a host plant's leaves.",
+        "concepts": [
+          [
+            "butterfly"
+          ],
+          [
+            "female",
+            "egg",
+            "lay"
+          ],
+          [
+            "leaf",
+            "host plant"
+          ]
+        ]
       },
       {
         "id": 2,
+        "sourceTaskId": "14",
+        "sourceTitle": "The Mosquito Life Cycle",
         "structure": "S + hatch(es) into + noun",
-        "explanation": "Diễn đạt trứng nở thành ấu trùng hoặc nòng nọc.",
-        "example": "The eggs hatch into tadpoles.",
-        "prompt": "Trứng ếch nở thành những con nòng nọc.",
-        "answer": "Frog eggs hatch into tadpoles."
+        "explanation": "Trứng nở và sinh vật chuyển sang giai đoạn mới.",
+        "example": "Frog eggs hatch into tadpoles.",
+        "prompt": "Trứng muỗi nở thành những ấu trùng sống trong nước.",
+        "answer": "Mosquito eggs hatch into larvae that live in water.",
+        "concepts": [
+          [
+            "mosquito",
+            "egg"
+          ],
+          [
+            "hatch",
+            "larvae"
+          ],
+          [
+            "water"
+          ]
+        ]
       },
       {
         "id": 3,
+        "sourceTaskId": "16",
+        "sourceTitle": "The Salmon Life Cycle",
         "structure": "During + noun phrase, S + V(s/es)",
-        "explanation": "Miêu tả thay đổi ở một giai đoạn.",
-        "example": "During this stage, the tadpole develops hind legs.",
-        "prompt": "Trong giai đoạn này, nòng nọc mọc chân sau.",
-        "answer": "During this stage, the tadpole develops hind legs."
+        "explanation": "Nêu sự phát triển trong một giai đoạn.",
+        "example": "During its early growth, the insect sheds its skin.",
+        "prompt": "Trong giai đoạn cá hồi còn nhỏ, cá parr xuất hiện những vệt sẫm màu dọc cơ thể.",
+        "answer": "During the juvenile stage, salmon parr develop dark markings along their bodies.",
+        "concepts": [
+          [
+            "salmon",
+            "parr"
+          ],
+          [
+            "dark",
+            "marking"
+          ],
+          [
+            "body"
+          ]
+        ]
       },
       {
         "id": 4,
+        "sourceTaskId": "04",
+        "sourceTitle": "Frog Life Cycle",
         "structure": "As + S + V(s/es), S + V(s/es)",
-        "explanation": "Mô tả hai thay đổi đồng thời.",
-        "example": "As the tadpole grows, its tail becomes shorter.",
-        "prompt": "Khi nòng nọc lớn lên, đuôi của nó trở nên ngắn hơn.",
-        "answer": "As the tadpole grows, its tail becomes shorter."
+        "explanation": "So sánh những thay đổi xảy ra đồng thời.",
+        "example": "As the chick grows, its feathers develop.",
+        "prompt": "Khi ếch con phát triển, đuôi của nó dần ngắn lại và chân trước xuất hiện.",
+        "answer": "As the young frog develops, its tail gradually shortens and its front legs emerge.",
+        "concepts": [
+          [
+            "frog"
+          ],
+          [
+            "tail",
+            "short"
+          ],
+          [
+            "front leg",
+            "emerge"
+          ]
+        ]
       },
       {
         "id": 5,
+        "sourceTaskId": "15",
+        "sourceTitle": "The Sea Turtle Life Cycle",
         "structure": "After + V-ing, S + V(s/es)",
-        "explanation": "Nối hai giai đoạn phát triển của cùng chủ thể.",
-        "example": "After developing legs, the young frog moves onto land.",
-        "prompt": "Sau khi mọc chân, ếch con bắt đầu di chuyển lên cạn.",
-        "answer": "After developing legs, the young frog begins to move onto land."
+        "explanation": "Liên kết hai bước phát triển của cùng sinh vật.",
+        "example": "After hatching, the larvae begin feeding.",
+        "prompt": "Sau khi nở khỏi trứng, rùa biển con bò qua bãi cát để ra đại dương.",
+        "answer": "After hatching, sea turtles crawl across the beach towards the ocean.",
+        "concepts": [
+          [
+            "sea turtle",
+            "turtle"
+          ],
+          [
+            "hatch"
+          ],
+          [
+            "beach",
+            "ocean",
+            "sea"
+          ]
+        ]
       },
       {
         "id": 6,
+        "sourceTaskId": "13",
+        "sourceTitle": "The Butterfly Life Cycle",
         "structure": "S + gradually develops into + noun",
-        "explanation": "Diễn đạt biến đổi thành sinh vật trưởng thành.",
-        "example": "The caterpillar gradually develops into a butterfly.",
-        "prompt": "Nòng nọc dần phát triển thành ếch trưởng thành.",
-        "answer": "The tadpole gradually develops into an adult frog."
+        "explanation": "Diễn tả chuyển đổi về hình thái.",
+        "example": "The larva develops into a fully grown insect.",
+        "prompt": "Sâu bướm tạo thành nhộng, bên trong đó nó dần phát triển thành bướm trưởng thành.",
+        "answer": "The caterpillar forms a chrysalis, inside which it gradually develops into an adult butterfly.",
+        "concepts": [
+          [
+            "caterpillar"
+          ],
+          [
+            "chrysalis",
+            "pupa"
+          ],
+          [
+            "adult",
+            "butterfly"
+          ]
+        ]
       },
       {
         "id": 7,
+        "sourceTaskId": "05",
+        "sourceTitle": "Bee Life Cycle",
         "structure": "Once + S + has/have + V3, S + V(s/es)",
-        "explanation": "Miêu tả sự việc xảy ra sau khi đạt một giai đoạn.",
-        "example": "Once the butterfly has matured, it reproduces.",
-        "prompt": "Một khi con ếch đã trưởng thành, nó sinh sản.",
-        "answer": "Once the frog has matured, it reproduces."
+        "explanation": "Miêu tả giai đoạn sau khi đã trưởng thành.",
+        "example": "Once the eggs have hatched, the larvae feed.",
+        "prompt": "Khi con ong đã trưởng thành, con cái có thể đẻ trứng để bắt đầu vòng đời mới.",
+        "answer": "Once the bee has matured, the female can lay eggs to begin another life cycle.",
+        "concepts": [
+          [
+            "bee"
+          ],
+          [
+            "matur"
+          ],
+          [
+            "female",
+            "egg",
+            "lay"
+          ]
+        ]
       },
       {
         "id": 8,
+        "sourceTaskId": "16",
+        "sourceTitle": "The Salmon Life Cycle",
         "structure": "The cycle begins again when + S + V(s/es)",
-        "explanation": "Đóng vòng đời bằng giai đoạn sinh sản.",
-        "example": "The cycle begins again when adult butterflies lay eggs.",
-        "prompt": "Vòng đời bắt đầu lại khi những con ếch trưởng thành đẻ trứng.",
-        "answer": "The cycle begins again when adult frogs lay eggs."
+        "explanation": "Diễn đạt sự sinh sản và lặp lại của vòng đời.",
+        "example": "The cycle begins again when the adult insect lays eggs.",
+        "prompt": "Vòng đời cá hồi bắt đầu lại khi những con cá trưởng thành trở về sông và đẻ trứng trong sỏi.",
+        "answer": "The salmon life cycle begins again when mature fish return to rivers and lay eggs in gravel.",
+        "concepts": [
+          [
+            "salmon",
+            "fish"
+          ],
+          [
+            "river",
+            "return"
+          ],
+          [
+            "egg",
+            "gravel"
+          ]
+        ]
       }
     ],
     "construction": [
       {
         "id": 1,
-        "structure": "S + begins as + noun phrase",
+        "sourceTaskId": "04",
+        "sourceTitle": "Frog Life Cycle",
+        "structure": "S + begins its life as + noun",
         "steps": [
-          "Butterfly → begin life",
-          "Butterfly → egg"
+          "Frog → start life as an egg",
+          "Embryo → develop inside egg"
         ],
-        "answer": "A butterfly begins its life as an egg."
+        "answer": "A frog begins its life as an egg, inside which an embryo develops.",
+        "concepts": [
+          [
+            "frog",
+            "egg"
+          ],
+          [
+            "embryo",
+            "develop"
+          ]
+        ]
       },
       {
         "id": 2,
+        "sourceTaskId": "13",
+        "sourceTitle": "The Butterfly Life Cycle",
         "structure": "S + hatch(es) into + noun",
         "steps": [
-          "Frog eggs → hatch",
-          "Tadpoles → emerge"
+          "Butterfly eggs → hatch",
+          "Caterpillars → begin feeding on leaves"
         ],
-        "answer": "Frog eggs hatch into tadpoles."
+        "answer": "Butterfly eggs hatch into caterpillars, which begin feeding on leaves.",
+        "concepts": [
+          [
+            "butterfly",
+            "egg"
+          ],
+          [
+            "caterpillar",
+            "hatch"
+          ],
+          [
+            "leaf",
+            "feed"
+          ]
+        ]
       },
       {
         "id": 3,
+        "sourceTaskId": "05",
+        "sourceTitle": "Bee Life Cycle",
         "structure": "During + noun phrase, S + V(s/es)",
         "steps": [
-          "Tadpole → grow",
-          "Tadpole → develop hind legs"
+          "Young bee → undergo its first moult",
+          "Another moult → follow after seven days"
         ],
-        "answer": "During this stage, the tadpole develops hind legs."
+        "answer": "During its development, the young bee moults and then undergoes another moult seven days later.",
+        "concepts": [
+          [
+            "bee"
+          ],
+          [
+            "moult",
+            "molt"
+          ],
+          [
+            "day",
+            "seven"
+          ]
+        ]
       },
       {
         "id": 4,
+        "sourceTaskId": "14",
+        "sourceTitle": "The Mosquito Life Cycle",
         "structure": "As + S + V(s/es), S + V(s/es)",
         "steps": [
-          "Tadpole → grow",
-          "Tail → become shorter"
+          "Mosquito larva → develop",
+          "Larva → repeatedly shed its outer covering"
         ],
-        "answer": "As the tadpole grows, its tail becomes shorter."
+        "answer": "As a mosquito larva develops, it repeatedly sheds its outer covering.",
+        "concepts": [
+          [
+            "mosquito",
+            "larva"
+          ],
+          [
+            "develop"
+          ],
+          [
+            "shed",
+            "cover"
+          ]
+        ]
       },
       {
         "id": 5,
+        "sourceTaskId": "15",
+        "sourceTitle": "The Sea Turtle Life Cycle",
         "structure": "After + V-ing, S + V(s/es)",
         "steps": [
-          "Young frog → develop legs",
-          "Young frog → move onto land"
+          "Sea turtles → reach maturity",
+          "Adult sea turtles → migrate between feeding and breeding areas"
         ],
-        "answer": "After developing legs, the young frog moves onto land."
+        "answer": "After reaching maturity, sea turtles migrate between feeding and breeding areas.",
+        "concepts": [
+          [
+            "sea turtle",
+            "turtle"
+          ],
+          [
+            "matur"
+          ],
+          [
+            "migrat",
+            "breeding"
+          ]
+        ]
       },
       {
         "id": 6,
+        "sourceTaskId": "16",
+        "sourceTitle": "The Salmon Life Cycle",
         "structure": "S + gradually develops into + noun",
         "steps": [
-          "Tadpole → develop",
-          "Adult frog → final stage"
+          "Young salmon → become parr",
+          "Parr → turn into silvery smolts"
         ],
-        "answer": "The tadpole gradually develops into an adult frog."
+        "answer": "Young salmon develop into parr, which gradually turn into silvery smolts.",
+        "concepts": [
+          [
+            "salmon"
+          ],
+          [
+            "parr"
+          ],
+          [
+            "smolt",
+            "silvery"
+          ]
+        ]
       },
       {
         "id": 7,
+        "sourceTaskId": "04",
+        "sourceTitle": "Frog Life Cycle",
         "structure": "Once + S + has/have + V3, S + V(s/es)",
         "steps": [
-          "Frog → mature",
-          "Frog → reproduce"
+          "Tadpole → develop front legs",
+          "Tadpole → become a young frog"
         ],
-        "answer": "Once the frog has matured, it reproduces."
+        "answer": "Once the tadpole has developed front legs, it begins to turn into a young frog.",
+        "concepts": [
+          [
+            "tadpole"
+          ],
+          [
+            "front leg",
+            "develop"
+          ],
+          [
+            "young frog"
+          ]
+        ]
       },
       {
         "id": 8,
+        "sourceTaskId": "15",
+        "sourceTitle": "The Sea Turtle Life Cycle",
         "structure": "The cycle begins again when + S + V(s/es)",
         "steps": [
-          "Adult frogs → lay eggs",
-          "Life cycle → repeat"
+          "Adult female turtle → return to nesting beach",
+          "Female turtle → lay eggs"
         ],
-        "answer": "The cycle begins again when adult frogs lay eggs."
+        "answer": "The cycle begins again when a mature female turtle returns to the nesting beach and lays eggs.",
+        "concepts": [
+          [
+            "turtle",
+            "female"
+          ],
+          [
+            "nest",
+            "beach"
+          ],
+          [
+            "egg",
+            "lay"
+          ]
+        ]
       }
-    ]
+    ],
+    "curriculumVersion": 2
   },
   "static": {
     "category": "WRITING TASK 1 · STATIC",
