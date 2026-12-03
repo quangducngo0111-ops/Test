@@ -13,3 +13,22 @@ label[for="student-answer"]{display:block;color:#1e5d91;font-weight:850;font-siz
 .identity{margin:22px auto;max-width:630px;border:1px solid #d5e5f5;background:#fff;border-radius:20px;padding:23px 25px;box-shadow:0 9px 25px #235e990c}.identity h2{color:#19527e;font-size:22px;margin:0 0 8px}.identity label{display:block;font-size:13px;font-weight:800;color:#205c8e;margin:13px 0 5px}.identity input,.identity select{width:100%;border:1px solid #cbdff0;border-radius:11px;padding:11px;background:#fff;color:#1a4467}.identity .btn{margin-top:17px}.identity small{display:block;color:#69859c;font-size:12px;margin-top:9px}
 .userchip{font-size:12px;background:#fff;border:1px solid #cde3f3;padding:5px 12px;border-radius:30px;color:#3b779d}.hidden{display:none!important}
 @media(max-width:800px){.workarea{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.lesson-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.lesson-nav button{font-size:11px;padding:8px 6px}.grid{grid-template-columns:1fr}.grid.two{grid-template-columns:1fr}.card{min-height:180px}.hero{padding:22px}.workspace{padding:19px}.wrap{padding:15px 12px 50px}.brand{text-align:right}.workhead h2{font-size:18px}}
+
+
+/* Foundation Process: readable navigation before the universal toolbar is mounted. */
+header.top .back{background:#fff!important;color:#164a75!important;border:1px solid #c6def1!important;box-shadow:0 1px 5px #123c6718}
+header.top .back:hover{background:#e5f3ff!important;color:#0c4168!important}
+/* The central Smartcom toolbar owns final Back/Home/quick-access styling. */
+header.sc-lesson-navigation-ready .sc-lesson-nav-button svg{stroke:#175f93!important}
+.source-pill{display:flex;gap:5px;flex-wrap:wrap;align-items:center;background:#f1f8ff;color:#365f84;
+ border:1px solid #d0e7f8;border-radius:11px;padding:8px 11px;margin-top:17px;font-size:12px}
+.source-pill strong{color:#144e82}
+.source-pill a{color:#0873b9;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.source-pill a:hover{color:#064b83}
+.success-text{color:#17714d}.review-text{color:#986323}
+.workspace .feedback h3{color:#155d97;margin:12px 0 10px}
+.workspace .feedback code{display:inline-block;margin:3px 2px;padding:3px 6px;background:#fff;color:#195680;border:1px solid #c8e2f4;border-radius:7px;font-size:12px}
+#language-feedback{margin-top:15px;padding:14px;border:1px solid #cde2f4;border-radius:14px;background:#f9fcff}
+#language-feedback[hidden]{display:none!important}
+#language-feedback .sc-proof-item{border:1px solid #dce8f2;background:#fff;border-radius:10px;padding:10px 12px;margin:9px 0}
+#language-feedback .sc-proof-apply{color:#135c3a;border:1px solid #afd5bc;border-radius:8px;background:#f1fbf5;padding:7px 11px}
