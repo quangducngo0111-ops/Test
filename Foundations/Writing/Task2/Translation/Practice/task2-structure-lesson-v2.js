@@ -5,7 +5,12 @@ document.body.dataset.scProofAfterBodyOnly='1';
 const PAGE=document.body.dataset;
 const kind=PAGE.processKind, mode=PAGE.processMode;
 const entries=window.SC_FOUNDATION_PROCESS_DATA||{};
-const subject=entries[kind], tasks=subject&&(mode==='guided'?subject.guided:subject.construction);
+const subject=entries[kind], allTasks=subject&&(mode==='guided'?subject.guided:subject.construction);
+const unitMode=kind==='task2'&&mode==='guided';
+const requested=Number(new URLSearchParams(location.search).get('lesson')||1);
+const unit=Number.isInteger(requested)&&requested>=1&&requested<=10?requested:1;
+const offset=unitMode?(unit-1)*10:0;
+const tasks=unitMode?allTasks?.slice(offset,offset+10):allTasks;
 if(!tasks){document.getElementById('work-root').textContent='Không tìm thấy học liệu của dạng bài này.';return;}
 const CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
 const KEY_STUDENT='IELTS_PRACTICE_STUDENT';
@@ -14,8 +19,8 @@ const root=document.getElementById('work-root'), login=document.getElementById('
 let student=null,store={},active=0,checking=false;
 try{const v=JSON.parse(localStorage.getItem(KEY_STUDENT)||'null');if(v&&String(v.name||'').trim()&&CLASSES.includes(v.className))student={name:String(v.name).trim(),className:v.className};}catch(e){}
 function storeKey(){const version=['linear','cyclical','life'].includes(kind)?'V3':'V1';return 'SC_FOUNDATIONS_WRITING_PROCESS_'+version+'__'+kind+'__'+mode+'__'+encodeURIComponent(student.name.trim().toLowerCase()+'|'+student.className);}
-function persist(){try{localStorage.setItem(storeKey(),JSON.stringify(store));}catch(e){}}
-function load(){try{store=JSON.parse(localStorage.getItem(storeKey())||'{}')||{};}catch(e){store={};}}
+function persist(){try{if(!unitMode){localStorage.setItem(storeKey(),JSON.stringify(store));return;}const all=JSON.parse(localStorage.getItem(storeKey())||'{}')||{};for(let i=0;i<tasks.length;i++){if(Object.prototype.hasOwnProperty.call(store,i))all[offset+i]=store[i];else delete all[offset+i];}localStorage.setItem(storeKey(),JSON.stringify(all));}catch(e){}}
+function load(){try{const all=JSON.parse(localStorage.getItem(storeKey())||'{}')||{};store=unitMode?Object.fromEntries(tasks.map((_,i)=>[i,all[offset+i]]).filter(([,v])=>v!==undefined)):all;}catch(e){store={};}}
 function completed(){return tasks.filter((t,i)=>Boolean(String(store[i]?.answer||'').trim())).length;}
 function reviewed(){return tasks.filter((t,i)=>Boolean(store[i]?.passed===true)).length;}
 function canAdvance(index){return store[index]?.reviewed===true&&store[index]?.passed===true;}
@@ -25,6 +30,7 @@ function setAccessControls(){
  if(!prev||!next)return;
  prev.disabled=checking||active===0;
  next.disabled=checking||active===tasks.length-1||!canAdvance(active);
+ if(unitMode&&active===tasks.length-1&&canAdvance(active)&&reviewed()===tasks.length){next.disabled=checking;next.textContent=unit<10?'Hoàn thành · Bài tiếp theo':'Hoàn thành · Về danh sách';}else{next.textContent='Câu tiếp →';}
  next.title=next.disabled&&active<tasks.length-1?'Cần chấm đạt câu hiện tại để mở câu tiếp.':'Câu tiếp';
 }
 function initIdentity(){
@@ -40,7 +46,7 @@ function initIdentity(){
 }
 function htmlPage(){
  const m=mode==='guided',title='Luyện dịch Việt → Anh · Cấu trúc Writing Task 2';
- return '<section class="hero"><span class="ey">'+esc(subject.category||'WRITING TASK 1 · PROCESS')+' · KIẾN THỨC BỔ TRỢ</span><h1>'+esc(subject.title)+' · '+title+'</h1><p>'+esc(m?'Vận dụng cấu trúc vào câu dịch Việt → Anh với từ vựng gợi ý.':'Viết câu theo các công đoạn và sử dụng từ vựng gợi ý.')+'</p><div class="tags"><span class="tag">'+tasks.length+' câu</span><span class="tag">'+esc(subject.vi)+'</span><span class="tag">Lưu nháp trên thiết bị</span><span class="tag" id="student-chip">'+esc(student.name)+' · '+esc(student.className)+'</span></div></section><div class="workarea"><aside class="sidebar"><div class="sidehead">DANH SÁCH CÂU · <span id="total-progress">0/'+tasks.length+'</span></div><nav id="question-nav" class="lesson-nav"></nav></aside><section class="workspace"><div class="workhead"><div><div class="ey">'+(m?'BÀI 01 · GUIDED TRANSLATION':'BÀI 02 · SENTENCE CONSTRUCTION')+'</div><h2 id="question-title"></h2></div><span id="review-progress" class="counter"></span></div><div id="question-body"></div><label for="student-answer">'+(m?'Bản dịch tiếng Anh':'Câu tiếng Anh hoàn chỉnh')+'</label><textarea id="student-answer" spellcheck="true" placeholder="'+(m?'Viết câu dịch tiếng Anh tại đây...':'Dựa vào các bước, tự viết thành một hoặc hai câu hoàn chỉnh...')+'"></textarea><div class="actions"><button class="btn" type="button" id="check-answer">Chấm & chữa câu viết</button><button class="btn secondary" type="button" id="show-hint">Gợi ý cách viết</button><button class="btn ghost" type="button" id="clear-answer">Làm lại câu này</button></div><div id="hint-panel" class="scaffold hidden"></div><div id="feedback" class="feedback sc-process-unified-result hidden"><div id="structure-feedback"></div><div id="language-feedback" class="sc-proof-result" data-sc-compact-proof="1" hidden></div><details id="reference-panel" class="sc-process-reference"><summary>Câu tham khảo</summary><p id="reference-text"></p></details></div><div class="actions" style="margin-top:25px"><button class="btn secondary" type="button" id="prev">← Câu trước</button><span class="spacer"></span><button class="btn secondary" type="button" id="next">Câu tiếp →</button></div></section></div>';
+ return '<section class="hero"><span class="ey">'+esc(subject.category||'WRITING TASK 1 · PROCESS')+' · KIẾN THỨC BỔ TRỢ</span><h1>'+esc(subject.title)+' · '+(unitMode?'Bài '+String(unit).padStart(2,'0')+' / 10':title)+'</h1><p>'+esc(m?'Vận dụng cấu trúc vào câu dịch Việt → Anh với từ vựng gợi ý.':'Viết câu theo các công đoạn và sử dụng từ vựng gợi ý.')+'</p><div class="tags"><span class="tag">'+tasks.length+' câu</span><span class="tag">'+esc(subject.vi)+'</span><span class="tag">Lưu nháp trên thiết bị</span><span class="tag" id="student-chip">'+esc(student.name)+' · '+esc(student.className)+'</span></div></section><div class="workarea"><aside class="sidebar"><div class="sidehead">DANH SÁCH CÂU · <span id="total-progress">0/'+tasks.length+'</span></div><nav id="question-nav" class="lesson-nav"></nav></aside><section class="workspace"><div class="workhead"><div><div class="ey">'+(unitMode?'BÀI '+String(unit).padStart(2,'0')+' · LUYỆN DỊCH':m?'BÀI 01 · GUIDED TRANSLATION':'BÀI 02 · SENTENCE CONSTRUCTION')+'</div><h2 id="question-title"></h2></div><span id="review-progress" class="counter"></span></div><div id="question-body"></div><label for="student-answer">'+(m?'Bản dịch tiếng Anh':'Câu tiếng Anh hoàn chỉnh')+'</label><textarea id="student-answer" spellcheck="true" placeholder="'+(m?'Viết câu dịch tiếng Anh tại đây...':'Dựa vào các bước, tự viết thành một hoặc hai câu hoàn chỉnh...')+'"></textarea><div class="actions"><button class="btn" type="button" id="check-answer">Chấm & chữa câu viết</button><button class="btn secondary" type="button" id="show-hint">Gợi ý cách viết</button><button class="btn ghost" type="button" id="clear-answer">Làm lại câu này</button></div><div id="hint-panel" class="scaffold hidden"></div><div id="feedback" class="feedback sc-process-unified-result hidden"><div id="structure-feedback"></div><div id="language-feedback" class="sc-proof-result" data-sc-compact-proof="1" hidden></div><details id="reference-panel" class="sc-process-reference"><summary>Câu tham khảo</summary><p id="reference-text"></p></details></div><div class="actions" style="margin-top:25px"><button class="btn secondary" type="button" id="prev">← Câu trước</button><span class="spacer"></span><button class="btn secondary" type="button" id="next">Câu tiếp →</button></div></section></div>';
 }
 function formatQuestion(i){
  const t=tasks[i];
@@ -158,6 +164,7 @@ function run(){
   if(!checking&&active>0){active--;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
  };
  document.getElementById('next').onclick=()=>{
+  if(unitMode&&!checking&&active===tasks.length-1&&reviewed()===tasks.length){const dest=new URL(unit<10?'./':'../',location.href);if(unit<10)dest.searchParams.set('lesson',String(unit+1));if(new URLSearchParams(location.search).get('fromPortal')==='1')dest.searchParams.set('fromPortal','1');location.href=dest.href;return;}
   if(!checking&&active<tasks.length-1&&canAdvance(active)&&reachable(active+1)){
    active++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});
   }
