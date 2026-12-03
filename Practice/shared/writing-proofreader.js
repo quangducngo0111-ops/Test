@@ -76,6 +76,8 @@ draw(host,textarea,issues,status);
 }
 const isProcessAnalysisField=area=>/\/Practice\/WritingTask1\/Process\//i.test(location.pathname)&&Boolean(area.closest('#main .formgrid'));
 function attach(){
+// Outweigh lessons review language after completing each Body via their own writing controls.
+if(document.body?.dataset?.scProofAfterBodyOnly==='1')return;
 document.querySelectorAll('textarea').forEach(area=>{
 if(isProcessAnalysisField(area))return;
 if(area.dataset.scProofAttached)return;
