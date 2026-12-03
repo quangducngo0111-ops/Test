@@ -257,7 +257,22 @@ function announce(t){const element=$("waveNotice");element.textContent=t;element
 function randWord(){return pick(S.studySet)}
 function multiplier(){return S.combo>=8?3:S.combo>=5?2:S.combo>=3?1.5:1}
 function sound(f=650,d=.13){if(!S.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;S.audio=S.audio||new C;let osc=S.audio.createOscillator(),vol=S.audio.createGain();osc.type="sine";osc.frequency.setValueAtTime(f,S.audio.currentTime);osc.frequency.exponentialRampToValueAtTime(f*.72,S.audio.currentTime+d);vol.gain.setValueAtTime(.035,S.audio.currentTime);vol.gain.exponentialRampToValueAtTime(.001,S.audio.currentTime+d);osc.connect(vol);vol.connect(S.audio.destination);osc.start();osc.stop(S.audio.currentTime+d)}catch{}}
-function speak(text){if(!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.86;speechSynthesis.speak(u)}catch{}}
+// Match Practice/Vocabulary/index.html pronunciation settings exactly.
+// Resolve voices at playback time: browsers may populate the voice list late.
+function speak(text){
+ const word=String(text||"").trim();
+ if(!word||!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return;
+ try{
+  const synth=window.speechSynthesis;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(word);
+  u.lang="en-GB";u.rate=0.85;u.pitch=1;
+  const voices=synth.getVoices();
+  const voice=voices.find(v=>v.lang.toLowerCase()==="en-gb")||voices.find(v=>v.lang.toLowerCase().startsWith("en-"));
+  if(voice)u.voice=voice;
+  synth.speak(u);
+ }catch(error){console.warn("Lexicon pronunciation could not be played",error)}
+}
 function addFX(x,y,color,num=10){for(let i=0;i<num;i++){const a=rnd(0,Math.PI*2),v=rnd(40,200);S.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.35,.85),max:.85,color,size:rnd(1.8,5)})}}
 function floater(x,y,text,color="#fff3b8"){S.floating.push({x,y,text,color,life:1.35})}
 function updateHUD(){
@@ -329,7 +344,7 @@ $("modal").hidden=false;modalActive=true;S.challengeLock=true;$("modalKicker").t
 }
 function quiz(w,kind,onDone){
 if(modalActive)return;modalActive=true;S.challengeLock=true;$("modal").hidden=false;
-let prompt="",answer=w.word,options=null;
+let prompt="",answer=w.word,options=null,replayForThisQuiz=null;
 if(kind==="meaning"||((kind==="synonym"&&!w.syn)||(kind==="antonym"&&!w.ant))) {
  prompt="Từ “"+w.word+"” mang nghĩa nào?";options=shuffle([w.meaning,...shuffle(words.filter(a=>a.word!==w.word)).slice(0,3).map(x=>x.meaning)]);answer=options.indexOf(w.meaning)
 }else if(kind==="synonym"){
@@ -341,12 +356,13 @@ const example=w.example||"The correct word is "+w.word+".";
 const at=example.toLowerCase().indexOf(w.word.toLowerCase());
 prompt="Điền từ còn thiếu: "+(at<0?"Từ có nghĩa “"+w.meaning+"” là ______.":example.slice(0,at)+"________"+example.slice(at+w.word.length));
 }else if(kind==="pronounce"){
-prompt="🔊 Nghe và viết lại chính xác từ được phát âm. (Chế độ luyện nghe–chép trên trình duyệt này)";setTimeout(()=>speak(w.word),280)
+prompt="🔊 Nghe và viết lại chính xác từ được phát âm. (Chế độ luyện nghe–chép trên trình duyệt này)";setTimeout(()=>{if(modalActive&&$("replayWord")===replayForThisQuiz)speak(w.word)},280)
 }else prompt="Viết từ tiếng Anh tương ứng nghĩa: "+w.meaning;
 $("modalKicker").textContent="MAGIC TRIAL · "+({meaning:"MEANING",spell:"SPELLING",pronounce:"ECHO",synonym:"SYNONYM",antonym:"ANTONYM",context:"CONTEXT"}[kind]||"VOCABULARY");
 $("modalTitle").textContent="Thử thách ngôn từ";$("modalDesc").textContent="Trả lời đúng để giải phóng năng lượng. Đáp án sai sẽ trở lại trong các đợt quái sau.";
 $("modalQuestion").innerHTML='<div class="prompt">'+esc(prompt)+'</div>'+(options?'<div class="answer-options">'+options.map((opt,i)=>'<label><input type="radio" name="lexAnswer" value="'+i+'"><span>'+esc(opt)+'</span></label>').join("")+'</div>':'<input id="lexInput" class="answer-input" type="text" autocomplete="off" spellcheck="false" placeholder="Nhập đáp án tiếng Anh...">')+(kind==="pronounce"?'<button id="replayWord" class="btn secondary" type="button" style="margin-top:10px">🔊 Nghe lại từ</button>':"");
-if($("replayWord"))$("replayWord").onclick=()=>speak(w.word);
+replayForThisQuiz=$("replayWord");
+if(replayForThisQuiz)replayForThisQuiz.onclick=()=>speak(w.word);
 $("answerBtn").textContent="Kích hoạt phép ✨";$("answerBtn").disabled=false;$("skipBtn").hidden=false;$("closeModal").hidden=false;$("modalFeedback").innerHTML="";
 const cancel=()=>{modalClose();onDone(false,true)};$("skipBtn").onclick=cancel;$("closeModal").onclick=cancel;
 $("answerBtn").onclick=()=>{
