@@ -2,7 +2,8 @@
    Adds a separate optional language review without changing lesson grading. */
 (()=>{
 'use strict';
-if(window.SmartcomProcessProofreaderV9)return;
+if(window.SmartcomUnifiedProofV10)return;
+window.SmartcomUnifiedProofV10=true;
 window.SmartcomProcessProofreaderV9=true;
 window.SmartcomWritingProofreader=true;
 const css=document.createElement('style');
@@ -137,6 +138,18 @@ for(const m of text.matchAll(antecedent)){
  findings.push({start,end:start+word.length,original:word,fix:expected,message:'Đại từ phải phù hợp với chủ ngữ được thay thế: '+m[1]+' → '+expected+'.',kind:'Ngữ pháp',origin:'local',ruleId:'pronoun-antecedent-agreement'});
 }
 
+
+const commonTypos={visted:'visited',musuem:'museum',muesum:'museum',increse:'increase',increasd:'increased',slighty:'slightly',steadly:'steadily',precentage:'percentage',nubmer:'number',produciton:'production',consuption:'consumption',flucuated:'fluctuated'};
+for(const m of text.matchAll(/\b[a-z]+\b/gi)){const fix=commonTypos[m[0].toLowerCase()];if(fix)push(m,fix,'Kiểm tra chính tả của từ.','Chính tả')}
+for(const m of text.matchAll(/\b(?:visited|visted|visit)\s+(muse|museum)\b/gi)){const word=m[1],at=m.index+m[0].lastIndexOf(word);findings.push({start:at,end:at+word.length,original:word,fix:'the museum',message:'Danh từ museum cần mạo từ trong cấu trúc này.',kind:'Từ vựng / mạo từ',origin:'local'})}
+const trends={increase:'increased',decrease:'decreased',rise:'rose',fall:'fell',decline:'declined',grow:'grew',drop:'dropped'};
+const degrees={slight:'slightly',sharp:'sharply',significant:'significantly',steady:'steadily',gradual:'gradually',dramatic:'dramatically'};
+const past=/\b(?:19\d{2}|20[012]\d)\b/.test(reference||text);
+for(const m of text.matchAll(/\b(slight|sharp|significant|steady|gradual|dramatic)\s+(increase|decrease|rise|fall|decline|grow|drop)\b(?=\s+(?:from|to|by|in|between|during))/gi)){if(/\b(?:a|an|the|this|that|of)\s*$/i.test(text.slice(0,m.index)))continue;push(m,(past?trends[m[2].toLowerCase()]:m[2])+' '+degrees[m[1].toLowerCase()],'Dùng động từ chỉ xu hướng và trạng từ chỉ mức độ; chia thì phù hợp mốc thời gian.','Ngữ pháp / từ loại')}
+for(const m of text.matchAll(/\b\d{1,3}(?:\.\d{3})+\b/g))push(m,m[0].replace(/\./g,','),'Nếu đây là số hàng nghìn, dùng dấu phẩy trong tiếng Anh.','Định dạng số');
+const modalForms={contributes:'contribute',goes:'go',does:'do',has:'have',makes:'make',causes:'cause',leads:'lead',increases:'increase',reduces:'reduce',helps:'help',provides:'provide',improves:'improve',affects:'affect',creates:'create',allows:'allow',supports:'support',becomes:'become',takes:'take',needs:'need'};
+for(const m of text.matchAll(/\b(?:can|could|may|might|must|should|will|would)\s+([a-z]+)\b/gi)){const w=m[1],fix=modalForms[w.toLowerCase()];if(fix){const at=m.index+m[0].lastIndexOf(w);findings.push({start:at,end:at+w.length,original:w,fix,message:'Sau động từ khuyết thiếu dùng động từ nguyên mẫu không to.',kind:'Ngữ pháp',origin:'local'})}}
+
 return findings;
 }
 function remoteIssues(json,text){
@@ -160,7 +173,8 @@ return out.sort((a,b)=>a.start-b.start);
 }
 function draw(host,textarea,issues,status){
  host.hidden=false;
- const compact=host.dataset.scCompactProof==='1';
+ const compact=true;
+ host.classList.add('sc-proof-result');
  let html='';
  if(compact){
   html='<p class="sc-proof-compact-line"><strong>Ngữ pháp & chính tả:</strong> '
@@ -170,7 +184,7 @@ function draw(host,textarea,issues,status){
   if(!issues.length)html+='<p>Chưa phát hiện lỗi theo các quy tắc khả dụng; điều này không đảm bảo bài viết hoàn toàn chính xác.</p>';
  }
  if(issues.length){
-  html+=issues.map((issue,i)=>'<div class="sc-proof-item">'+(compact?'':'<small>'+esc(issue.kind)+'</small>')
+  html+=issues.map((issue,i)=>'<div class="sc-proof-item">'+('<small>'+esc(issue.kind)+'</small>')
   +(compact?'<p><strong>'+esc(issue.original||'Đoạn cần sửa')+'</strong> → <strong>'+esc(issue.fix||'Cần kiểm tra')+'</strong></p>':'<p>'+(issue.original?'<del>'+esc(issue.original)+'</del> ':'')+esc(issue.message)+'</p>')
   +(compact?'<p>'+esc(issue.message)+'</p>':'')
   +(issue.fix?(!compact?'<p>Gợi ý: <strong>'+esc(issue.fix)+'</strong></p>':'')+'<button type="button" class="sc-proof-apply" data-sc-apply="'+i+'">Áp dụng sửa</button>':'')+'</div>').join('');
@@ -213,7 +227,7 @@ function attach(){
 if(document.body?.dataset?.scProofAfterBodyOnly==='1')return;
 document.querySelectorAll('textarea').forEach(area=>{
 if(isProcessAnalysisField(area))return;
-if(area.dataset.scProofAttached)return;
+if(area.dataset.scProofAttached||area.dataset.scUnifiedNative==='1')return;
 if(area.readOnly||area.disabled||area.closest('[hidden]'))return;
 if(area.id==='analysisNotes'||area.id==='studentName'||area.closest('.pie-note'))return;
 if(area.id==='writing'&&document.body.dataset.pieSlug)return; // Pie has enhanced native review.
