@@ -381,23 +381,80 @@ function renderTopics(){
  });
  $('number').textContent=TOPICS.length+' chủ đề · '+data.length+' bài đọc';
 }
-function openTopic(id,writeUrl=true){
+
+// Reading Library is a single-page hierarchy, not separate physical directories.
+const logicalBackSelector='a[data-sc-logical-back],a.sc-nav-back,a.sc-universal-back';
+function currentLibraryRoute(){
+ const p=new URLSearchParams(location.search),a=data.find(x=>x.id===p.get('article'));
+ if(a)return {topic:articleTopic(a),article:a.id};
+ const t=TOPICS.find(x=>x.id===p.get('topic'));
+ return {topic:t?.id||'',article:''};
+}
+function libraryRouteURL(route){
+ const u=new URL(location.href);u.searchParams.delete('topic');u.searchParams.delete('article');u.hash='';
+ if(route.topic)u.searchParams.set('topic',route.topic);
+ if(route.article)u.searchParams.set('article',route.article);
+ return u;
+}
+function routeKey(r){return (r.topic||'')+'|'+(r.article||'')}
+function syncLibraryBack(){
+ const r=currentLibraryRoute();
+ const dest=r.article?libraryRouteURL({topic:r.topic}):r.topic?libraryRouteURL({}):new URL('../',location.href);
+ const label=r.article?'Quay lại danh sách bài đọc':r.topic?'Quay lại tất cả chủ đề':'Quay lại Kiến thức bổ trợ';
+ document.querySelectorAll(logicalBackSelector).forEach(a=>{a.href=dest.href;a.title=label;a.setAttribute('aria-label',label)});
+}
+function writeLibraryRoute(route,mode='push'){
+ const previous=currentLibraryRoute(),current=history.state?.scLibrary;
+ const key=routeKey(route),oldKey=routeKey(previous);
+ const parent=mode==='push'&&key!==oldKey?oldKey:current?.key===oldKey?current.parent:null;
+ const next={...(history.state||{}),scLibrary:{key,parent}};
+ history[mode==='push'&&key!==oldKey?'pushState':'replaceState'](next,'',libraryRouteURL(route));
+ syncLibraryBack();
+}
+function leaveArticle(){
  window.SmartcomReadingLibraryTools?.pause();
+ window.SmartcomDolphinAnimation?.dispose($('dolphinAnimationSlot'));
+ $('reader').classList.remove('lc-testing');
+}
+function goLibraryParent(){
+ const r=currentLibraryRoute();
+ if(!r.article&&!r.topic)return false;
+ const target=r.article?{topic:r.topic,article:''}:{topic:'',article:''};
+ if(history.state?.scLibrary?.parent===routeKey(target)){history.back();return true}
+ if(target.topic)openTopic(target.topic,'replace');else showTopics('replace');
+ return true;
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest?.(logicalBackSelector);
+ if(!link||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(currentLibraryRoute().topic){e.preventDefault();e.stopImmediatePropagation();goLibraryParent()}
+},true);
+document.addEventListener('DOMContentLoaded',syncLibraryBack,{once:true});
+window.addEventListener('popstate',()=>renderLibraryRoute());
+function renderLibraryRoute(){
+ const r=currentLibraryRoute();
+ const i=data.findIndex(x=>x.id===r.article);
+ if(i>=0)openArticle(i,false);else if(r.topic)openTopic(r.topic,false);else showTopics(false);
+ syncLibraryBack();
+}
+
+function openTopic(id,writeUrl='push'){
+ leaveArticle();
  const t=TOPICS.find(v=>v.id===id);if(!t)return;
  topicId=id;$('topicHeading').textContent=t.icon+' '+t.title;$('activeTopicName').textContent=t.title;
  $('library').hidden=true;$('reader').hidden=true;$('topicLibrary').hidden=false;
  drawCards();
- if(writeUrl){const url=new URL(location.href);url.searchParams.set('topic',id);url.searchParams.delete('article');history.replaceState(null,'',url);}
+ if(writeUrl)writeLibraryRoute({topic:id,article:''},writeUrl);else syncLibraryBack();
  scrollTo(0,0);
 }
-function showTopics(){
- window.SmartcomReadingLibraryTools?.pause();
+function showTopics(writeUrl='push'){
+ leaveArticle();
  $('library').hidden=false;$('topicLibrary').hidden=true;$('reader').hidden=true;
- const url=new URL(location.href);url.searchParams.delete('topic');url.searchParams.delete('article');history.replaceState(null,'',url);
+ if(writeUrl)writeLibraryRoute({topic:'',article:''},writeUrl);else syncLibraryBack();
  renderTopics();scrollTo(0,0);
 }
-function openArticle(i){
- index=i;const item=data[i];
+function openArticle(i,writeUrl='push'){
+ index=i;const item=data[i];if(!item)return;
 
  $('articleCategory').textContent=item.category.toUpperCase();
  $('articleTitle').textContent=item.title;$('articleLevel').textContent='Level '+item.level;
@@ -416,7 +473,7 @@ function openArticle(i){
   photo.hidden=true;img.removeAttribute('src');caption.replaceChildren();
   $('readStatus').textContent=records()[item.id]?'✓ Bạn đã hoàn thành bài này.':'';
   topicId=articleTopic(item);$('library').hidden=true;$('topicLibrary').hidden=true;$('reader').hidden=false;
-  const url=new URL(location.href);url.searchParams.set('article',item.id);history.replaceState(null,'',url);
+  if(writeUrl)writeLibraryRoute({topic:articleTopic(item),article:item.id},writeUrl);else syncLibraryBack();
   scrollTo({top:0,behavior:'instant'});return;
  }
  photo.hidden=false;img.removeAttribute('src');
@@ -437,19 +494,15 @@ function openArticle(i){
  $('readStatus').textContent=records()[item.id]?'✓ Bạn đã hoàn thành bài này.':'';
  topicId=articleTopic(item);
  $('library').hidden=true;$('topicLibrary').hidden=true;$('reader').hidden=false;
- const url=new URL(location.href);url.searchParams.set('article',item.id);history.replaceState(null,'',url);
+ if(writeUrl)writeLibraryRoute({topic:articleTopic(item),article:item.id},writeUrl);else syncLibraryBack();
  scrollTo({top:0,behavior:'instant'});
 }
-function showLibrary(){
- $('reader').hidden=true;openTopic(articleTopic(data[index]));
-}
-$('back').onclick=showLibrary;
-$('backTopics').onclick=showTopics;
+$('back').onclick=()=>goLibraryParent();
+$('backTopics').onclick=()=>goLibraryParent();
 $('markRead').onclick=()=>{const r=records();r[data[index].id]=new Date().toISOString();try{localStorage.setItem(recordKey(),JSON.stringify(r));$('readStatus').textContent='✓ Đã lưu trạng thái đã đọc trên thiết bị.'}catch(e){$('readStatus').textContent='Không thể lưu trạng thái trên trình duyệt.'}};
-$('nextArticle').onclick=()=>{const matches=data.map((a,i)=>({a,i})).filter(x=>articleTopic(x.a)===topicId).map(x=>x.i);const pos=matches.indexOf(index);openArticle(matches[(pos+1)%matches.length])};
-renderTopics();const initial=new URLSearchParams(location.search);const selected=initial.get('article');
-const i=data.findIndex(x=>x.id===selected);
-if(i>=0)openArticle(i);else if(TOPICS.some(x=>x.id===initial.get('topic')))openTopic(initial.get('topic'),false);
+$('nextArticle').onclick=()=>{const matches=data.map((a,i)=>({a,i})).filter(x=>articleTopic(x.a)===topicId).map(x=>x.i);const pos=matches.indexOf(index);openArticle(matches[(pos+1)%matches.length],'replace')};
+const initial=currentLibraryRoute();
+writeLibraryRoute(initial,'replace');renderLibraryRoute();
 })();
 </script>
 <script src="../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
