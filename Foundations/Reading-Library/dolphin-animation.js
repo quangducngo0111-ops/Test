@@ -120,31 +120,71 @@
   const toggle=document.createElement('button');toggle.type='button';toggle.hidden=true;toggle.textContent='Tạm dừng';
   toggle.addEventListener('click',()=>{if(!podScene)return;if(podScene.playing){podScene.pause();toggle.textContent='Phát tiếp'}else{podScene.play();toggle.textContent='Tạm dừng'}});
   nav.append(prev,toggle,next);card.append(visual,copy,nav);host.append(card);
-  let current=-1,changing=false;
+  let current=-1,changing=false,request=0,stockTimer=0,stockAttempt=0,stockActive=false,disposed=false;
+  // Pexels download links are published on the respective clip pages.
+  // No attribution is required by the Pexels or Mixkit Stock Video Free licenses.
+  // Mixkit CDN variants are optional alternatives; keep an offline animation if unavailable.
+  const stockSources=[
+   'https://www.pexels.com/download/video/5607986/',
+   'https://www.pexels.com/download/video/15546561/',
+   'https://assets.mixkit.co/videos/4133/4133-720.mp4',
+   'https://assets.mixkit.co/videos/preview/mixkit-dolphins-underwater-4133-large.mp4'
+  ];
+  function clearStockTimer(){window.clearTimeout(stockTimer);stockTimer=0}
+  function showPixel(){
+   if(!podScene){poster.hidden=false;fallback.hidden=false;return}
+   pixelCanvas.hidden=false;poster.hidden=true;toggle.hidden=false;
+   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)podScene.play();
+   toggle.textContent=podScene.playing?'Tạm dừng':'Phát tiếp';
+   caption.textContent='Pixel animation · Illustrative sound waves';
+  }
+  function tryStock(token){
+   if(disposed||token!==request||current!==0)return;
+   clearStockTimer();
+   if(stockAttempt>=stockSources.length){
+    stockActive=false;video.hidden=true;video.pause();video.removeAttribute('src');video.load();showPixel();return;
+   }
+   stockActive=true;const source=stockSources[stockAttempt++];
+   video.hidden=false;video.style.opacity='0';video.src=source;video.load();
+   stockTimer=window.setTimeout(()=>{if(token===request&&current===0&&stockActive&&video.style.opacity!=='1')tryStock(token)},6500);
+   video.play().catch(()=>{/* The next source or offline scene is used on failure. */});
+  }
   function go(index,scroll=false){
    const i=Math.max(0,Math.min(scenes.length-1,index));
    if(i===current){if(scroll)all[i]?.scrollIntoView({behavior:'smooth',block:'nearest'});return}
-   current=i;changing=true;
+   current=i;changing=true;const token=++request;clearStockTimer();stockActive=false;
    const scene=scenes[i];
    heading.textContent=(i+1)+' · '+scene.title;sub.textContent=scene.detail;caption.textContent=scene.caption;
    visual.dataset.scene=String(i+1);fallback.hidden=true;video.pause();podScene?.pause();
-   const pixel=i===0&&!!podScene;pixelCanvas.hidden=!pixel;toggle.hidden=!pixel;video.hidden=pixel;poster.hidden=pixel;
-   if(pixel){
-    video.removeAttribute('src');video.load();podScene.reset();
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)podScene.play();
-    toggle.textContent=podScene.playing?'Tạm dừng':'Phát tiếp';
-    caption.textContent='Pixel animation · Illustrative sound waves';
+   pixelCanvas.hidden=true;toggle.hidden=true;video.hidden=true;poster.hidden=false;
+   if(i===0){
+    stockAttempt=0;video.style.opacity='0';
+    if(podScene)podScene.reset();
+    showPixel();
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)tryStock(token);
    }else{
-    video.style.opacity='0';video.src='./dolphin-scenes/'+scene.video;video.load();
-    video.play().catch(()=>{if(current===i)poster.hidden=false});
+    video.hidden=false;video.style.opacity='0';video.src='./dolphin-scenes/'+scene.video;video.load();
+    video.play().catch(()=>{if(current===i&&token===request)poster.hidden=false});
    }
    prev.disabled=i===0;next.disabled=i===scenes.length-1;
    all.forEach((p,n)=>{const active=n===i;p.classList.toggle(ACTIVE,active);p.setAttribute('aria-current',active?'true':'false')});
    if(scroll)all[i]?.scrollIntoView({behavior:'smooth',block:'nearest'});
    window.setTimeout(()=>{changing=false},300);
   }
-  const onPlaying=()=>{if(current===0&&podScene)return;video.style.opacity='1';poster.hidden=true;fallback.hidden=true};
-  const onError=()=>{if(current===0&&podScene)return;video.hidden=true;poster.hidden=false;fallback.hidden=false};
+  const onPlaying=()=>{
+   if(disposed)return;
+   if(current===0){
+    if(!stockActive)return;
+    clearStockTimer();podScene?.pause();pixelCanvas.hidden=true;toggle.hidden=true;
+    caption.textContent='Underwater footage · Coordinated movement';
+   }
+   video.style.opacity='1';poster.hidden=true;fallback.hidden=true;
+  };
+  const onError=()=>{
+   if(disposed)return;
+   if(current===0){if(stockActive)tryStock(request);return}
+   video.hidden=true;poster.hidden=false;fallback.hidden=false;
+  };
   video.addEventListener('playing',onPlaying);video.addEventListener('error',onError);
   const handlers=all.map((p,i)=>{
    p.classList.add('dolphin-reading-paragraph');
@@ -171,6 +211,7 @@
   };
   reading.addEventListener('scroll',onReadingScroll,{passive:true});
   host._disposeDolphin=()=>{
+   disposed=true;request++;clearStockTimer();stockActive=false;
    podScene?.pause();
    reading.removeEventListener('scroll',onReadingScroll);
    handlers.forEach(fn=>fn());
