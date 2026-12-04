@@ -94,3 +94,13 @@ html body.sc-reading-blue .p1-multi-option input[type="checkbox"]:disabled{curso
 @media(forced-colors:active){
  html body.sc-reading-blue .p1-multi-option input[type="checkbox"]{appearance:auto!important;-webkit-appearance:auto!important}
 }
+
+html body.sc-reading-blue .p2-summary-text{font-size:14px;line-height:2.1;color:#14395f}
+html body.sc-reading-blue .p3-table-wrap{overflow-x:auto}
+html body.sc-reading-blue .p3-completion-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px;line-height:1.85;border:1px solid #d5e7f7;border-radius:12px;overflow:hidden}
+html body.sc-reading-blue .p3-completion-table th{background:#eaf5ff;color:#176bad;text-align:left;padding:12px;font-weight:800}
+html body.sc-reading-blue .p3-completion-table td{padding:13px 12px;border-top:1px solid #d5e7f7;vertical-align:top;overflow-wrap:break-word}
+html body.sc-reading-blue .p3-completion-table :is(th,td)+:is(th,td){border-left:1px solid #d5e7f7}
+html body.sc-reading-blue .p3-completion-table .p1-gap{max-width:100%;flex-wrap:wrap}
+html body.sc-reading-blue .p3-completion-table .inline-answer{max-width:100%!important;width:120px!important}
+@media(max-width:650px){html body.sc-reading-blue .p3-completion-table{min-width:430px}}
