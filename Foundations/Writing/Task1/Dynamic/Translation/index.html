@@ -79,7 +79,7 @@ function grade(ref,ans){
  if(/\bthe house price\b/i.test(ans))fix.push('“The house price” có thể dùng cho một giá nhà cụ thể, nhưng với xu hướng giá nhà nói chung nên viết “house prices”.');
  if(/\b\d{1,3}(?:\.\d{3})+\b/.test(ans))fix.push('Dùng dấu phẩy ngăn cách hàng nghìn trong tiếng Anh: 200,000 và 220,000, không phải 200.000 và 220.000.');
  if(/\b(from|between)\s+\d[\d.,]*\s+to\s+\d[\d.,]*\s+usd\b/i.test(ans))fix.push('Nên thể hiện đơn vị cho cả hai giá trị: from $200,000 to $220,000 hoặc from 200,000 USD to 220,000 USD.');
- const hasVerb=/\b(rose|rise|increased|grew|fell|declined|decreased|dropped|remained|fluctuated|reached|hit|peaked|stood|saw|experienced|followed|overtook|surpassed|recorded|narrowed|converged|levelled|leveled|stabilised|stabilized|was|were|had|went|continued|showed)\b/i.test(ans);
+ const hasVerb=/\b(rose|rise|increased|grew|fell|declined|decreased|dropped|remained|fluctuated|reached|hit|peaked|stood|saw|experienced|followed|overtook|surpassed|recorded|narrowed|converged|bottomed|levelled|leveled|stabilised|stabilized|was|were|had|went|continued|showed)\b/i.test(ans);
  if(a.split(/\s+/).length<6||!hasVerb)fix.push('Cần một câu hoàn chỉnh có chủ ngữ và động từ chính phù hợp với mốc thời gian.');
  const numeric=exp.length?Math.max(0,1-(missing.length+remaining.length)/exp.length):1;
  const trend=required.length?(required.length-unrecognized.length)/required.length:1;
