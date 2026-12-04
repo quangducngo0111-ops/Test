@@ -229,6 +229,66 @@ html body.sc-foundation-green-theme #topics>button.topic-card>.topic-desc{max-wi
 html body.sc-foundation-green-theme #topics>button.topic-card>.topic-count{margin-top:6px!important;background:#f5fcecee!important}
 html body.sc-foundation-green-theme #topics .topic-arrow{display:none!important}
 @media(max-width:550px){html body.sc-foundation-green-theme #topics>button.topic-card{min-height:180px!important;padding:19px!important}html body.sc-foundation-green-theme #topics>button.topic-card>strong{font-size:21px!important}}
+</style><style id="dolphin-unobstructed-v4">
+/* Keep all original video pixels visible. The reading and scene controls are
+   separate grid children, never layered over the dolphins. */
+html body:has(#reader.dolphin-reader:not([hidden])) main{max-width:1500px!important}
+html body #reader.dolphin-reader article{max-width:1380px!important}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-reading-split{
+ display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0!important;align-items:stretch!important;
+ position:relative!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;
+ border-radius:24px;overflow:hidden;background:#0a354e;box-shadow:0 12px 32px #031c3526
+}
+html body #reader.dolphin-reader #lcWorkspace #dolphinAnimationSlot{
+ display:block;position:relative!important;inset:auto!important;grid-column:1;grid-row:1;min-width:0;width:100%!important;height:auto!important;z-index:auto!important;align-self:stretch
+}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-card{
+ position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;justify-content:center;
+ width:100%!important;height:100%!important;min-width:0;min-height:0;border:0;border-radius:0;box-shadow:none;
+ background:linear-gradient(180deg,#0c4c69,#0a354e 70%,#082c43)
+}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-visual{
+ position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;
+ flex:none;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#16647e,#0c405b 50%,#082b43)
+}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-visual :is(img,video){
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:contain!important;object-position:center!important;transform:none!important;animation:none!important
+}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-copy{
+ position:relative!important;inset:auto!important;z-index:auto!important;width:100%!important;min-height:0!important;
+ padding:16px 20px 8px!important;background:transparent!important;pointer-events:auto!important
+}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-copy p{display:block!important;margin:5px 0!important}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-copy span{display:block!important}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-navigation{
+ position:relative!important;inset:auto!important;z-index:auto!important;display:flex!important;
+ width:100%!important;padding:8px 20px 18px!important;background:transparent!important
+}
+html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-fallback{
+ position:relative!important;inset:auto!important;width:100%!important;min-height:0!important;background:#082d45dc;z-index:2;font-size:12px
+}
+html body #reader.dolphin-reader #lcWorkspace #articleText{
+ position:relative!important;inset:auto!important;z-index:auto!important;grid-column:2;grid-row:1;
+ min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:clamp(460px,66vh,720px)!important;
+ box-sizing:border-box;padding:24px 22px!important;margin:0!important;overflow-y:auto!important;overscroll-behavior:contain;
+ background:linear-gradient(180deg,#0b354b,#08283d)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ border:0!important;border-left:1px solid #69c7d52e!important;color:#f3f9fd!important;text-shadow:none!important;
+ font:17px/1.8 Georgia,serif!important;text-align:left!important
+}
+html body #reader.dolphin-reader #lcWorkspace #articleText p{margin:0 0 14px!important;padding:13px 14px!important;line-height:1.8!important}
+html body #reader.dolphin-reader.lc-testing #lcWorkspace .dolphin-reading-split{
+ grid-template-columns:minmax(0,1fr)!important;border-radius:0!important;min-height:0!important;height:auto!important
+}
+html body #reader.dolphin-reader.lc-testing #lcWorkspace #articleText{
+ grid-column:1;grid-row:2;max-height:clamp(300px,45vh,500px)!important;border-left:0!important;border-top:1px solid #69c7d52e!important
+}
+@media(max-width:900px){
+ html body #reader.dolphin-reader #lcWorkspace .dolphin-reading-split{grid-template-columns:minmax(0,1fr)!important}
+ html body #reader.dolphin-reader #lcWorkspace #articleText{grid-column:1;grid-row:2;max-height:clamp(300px,55vh,580px)!important;padding:16px!important;border-left:0!important;border-top:1px solid #69c7d52e!important}
+ html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-copy{padding:12px 16px 6px!important}
+ html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-navigation{padding:8px 16px 14px!important}
+}
 </style></head><body class="sc-reading-library sc-foundation-green-theme">
 <header><a class="return" href="../">Foundations</a><span class="brand">📖 Reading Library</span><span id="timer" class="timer sc-library-elapsed" aria-label="Thời gian đọc" role="timer" title="Thời gian đọc" hidden>00:00</span><a class="return" href="../../Vocabulary-Notebook/">📒 Sổ tay</a></header>
 <main>
