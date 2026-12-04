@@ -577,7 +577,17 @@ main{
 .card-pending .start{color:#777e90}
 </style>
 
-<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"><style>
+body.sc-practice-catalog #grid .card{min-height:154px!important;padding:18px 20px!important;justify-content:flex-start!important;gap:0!important}
+body.sc-practice-catalog #grid .card-top{margin-bottom:12px!important}
+body.sc-practice-catalog #grid .badge{width:64px!important;height:64px!important;min-width:64px!important;padding:0!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:2px!important;line-height:1!important}
+body.sc-practice-catalog #grid .badge span{font-size:9px!important;font-weight:850!important;letter-spacing:.025em!important;color:inherit!important}
+body.sc-practice-catalog #grid .badge strong{font-size:16px!important;color:inherit!important;font-weight:950!important}
+body.sc-practice-catalog #grid .copy{flex:0!important}
+body.sc-practice-catalog #grid .copy span{font-size:12px!important;line-height:1.5!important}
+body.sc-practice-catalog #grid .card:focus-visible{outline:3px solid #438ed0;outline-offset:3px}
+.pending-note{font-size:11px;color:#777e90;margin-top:8px}
+</style></head>
 
 
 <body class="sc-practice-catalog">
@@ -663,29 +673,7 @@ main{
     class="grid"
   >
 
-    <!-- Bài 01 được hard-code để luôn hiển thị kể cả khi JavaScript/GitHub API lỗi -->
-    <a class="card" href="./01/">
-      <div class="card-top">
-        <div class="badge">01</div>
-        <div class="practice-label">PRACTICE 01</div>
-      </div>
-
-      <div class="copy">
-        <b>The History of Glass</b>
-        <span>Note Completion + TRUE / FALSE / NOT GIVEN</span>
-      </div>
-
-      <div class="meta-row">
-        <div class="meta-chip">Passage 1</div>
-        <div class="meta-chip">13 câu</div>
-        <div class="meta-chip">Reading</div>
-      </div>
-
-      <div class="start">
-        Bắt đầu luyện
-        <span class="arrow">→</span>
-      </div>
-    </a>
+    <a class="card" href="./01/"><div class="card-top"><div class="badge"><span>PRACTICE</span><strong>01</strong></div></div><div class="copy"><b>The History of Glass</b><span>Note Completion + TRUE/FALSE/NOT GIVEN</span></div></a>
 
   </section>
 
@@ -1095,97 +1083,16 @@ async function readExerciseMeta(
    CARD
 ========================================================= */
 
-function renderCard(
-  item
-){
-
-  const n =
-    String(
-      item.number
-    )
-    .padStart(
-      2,
-      "0"
-    );
-
-
-  const questionText =
-
-    item.questions
-
-    ?
-
-    `${item.questions} câu`
-
-    :
-
-    "Reading";
-
-
-  const pending = !!item.pending;
-  return `
-    <a
-      class="card${pending ? " card-pending" : ""}"
-      ${pending ? 'aria-disabled="true" tabindex="-1"' : `href="${item.url}"`}
-    >
-
-      <div class="card-top">
-
-        <div class="badge">
-          ${n}
-        </div>
-
-        <div class="practice-label">
-          PRACTICE ${n}
-        </div>
-
-      </div>
-
-
-      <div class="copy">
-
-        <b>
-          ${escapeHTML(item.title)}
-        </b>
-
-        <span>
-          ${escapeHTML(item.description)}
-        </span>
-
-      </div>
-
-
-      <div class="meta-row">
-
-        <div class="meta-chip">
-          Passage 1
-        </div>
-
-        <div class="meta-chip">
-          ${questionText}
-        </div>
-
-        <div class="meta-chip">
-          Reading
-        </div>
-
-      </div>
-
-
-      <div class="start">
-
-        ${pending ? "Chờ bổ sung đề gốc" : "Bắt đầu luyện"}
-
-        <span class="arrow">${pending ? "🔒" : "→"}</span>
-
-      </div>
-
-    </a>
-  `;
-
+const QUESTION_TYPES={"01":"Note Completion + TRUE/FALSE/NOT GIVEN","02":"Sentence Completion + TRUE/FALSE/NOT GIVEN","03":"TRUE/FALSE/NOT GIVEN + Matching Features + Diagram Labelling","04":"Note Completion + TRUE/FALSE/NOT GIVEN","05":"TRUE/FALSE/NOT GIVEN + Matching Features + Summary Completion","06":"TRUE/FALSE/NOT GIVEN + Note Completion","07":"Matching Information + Matching Features + Multiple Choice","08":"Matching Headings + Note Completion"};
+function renderCard(item){
+ const n=String(item.number).padStart(2,"0");
+ const pending=!!item.pending;
+ const description=QUESTION_TYPES[n]||(!/^(?:IELTS Reading Passage 1|Full passage practice|Reading Practice.*)$/i.test(item.description||"")?item.description:"");
+ return `<a class="card${pending?" card-pending":""}" ${pending?'aria-disabled="true" tabindex="-1"':`href="${escapeHTML(item.url)}"`}>
+ <div class="card-top"><div class="badge"><span>PRACTICE</span><strong>${n}</strong></div></div>
+ <div class="copy"><b>${escapeHTML(item.title)}</b>${description?`<span>${escapeHTML(description)}</span>`:""}</div>
+ ${pending?'<span class="pending-note">Chờ bổ sung đề gốc</span>':""}</a>`;
 }
-
-
 
 /* =========================================================
    HTML ESCAPE
