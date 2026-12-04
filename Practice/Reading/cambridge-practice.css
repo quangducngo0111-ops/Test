@@ -1612,3 +1612,31 @@ body.sc-reading-booting:not(.sc-reading-ready)::after {
     animation:none;
   }
 }
+
+/* Passage 1 · clean exam-style question groups */
+html body .questions .p1-exam-section{--p1-ink:#17495a;--p1-accent:#176775;--p1-line:#d6e5e8;--p1-soft:#ebf5f5;color:var(--p1-ink)!important}
+html body .questions .p1-exam-section .questionsIntro{margin:0 0 13px!important}
+html body .questions .p1-exam-section .instructions h3{font-size:18px!important;color:var(--p1-accent)!important;font-weight:850!important;margin:0 0 10px!important;line-height:1.35!important}
+html body .questions .p1-exam-section .rule{display:none!important}
+html body .questions .p1-instruction{padding:11px 13px;background:var(--p1-soft);border-radius:10px;font-size:13px!important;line-height:1.65!important;color:#345866!important}
+.p1-instruction>div+div{margin-top:3px}
+.p1-judgement{display:grid;grid-template-columns:95px 1fr;gap:10px}
+.p1-judgement b{color:#175b68}
+html body .questions .p1-bank,html body .questions .p1-notes{background:#fff!important;border:1px solid var(--p1-line)!important;border-radius:16px!important;padding:17px 19px!important;margin:0 0 14px!important;box-shadow:0 4px 14px #18536108;line-height:1.7!important;font-size:14px!important;color:var(--p1-ink)!important}
+html body .questions .p1-bank h4,html body .questions .p1-notes h4{font-size:17px!important;font-weight:800!important;color:var(--p1-accent)!important;margin:0 0 13px!important;line-height:1.4!important;text-align:left!important}
+.p1-bank-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:baseline;padding:8px 0;border-top:1px solid #edf3f3}
+.p1-bank-number{font-weight:800;color:#176775;text-align:center}
+html body .questions .p1-exam-section .question-card{border:1px solid var(--p1-line)!important;border-radius:13px!important;background:#fff!important;box-shadow:none!important;padding:13px 15px!important;margin:8px 0!important}
+html body .questions .p1-exam-section .qcopy{font-size:14px!important;line-height:1.8!important;color:var(--p1-ink)!important}
+html body .questions .p1-exam-section .qno, .p1-gap-number{display:inline-flex!important;align-items:center;justify-content:center;min-width:29px;height:29px;padding:0 4px;border-radius:50%!important;background:#def1ef!important;color:#176775!important;font-weight:800;font-size:12px!important;flex:none}
+.p1-note-heading{font-weight:800;margin:13px 0 6px}
+.p1-note-bullet,.p1-note-sub{position:relative;padding-left:17px;margin:8px 0;line-height:1.95}
+.p1-note-bullet::before,.p1-note-sub::before{content:"•";position:absolute;left:1px;color:#176775}
+.p1-note-sub{margin-left:17px}
+.p1-note-sub::before{content:"–"}
+.p1-gap{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;max-width:100%;margin:3px 4px}
+html body .questions .p1-exam-section :is(.inline-answer,.answer-select){background:#f7fafb!important;border:1px solid #cddfe4!important;border-radius:9px!important;color:#17495a!important;font-size:14px!important;min-height:38px!important;box-shadow:none!important}
+html body .questions .p1-notes .inline-answer{width:clamp(100px,15vw,175px)!important;min-width:0!important;padding:7px 10px!important;margin:0!important;height:40px!important}
+html body .questions .p1-exam-section :is(.inline-answer,.answer-select):focus{outline:2px solid #a9d9db!important;outline-offset:1px}
+.p1-note-reviews .review[hidden]{display:none!important}
+@media(max-width:620px){html body .questions .p1-bank,html body .questions .p1-notes{padding:12px!important}.p1-bank-row{grid-template-columns:29px minmax(0,1fr)}html body .questions .p1-notes .inline-answer{width:110px!important}.p1-judgement{grid-template-columns:85px 1fr}}
