@@ -161,27 +161,25 @@ background:#ebf6ff;color:#155e92;border:1px solid #c8e1f6;border-radius:10px;pad
 #libraryQuiz .lc-report{padding:18px;border:1px solid #bcdcf3;border-radius:15px;background:white;scroll-margin-top:90px}#libraryQuiz .lc-report h3{margin:0;color:#164f82}#libraryQuiz .lc-score{display:block;font-size:32px;color:#1479e6;margin:6px 0}
 #libraryQuiz .lc-stat{display:grid;grid-template-columns:1fr auto;gap:5px;font-size:13px;margin:11px 0}#libraryQuiz .lc-track{grid-column:1/-1;background:#e3eff9;height:8px;border-radius:10px;overflow:hidden}#libraryQuiz .lc-track i{display:block;height:100%;background:#1479e6;border-radius:10px}
 @media(max-width:600px){#libraryQuiz{padding:13px}#libraryQuiz .lc-question{padding:10px}}
-</style><style id="library-split-v2">
-body:has(#reader:not([hidden])) main{max-width:1500px!important}
-#reader article{max-width:1440px!important;padding:clamp(16px,2vw,30px)!important}
-#lcWorkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid #cce1f3;border-radius:18px;background:#fff;overflow:hidden;align-items:stretch}
-#lcWorkspace>.lc-reading-pane,#lcWorkspace>#libraryQuiz{min-width:0;max-height:clamp(420px,72vh,900px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b1d0e9 transparent}
-#lcWorkspace>.lc-reading-pane{padding:22px;border-right:1px solid #d5e7f7}
-#lcWorkspace>#libraryQuiz{margin:0!important;border:0!important;border-radius:0!important;padding:20px!important;background:#f5faff!important}
-#lcWorkspace #articleText{font-size:17px;line-height:1.85;text-align:left}
-#lcWorkspace #articleText p{margin:0 0 20px;scroll-margin-top:12px}
-#lcWorkspace .lc-question{scroll-margin-top:10px}
-#lcWorkspace .lc-option{background:#fff}
-#lcWorkspace .lc-option:has(input:checked){background:#eaf5ff}
-#lcWorkspace .lc-option.lc-correct{background:#e9f8ef}#lcWorkspace .lc-option.lc-wrong{background:#fff0f1}
-#lcWorkspace .lc-progress{position:sticky;top:-20px;z-index:3;background:#f5faff;padding:9px 0;margin:0}
-#reader:not(.dolphin-reader) .article-hero-photo img{max-height:225px}
-#reader.dolphin-reader .lc-reading-pane{padding:0}
-#reader.dolphin-reader #lcWorkspace .dolphin-reading-split{min-height:540px;height:100%;aspect-ratio:auto;border-radius:0}
-#reader.dolphin-reader #lcWorkspace #articleText{width:100%;height:62%;top:auto;bottom:0;left:0;right:0;padding:14px 16px 65px}
-#reader.dolphin-reader #lcWorkspace .dolphin-scene-copy{width:100%;top:0;bottom:auto;padding:12px}
-#reader.dolphin-reader #lcWorkspace .dolphin-scene-navigation{width:100%}
-@media(max-width:850px){#lcWorkspace{grid-template-columns:1fr}#lcWorkspace>.lc-reading-pane,#lcWorkspace>#libraryQuiz{max-height:none;overflow:visible}#lcWorkspace>.lc-reading-pane{border-right:0;border-bottom:1px solid #d5e7f7;padding:16px}#lcWorkspace .lc-progress{position:static}#reader.dolphin-reader #lcWorkspace .dolphin-reading-split{height:650px}}
+</style><style id="library-split-v3">
+body:has(#reader.lc-testing:not([hidden])) main{max-width:1500px!important}
+#reader.lc-testing article{max-width:1440px!important;padding:clamp(16px,2vw,30px)!important}
+#reader.lc-testing #lcWorkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid #cce1f3;border-radius:18px;background:#fff;overflow:hidden;align-items:stretch;scroll-margin-top:90px}
+#reader.lc-testing #lcWorkspace>.lc-reading-pane,#reader.lc-testing #lcWorkspace>#libraryQuiz{min-width:0;max-height:clamp(420px,72vh,900px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b1d0e9 transparent}
+#reader.lc-testing #lcWorkspace>.lc-reading-pane{padding:22px;border-right:1px solid #d5e7f7}
+#reader.lc-testing #lcWorkspace>#libraryQuiz{margin:0!important;border:0!important;border-radius:0!important;padding:20px!important;background:#f5faff!important}
+#reader.lc-testing #articlePhoto{display:none!important}
+#reader.lc-testing #articleText{font-size:17px;line-height:1.85;text-align:left}
+#reader.lc-testing #articleText p{margin:0 0 20px;scroll-margin-top:12px}
+#reader.lc-testing .lc-question{scroll-margin-top:10px}
+#reader.lc-testing .lc-progress{position:sticky;top:-20px;z-index:3;background:#f5faff;padding:9px 0;margin:0}
+#reader.dolphin-reader.lc-testing .lc-reading-pane{padding:0}
+#reader.dolphin-reader.lc-testing #lcWorkspace .dolphin-reading-split{min-height:540px;height:100%;aspect-ratio:auto;border-radius:0}
+#reader.dolphin-reader.lc-testing #lcWorkspace #articleText{width:100%;height:62%;top:auto;bottom:0;left:0;right:0;padding:14px 16px 65px}
+#reader.dolphin-reader.lc-testing #lcWorkspace .dolphin-scene-copy{width:100%;top:0;bottom:auto;padding:12px}
+#reader.dolphin-reader.lc-testing #lcWorkspace .dolphin-scene-navigation{width:100%}
+#reader:not(.lc-testing) #libraryQuiz{margin-top:22px}
+@media(max-width:850px){#reader.lc-testing #lcWorkspace{grid-template-columns:1fr}#reader.lc-testing #lcWorkspace>.lc-reading-pane,#reader.lc-testing #lcWorkspace>#libraryQuiz{max-height:none;overflow:visible}#reader.lc-testing #lcWorkspace>.lc-reading-pane{border-right:0;border-bottom:1px solid #d5e7f7;padding:16px}#reader.lc-testing .lc-progress{position:static}#reader.dolphin-reader.lc-testing #lcWorkspace .dolphin-reading-split{height:650px}}
 </style></head><body class="sc-reading-library sc-foundation-green-theme">
 <header><a class="return" href="../">Foundations</a><span class="brand">📖 Reading Library</span><span id="timer" class="timer sc-library-elapsed" aria-label="Thời gian đọc" role="timer" title="Thời gian đọc" hidden>00:00</span><a class="return" href="../../Vocabulary-Notebook/">📒 Sổ tay</a></header>
 <main>
@@ -210,7 +208,7 @@ body:has(#reader:not([hidden])) main{max-width:1500px!important}
 </main>
 <script src="./articles.js?v=20261116-sports30"></script>
 <script src="./dolphin-animation.js?v=20261126-overlay01"></script>
-<script src="./reading-library-tools.js?v=20261126-library-all03"></script><script src="./comprehension-bank.js?v=20261204-02"></script><script src="./comprehension.js?v=20261204-02"></script>
+<script src="./reading-library-tools.js?v=20261126-library-all03"></script><script src="./comprehension-bank.js?v=20261204-02"></script><script src="./comprehension.js?v=20261204-mode03"></script>
 
 <script>
 (()=>{
