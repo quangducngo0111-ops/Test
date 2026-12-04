@@ -4,7 +4,7 @@
  * unless the endpoint explicitly supports a readable acknowledgement.
  */
 (()=>{'use strict';
-if(window.SmartcomHistory?.version>=6)return;
+if(window.SmartcomHistory?.version>=7)return;
 const STORAGE='SC_ATTEMPT_HISTORY_V1';
 // V4: an opaque response is NOT proof that Apps Script saved the row.
 // Retain the original body for recovery but never silently resend it (duplicate risk).
@@ -96,6 +96,7 @@ function receiptStatus(endpoint,attemptId){
 function outbox(){return read(QUEUE)}
 function queue(record,endpoint=ENDPOINT,body,safeRetry=true){
  if(!record)return false;
+ if(all().some(x=>x.owner===record.owner&&x.attemptId===record.attemptId&&x.syncStatus==='acknowledged'))return true;
  const rows=outbox(),item={
   attemptId:record.attemptId,owner:record.owner,endpoint,
   body:body||formBody(record),safeRetry:!!safeRetry,queuedAt:new Date().toISOString(),
@@ -114,66 +115,89 @@ function updateStatus(id,owner,patch){
  write(STORAGE,rows);
  window.dispatchEvent(new CustomEvent('sc:result-status',{detail:rows[index]}));
 }
+// Persist the dispatch marker BEFORE invoking fetch, so reloads and multiple
+// tabs cannot repeatedly POST a result that may already be in Google Sheets.
+const dispatchKey=item=>item.owner+'|'+item.attemptId;
+const pendingDispatch=new Set();
+const dispatchLedger='SC_RESULT_DISPATCH_V7';
+function wasDispatched(item){
+ try{return !!JSON.parse(localStorage.getItem(dispatchLedger)||'{}')[dispatchKey(item)]}catch{return false}
+}
+function markDispatch(item){
+ const key=dispatchKey(item);
+ if(pendingDispatch.has(key)||wasDispatched(item))return false;
+ const rows=outbox(),idx=rows.findIndex(x=>dispatchKey(x)===key);
+ if(idx<0||rows[idx].sentUnverified||rows[idx].dispatchStartedAt||Number(rows[idx].attempts)>0)return false;
+ try{
+  const ledger=JSON.parse(localStorage.getItem(dispatchLedger)||'{}');
+  if(ledger[key])return false;
+  ledger[key]=new Date().toISOString();
+  localStorage.setItem(dispatchLedger,JSON.stringify(ledger));
+  rows[idx]={...rows[idx],sentUnverified:true,dispatchStartedAt:ledger[key],attempts:1,nextTry:Date.now()+60000};
+  if(!write(QUEUE,rows))return false;
+  pendingDispatch.add(key);return true;
+ }catch(e){console.warn('Unable to safely mark score delivery',e);return false}
+}
+function withDispatchLock(fn){
+ if(navigator.locks?.request)return navigator.locks.request('smartcom-result-dispatch-v7',{mode:'exclusive'},fn);
+ return Promise.resolve().then(fn);
+}
+function acknowledge(item){
+ write(QUEUE,outbox().filter(x=>dispatchKey(x)!==dispatchKey(item)));
+ updateStatus(item.attemptId,item.owner,{syncStatus:'acknowledged',lastVerifiedAt:new Date().toISOString()});
+}
+function keepUnverified(item){
+ const rows=outbox(),idx=rows.findIndex(x=>dispatchKey(x)===dispatchKey(item));
+ if(idx>=0){
+  rows[idx]={...rows[idx],sentUnverified:true,nextTry:Date.now()+300000};
+  write(QUEUE,rows);
+ }
+ updateStatus(item.attemptId,item.owner,{syncStatus:'sent-unverified',lastSentAt:new Date().toISOString()});
+}
+async function checkOnly(item){
+ if((await receiptStatus(item.endpoint,item.attemptId))===true){acknowledge(item);return true}
+ // A missing or unknown receipt is NOT authorization to resend old data.
+ keepUnverified(item);return false;
+}
+async function dispatchOnce(item,options){
+ return withDispatchLock(async()=>{
+  const live=outbox().find(x=>dispatchKey(x)===dispatchKey(item));
+  if(!live)return null;
+  if(live.sentUnverified||live.dispatchStartedAt||Number(live.attempts)>0||wasDispatched(live)){
+   if(!live.nextTry||live.nextTry<=Date.now())await checkOnly(live);
+   return null;
+  }
+  if(!navigator.onLine||!markDispatch(live))return null;
+  let response;
+  try{
+   response=await nativeFetch(live.endpoint,options||{
+    method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+    body:live.body,keepalive:live.body.length<60000
+   });
+   await checkOnly(live);
+   return response;
+  }catch(e){
+   // A network error can happen after the server writes the row. Preserve
+   // the full payload for recovery, but never issue a second automatic POST.
+   keepUnverified(live);throw e;
+  }finally{pendingDispatch.delete(dispatchKey(live))}
+ });
+}
 let flushing=false;
 async function flush(){
  if(flushing||!nativeFetch||!navigator.onLine)return;
  flushing=true;
  try{
-  const rows=outbox();
-  for(const item of rows){
+  for(const item of outbox()){
    if(item.nextTry>Date.now())continue;
-   if(item.sentUnverified){
-    const status=await receiptStatus(item.endpoint,item.attemptId);
-    if(status===true){
-     write(QUEUE,outbox().filter(x=>x.attemptId!==item.attemptId||x.owner!==item.owner));
-     updateStatus(item.attemptId,item.owner,{syncStatus:'acknowledged',lastVerifiedAt:new Date().toISOString()});
-     continue;
-    }
-    if(status===null)continue; // Unknown backend: never blindly duplicate an opaque request.
-     if(!item.safeRetry)continue; // Legacy submissions may have been sent without this ID.
-    // Receiver explicitly reports missing. Its attemptId index makes retry idempotent.
-    const pending=outbox(),idx=pending.findIndex(x=>x.attemptId===item.attemptId&&x.owner===item.owner);
-    if(idx>=0){pending[idx].sentUnverified=false;write(QUEUE,pending)}
-   }
-   // Without server-side CORS, an opaque response confirms only that the browser issued the request.
-   let transmitted=false,verified=false;
-   try{
-    const response=await nativeFetch(item.endpoint,{
-     method:'POST',mode:'no-cors',
-     headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
-     body:item.body,keepalive:item.body.length<60000
-    });
-    transmitted=true;
-    verified=response.type!=='opaque'&&response.ok&&response.status>=200&&response.status<300;
-   }catch(e){console.warn('Result delivery postponed',e)}
-   const current=outbox(),idx=current.findIndex(x=>x.attemptId===item.attemptId&&x.owner===item.owner);
-   if(idx<0)continue;
-   if(transmitted){
-    // An opaque POST is not an acknowledgement: explicitly verify the Sheet receiver.
-    if(!verified)verified=(await receiptStatus(item.endpoint,item.attemptId))===true;
-    const attempts=(current[idx].attempts||0)+1;
-    if(verified)current.splice(idx,1);
-    else{
-     current[idx].attempts=attempts;
-     current[idx].sentUnverified=true;
-     current[idx].nextTry=0;
-    }
-    write(QUEUE,current);
-    updateStatus(item.attemptId,item.owner,{
-     syncStatus:verified?'acknowledged':'sent-unverified',
-     lastSentAt:new Date().toISOString()
-    });
-   }else{
-    const attempts=(current[idx].attempts||0)+1;
-    current[idx].attempts=attempts;
-    current[idx].nextTry=Date.now()+Math.min(300000,5000*Math.pow(2,Math.min(attempts,6)));
-    write(QUEUE,current);
-    updateStatus(item.attemptId,item.owner,{syncStatus:'queued'});
-   }
+   try{await dispatchOnce(item)}catch(e){console.warn('Result saved for manual recovery',e)}
   }
  }finally{flushing=false}
 }
 function report(payload){
+ const p=profile();
+ const prior=payload.attemptId&&all().find(x=>x.owner===identity(p)&&x.attemptId===payload.attemptId&&x.status==='completed');
+ if(prior&&prior.syncStatus==='acknowledged')return prior;
  const saved=submit({...payload,syncStatus:'queued'});
  if(saved&&queue(saved))flush();
  return saved;
@@ -187,7 +211,7 @@ function recordLegacyPost(rawBody,endpoint){
  let details={};try{details=JSON.parse(p.get('details')||'{}')}catch(e){}
  // One stable ID must accompany the FIRST network request and every retry.
  // The server uses this ID for deduplication and for its status endpoint.
- const attemptId=p.get('attemptId')||newId();
+ const attemptId=p.get('attemptId')||details.attemptId||newId();
  p.set('attemptId',attemptId);
  const record=submit({
   attemptId,kind:mode==='TEST'?'Test':'Practice',
@@ -201,7 +225,7 @@ function recordLegacyPost(rawBody,endpoint){
   syncStatus:'queued'
  });
  const encoded=p.toString();
- if(record)queue(record,endpoint,encoded,true);
+ if(record)queue(record,endpoint,encoded,false);
  return {record,encoded};
 }
 if(nativeFetch){
@@ -218,36 +242,17 @@ if(nativeFetch){
    if(!captured)return nativeFetch(input,options);
    const {record,encoded}=captured;
    const forwarded={...opts,body:body instanceof URLSearchParams?new URLSearchParams(encoded):encoded};
-   return nativeFetch(receiverUrl,forwarded).then(async response=>{
-    if(record){
-     // no-cors/opaque is NOT confirmation. The server must positively
-     // acknowledge this exact attempt ID via the read-only status endpoint.
-     let verified=false;
-     if(response.type!=='opaque'&&response.ok&&response.status>=200&&response.status<300){
-      verified=(await receiptStatus(receiverUrl,record.attemptId))===true;
-     }else{
-      verified=(await receiptStatus(receiverUrl,record.attemptId))===true;
-     }
-     const current=outbox();
-     const idx=current.findIndex(x=>x.attemptId===record.attemptId&&x.owner===record.owner);
-     if(idx>=0){
-      if(verified)current.splice(idx,1);
-      else{
-       current[idx].attempts=(current[idx].attempts||0)+1;
-       current[idx].sentUnverified=true;
-       current[idx].nextTry=0;
-      }
-      write(QUEUE,current);
-     }
-     updateStatus(record.attemptId,record.owner,{
-      syncStatus:verified?'acknowledged':'sent-unverified',
-      lastSentAt:new Date().toISOString()
-     });
-    }
-    return response;
-   },error=>{
-    if(record)updateStatus(record.attemptId,record.owner,{syncStatus:'queued'});
-    throw error;
+   if(!record)return nativeFetch(receiverUrl,forwarded);
+   const item=outbox().find(x=>x.attemptId===record.attemptId&&x.owner===record.owner);
+   if(!item){
+    // The local score was saved but its outbox could not be persisted.
+    // Avoid an untracked POST that could later be duplicated.
+    return Promise.reject(new Error('Result saved locally; delivery could not be safely queued'));
+   }
+   return dispatchOnce(item,forwarded).then(response=>{
+    // Existing lessons often use only fetch completion; return a local
+    // response for a previously dispatched attempt without sending it again.
+    return response||new Response(JSON.stringify({queued:true,attemptId:record.attemptId}),{status:202,headers:{'Content-Type':'application/json'}});
    });
   }
   return nativeFetch(input,options);
@@ -306,7 +311,7 @@ function showReceipt(record){
  box.textContent=(record.score!=null?'Kết quả: '+record.score+'/'+(record.total??'?')+'. ':'')+
   message+' Mã lượt làm: '+record.attemptId;
 }
-window.SmartcomHistory={version:6,save,submit,draft,list,all,profile,report,flush,outbox,receiptStatus};
+window.SmartcomHistory={version:7,save,submit,draft,list,all,profile,report,flush,outbox,receiptStatus};
 window.addEventListener('sc:attempt-completed',event=>{if(event.detail)report(event.detail)});
 window.addEventListener('sc:attempt-saved',event=>showReceipt(event.detail));
 window.addEventListener('sc:result-status',event=>showReceipt(event.detail));
