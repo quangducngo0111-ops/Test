@@ -219,6 +219,16 @@ html body.sc-foundation-green-theme #topics>button.topic-card>.topic-count{color
 html body.sc-foundation-green-theme #topics>button.topic-card:hover .topic-arrow{background:linear-gradient(135deg,#21a44a,#89d738)!important;color:#fff!important;border-color:#48ae51!important}
 html body.sc-foundation-green-theme #libraryQuiz .lc-button{background:linear-gradient(135deg,#1da14c,#84d436)!important;color:white!important}
 html body.sc-foundation-green-theme #libraryQuiz .lc-button:focus-visible{outline:2px solid #208744;outline-offset:3px}
+</style><style id="library-topic-hd-v5">
+html body.sc-foundation-green-theme #topics>button.topic-card{background:linear-gradient(135deg,#fafff6,#eaf7de 65%,#ccecae)!important;min-height:190px!important;padding:23px 20px!important;isolation:isolate}
+html body.sc-foundation-green-theme #topics .topic-cover{position:absolute!important;z-index:-1!important;right:0!important;left:auto!important;top:0!important;bottom:0!important;height:100%!important;width:auto!important;aspect-ratio:1/1;max-width:72%;background-image:url('./topic-cover-hd.png?v=20261204-hd05')!important;background-size:300% 300%!important;background-repeat:no-repeat!important;image-rendering:auto!important;filter:none!important;opacity:1!important;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#0006 13%,#000c 26%,#000 43%);mask-image:linear-gradient(90deg,transparent 0%,#0006 13%,#000c 26%,#000 43%);pointer-events:none!important}
+html body.sc-foundation-green-theme #topics>button.topic-card::before{background:linear-gradient(90deg,#f8fff4 0%,#f4fbedee 24%,#f4fbedb0 38%,#edf8e133 56%,transparent 69%)!important;z-index:0!important;pointer-events:none!important}
+html body.sc-foundation-green-theme #topics>button.topic-card::after{bottom:-51px!important;right:-26px!important;width:175px!important;height:76px!important;opacity:.9!important;background:linear-gradient(125deg,#24a749,#91dc35)!important;box-shadow:0 -7px 0 #a5e16d88,0 -15px 0 #d0edb280!important}
+html body.sc-foundation-green-theme #topics>button.topic-card>strong{max-width:65%!important;font-size:clamp(18px,1.8vw,24px)!important;color:#183f30!important;overflow-wrap:normal;text-shadow:0 1px 1px #ffffff9e}
+html body.sc-foundation-green-theme #topics>button.topic-card>.topic-desc{max-width:57%!important;color:#315a3f!important;font-size:12px!important;text-shadow:0 1px 1px #fff9}
+html body.sc-foundation-green-theme #topics>button.topic-card>.topic-count{margin-top:6px!important;background:#f5fcecee!important}
+html body.sc-foundation-green-theme #topics .topic-arrow{display:none!important}
+@media(max-width:550px){html body.sc-foundation-green-theme #topics>button.topic-card{min-height:180px!important;padding:19px!important}html body.sc-foundation-green-theme #topics>button.topic-card>strong{font-size:21px!important}}
 </style></head><body class="sc-reading-library sc-foundation-green-theme">
 <header><a class="return" href="../">Foundations</a><span class="brand">📖 Reading Library</span><span id="timer" class="timer sc-library-elapsed" aria-label="Thời gian đọc" role="timer" title="Thời gian đọc" hidden>00:00</span><a class="return" href="../../Vocabulary-Notebook/">📒 Sổ tay</a></header>
 <main>
@@ -362,11 +372,10 @@ function renderTopics(){
   const count=data.filter(a=>articleTopic(a)===t.id).length;
   const card=document.createElement('button');card.type='button';card.className='article-card topic-card';
   const cover=document.createElement('span');cover.className='topic-cover';cover.setAttribute('aria-hidden','true');cover.style.backgroundPosition=(i%3*50)+'% '+(Math.floor(i/3)*50)+'%';
-  const arrow=document.createElement('span');arrow.className='topic-arrow';arrow.append(topicSvg('<path d="m9 6 6 6-6 6"/>'));
   const title=document.createElement('strong');title.textContent=t.title;
   const desc=document.createElement('span');desc.className='topic-desc';desc.textContent=t.desc;
   const number=document.createElement('span');number.className='topic-count';number.append(topicSvg('<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>'),document.createTextNode(count+' bài đọc'));
-  card.append(cover,arrow,title,desc,number);
+  card.append(cover,title,desc,number);
   card.onclick=()=>openTopic(t.id);
   list.append(card);
  });
