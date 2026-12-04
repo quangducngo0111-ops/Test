@@ -77,3 +77,20 @@ html body.sc-reading-blue .p1-multi-card{padding:18px;border:1px solid #d5e7f7;b
 .p1-option-letter{font-weight:800;color:#176bad;min-width:14px}
 .p1-multi-anchor{display:block;height:0;overflow:hidden}
 html body.sc-reading-blue.sc-practice-catalog main a.card .go{display:none!important}
+
+/* Circular selection controls; retain native checkbox semantics for multiple answers. */
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:inline-block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
+ min-width:18px!important;padding:0!important;margin:3px 0 0!important;
+ border:1.5px solid #91a9bd!important;border-radius:50%!important;
+ background:#fff!important;box-shadow:none!important;cursor:pointer;
+}
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]:checked{
+ border-color:#1479e6!important;background:radial-gradient(circle,#1479e6 0 4px,#fff 4.5px)!important;
+}
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]:focus-visible{outline:2px solid #80baff!important;outline-offset:3px}
+html body.sc-reading-blue .p1-multi-option input[type="checkbox"]:disabled{cursor:default}
+@media(forced-colors:active){
+ html body.sc-reading-blue .p1-multi-option input[type="checkbox"]{appearance:auto!important;-webkit-appearance:auto!important}
+}
