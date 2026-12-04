@@ -282,7 +282,7 @@ function multiChoiceGroup(text,start,end){
  const options=[];
  for(const line of lines.slice(first)){const m=line.match(/^([A-H])\s+(.+)$/);if(m)options.push([m[1],m[2]]);else if(options.length)options[options.length-1][1]+=' '+line;}
  if(options.length<end-start+1||new Set(options.map(x=>x[0])).size!==options.length)return null;
- const intro=lines.slice(0,first),promptAt=intro.findIndex(x=>/^Which (?:TWO|THREE)\b/i.test(x));
+ const intro=lines.slice(0,first),promptAt=intro.findIndex(x=>/^(?:Which (?:TWO|THREE)\b|On what points\b)/i.test(x));
  if(promptAt<0)return null;
  const prompt=intro.slice(promptAt).join(' '),instruction=intro.slice(0,promptAt).join('\n');
  const group={start,end,prompt,options:options.map(x=>x[0])};multiGroups.push(group);
@@ -299,6 +299,33 @@ function syncMulti(card){
  for(let n=start;n<=end;n++){answers[n]=selected[n-start]||'';const el=$('q'+n);if(el)el.value=answers[n];}
 }
 
+
+function p2Summary(text,start,end){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const first=lines.findIndex(x=>!/^(?:Complete the summary|Choose |Write (?:your answers|the correct letter)|In boxes )/i.test(x));
+ if(first<0)return null;
+ const instruction=lines.slice(0,first).join('\n'),title=lines[first];
+ let body=lines.slice(first+1),bank=[];
+ const bankAt=body.findIndex(x=>/^A\s+.+\s+B\s+/.test(x));
+ if(bankAt>=0){const bankText=body.slice(bankAt).join(' ');bank=[...bankText.matchAll(/(?:^|\s)([A-F])\s+(.+?)(?=\s+[A-F]\s+|$)/g)].map(m=>[m[1],m[2].trim()]);body=body.slice(0,bankAt);}
+ const raw=body.join(' '),gap=/\b(\d{1,2})\s*[.…·_]{2,}/g;
+ const found=[...raw.matchAll(gap)].map(m=>Number(m[1]));
+ if(found.length!==end-start+1||found.some((n,i)=>n!==start+i))return null;
+ if(/list of words/i.test(instruction)&&!bank.length)return null;
+ let html='',last=0;
+ for(const m of raw.matchAll(gap)){const n=Number(m[1]);html+=esc(raw.slice(last,m.index))+'<span class="p1-gap" id="row'+n+'"><span class="p1-gap-number">'+n+'</span>'+(bank.length?inlineChoice(n,bank.map(x=>x[0])):answerInput(n,'answer'))+'</span>';last=m.index+m[0].length;}
+ html+=esc(raw.slice(last));
+ const bankHTML=bank.length?'<aside class="p1-bank"><h4>List of words and phrases</h4>'+bank.map(([a,b])=>'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(a)+'</span><span>'+esc(b)+'</span></div>').join('')+'</aside>':'';
+ return {instruction,html:'<div class="p1-notes"><h4>'+esc(title)+'</h4><div class="p2-summary-text">'+html+'</div>'+bankHTML+found.map(n=>'<div class="review" id="review'+n+'" hidden></div>').join('')+'</div>'};
+}
+function p2EndingBank(text){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean),at=lines.findIndex(x=>/^A\s+.+/.test(x));
+ if(at<0)return null;
+ const items=[];for(const line of lines.slice(at)){const m=line.match(/^([A-I])\s+(.+)$/);if(m)items.push([m[1],m[2]]);else if(items.length)items[items.length-1][1]+=' '+line;}
+ if(items.length<2)return null;
+ return {choices:items.map(x=>x[0]),text:lines.slice(0,at).join('\n'),html:'<aside class="p1-bank"><h4>List of sentence endings</h4>'+items.map(([a,b])=>'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(a)+'</span><span>'+esc(b)+'</span></div>').join('')+'</aside>'};
+}
+
 let cards='';
 if(groups.length){
  for(let i=0;i<groups.length;i++){
@@ -312,15 +339,20 @@ if(groups.length){
   if(D.id==='cam11-test2-p1'&&gStart===5)instruction=instruction.split(/\bList of Dates\b/i)[0].trim();
   if(D.id==='cam11-test2-p3'&&gStart===31)instruction='Complete the summary using the list of words, A–H, below.\nWrite the correct letters, A–H, in boxes 31–33 on your answer sheet.';
   if(D.id==='cam11-test2-p1'&&gStart===9)instruction=instruction.replace(/Raising the hull of the Mary Rose: Stages one and two\s*$/i,'').trim();
-  const multi=D.passage===1?multiChoiceGroup(groupText,gStart,gEnd):null;
-  const headingBank=D.passage===1?p1HeadingBank(groupText):null;
-  const notes=D.passage===1&&/complete the notes/i.test(groupText)?p1Notes(groupText,gStart,gEnd):null;
+  const multi=D.passage<=2?multiChoiceGroup(groupText,gStart,gEnd):null;
+  const headingBank=D.passage<=2?p1HeadingBank(groupText):null;
+  const notes=D.passage<=2&&/complete the notes/i.test(groupText)?p1Notes(groupText,gStart,gEnd):null;
+  const summary=D.passage===2&&/complete the summary/i.test(groupText)?p2Summary(groupText,gStart,gEnd):null;
+  const endings=D.passage===2&&/complete each sentence with the correct/i.test(groupText)?p2EndingBank(groupText):null;
+  if(summary)instruction=summary.instruction;
   if(multi)instruction=multi.instruction;
   if(headingBank)instruction=headingBank.instruction;
   if(notes)instruction=notes.instruction;
   const rule=/TRUE.*FALSE.*NOT GIVEN/is.test(instruction)?'TRUE / FALSE / NOT GIVEN':/YES.*NO.*NOT GIVEN/is.test(instruction)?'YES / NO / NOT GIVEN':/Choose.*letters?/i.test(instruction)?'MULTIPLE CHOICE':/headings/i.test(instruction)?'MATCHING HEADINGS':/complete the notes/i.test(instruction)?'NOTE COMPLETION':/summary/i.test(instruction)?'SUMMARY COMPLETION':/label the diagram/i.test(instruction)?'DIAGRAM LABELLING':/complete the sentences/i.test(instruction)?'SENTENCE COMPLETION':/match each/i.test(instruction)?'MATCHING FEATURES':/which paragraph/i.test(instruction)?'MATCHING INFORMATION':'READING QUESTIONS';
-  cards+='<section class="question-section'+(D.passage===1?' p1-exam-section':'')+'"><div class="questionsIntro"><div class="instructions"><h3>Questions '+gStart+'–'+gEnd+'</h3>'+(D.passage===1?p1Instruction(instruction):'<div class="instruction-line">'+instruction.split(/\n+/).map(line=>esc(line.trim())).filter(Boolean).join('<br>')+'</div>')+'<div class="rule">'+rule+'</div></div></div>';
-  if(multi){cards+=multi.html;}
+  cards+='<section class="question-section'+(D.passage<=2?' p1-exam-section':'')+'"><div class="questionsIntro"><div class="instructions"><h3>Questions '+gStart+'–'+gEnd+'</h3>'+(D.passage<=2?p1Instruction(instruction):'<div class="instruction-line">'+instruction.split(/\n+/).map(line=>esc(line.trim())).filter(Boolean).join('<br>')+'</div>')+'<div class="rule">'+rule+'</div></div></div>';
+  if(summary){cards+=summary.html;}
+  else if(endings){cards+=endings.html;for(let n=gStart;n<=gEnd;n++)cards+='<div class="question-card" id="row'+n+'"><div class="question-row"><span class="qno">'+n+'</span><div class="qcopy">'+esc(questionPrompt(endings.text,n))+' '+inlineChoice(n,endings.choices)+'</div></div><div class="review" id="review'+n+'" hidden></div></div>';}
+  else if(multi){cards+=multi.html;}
   else if(headingBank){
    cards+=headingBank.html;
    for(let n=gStart;n<=gEnd;n++)cards+='<div class="question-card p1-heading-question" id="row'+n+'"><div class="question-row"><span class="qno">'+n+'</span><div class="qcopy">'+esc(questionPrompt(groupText,n))+' '+inlineChoice(n,headingBank.choices)+'</div></div><div class="review" id="review'+n+'" hidden></div></div>';
