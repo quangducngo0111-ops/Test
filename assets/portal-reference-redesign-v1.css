@@ -361,18 +361,15 @@ body.sc-portal-redesign .start-btn{background:linear-gradient(135deg,#6d3df5,#ff
  }
 }
 
-/* Home ambient circles: isolated compositor layers, constant opacity, seamless drift. */
+/* Visible, gentle drift on independent compositor layers. */
 body.sc-portal-redesign #dashboardView #homeHero.hero{isolation:isolate}
 body.sc-portal-redesign #homeHero::before,
 body.sc-portal-redesign #homeHero::after,
-body.sc-portal-redesign #homeHero .sc-hero-blob{
- will-change:transform;backface-visibility:hidden;filter:none!important;
- animation-timing-function:linear!important;
-}
-body.sc-portal-redesign #homeHero::before{animation:sc-orbit-gold 48s linear infinite!important}
-body.sc-portal-redesign #homeHero::after{animation:sc-orbit-blue 56s linear infinite!important}
-body.sc-portal-redesign #homeHero .sc-hero-blob{animation:sc-orbit-mint 44s linear infinite!important}
-@keyframes sc-orbit-gold{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(-12px,8px,0)}50%{transform:translate3d(-24px,0,0)}75%{transform:translate3d(-12px,-8px,0)}}
-@keyframes sc-orbit-blue{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(14px,-8px,0)}50%{transform:translate3d(28px,0,0)}75%{transform:translate3d(14px,8px,0)}}
-@keyframes sc-orbit-mint{0%,100%{transform:translate3d(0,0,0)}25%{transform:translate3d(9px,-10px,0)}50%{transform:translate3d(18px,0,0)}75%{transform:translate3d(9px,10px,0)}}
+body.sc-portal-redesign #homeHero .sc-hero-blob{will-change:transform;backface-visibility:hidden;filter:none!important;animation-play-state:running!important}
+body.sc-portal-redesign #homeHero::before{animation:sc-drift-gold 9s ease-in-out infinite alternate!important}
+body.sc-portal-redesign #homeHero::after{animation:sc-drift-blue 11s ease-in-out infinite alternate!important}
+body.sc-portal-redesign #homeHero .sc-hero-blob{animation:sc-drift-mint 8s ease-in-out infinite alternate!important}
+@keyframes sc-drift-gold{from{transform:translate3d(0,0,0)}to{transform:translate3d(-48px,30px,0)}}
+@keyframes sc-drift-blue{from{transform:translate3d(0,0,0)}to{transform:translate3d(52px,-30px,0)}}
+@keyframes sc-drift-mint{from{transform:translate3d(0,0,0)}to{transform:translate3d(34px,-32px,0)}}
 @media(prefers-reduced-motion:reduce){body.sc-portal-redesign #homeHero::before,body.sc-portal-redesign #homeHero::after,body.sc-portal-redesign #homeHero .sc-hero-blob{animation:none!important;will-change:auto}}
