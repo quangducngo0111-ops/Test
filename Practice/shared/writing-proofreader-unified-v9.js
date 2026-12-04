@@ -150,6 +150,23 @@ for(const m of text.matchAll(/\b\d{1,3}(?:\.\d{3})+\b/g))push(m,m[0].replace(/\.
 const modalForms={contributes:'contribute',goes:'go',does:'do',has:'have',makes:'make',causes:'cause',leads:'lead',increases:'increase',reduces:'reduce',helps:'help',provides:'provide',improves:'improve',affects:'affect',creates:'create',allows:'allow',supports:'support',becomes:'become',takes:'take',needs:'need'};
 for(const m of text.matchAll(/\b(?:can|could|may|might|must|should|will|would)\s+([a-z]+)\b/gi)){const w=m[1],fix=modalForms[w.toLowerCase()];if(fix){const at=m.index+m[0].lastIndexOf(w);findings.push({start:at,end:at+w.length,original:w,fix,message:'Sau động từ khuyết thiếu dùng động từ nguyên mẫu không to.',kind:'Ngữ pháp',origin:'local'})}}
 
+
+ // Historical chart: check finite verbs in relative clauses independently of the main verb.
+ const historical=Boolean(reference)&&/\b(?:19\d{2}|20[012]\d)\b/.test(reference)&&/\b(?:increased|rose|fell|decreased|declined|grew|remained|fluctuated|reached|peaked|stood|was|were|had|saw)\b/i.test(reference);
+ if(historical){
+ const pastForms={visit:'visited',visits:'visited',travel:'travelled',travels:'travelled',use:'used',uses:'used',live:'lived',lives:'lived',work:'worked',works:'worked',own:'owned',owns:'owned',buy:'bought',buys:'bought',sell:'sold',sells:'sold',attend:'attended',attends:'attended',study:'studied',studies:'studied',commute:'commuted',commutes:'commuted',consume:'consumed',consumes:'consumed',spend:'spent',spends:'spent',choose:'chose',chooses:'chose',prefer:'preferred',prefers:'preferred',go:'went',goes:'went',have:'had',has:'had',is:'was',are:'were'};
+ for(const m of text.matchAll(/\b(?:who|that|which)\s+(?:(?:regularly|usually|often|also)\s+)?([a-z]+)\b/gi)){
+ const word=m[1],fix=pastForms[word.toLowerCase()];if(!fix)continue;
+ const start=m.index+m[0].lastIndexOf(word);
+ findings.push({start,end:start+word.length,original:word,fix,message:'Mệnh đề quan hệ mô tả đối tượng trong giai đoạn quá khứ của câu gốc; dùng quá khứ đơn, không dùng hiện tại đơn.',kind:'Ngữ pháp – thì động từ',origin:'local',ruleId:'historical-relative-tense'});
+ }
+ }
+ for(const m of text.matchAll(/\b(?:visit|visits|visited|visiting|visted)\s+(water park|theme park|amusement park|zoo|museum|aquarium|library|cinema|art gallery)\b(?!s\b)/gi)){
+ const word=m[1],start=m.index+m[0].lastIndexOf(word);
+ if(findings.some(x=>x.start===start&&x.end===start+word.length))continue;
+ findings.push({start,end:start+word.length,original:word,fix:'the '+word,message:'Danh từ đếm được số ít cần từ hạn định. Dùng the khi nói về địa điểm cụ thể trong đề.',kind:'Ngữ pháp – mạo từ',origin:'local',ruleId:'bare-venue'});
+ }
+
 return findings;
 }
 function remoteIssues(json,text){
