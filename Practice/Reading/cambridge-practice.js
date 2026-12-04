@@ -271,6 +271,34 @@ function p1Notes(text,start,end){
  return {instruction:prefix,html:'<div class="p1-notes"><h4>'+esc(title)+'</h4>'+blocks.map(b=>'<div class="p1-note-'+b.kind+'">'+fill(b.text)+'</div>').join('')+'<div class="p1-note-reviews">'+reviews+'</div></div>'};
 }
 
+
+const multiGroups=[];
+function multiChoiceGroup(text,start,end){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const directive=lines.findIndex(x=>/^Choose (?:TWO|THREE) letters\b/i.test(x));
+ if(directive<0)return null;
+ const first=lines.findIndex(x=>/^[A-H]\s+.+/.test(x));
+ if(first<0)return null;
+ const options=[];
+ for(const line of lines.slice(first)){const m=line.match(/^([A-H])\s+(.+)$/);if(m)options.push([m[1],m[2]]);else if(options.length)options[options.length-1][1]+=' '+line;}
+ if(options.length<end-start+1||new Set(options.map(x=>x[0])).size!==options.length)return null;
+ const intro=lines.slice(0,first),promptAt=intro.findIndex(x=>/^Which (?:TWO|THREE)\b/i.test(x));
+ if(promptAt<0)return null;
+ const prompt=intro.slice(promptAt).join(' '),instruction=intro.slice(0,promptAt).join('\n');
+ const group={start,end,prompt,options:options.map(x=>x[0])};multiGroups.push(group);
+ const saved=[...new Set(Array.from({length:end-start+1},(_,i)=>answers[start+i]).filter(x=>group.options.includes(x)))];
+ for(let n=start;n<=end;n++)answers[n]=saved[n-start]||'';
+ const html='<div class="p1-multi-card" data-multi-start="'+start+'" data-multi-end="'+end+'"><div class="p1-multi-prompt">'+esc(prompt)+'</div><div class="p1-multi-count" aria-live="polite">'+saved.length+'/'+(end-start+1)+' selected</div><div class="p1-multi-options">'+options.map(([letter,description])=>'<label class="p1-multi-option"><input type="checkbox" data-multi-choice="'+letter+'" value="'+letter+'"'+(saved.includes(letter)?' checked':'')+'><span class="p1-option-letter">'+letter+'</span><span>'+esc(description)+'</span></label>').join('')+'</div>'+Array.from({length:end-start+1},(_,i)=>{const n=start+i;return '<span id="row'+n+'" class="p1-multi-anchor"><input type="hidden" id="q'+n+'" value="'+esc(answers[n]||'')+'"></span><div class="review" id="review'+n+'" hidden></div>'}).join('')+'</div>';
+ return {instruction,html};
+}
+function syncMulti(card){
+ const start=Number(card.dataset.multiStart),end=Number(card.dataset.multiEnd),limit=end-start+1;
+ const inputs=[...card.querySelectorAll('[data-multi-choice]')],selected=inputs.filter(x=>x.checked).map(x=>x.value);
+ inputs.forEach(x=>x.disabled=submitted||(!x.checked&&selected.length>=limit));
+ card.querySelector('.p1-multi-count').textContent=selected.length+'/'+limit+' selected';
+ for(let n=start;n<=end;n++){answers[n]=selected[n-start]||'';const el=$('q'+n);if(el)el.value=answers[n];}
+}
+
 let cards='';
 if(groups.length){
  for(let i=0;i<groups.length;i++){
@@ -284,13 +312,16 @@ if(groups.length){
   if(D.id==='cam11-test2-p1'&&gStart===5)instruction=instruction.split(/\bList of Dates\b/i)[0].trim();
   if(D.id==='cam11-test2-p3'&&gStart===31)instruction='Complete the summary using the list of words, A–H, below.\nWrite the correct letters, A–H, in boxes 31–33 on your answer sheet.';
   if(D.id==='cam11-test2-p1'&&gStart===9)instruction=instruction.replace(/Raising the hull of the Mary Rose: Stages one and two\s*$/i,'').trim();
+  const multi=D.passage===1?multiChoiceGroup(groupText,gStart,gEnd):null;
   const headingBank=D.passage===1?p1HeadingBank(groupText):null;
   const notes=D.passage===1&&/complete the notes/i.test(groupText)?p1Notes(groupText,gStart,gEnd):null;
+  if(multi)instruction=multi.instruction;
   if(headingBank)instruction=headingBank.instruction;
   if(notes)instruction=notes.instruction;
   const rule=/TRUE.*FALSE.*NOT GIVEN/is.test(instruction)?'TRUE / FALSE / NOT GIVEN':/YES.*NO.*NOT GIVEN/is.test(instruction)?'YES / NO / NOT GIVEN':/Choose.*letters?/i.test(instruction)?'MULTIPLE CHOICE':/headings/i.test(instruction)?'MATCHING HEADINGS':/complete the notes/i.test(instruction)?'NOTE COMPLETION':/summary/i.test(instruction)?'SUMMARY COMPLETION':/label the diagram/i.test(instruction)?'DIAGRAM LABELLING':/complete the sentences/i.test(instruction)?'SENTENCE COMPLETION':/match each/i.test(instruction)?'MATCHING FEATURES':/which paragraph/i.test(instruction)?'MATCHING INFORMATION':'READING QUESTIONS';
   cards+='<section class="question-section'+(D.passage===1?' p1-exam-section':'')+'"><div class="questionsIntro"><div class="instructions"><h3>Questions '+gStart+'–'+gEnd+'</h3>'+(D.passage===1?p1Instruction(instruction):'<div class="instruction-line">'+instruction.split(/\n+/).map(line=>esc(line.trim())).filter(Boolean).join('<br>')+'</div>')+'<div class="rule">'+rule+'</div></div></div>';
-  if(headingBank){
+  if(multi){cards+=multi.html;}
+  else if(headingBank){
    cards+=headingBank.html;
    for(let n=gStart;n<=gEnd;n++)cards+='<div class="question-card p1-heading-question" id="row'+n+'"><div class="question-row"><span class="qno">'+n+'</span><div class="qcopy">'+esc(questionPrompt(groupText,n))+' '+inlineChoice(n,headingBank.choices)+'</div></div><div class="review" id="review'+n+'" hidden></div></div>';
   }else if(notes){cards+=notes.html;}
@@ -306,11 +337,13 @@ if(groups.length){
 $('answerList').innerHTML=cards;
 $('questionsSource').append($('answerList'));
 $('answerList').classList.add('answerList');
+$('answerList').querySelectorAll('[data-multi-start]').forEach(syncMulti);
+$('answerList').addEventListener('change',e=>{if(!e.target.matches('[data-multi-choice]'))return;const card=e.target.closest('[data-multi-start]');syncMulti(card);localStorage.setItem(key+'_answers',JSON.stringify(answers));updateNav();});
 $('nav').innerHTML=Array.from({length:ending-beginning+1},(_,i)=>{let n=i+beginning;return '<button id="nav'+n+'" type="button" data-n="'+n+'">'+n+'</button>'}).join('');
 function updateNav(){let count=0;for(let n=beginning;n<=ending;n++){const ok=!!String(answers[n]||'').trim();if(ok)count++;$('nav'+n)?.classList.toggle('answered',ok)}$('progress').textContent=count+'/'+(ending-beginning+1)+' câu đã trả lời';$('progressFill').style.width=100*count/(ending-beginning+1)+'%'}
 $('answerList').addEventListener('input',e=>{if(!e.target.matches('[data-n]'))return;answers[e.target.dataset.n]=e.target.value;const hidden=$('q'+e.target.dataset.n);if(hidden&&hidden.type==='hidden')hidden.value=e.target.value;localStorage.setItem(key+'_answers',JSON.stringify(answers));updateNav()});
 $('answerList').addEventListener('change',e=>{if(e.target.matches('[data-n]')){answers[e.target.dataset.n]=e.target.value;localStorage.setItem(key+'_answers',JSON.stringify(answers));updateNav()}});
-$('nav').addEventListener('click',e=>{const n=e.target.closest('[data-n]')?.dataset.n;if(n){$('row'+n)?.scrollIntoView({behavior:'smooth',block:'center'});($('q'+n)?.type==='hidden'?$('row'+n)?.querySelector('input[type=radio]'):$('q'+n))?.focus({preventScroll:true})}});
+$('nav').addEventListener('click',e=>{const n=e.target.closest('[data-n]')?.dataset.n;if(n){const multi=$('row'+n)?.closest('[data-multi-start]');if(multi){multi.scrollIntoView({behavior:'smooth',block:'center'});multi.querySelector('[data-multi-choice]:not(:disabled)')?.focus({preventScroll:true});return;}$('row'+n)?.scrollIntoView({behavior:'smooth',block:'center'});($('q'+n)?.type==='hidden'?$('row'+n)?.querySelector('input[type=radio]'):$('q'+n))?.focus({preventScroll:true})}});
 function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function getProfile(){
  const normalize=(name,cls)=>({
@@ -351,7 +384,7 @@ $('studentClass').value=profile.className||'';
 if(profile.name&&profile.className)begin();
 else $('startOverlay').hidden=false; // Show the identity form only when needed.
 function accepted(n){const text=String(D.answers[n]||'').replace(/^\d+\.\s*/,'').trim();const variants=new Set([text,text.replace(/[()]/g,''),text.replace(/\([^)]*\)/g,'').trim()]);const split=text.split(/\s*\/\s*/);if(split.length>1){split.forEach(v=>variants.add(v.trim()));if(split.length===2&&split[0].includes(' ')&&!split[1].includes(' '))variants.add(split[0].replace(/\S+$/,split[1]));}return [...variants].map(v=>v.trim()).filter(Boolean)}
-function isCorrect(n,answer){const choices=accepted(n);return choices.some(x=>norm(x)===norm(answer)||norm(x.replace(/[()]/g,''))===norm(answer))}
+function isCorrect(n,answer){const group=multiGroups.find(g=>n>=g.start&&n<=g.end);if(group){const selected=norm(answer);if(!selected)return false;return Array.from({length:group.end-group.start+1},(_,i)=>group.start+i).some(i=>accepted(i).some(x=>norm(x)===selected));}const choices=accepted(n);return choices.some(x=>norm(x)===norm(answer)||norm(x.replace(/[()]/g,''))===norm(answer))}
 /* Shared review presentation follows the History of Glass review layout.
  * The Cambridge source data contains answer keys but not expert explanations.
  * Only link evidence that is verified within the visible passage text. */
@@ -425,11 +458,12 @@ function renderReviewCard(n){
  const target=$('review'+n);if(!target)return;
  const user=String(answers[n]||'').trim()||'Chưa trả lời';
  const correct=isCorrect(n,answers[n]||'');
- const answer=String(D.answers[n]||'');
+ const group=multiGroups.find(g=>n>=g.start&&n<=g.end);
+ const answer=group?Array.from({length:group.end-group.start+1},(_,i)=>String(D.answers[group.start+i]||'')).join(' / '):String(D.answers[n]||'');
  const citation=citationFor(n);
  const snippet=citation?shortCitation(citation.quote,answer):null;
  if(snippet)reviewTargets.set(n,snippet.anchor);else reviewTargets.delete(n);
- const question=questionPrompt(rawQuestions,n)||$('row'+n)?.querySelector('.qcopy')?.textContent||'Xem nội dung câu hỏi phía trên.';
+ const question=group?.prompt||questionPrompt(rawQuestions,n)||$('row'+n)?.querySelector('.qcopy')?.textContent||'Xem nội dung câu hỏi phía trên.';
  const excerpt=citation?
   '<div role="button" tabindex="0" class="passage-evidence" data-focus="'+n+'">“'+esc(snippet.text)+'”<div class="evidence-help">Nhấn để xem đúng câu trong bài đọc</div></div>':
   '<div class="passage-evidence reading-no-evidence">Chưa có trích dẫn được xác minh cho câu hỏi này.</div>';
@@ -491,6 +525,7 @@ $('submit').addEventListener('click',async()=>{
  for(let n=beginning;n<=ending;n++){
   const good=isCorrect(n,answers[n]||'');if(good)score++;
   $('row'+n)?.querySelectorAll('input,select').forEach(el=>el.disabled=true);
+  $('row'+n)?.closest('[data-multi-start]')?.querySelectorAll('[data-multi-choice]').forEach(el=>el.disabled=true);
   $('nav'+n).classList.add(good?'correct':'wrong');
  }
  renderAllReviews();
