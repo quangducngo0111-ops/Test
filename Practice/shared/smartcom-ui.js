@@ -11,7 +11,7 @@ const root=new URL('../../',current.src);
 if(/\/Practice\/Reading(?:\/|$)/i.test(location.pathname)){
  document.body.classList.add('sc-reading-blue');
  if(!document.querySelector('link[data-sc-reading-blue]')){
- const link=document.createElement('link');link.rel='stylesheet';link.dataset.scReadingBlue='1';link.href=new URL('Practice/Reading/reading-blue-ui.css?v=20261204-blue02',root).href;document.head.append(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.dataset.scReadingBlue='1';link.href=new URL('Practice/Reading/reading-blue-ui.css?v=20261204-blue03',root).href;document.head.append(link);
  }
  if(!document.querySelector('script[data-sc-reading-blue]')){
  const script=document.createElement('script');script.dataset.scReadingBlue='1';script.src=new URL('Practice/Reading/reading-blue-ui.js?v=20261204-blue02',root).href;document.body.append(script);
