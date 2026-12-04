@@ -60,3 +60,19 @@ html body.sc-passage-catalog-v2 main #grid>a.card:focus-visible{outline:3px soli
 html body.sc-passage-catalog-v2 main #grid>a.card.card-pending{opacity:.7;cursor:default!important;transform:none!important}
 @media(max-width:650px){html body.sc-passage-catalog-v2 main #grid>a.card{min-height:174px!important;padding:17px 18px 23px!important}}
 @media(prefers-reduced-motion:reduce){html body.sc-passage-catalog-v2 main #grid>a.card{transition:none!important}}
+
+/* Override legacy fixed badge sizing and flex-basis in all three catalogs. */
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top{width:100%!important;justify-content:flex-start!important;align-items:center!important;flex:0 0 auto!important}
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top>.badge{
+ flex:0 0 auto!important;width:max-content!important;min-width:116px!important;max-width:none!important;
+ height:34px!important;min-height:34px!important;max-height:none!important;
+ white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top>.badge>span{
+ flex:0 0 auto!important;width:auto!important;min-width:76px!important;max-width:none!important;
+ white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;justify-content:center!important;
+}
+html body.sc-passage-catalog-v2 main #grid>a.card .card-top>.badge>strong{
+ flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:none!important;
+ white-space:nowrap!important;overflow:visible!important;color:#fff!important;line-height:1!important
+}
