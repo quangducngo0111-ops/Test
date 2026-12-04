@@ -20811,6 +20811,24 @@ function startDungeonOfWords(){launchVocabularyStandaloneGame("./dungeon-of-word
  else recoverStaticHistory();
 })();
 </script>
-<script src="../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+<script src="../../Practice/shared/smartcom-ui.js?v=20261203-logicalback01"></script>
+<script>
+/* Vocabulary is a single-page app: the global Back button must follow the
+   visible screen, not the physical parent directory (Practice). */
+(function(){
+ const visible=id=>{const node=document.getElementById(id);return node&&!node.classList.contains('hidden')&&!node.hidden;};
+ document.addEventListener('click',function(e){
+  const back=e.target.closest?.('[data-sc-logical-back],.sc-nav-back,.sc-universal-back,#sc-top-quick-nav a[aria-label="Quay lại"]');
+  if(!back)return;
+  let action=null;
+  if(visible('setsScreen'))action=()=>document.getElementById('setsBack').click();
+  else if(visible('collectionScreen'))action=()=>document.getElementById('collectionBack').click();
+  else if(visible('topicsScreen'))action=()=>goVocabularyHome();
+  else if(visible('vocabTestScreen')||['whackScreen','catchScreen','matchScreen','flappyScreen','balloonScreen','sharkScreen','monkeyScreen'].some(visible))action=()=>backToGameList();
+  else if(visible('homeScreen'))action=()=>{location.href='../../Foundations/';};
+  if(action){e.preventDefault();e.stopImmediatePropagation();action();}
+ },true);
+})();
+</script>
 </body>
 </html>
