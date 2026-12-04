@@ -65,3 +65,15 @@ html body.sc-reading-blue .questions .review .reading-unified-review{background:
 html body.sc-reading-blue .questions .reading-unified-review .compare-box{background:#f3f9ff!important;border-color:#cfe2f5!important}
 html body.sc-reading-blue .questions .reading-unified-review .passage-evidence{background:#eaf5ff!important;border-color:#c9dff3!important;border-left-color:#329bfa!important;color:#315f82!important}
 html body.sc-reading-blue .sc-capsule-frame{background:#1479e6!important}
+
+html body.sc-reading-blue .p1-multi-card{padding:18px;border:1px solid #d5e7f7;border-radius:16px;background:#fff;margin:10px 0 20px;color:#14395f}
+.p1-multi-prompt{font-size:15px;font-weight:750;line-height:1.65;margin-bottom:10px}
+.p1-multi-count{color:#52718e;font-size:12px;margin-bottom:12px}
+.p1-multi-options{display:grid;gap:8px}
+.p1-multi-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #d5e7f7;border-radius:11px;cursor:pointer;font-size:14px;line-height:1.6}
+.p1-multi-option input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:#1479e6}
+.p1-multi-option:has(input:checked){border-color:#76b8f4;background:#eaf5ff}
+.p1-multi-option:has(input:disabled:not(:checked)){opacity:.65;cursor:default}
+.p1-option-letter{font-weight:800;color:#176bad;min-width:14px}
+.p1-multi-anchor{display:block;height:0;overflow:hidden}
+html body.sc-reading-blue.sc-practice-catalog main a.card .go{display:none!important}
