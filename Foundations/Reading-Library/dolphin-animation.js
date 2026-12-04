@@ -121,14 +121,12 @@
   toggle.addEventListener('click',()=>{if(!podScene)return;if(podScene.playing){podScene.pause();toggle.textContent='Phát tiếp'}else{podScene.play();toggle.textContent='Tạm dừng'}});
   nav.append(prev,toggle,next);card.append(visual,copy,nav);host.append(card);
   let current=-1,changing=false,request=0,stockTimer=0,stockAttempt=0,stockActive=false,disposed=false;
-  // Pexels download links are published on the respective clip pages.
-  // No attribution is required by the Pexels or Mixkit Stock Video Free licenses.
-  // Mixkit CDN variants are optional alternatives; keep an offline animation if unavailable.
+  // Direct MP4 renditions of Pexels video 5607986, verified against its API metadata.
+  // Pexels license: attribution not required. Keep an offline animation if unavailable.
   const stockSources=[
-   'https://www.pexels.com/download/video/5607986/',
-   'https://www.pexels.com/download/video/15546561/',
-   'https://assets.mixkit.co/videos/4133/4133-720.mp4',
-   'https://assets.mixkit.co/videos/preview/mixkit-dolphins-underwater-4133-large.mp4'
+   'https://videos.pexels.com/video-files/5607986/5607986-hd_1280_720_30fps.mp4',
+   'https://videos.pexels.com/video-files/5607986/5607986-sd_960_540_30fps.mp4',
+   'https://videos.pexels.com/video-files/5607986/5607986-sd_640_360_30fps.mp4'
   ];
   function clearStockTimer(){window.clearTimeout(stockTimer);stockTimer=0}
   function showPixel(){
@@ -145,8 +143,8 @@
     stockActive=false;video.hidden=true;video.pause();video.removeAttribute('src');video.load();showPixel();return;
    }
    stockActive=true;const source=stockSources[stockAttempt++];
-   video.hidden=false;video.style.opacity='0';video.src=source;video.load();
-   stockTimer=window.setTimeout(()=>{if(token===request&&current===0&&stockActive&&video.style.opacity!=='1')tryStock(token)},6500);
+   video.hidden=false;video.style.opacity='0';video.preload='auto';video.src=source;video.load();
+   stockTimer=window.setTimeout(()=>{if(token===request&&current===0&&stockActive&&video.style.opacity!=='1')tryStock(token)},12000);
    video.play().catch(()=>{/* The next source or offline scene is used on failure. */});
   }
   function go(index,scroll=false){
