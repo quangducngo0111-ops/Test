@@ -147,7 +147,21 @@ background:#ebf6ff;color:#155e92;border:1px solid #c8e1f6;border-radius:10px;pad
 .sc-library-elapsed[hidden],header.sc-lesson-navigation-ready #timer[hidden]{display:none!important}
 @media(max-width:600px){#sc-library-mark-menu{gap:4px}#sc-library-mark-menu>button{font-size:11px;padding:7px}}
 
-</style><link data-sc-site-theme="1" rel="stylesheet" href="../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../assets/foundations-green-theme.css?v=20261203-green02"></head><body class="sc-reading-library sc-foundation-green-theme">
+</style><link data-sc-site-theme="1" rel="stylesheet" href="../../assets/site-electric-blue.css?v=20261118-blue02"><link rel="stylesheet" href="../../assets/foundations-green-theme.css?v=20261203-green02"><style id="library-comprehension-ui">
+#libraryQuiz{margin:28px 0 18px;padding:22px;border:1px solid #bcdcf3;border-radius:20px;background:linear-gradient(135deg,#fff,#edf7ff);color:#14395f}
+#libraryQuiz .lc-heading h2{font-size:23px;color:#164f82;margin:0 0 5px}#libraryQuiz .lc-heading p,#libraryQuiz .lc-history,#libraryQuiz .lc-progress{font-size:13px;color:#52718e;margin:8px 0 14px}
+#libraryQuiz .lc-button{font:inherit;font-weight:700;font-size:13px;background:#1479e6;color:white;border:0;border-radius:10px;padding:10px 15px;cursor:pointer}
+#libraryQuiz .lc-button:disabled{opacity:.5;cursor:default}#libraryQuiz [hidden]{display:none!important}
+#libraryQuiz .lc-panel{display:grid;gap:15px;margin-top:15px}#libraryQuiz .lc-question{min-width:0;margin:0;padding:14px;border:1px solid #d5e7f7;border-radius:14px;background:white}
+#libraryQuiz legend{font-size:12px;font-weight:800;color:#176bad;background:#e3f1ff;border-radius:8px;padding:4px 9px}#libraryQuiz .lc-prompt{font-size:15px;font-weight:700;margin:5px 0 12px;line-height:1.6}
+#libraryQuiz .lc-option{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid #d5e7f7;border-radius:10px;margin:7px 0;font-size:14px;line-height:1.6;cursor:pointer}
+#libraryQuiz input[type=radio]{accent-color:#1479e6;width:17px;height:17px;flex:none;margin:3px 0 0}#libraryQuiz .lc-option:has(input:checked){background:#eaf5ff;border-color:#83b9ef}
+#libraryQuiz .lc-option.lc-correct{background:#e9f8ef;border-color:#8acda7}#libraryQuiz .lc-option.lc-wrong{background:#fff0f1;border-color:#e5a6ad}
+#libraryQuiz .lc-review{border-left:3px solid #1479e6;background:#f0f7ff;padding:12px;margin-top:12px;border-radius:8px;font-size:13px}#libraryQuiz .lc-review blockquote{margin:9px 0;padding:9px;background:white;border-radius:8px;line-height:1.7}
+#libraryQuiz .lc-report{padding:18px;border:1px solid #bcdcf3;border-radius:15px;background:white;scroll-margin-top:90px}#libraryQuiz .lc-report h3{margin:0;color:#164f82}#libraryQuiz .lc-score{display:block;font-size:32px;color:#1479e6;margin:6px 0}
+#libraryQuiz .lc-stat{display:grid;grid-template-columns:1fr auto;gap:5px;font-size:13px;margin:11px 0}#libraryQuiz .lc-track{grid-column:1/-1;background:#e3eff9;height:8px;border-radius:10px;overflow:hidden}#libraryQuiz .lc-track i{display:block;height:100%;background:#1479e6;border-radius:10px}
+@media(max-width:600px){#libraryQuiz{padding:13px}#libraryQuiz .lc-question{padding:10px}}
+</style></head><body class="sc-reading-library sc-foundation-green-theme">
 <header><a class="return" href="../">Foundations</a><span class="brand">📖 Reading Library</span><span id="timer" class="timer sc-library-elapsed" aria-label="Thời gian đọc" role="timer" title="Thời gian đọc" hidden>00:00</span><a class="return" href="../../Vocabulary-Notebook/">📒 Sổ tay</a></header>
 <main>
  <section class="hero"><small>SMARTCOM · FOUNDATIONS</small><h1>Reading Library</h1><p>Đọc bài tiếng Anh trực tiếp trên Smartcom, nhấp đúp một từ để tra nghĩa, nghe phát âm và lưu vào sổ tay từ vựng.</p></section>
@@ -169,13 +183,13 @@ background:#ebf6ff;color:#155e92;border:1px solid #c8e1f6;border-radius:10px;pad
    <div id="articleText" lang="en"></div>
   </div>
  
- <div class="actions"><button type="button" id="markRead">✓ Đánh dấu đã đọc</button><button type="button" id="nextArticle">Đọc bài tiếp theo</button></div>
+ <section id="libraryQuiz" aria-label="Reading Comprehension Check"></section><div class="actions"><button type="button" id="markRead">✓ Đánh dấu đã đọc</button><button type="button" id="nextArticle">Đọc bài tiếp theo</button></div>
  <p class="progress-note" id="readStatus" aria-live="polite"></p></article>
  </section>
 </main>
 <script src="./articles.js?v=20261116-sports30"></script>
 <script src="./dolphin-animation.js?v=20261126-overlay01"></script>
-<script src="./reading-library-tools.js?v=20261126-library-all03"></script>
+<script src="./reading-library-tools.js?v=20261126-library-all03"></script><script src="./comprehension-bank.js?v=20261204-01"></script><script src="./comprehension.js?v=20261204-01"></script>
 
 <script>
 (()=>{
@@ -275,7 +289,7 @@ function drawCards(){
   const cat=document.createElement('span');cat.className='cat';cat.textContent=article.category+' · '+article.level;
   const title=document.createElement('strong');title.textContent=article.title;
   const meta=document.createElement('span');meta.textContent=article.paragraphs.join(' ').split(/\s+/).length+' từ';
-  const pill=document.createElement('span');pill.className='pill';pill.textContent=saved[article.id]?'✓ Đã đọc':'Đọc bài';
+  const pill=document.createElement('span');pill.className='pill';const quiz=window.SmartcomLibraryQuiz?.last(article.id);pill.textContent=quiz?'Quiz: '+quiz.score+'/'+quiz.total:saved[article.id]?'✓ Đã đọc':'Đọc bài';
   const body=document.createElement('div');body.className='article-card-body';
   body.append(cat,title,meta,pill);button.append(body);
   loadCardPhoto(article,button);
@@ -327,6 +341,7 @@ function openArticle(i){
  $('articleText').replaceChildren();item.paragraphs.forEach(paragraph=>{const p=document.createElement('p');p.textContent=paragraph;$('articleText').append(p)});
  if(!dolphinSlot.hidden)window.SmartcomDolphinAnimation?.mount(dolphinSlot,$('articleText').querySelectorAll('p'));
  window.SmartcomReadingLibraryTools?.mount(item.id);
+ window.SmartcomLibraryQuiz?.mount(item);
  const photo=$('articlePhoto'),img=$('articleImage'),caption=$('articlePhotoCredit');
  if(item.id==='animal-dolphin-language'){
   photo.hidden=true;img.removeAttribute('src');caption.replaceChildren();
