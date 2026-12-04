@@ -73,8 +73,8 @@ main{padding:26px 0 50px}
 }
 @media(max-width:750px){.grid{grid-template-columns:1fr}.student{display:none}}
 </style>
-<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
-<body class="sc-practice-catalog">
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"><link rel="stylesheet" href="../reading-blue-ui.css?v=20261204-p3-01"><link rel="stylesheet" href="../passage-catalog-v2.css?v=20261204-gradient01"></head>
+<body class="sc-practice-catalog sc-reading-blue sc-passage-catalog-v2">
 <header class="top">
   <div class="wrap topin">
     <a class="back" href="../../">← Reading</a>
@@ -91,8 +91,8 @@ main{padding:26px 0 50px}
 
   <div class="head">
     <div>
-      <h2>Danh sách đề</h2>
-      <p>Chọn đề muốn luyện.</p>
+      <h2>Danh sách bài luyện</h2>
+      <p>14 câu mỗi bài · Chọn trực tiếp bài muốn luyện.</p>
     </div>
     <div id="count" class="count">0 đề</div>
   </div>
@@ -110,44 +110,29 @@ function loadStudent(){
   }catch(e){}
 }
 
+const fallbackItems=[{"number":1,"folder":"01","url":"./01/","title":"Reducing the Effects of Climate Change","description":"Matching Information + Summary Completion + Matching Features"},{"number":2,"folder":"02","url":"./02/","title":"Neuroaesthetics","description":"Multiple Choice + Summary Completion + YES/NO/NOT GIVEN"},{"number":3,"folder":"03","url":"./03/","title":"Preface to How the Other Half Thinks","description":"Matching Information + Sentence Completion"},{"number":4,"folder":"04","url":"./04/","title":"This Marvellous Invention","description":"Matching Headings + Summary Completion + YES/NO/NOT GIVEN"},{"number":5,"folder":"05","url":"./05/","title":"What’s the Purpose of Gaining Knowledge?","description":"Matching Headings + Summary Completion + YES/NO/NOT GIVEN"},{"number":6,"folder":"06","url":"./06/","title":"The Benefits of Being Bilingual","description":"Table Completion + YES/NO/NOT GIVEN + Matching Information"},{"number":7,"folder":"07","url":"./07/","title":"Music and the Emotions","description":"Summary Completion + Multiple Choice + Matching Sentence Endings"},{"number":8,"folder":"08","url":"./08/","title":"UK Companies Need More Effective Boards of Directors","description":"Matching Headings + YES/NO/NOT GIVEN + Sentence Completion"}];
+function escapeHTML(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderCard(item){
+ const n=String(item.number).padStart(2,'0');
+ return '<a class="card" href="'+escapeHTML(item.url)+'"><div class="card-top"><div class="badge"><span>PRACTICE</span><strong>'+n+'</strong></div></div><div class="copy"><b>'+escapeHTML(item.title)+'</b>'+(item.description?'<span>'+escapeHTML(item.description)+'</span>':'')+'</div></a>';
+}
 async function loadExercises(){
-  try{
-    const response=await fetch(TREE,{cache:'no-store'});
-    if(!response.ok) throw new Error(response.status);
-    const data=await response.json();
-    const escaped=ROOT.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    const regex=new RegExp('^'+escaped+'\\d+/index\\.html$','i');
-    const items=data.tree
-      .filter(x=>x.type==='blob' && regex.test(x.path))
-      .map(x=>{
-        const folder=x.path.slice(ROOT.length).split('/')[0];
-        return{number:Number(folder),folder,url:'./'+folder+'/'};
-      })
-      .sort((a,b)=>a.number-b.number);
-
-    count.textContent=`${items.length} đề`;
-    if(!items.length){
-      grid.innerHTML='<div class="empty">Chưa có đề trong dạng bài này.</div>';
-      return;
-    }
-
-    const cambridgeTitles={1:'Reducing the Effects of Climate Change',2:'Neuroaesthetics',3:'Preface to How the Other Half Thinks',4:'This Marvellous Invention',5:'What’s the Purpose of Gaining Knowledge?',6:'The Benefits of Being Bilingual',7:'Music and the Emotions',8:'UK Companies Need More Effective Boards of Directors'};
-    
-    grid.innerHTML=items.map(item=>{
-      const n=String(item.number).padStart(2,'0');
-      return `
-        <a class="card" href="${item.url}">
-          <div class="badge">${n}</div>
-          <div class="copy">
-            <b>${cambridgeTitles[item.number] || `Reading Passage 3 — Bài ${n}`}</b>
-            <span>Reading Practice · Passage 3 · 14 câu</span>
-          </div>
-          <div class="arrow">→</div>
-        </a>`;
-    }).join('');
-  }catch(err){
-    grid.innerHTML='<div class="empty">Không tải được danh sách đề.</div>';
-  }
+ const grid=document.getElementById('grid'),count=document.getElementById('count');
+ const render=items=>{grid.innerHTML=items.map(renderCard).join('');count.textContent=items.length+' bài';};
+ render(fallbackItems);
+ try{
+  const response=await fetch(TREE,{cache:'no-store'});if(!response.ok)return;
+  const data=await response.json();
+  const items=data.tree.filter(x=>x.type==='blob'&&/^Practice\/Reading\/ReadingPassage3\/\d+\/index\.html$/i.test(x.path)).map(x=>{
+   const folder=x.path.slice(ROOT.length).split('/')[0];return {number:Number(folder),folder,url:'./'+folder+'/'};
+  }).sort((a,b)=>a.number-b.number);
+  if(!items.length)return;
+  const resolved=await Promise.all(items.map(async item=>{
+   const known=fallbackItems.find(x=>x.number===item.number);if(known)return {...known,...item};
+   try{const r=await fetch(item.url+'index.html');if(!r.ok)throw Error();const doc=new DOMParser().parseFromString(await r.text(),'text/html');return {...item,title:doc.querySelector('meta[name="practice-title"]')?.content||doc.title,description:doc.querySelector('meta[name="practice-description"]')?.content||''};}catch{return {...item,title:'Reading Passage 3 — Bài '+item.folder,description:''};}
+  }));
+  render(resolved);
+ }catch(e){}
 }
 
 loadStudent();
