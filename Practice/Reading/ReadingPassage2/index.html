@@ -570,10 +570,10 @@ main{
 
 </style>
 
-<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"></head>
+<link rel="stylesheet" href="../../../assets/practice-catalog-v1.css?v=20261203-practice01"><style>html body.sc-practice-catalog main #grid .card{min-height:148px!important;padding:18px 20px!important;gap:0!important;justify-content:flex-start!important}html body.sc-practice-catalog main #grid .badge{width:64px!important;height:64px!important;min-width:64px!important;border-radius:50%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;background:#e3f1ff!important;color:#1468b3!important}html body.sc-practice-catalog main #grid .badge span{font-size:9px!important;color:inherit!important}html body.sc-practice-catalog main #grid .badge strong{font-size:16px!important;color:inherit!important}html body.sc-practice-catalog main #grid .card-top{margin:0 0 12px!important}html body.sc-practice-catalog main #grid .copy span{font-size:12px!important;line-height:1.5!important}html body.sc-practice-catalog main #grid :is(.start,.practice-label,.meta-row){display:none!important}</style><link rel="stylesheet" href="../reading-blue-ui.css?v=20261204-p2-01"></head>
 
 
-<body class="sc-practice-catalog">
+<body class="sc-practice-catalog sc-reading-blue">
 
 
 <header class="top">
@@ -1103,98 +1103,8 @@ async function readExerciseMeta(
    CARD
 ========================================================= */
 
-function renderCard(
-  item
-){
-
-  const n =
-    String(
-      item.number
-    )
-    .padStart(
-      2,
-      "0"
-    );
-
-
-  const questionText =
-
-    item.questions
-
-    ?
-
-    `${item.questions} câu`
-
-    :
-
-    "Reading";
-
-
-  return `
-    <a
-      class="card"
-      href="${item.url}"
-    >
-
-      <div class="card-top">
-
-        <div class="badge">
-          ${n}
-        </div>
-
-        <div class="practice-label">
-          PRACTICE ${n}
-        </div>
-
-      </div>
-
-
-      <div class="copy">
-
-        <b>
-          ${escapeHTML(item.title)}
-        </b>
-
-        <span>
-          ${escapeHTML(item.description)}
-        </span>
-
-      </div>
-
-
-      <div class="meta-row">
-
-        <div class="meta-chip">
-          Passage 2
-        </div>
-
-        <div class="meta-chip">
-          ${questionText}
-        </div>
-
-        <div class="meta-chip">
-          Reading
-        </div>
-
-      </div>
-
-
-      <div class="start">
-
-        Bắt đầu luyện
-
-        <span class="arrow">
-          →
-        </span>
-
-      </div>
-
-    </a>
-  `;
-
-}
-
-
+const fallbackItems=[{"number":1,"folder":"01","url":"./01/","title":"European Transport Systems 1990-2010","description":"Matching Headings + TRUE/FALSE/NOT GIVEN","questions":13},{"number":2,"folder":"02","url":"./02/","title":"Gifted children and learning","description":"Matching Information + Matching Features + Sentence Completion","questions":13},{"number":3,"folder":"03","url":"./03/","title":"The Intersection of Health Sciences and Geography","description":"Matching Information + Sentence Completion","questions":13},{"number":4,"folder":"04","url":"./04/","title":"Autumn leaves","description":"Matching Information + Note Completion + TRUE/FALSE/NOT GIVEN + Multiple Choice","questions":13},{"number":5,"folder":"05","url":"./05/","title":"Second nature","description":"Summary Completion + Matching Features + Matching Information","questions":13},{"number":6,"folder":"06","url":"./06/","title":"The Falkirk Wheel","description":"TRUE/FALSE/NOT GIVEN + Diagram Labelling","questions":13},{"number":7,"folder":"07","url":"./07/","title":"What destroyed the civilisation of Easter Island?","description":"Matching Headings + Summary Completion + Multiple Choice","questions":13},{"number":8,"folder":"08","url":"./08/","title":"Great Migrations","description":"TRUE/FALSE/NOT GIVEN + Matching Sentence Endings + Summary Completion","questions":13},{"number":9,"folder":"09","url":"./09/","title":"An Introduction to Film Sound","description":"Multiple Choice + TRUE/FALSE/NOT GIVEN + Matching Sentence Endings","questions":13},{"number":10,"folder":"10","url":"./10/","title":"Collecting as a Hobby","description":"Sentence Completion + TRUE/FALSE/NOT GIVEN","questions":13},{"number":11,"folder":"11","url":"./11/","title":"The Lost City","description":"Matching Headings + TRUE/FALSE/NOT GIVEN + Sentence Completion","questions":13},{"number":12,"folder":"12","url":"./12/","title":"Bring back the big cats","description":"Multiple Choice + Summary Completion + YES/NO/NOT GIVEN","questions":13}];
+function renderCard(item){const n=String(item.number).padStart(2,"0");const description=fallbackItems.find(x=>x.folder===n)?.description||item.description||"";return '<a class="card" href="'+escapeHTML(item.url)+'"><div class="card-top"><div class="badge"><span>PRACTICE</span><strong>'+n+'</strong></div></div><div class="copy"><b>'+escapeHTML(item.title)+'</b><span>'+escapeHTML(description)+'</span></div></a>';}
 
 /* =========================================================
    HTML ESCAPE
@@ -1253,6 +1163,7 @@ async function loadExercises(){
     document.getElementById(
       "count"
     );
+ grid.innerHTML=fallbackItems.map(renderCard).join("");count.textContent=fallbackItems.length+" bài";
 
 
   try{
@@ -1445,13 +1356,7 @@ async function loadExercises(){
       "—";
 
 
-    grid.innerHTML =
-      `
-      <div class="empty">
-        Không tải được danh sách bài.
-        Hãy tải lại trang sau ít phút.
-      </div>
-      `;
+    grid.innerHTML=fallbackItems.map(renderCard).join("");count.textContent=fallbackItems.length+" bài";
 
   }
 
