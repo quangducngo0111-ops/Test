@@ -294,6 +294,22 @@ html body #reader.dolphin-reader #lcWorkspace .dolphin-pixel-canvas{position:abs
 html body #reader.dolphin-reader #lcWorkspace .dolphin-pixel-canvas[hidden],
 html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-navigation button[hidden]{display:none!important}
 html body #reader.dolphin-reader #lcWorkspace .dolphin-scene-navigation button{min-width:0;font-size:clamp(11px,1.1vw,13px)}
+</style><style id="library-article-photos-v6">
+/* Show the complete photo in a consistent frame; portrait photos have space
+   at their sides rather than losing the animal's head or tail. */
+html body #cards>button.article-card.has-photo>img.article-thumb,
+html body #cards>button.article-card.has-photo>.article-image-placeholder.article-thumb{
+ width:100%!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important;max-height:none!important;flex:none!important;
+ background:radial-gradient(ellipse at center,#f6fbf4,#e2efe5)!important
+}
+html body #cards>button.article-card.has-photo>img.article-thumb{object-fit:contain!important;object-position:center!important;display:block}
+html body #reader .article-hero-photo img{
+ display:block;width:100%!important;height:auto!important;max-height:min(650px,76vh)!important;
+ object-fit:contain!important;object-position:center!important;background:#edf5ee!important
+}
+html body #cards>button.article-card.has-photo>img.article-thumb[hidden],
+html body #cards>button.article-card.has-photo>.article-image-placeholder[hidden],
+html body #reader .article-hero-photo img[hidden]{display:none!important}
 </style></head><body class="sc-reading-library sc-foundation-green-theme">
 <header><a class="return" href="../">Foundations</a><span class="brand">📖 Reading Library</span><span id="timer" class="timer sc-library-elapsed" aria-label="Thời gian đọc" role="timer" title="Thời gian đọc" hidden>00:00</span><a class="return" href="../../Vocabulary-Notebook/">📒 Sổ tay</a></header>
 <main>
@@ -339,39 +355,74 @@ function makeVisualPlaceholder(article){
  pane.append(icon,sub);return pane;
 }
 
+// The animal names below refer to actual encyclopedia subjects, not ambiguous file-name keywords.
+const animalPhotoSubjects={
+ 'red-fox':'Red fox','snow-leopard':'Snow leopard','orangutan-forest':'Orangutan',
+ 'cheetah-speed':'Cheetah','humpback-whale':'Humpback whale','polar-bear-sea-ice':'Polar bear',
+ 'red-panda-trees':'Red panda','meerkat-watch':'Meerkat','chameleon-colour':'Chameleon',
+ 'seahorse-fathers':'Seahorse','honey-badger':'Honey badger','eagle-eyes':'Golden eagle',
+ 'axolotl-regeneration':'Axolotl','capybara-river':'Capybara','flamingo-pink':'Greater flamingo',
+ 'beaver-engineers':'North American beaver','tree-frog':'Red-eyed tree frog',
+ 'great-white-shark':'Great white shark','raven-intelligence':'Common raven'
+};
 const allowedCommonsLicense=license=>/^(CC0|CC BY(?:-SA)?|Public domain|PD-|PDM)/i.test(license||'')&&!/(NC|ND|NonCommercial|NoDerivatives)/i.test(license||'');
-const parseText=html=>new DOMParser().parseFromString(html||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,130);
-async function findFreePhoto(article){
- if(article.image)return {image:article.image,page:article.imageSourceUrl,credit:article.imageCredit||'Pexels',license:article.imageLicense||'Pexels License'};
- if(!article.photoSearch)return null;
- if(photoCache.has(article.id))return photoCache.get(article.id);
- const query=article.photoSearch;
- const url=new URL('https://commons.wikimedia.org/w/api.php');
- const args={action:'query',generator:'search',gsrnamespace:'6',gsrlimit:'30',gsrsearch:'filetype:bitmap '+query,
-  prop:'imageinfo',iiprop:'url|mime|size|extmetadata',iiurlwidth:'1100',
-  iiextmetadatafilter:'LicenseShortName|Artist|LicenseUrl',format:'json',origin:'*'};
- Object.entries(args).forEach(([key,value])=>url.searchParams.set(key,value));
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
- let found=null;
- try{
-  const response=await fetch(url.href,{signal:controller.signal});
-  if(response.ok){
-   const pages=Object.values((await response.json()).query?.pages||{});
-   const required=query.toLowerCase().split(/\s+/).filter(w=>w.length>3);
-   const choices=pages.map(p=>{
-    const info=p.imageinfo?.[0],metadata=info?.extmetadata||{},license=metadata.LicenseShortName?.value||'';
-    if(!info||!/^image\/(?:jpeg|png|webp)$/i.test(info.mime||'')||!allowedCommonsLicense(license))return null;
-    const title=(p.title||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ');
-    const score=required.filter(w=>title.includes(w)).length;
-    if(score<Math.min(1,required.length))return null;
-    return{score,image:info.thumburl||info.url,page:info.descriptionurl||'https://commons.wikimedia.org/',credit:parseText(metadata.Artist?.value)||'Wikimedia Commons contributor',license};
-   }).filter(Boolean).sort((a,b)=>b.score-a.score);
-   found=choices[0]||null;
-  }
- }catch(e){}finally{clearTimeout(timer)}
- const result=found;
- if(result)photoCache.set(article.id,result);
+const parseText=html=>new DOMParser().parseFromString(html||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,180);
+const wikiApi='https://en.wikipedia.org/w/api.php',commonsApi='https://commons.wikimedia.org/w/api.php';
+async function photoRequest(endpoint,params){
+ const url=new URL(endpoint);
+ Object.entries({...params,format:'json',origin:'*'}).forEach(([k,v])=>url.searchParams.set(k,v));
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ try{const r=await fetch(url.href,{signal:controller.signal});return r.ok?await r.json():null}catch{return null}finally{clearTimeout(timer)}
+}
+const imageInfoParams={prop:'imageinfo',iiprop:'url|mime|size|extmetadata',iiurlwidth:'1280',iiextmetadatafilter:'LicenseShortName|Artist|LicenseUrl|ImageDescription|ObjectName|Categories'};
+function licensedPhoto(p){
+ const info=p?.imageinfo?.[0],m=info?.extmetadata||{},license=m.LicenseShortName?.value||'';
+ if(!info||!/^image\/(?:jpeg|png|webp)$/i.test(info.mime||'')||!allowedCommonsLicense(license)||Math.min(info.width||0,info.height||0)<360)return null;
+ return {image:info.thumburl||info.url,page:info.descriptionurl||'https://commons.wikimedia.org/',credit:parseText(m.Artist?.value)||'Wikimedia Commons contributor',license,licenseUrl:m.LicenseUrl?.value||'',title:p.title||'',description:parseText(m.ImageDescription?.value),categories:parseText(m.Categories?.value)};
+}
+const blockedPhoto=/\b(?:locator map|location map|distribution map|coat of arms|logo|flag|diagram|drawing|illustration|skeleton|skull|pelt|fur skin|taxidermy|museum specimen|aircraft|fighter jet|airplane|aeroplane|air force|military|statue|sculpture|heraldic|stamp|street map|town hall)\b/i;
+function photoText(v){return v.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim()}
+function photoTokens(v){return photoText(v).split(' ').filter(w=>w.length>2&&!/^(the|and|with|from|for|people|person|photo|image|picture|outdoor|outdoors|healthy|natural|life|day)$/.test(w))}
+function tokenMatch(text,word){return new RegExp('(?:^| )'+word+'(?:s|es)?(?: |$)').test(text)}
+async function exactAnimalPhoto(subject){
+ // Wikipedia's free lead photograph for an exact taxon, then retrieve its
+ // actual Commons license and credit. No unrelated search-result fallback.
+ const response=await photoRequest(wikiApi,{action:'query',titles:subject,redirects:'1',prop:'pageimages',piprop:'name',pilicense:'free'});
+ const page=Object.values(response?.query?.pages||{})[0];
+ if(!page?.pageimage)return null;
+ const files=await photoRequest(commonsApi,{action:'query',titles:'File:'+page.pageimage,...imageInfoParams});
+ const result=licensedPhoto(Object.values(files?.query?.pages||{})[0]);
+ if(!result||blockedPhoto.test(photoText(result.title)))return null;
  return result;
+}
+async function strictSearchPhoto(article){
+ const query=article.photoSearch||'',words=photoTokens(query);
+ if(!words.length)return null;
+ const response=await photoRequest(commonsApi,{action:'query',generator:'search',gsrnamespace:'6',gsrlimit:'25',gsrsearch:'filetype:bitmap '+query,...imageInfoParams});
+ const choices=Object.values(response?.query?.pages||{}).map(licensedPhoto).filter(Boolean).map(p=>{
+  const title=photoText(p.title),description=photoText(p.description+' '+p.categories);
+  if(blockedPhoto.test(title))return null;
+  const titleMatches=words.filter(w=>tokenMatch(title,w)).length;
+  const totalMatches=words.filter(w=>tokenMatch(title,w)||tokenMatch(description,w)).length;
+  // Require more than one incidental keyword for multi-word searches.
+  if(words.length>1&&(totalMatches<Math.max(2,Math.ceil(words.length*.66))||titleMatches<1))return null;
+  if(words.length===1&&!tokenMatch(title,words[0]))return null;
+  return {...p,score:titleMatches*4+totalMatches};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score);
+ return choices[0]||null;
+}
+async function resolvePhoto(article){
+ if(article.image)return {image:article.image,page:article.imageSourceUrl,credit:article.imageCredit||'Pexels',license:article.imageLicense||'Pexels License'};
+ const subject=animalPhotoSubjects[article.id];
+ if(subject)return exactAnimalPhoto(subject);
+ if(!article.photoSearch||articleTopic(article)==='animals')return null;
+ return strictSearchPhoto(article);
+}
+function findFreePhoto(article){
+ if(photoCache.has(article.id))return photoCache.get(article.id);
+ const task=resolvePhoto(article).catch(()=>null);
+ photoCache.set(article.id,task);
+ return task;
 }
 function appendCredit(container,item,media){
  container.replaceChildren();
@@ -390,11 +441,13 @@ async function loadCardPhoto(article,card){
  const media=await findFreePhoto(article);
  if(!media||!card.isConnected)return;
  const image=document.createElement('img');image.className='article-thumb';image.loading='lazy';
- image.alt=media.isTopicFallback?'Ảnh minh họa chung cho chủ đề '+(article.topic||'Reading'):'Ảnh minh họa '+(article.photoSearch||article.title);
+ image.alt='Ảnh minh họa '+(animalPhotoSubjects[article.id]||article.photoSearch||article.title);
+ image.hidden=true;image.decoding='async';
+ if(!/Pexels License/i.test(media.license||''))image.title=media.credit+' · '+media.license;
  image.onerror=()=>{image.remove();fallback.hidden=false};
- image.onload=()=>{if(card.isConnected){fallback.hidden=true}};
- image.src=media.image;
+ image.onload=()=>{if(card.isConnected){image.hidden=false;fallback.hidden=true}};
  card.insertBefore(image,fallback);
+ image.src=media.image;
 }
 
 const TOPICS=[
