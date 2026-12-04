@@ -1,0 +1,53 @@
+/* Reading Practice — blue visual system, scoped to this area only. */
+html body.sc-reading-blue{--purple:#1479e6;--purple2:#329bfa;--blue:#1479e6;--ink:#14395f;--muted:#52718e;--line:#d5e7f7;--bg:#f3f9ff;--p1-ink:#14395f;--p1-accent:#176bad;--p1-line:#d5e7f7;--p1-soft:#eaf5ff;accent-color:#1479e6;color:#14395f!important;background:radial-gradient(circle at 5% 0,#e4f2ff,transparent 40%),linear-gradient(150deg,#f8fcff,#edf6ff)!important}
+html body.sc-reading-blue :is(main,.workspace,.pane,.passage,.questions){scrollbar-color:#b8d9f3 #f3f9ff}
+html body.sc-reading-blue main :is(h1,h2,h3,h4,.brand,.heading-list-title,.option-bank-title,.mary-diagram-title,.compare-heading,.review-title){color:#174f80!important}
+html body.sc-reading-blue main .hero{background:linear-gradient(125deg,#fff,#eaf5ff 80%,#dceeff)!important;border:1px solid #d5e7f7!important;border-radius:24px!important;box-shadow:0 7px 0 #cfe4f455,0 14px 28px #205d9910!important}
+html body.sc-reading-blue.sc-practice-catalog main .hero{padding:24px 27px!important}
+html body.sc-reading-blue main :is(.hero p,.head p,.section p,.copy span,.card p,.passage-title p,.instruction-line){color:#52718e!important}
+html body.sc-reading-blue.sc-practice-catalog main :is(.grid,.cards)>:is(a.card,a.tile){background:white!important;border:1px solid #d7e8f7!important;border-radius:22px!important;box-shadow:0 6px 0 #d4e7f5a0,0 13px 24px #205d9910!important;transition:transform .18s,box-shadow .18s,border-color .18s}
+html body.sc-reading-blue.sc-practice-catalog main :is(.grid,.cards)>:is(a.card,a.tile):hover{border-color:#85bdf0!important;box-shadow:0 9px 0 #d4e7f5a0,0 17px 28px #205d991c!important;transform:translateY(-3px)}
+html body.sc-reading-blue.sc-practice-catalog main :is(a.card,a.tile) :is(.badge,.symbol,.icon,.ico,.number){background:linear-gradient(145deg,#f7fcff,#dceeff)!important;color:#1479e6!important;border:1px solid #e2f0fc!important;box-shadow:0 4px 10px #1479e619,inset 0 1px 0 white!important}
+html body.sc-reading-blue.sc-practice-catalog main #grid .badge{color:#1468b3!important;background:linear-gradient(145deg,#f0f8ff,#dceeff)!important}
+html body.sc-reading-blue.sc-practice-catalog main :is(.symbol,.icon,.ico) svg{width:34px!important;height:34px!important;stroke:#1479e6!important;stroke-width:1.8}
+html body.sc-reading-blue main :is(.eyebrow,.count,.practice-label,.label,.rule,.paragraph-letter,.paragraph-letter-inline,.paragraph-prefix,.qno,.p1-gap-number,.diagram-number,.neuro-gap-number,.option-letter){color:#1468b3!important}
+html body.sc-reading-blue main :is(.badge,.rule,.qno,.p1-gap-number,.diagram-number,.paragraph-letter,.neuro-gap-number){background:#e3f1ff!important;border-color:#c9e2f8!important}
+html body.sc-reading-blue main :is(.qno,.p1-gap-number,.diagram-number){border-radius:50%!important}
+html body.sc-reading-blue main :is(.workspace,.pane,.cam-pane,.question-section,.question-card,.qcard,.heading-list,.ielts-option-bank,.mary-diagram,.neuro-summary,.p1-bank,.p1-notes){border-color:#d5e7f7!important}
+html body.sc-reading-blue main :is(.workspace,.cam-pane){border-radius:20px!important;box-shadow:0 9px 30px #205d9910!important}
+html body.sc-reading-blue main :is(.questions,.question-pane){background:#f7fbff!important}
+html body.sc-reading-blue main :is(.passage,.passage-pane){background:white!important}
+html body.sc-reading-blue main :is(.guide,.reading-ux-guide,.cam-guide,.p1-instruction,.sourceNotice){background:#eaf5ff!important;color:#315f82!important;border:1px solid #d5e7f7!important;border-radius:13px!important}
+html body.sc-reading-blue main :is(.guide,.reading-ux-guide,.cam-guide,.p1-instruction) :is(b,strong){color:#175b98!important}
+html body.sc-reading-blue .questions .p1-exam-section{--p1-ink:#14395f;--p1-accent:#176bad;--p1-line:#d5e7f7;--p1-soft:#eaf5ff}
+html body.sc-reading-blue main :is(.p1-bank-number,.p1-judgement b,.p1-note-bullet::before,.p1-note-sub::before){color:#1479e6!important}
+html body.sc-reading-blue main :is(.p1-bank,.p1-notes,.question-card,.qcard,.heading-list,.ielts-option-bank,.mary-diagram,.neuro-summary){background:white!important;border-radius:15px!important}
+html body.sc-reading-blue main :is(.qcopy,.qtext,.completion-text,.p1-note-bullet,.p1-note-sub,.p1-note-heading,.p1-bank-row,.heading-item){color:#14395f!important}
+html body.sc-reading-blue main :is(.inline-answer,.answer-select,.inline-gap,.choice-dropdown,.inline-choice,select,input[type=text]):not(.correct):not(.wrong):not(.correct-answer):not(.wrong-answer){background:#f8fbff!important;border-color:#c9dff3!important;color:#14395f!important;border-radius:10px!important}
+html body.sc-reading-blue main :is(input,select,textarea):focus-visible{outline:2px solid #80baff!important;outline-offset:2px}
+html body.sc-reading-blue main :is(.question-card,.qcard):focus-within{border-color:#86baf0!important;box-shadow:0 0 0 3px #e1f0ff!important}
+html body.sc-reading-blue main :is(.answer-option,.date-bank-item,.diagram-field,.neuro-word-bank){border-color:#d5e7f7!important}
+html body.sc-reading-blue main .answer-option:has(input:checked){background:#eaf5ff!important;border-color:#81b6ef!important;color:#155b98!important}
+html body.sc-reading-blue :is(.bottom,.bottom-bar,.exam-footer){background:#f4f9fff5!important;border-color:#d5e7f7!important;box-shadow:0 -5px 18px #205d990a}
+html body.sc-reading-blue :is(.nav,#nav) button{border-color:#d5e7f7!important;background:#fff!important;color:#174f80!important;border-radius:10px!important}
+html body.sc-reading-blue :is(.nav,#nav) button:is(.answered,.active,.current,[aria-current=true]){background:#e0efff!important;border-color:#7eb9ef!important;color:#1468b3!important}
+html body.sc-reading-blue :is(.nav,#nav) button.correct{background:#e6f8ed!important;color:#16845b!important;border-color:#a6dfbf!important}
+html body.sc-reading-blue :is(.nav,#nav) button.wrong{background:#fff0f1!important;color:#b83345!important;border-color:#efbdc4!important}
+html body.sc-reading-blue :is(.submit,.startButton,.start-btn,.go,.reading-dict-save){background:linear-gradient(115deg,#1479e6,#329bfa)!important;color:#fff!important;border-color:#1479e6!important;border-radius:12px!important}
+html body.sc-reading-blue :is(.progress,.progressTrack,.progress-track){background:#dfedf9!important}
+html body.sc-reading-blue :is(.progress i,.progressTrack i,#progressFill){background:linear-gradient(90deg,#1479e6,#53b4ff)!important}
+html body.sc-reading-blue :is(.reading-dict,.startCard,.result,.reading-dict-close){border-color:#d5e7f7!important;color:#14395f!important;border-radius:16px!important}
+html body.sc-reading-blue :is(.reading-dict-word,.reading-dict a,.reading-help-question){color:#1468b3!important}
+html body.sc-reading-blue :is(.reading-note-tooltip,.selection-menu,.selectionMenu){background:#174f80!important;color:white!important}
+html body.sc-reading-blue :is(.reading-note-tooltip-label){color:#cfe9ff!important}
+html body.sc-reading-blue :is(.note-anchor){border-bottom-color:#1479e6!important}
+html body.sc-reading-blue :is(.reading-unified-review,.inline-review,.compare-box){background:#f3f9ff!important;border-color:#cfe2f5!important}
+html body.sc-reading-blue .reading-unified-review{border-left-color:#1479e6!important}
+html body.sc-reading-blue :is(.passage-evidence,.compare-analysis){border-color:#d5e7f7!important}
+html body.sc-reading-blue .passage-evidence{background:#eaf5ff!important;color:#315f82!important;border-left-color:#329bfa!important}
+html body.sc-reading-blue :is(.review-correct,.good,.reading-good){color:#16845b!important}
+html body.sc-reading-blue :is(.review-user,.bad,.reading-bad){color:#b83345!important}
+html body.sc-reading-blue :is(.sc-reading-ui-icon){display:inline-block;vertical-align:-.18em;width:1.2em;height:1.2em;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+html body.sc-reading-blue .sc-reading-icon-tile{display:inline-grid;place-items:center;flex:none;width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,#f6fbff,#deefff);color:#1479e6;box-shadow:0 5px 12px #1479e619}
+html body.sc-reading-blue .sc-reading-icon-tile svg{width:32px;height:32px}
+@media(max-width:650px){html body.sc-reading-blue.sc-practice-catalog main .hero{padding:19px!important}html body.sc-reading-blue main .workspace{border-radius:14px!important}}
