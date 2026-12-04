@@ -29,13 +29,15 @@ function fallback(a){
  return out;
 }
 function mount(a){
- root.replaceChildren();const authored=!!bank[a.id],qs=bank[a.id]||fallback(a);
+ document.getElementById('reader')?.classList.remove('lc-testing');
+ root.scrollTop=0;root.replaceChildren();const authored=!!bank[a.id],qs=bank[a.id]||fallback(a);
  const heading=el('div',undefined,'lc-heading');heading.append(el('h2','Reading Comprehension Check'),el('p',authored?'Kiểm tra ý chính, chi tiết, từ vựng, suy luận và tổng hợp.':'Quick Text Check · Kiểm tra tìm dẫn chứng và nhận diện chi tiết; chưa đánh giá suy luận hay ý chính.' ));
  root.append(heading);
  const history=read(a.id);if(history.length){const last=history[history.length-1];root.append(el('p','Lần gần nhất: '+last.score+'/'+last.total+' câu đúng · '+new Date(last.at).toLocaleDateString('vi-VN'),'lc-history'));}
  if(!qs.length){root.append(el('p','Bài này chưa có câu hỏi phù hợp.'));return}
  const start=button('Bắt đầu kiểm tra · '+qs.length+' câu',()=>run());root.append(start);
  function run(){
+ document.getElementById('reader')?.classList.add('lc-testing');
  start.hidden=true;const started=Date.now(),reading=Math.floor(window.SmartcomReadingLibraryTools?.getElapsed?.()||0);
  const panel=el('div',undefined,'lc-panel');root.append(panel);
  const progress=el('p','0/'+qs.length+' câu đã trả lời','lc-progress');panel.append(progress);
@@ -46,6 +48,8 @@ function mount(a){
  q[2].forEach((o,j)=>{const label=el('label',undefined,'lc-option'),input=el('input');input.type='radio';input.name='lc-'+i;input.value=j;input.addEventListener('change',()=>{chosen.set(i,j);progress.textContent=chosen.size+'/'+qs.length+' câu đã trả lời';submit.disabled=chosen.size!==qs.length});label.append(input,el('span',o));card.append(label)});
  panel.append(card);cards.push(card);
  });panel.append(submit);
+ root.scrollTop=0;const readingPane=document.querySelector('#lcWorkspace>.lc-reading-pane');if(readingPane)readingPane.scrollTop=0;
+ document.getElementById('lcWorkspace')?.scrollIntoView({behavior:'instant',block:'start'});
  function finish(){
  submit.disabled=true;submit.hidden=true;
  const categories={},detail=[];let score=0;
@@ -58,7 +62,7 @@ function mount(a){
  Object.entries(categories).forEach(([name,v])=>{const line=el('div',undefined,'lc-stat');line.append(el('span',name),el('b',v.correct+'/'+v.total));const track=el('div',undefined,'lc-track'),fill=el('i');fill.style.width=(v.correct/v.total*100)+'%';track.append(fill);line.append(track);report.append(line)});
  const weak=Object.entries(categories).filter(([,v])=>v.correct<v.total).map(([n])=>n);report.append(el('p',weak.length?'Nên ôn lại: '+weak.join(', '):'Bạn đã trả lời đúng toàn bộ câu hỏi trong lần kiểm tra này.'));
  let saved=false;try{localStorage.setItem(key(a.id),JSON.stringify([...read(a.id),record].slice(-30)));saved=true}catch{}
- report.append(el('p',saved?'Đã lưu kết quả trên trình duyệt của học sinh.':'Không thể lưu kết quả trên trình duyệt.'),button('Làm lại bài kiểm tra',()=>mount(a)));panel.prepend(report);report.scrollIntoView({behavior:'smooth',block:'start'});
+ report.append(el('p',saved?'Đã lưu kết quả trên trình duyệt của học sinh.':'Không thể lưu kết quả trên trình duyệt.'),button('Làm lại bài kiểm tra',()=>{mount(a);root.querySelector('.lc-button')?.click()}));panel.prepend(report);report.scrollIntoView({behavior:'smooth',block:'start'});
  }
  }
 }
