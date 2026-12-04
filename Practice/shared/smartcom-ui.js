@@ -7,6 +7,18 @@ const current=document.currentScript;
 if(!current)return;
 const root=new URL('../../',current.src);
 
+/* Reading Practice: scoped homepage-inspired blue UI, without modifying exam engines. */
+if(/\/Practice\/Reading(?:\/|$)/i.test(location.pathname)){
+ document.body.classList.add('sc-reading-blue');
+ if(!document.querySelector('link[data-sc-reading-blue]')){
+ const link=document.createElement('link');link.rel='stylesheet';link.dataset.scReadingBlue='1';link.href=new URL('Practice/Reading/reading-blue-ui.css?v=20261204-blue02',root).href;document.head.append(link);
+ }
+ if(!document.querySelector('script[data-sc-reading-blue]')){
+ const script=document.createElement('script');script.dataset.scReadingBlue='1';script.src=new URL('Practice/Reading/reading-blue-ui.js?v=20261204-blue02',root).href;document.body.append(script);
+ }
+}
+
+
 /* Task 2 uses its own feedback at the finished Body stage, not inside Logic Chain.
    Older inline lessons load a small UI bridge; new template lessons already implement it. */
 if(/\/Practice\/WritingTask2\/(?:OpinionEssay|DiscussionEssay|AdvantagesDisadvantages|ProblemSolution|TwoPartQuestions)\/Practice\d{2}\/?/i.test(location.pathname)){
