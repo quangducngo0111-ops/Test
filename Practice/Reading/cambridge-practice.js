@@ -155,10 +155,11 @@ function questionCard(n,prompt,instruction,groupText){
  let options=null;
  if(!selectType){
   if(/(?:list of headings|correct heading|headings below)/i.test(instruction))options=['i','ii','iii','iv','v','vi','vii','viii','ix'];
-  else if(/(?:match each|which paragraph|list of (?:people|scientists|dates|researchers))/i.test(instruction))options=['A','B','C','D','E','F','G','H','I'];
+  else if(/(?:match each|which (?:paragraph|section)|list of (?:people|scientists|dates|researchers))/i.test(instruction))options=['A','B','C','D','E','F','G','H','I'];
   else if(/(?:choose|write) (?:TWO |THREE )?(?:correct )?letters?|correct letter|list of words/i.test(instruction))options=['A','B','C','D','E','F','G','H'];
  }
  if(D.id==='cam11-test2-p1'&&n===8)prompt=prompt.split(/\bList of Dates\b/i)[0].trim();
+ if(options&&/which (?:paragraph|section)/i.test(instruction)){const range=instruction.match(/\b([A-I])\s*[-–]\s*([A-I])\b/);if(range)options=options.filter(x=>x>=range[1]&&x<=range[2]);}
  const escapedPrompt=esc(prompt||'Xem câu hỏi trong phần hướng dẫn của nhóm.');
  // Cambridge transcripts use several gap styles: repeated dots, ellipsis characters,
  // underscores, or a mixture of dots and ellipses.
@@ -302,12 +303,12 @@ function syncMulti(card){
 
 function p2Summary(text,start,end){
  const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
- const first=lines.findIndex(x=>!/^(?:Complete the summary|Choose |Write (?:your answers|the correct letter)|In boxes )/i.test(x));
+ const first=lines.findIndex(x=>!/^(?:Complete the summary|Choose |Write (?:your answers|the correct letters?)|In boxes )/i.test(x));
  if(first<0)return null;
  const instruction=lines.slice(0,first).join('\n'),title=lines[first];
  let body=lines.slice(first+1),bank=[];
  const bankAt=body.findIndex(x=>/^A\s+.+\s+B\s+/.test(x));
- if(bankAt>=0){const bankText=body.slice(bankAt).join(' ');bank=[...bankText.matchAll(/(?:^|\s)([A-F])\s+(.+?)(?=\s+[A-F]\s+|$)/g)].map(m=>[m[1],m[2].trim()]);body=body.slice(0,bankAt);}
+ if(bankAt>=0){const bankText=body.slice(bankAt).join(' ');bank=[...bankText.matchAll(/(?:^|\s)([A-H])\s+(.+?)(?=\s+[A-H]\s+|$)/g)].map(m=>[m[1],m[2].trim()]);body=body.slice(0,bankAt);}
  const raw=body.join(' '),gap=/\b(\d{1,2})\s*[.…·_]{2,}/g;
  const found=[...raw.matchAll(gap)].map(m=>Number(m[1]));
  if(found.length!==end-start+1||found.some((n,i)=>n!==start+i))return null;
@@ -326,6 +327,15 @@ function p2EndingBank(text){
  return {choices:items.map(x=>x[0]),text:lines.slice(0,at).join('\n'),html:'<aside class="p1-bank"><h4>List of sentence endings</h4>'+items.map(([a,b])=>'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(a)+'</span><span>'+esc(b)+'</span></div>').join('')+'</aside>'};
 }
 
+
+function p3BilingualTable(text,start,end){
+ const lines=text.split(/\n+/).filter(x=>x.trim());const at=lines.findIndex(x=>/^\s*Test\s{2,}Findings\s*$/.test(x));if(at<0)return null;
+ const instruction=lines.slice(0,at).map(x=>x.trim()).join('\n');
+ const rows=[['Observing the 27………… of Russian-English bilingual people when asked to select certain objects','Bilingual people engage both languages simultaneously: a mechanism known as 28…………'],['A test called the 29…………, focusing on naming colours','Bilingual people are more able to handle tasks involving a skill called 30…………'],['A test involving switching between tasks','When changing strategies, bilingual people have superior 31…………']];
+ const fill=t=>{let last=0,h='';for(const m of t.matchAll(/\b(\d{1,2})\s*[.…·_]{2,}/g)){const n=Number(m[1]);h+=esc(t.slice(last,m.index))+'<span class="p1-gap" id="row'+n+'"><span class="p1-gap-number">'+n+'</span>'+answerInput(n,'answer')+'</span>';last=m.index+m[0].length;}return h+esc(t.slice(last));};
+ return {instruction,html:'<div class="p1-notes p3-table-wrap"><table class="p3-completion-table"><thead><tr><th>Test</th><th>Findings</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+fill(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+Array.from({length:end-start+1},(_,i)=>'<div class="review" id="review'+(start+i)+'" hidden></div>').join('')+'</div>'};
+}
+
 let cards='';
 if(groups.length){
  for(let i=0;i<groups.length;i++){
@@ -339,18 +349,21 @@ if(groups.length){
   if(D.id==='cam11-test2-p1'&&gStart===5)instruction=instruction.split(/\bList of Dates\b/i)[0].trim();
   if(D.id==='cam11-test2-p3'&&gStart===31)instruction='Complete the summary using the list of words, A–H, below.\nWrite the correct letters, A–H, in boxes 31–33 on your answer sheet.';
   if(D.id==='cam11-test2-p1'&&gStart===9)instruction=instruction.replace(/Raising the hull of the Mary Rose: Stages one and two\s*$/i,'').trim();
-  const multi=D.passage<=2?multiChoiceGroup(groupText,gStart,gEnd):null;
-  const headingBank=D.passage<=2?p1HeadingBank(groupText):null;
-  const notes=D.passage<=2&&/complete the notes/i.test(groupText)?p1Notes(groupText,gStart,gEnd):null;
-  const summary=D.passage===2&&/complete the summary/i.test(groupText)?p2Summary(groupText,gStart,gEnd):null;
-  const endings=D.passage===2&&/complete each sentence with the correct/i.test(groupText)?p2EndingBank(groupText):null;
+  const multi=D.passage<=3?multiChoiceGroup(groupText,gStart,gEnd):null;
+  const headingBank=D.passage<=3?p1HeadingBank(groupText):null;
+  const notes=D.passage<=3&&/complete the notes/i.test(groupText)?p1Notes(groupText,gStart,gEnd):null;
+  const summary=D.passage>=2&&D.id!=='cam11-test2-p3'&&/complete the summary/i.test(groupText)?p2Summary(groupText,gStart,gEnd):null;
+  const endings=D.passage>=2&&/complete each sentence with the correct/i.test(groupText)?p2EndingBank(groupText):null;
+  const table=D.id==='cam12-test2-p3'&&gStart===27?p3BilingualTable(groupText,gStart,gEnd):null;
+  if(table)instruction=table.instruction;
   if(summary)instruction=summary.instruction;
   if(multi)instruction=multi.instruction;
   if(headingBank)instruction=headingBank.instruction;
   if(notes)instruction=notes.instruction;
   const rule=/TRUE.*FALSE.*NOT GIVEN/is.test(instruction)?'TRUE / FALSE / NOT GIVEN':/YES.*NO.*NOT GIVEN/is.test(instruction)?'YES / NO / NOT GIVEN':/Choose.*letters?/i.test(instruction)?'MULTIPLE CHOICE':/headings/i.test(instruction)?'MATCHING HEADINGS':/complete the notes/i.test(instruction)?'NOTE COMPLETION':/summary/i.test(instruction)?'SUMMARY COMPLETION':/label the diagram/i.test(instruction)?'DIAGRAM LABELLING':/complete the sentences/i.test(instruction)?'SENTENCE COMPLETION':/match each/i.test(instruction)?'MATCHING FEATURES':/which paragraph/i.test(instruction)?'MATCHING INFORMATION':'READING QUESTIONS';
-  cards+='<section class="question-section'+(D.passage<=2?' p1-exam-section':'')+'"><div class="questionsIntro"><div class="instructions"><h3>Questions '+gStart+'–'+gEnd+'</h3>'+(D.passage<=2?p1Instruction(instruction):'<div class="instruction-line">'+instruction.split(/\n+/).map(line=>esc(line.trim())).filter(Boolean).join('<br>')+'</div>')+'<div class="rule">'+rule+'</div></div></div>';
-  if(summary){cards+=summary.html;}
+  cards+='<section class="question-section'+(D.passage<=3?' p1-exam-section':'')+'"><div class="questionsIntro"><div class="instructions"><h3>Questions '+gStart+'–'+gEnd+'</h3>'+(D.passage<=3?p1Instruction(instruction):'<div class="instruction-line">'+instruction.split(/\n+/).map(line=>esc(line.trim())).filter(Boolean).join('<br>')+'</div>')+'<div class="rule">'+rule+'</div></div></div>';
+  if(table){cards+=table.html;}
+  else if(summary){cards+=summary.html;}
   else if(endings){cards+=endings.html;for(let n=gStart;n<=gEnd;n++)cards+='<div class="question-card" id="row'+n+'"><div class="question-row"><span class="qno">'+n+'</span><div class="qcopy">'+esc(questionPrompt(endings.text,n))+' '+inlineChoice(n,endings.choices)+'</div></div><div class="review" id="review'+n+'" hidden></div></div>';}
   else if(multi){cards+=multi.html;}
   else if(headingBank){
