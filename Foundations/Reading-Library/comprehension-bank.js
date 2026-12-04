@@ -281,5 +281,139 @@ window.SC_LIBRARY_QUIZ_BANK={
       3,
       "Sound supports dolphins' lives, so human underwater noise is relevant."
     ]
+  ],
+  "animals-coral": [
+    [
+      "Main Idea",
+      "Which statement best captures the author's overall argument?",
+      [
+        "Reefs are valuable mainly because they attract tourists.",
+        "Reefs support interconnected natural and human systems that require protection.",
+        "Reef conservation depends primarily on increasing fish populations.",
+        "Scientists study reefs chiefly to understand ocean temperatures."
+      ],
+      1,
+      0,
+      "The article connects marine habitats, human livelihoods, environmental pressures and conservation.",
+      "Paragraphs 1–4: reefs support marine species and people, face multiple pressures, and are studied to inform conservation."
+    ],
+    [
+      "Detail Comprehension",
+      "How does the physical structure of a reef benefit smaller marine animals?",
+      [
+        "It reduces the number of predators in the ocean.",
+        "It prevents changes in seawater temperature.",
+        "It provides places to hide from predators.",
+        "It makes food webs independent of other species."
+      ],
+      2,
+      0,
+      "The complex coral shapes offer shelter that reduces exposure to predators."
+    ],
+    [
+      "Detail Comprehension",
+      "Which economic benefit is explicitly described in the passage?",
+      [
+        "Income from visitors who take part in marine activities.",
+        "Lower costs of transporting seafood overseas.",
+        "Increased employment in scientific laboratories.",
+        "Higher prices for coral products."
+      ],
+      0,
+      1,
+      "Visitors who snorkel and dive can support local businesses."
+    ],
+    [
+      "Vocabulary in Context",
+      "In paragraph 1, what does 'exposed to predators' most nearly mean?",
+      [
+        "Able to recognise predators.",
+        "Located outside the ocean.",
+        "Dependent on predators for food.",
+        "Vulnerable to attack by predators."
+      ],
+      3,
+      0,
+      "The contrast with protection indicates vulnerability."
+    ],
+    [
+      "Vocabulary in Context",
+      "What does 'inform conservation plans' mean in the final paragraph?",
+      [
+        "Announce plans that have already succeeded.",
+        "Provide evidence to guide protection strategies.",
+        "Replace conservation plans with scientific experiments.",
+        "Require communities to follow a single policy."
+      ],
+      1,
+      3,
+      "Research helps shape decisions about protecting ecosystems."
+    ],
+    [
+      "Inference",
+      "If a reef loses some of its fish species, why might other species also be affected?",
+      [
+        "Reef organisms depend on one another through feeding relationships.",
+        "All species respond identically to pollution.",
+        "Fish are the only organisms that create reef habitats.",
+        "A loss of fish necessarily increases ocean temperatures."
+      ],
+      0,
+      2,
+      "Food-web connections allow changes in one population to affect others."
+    ],
+    [
+      "Inference",
+      "Why might protecting reefs benefit people who do not directly catch fish?",
+      [
+        "Reef protection guarantees higher incomes for everyone.",
+        "Healthy reefs eliminate the need for other local industries.",
+        "Tourism and related businesses can also depend on reef health.",
+        "Conservation prevents all physical damage to coastal areas."
+      ],
+      2,
+      1,
+      "Economic benefits extend beyond fishing to visitors and local businesses."
+    ],
+    [
+      "Inference",
+      "What does paragraph 3 suggest about restoring damaged reefs?",
+      [
+        "Removing pollution is sufficient to guarantee full recovery.",
+        "Recovery is unrelated to the organisms living inside corals.",
+        "Physical damage is the only important obstacle.",
+        "Recovery can be complicated by several interacting environmental pressures."
+      ],
+      3,
+      2,
+      "The paragraph describes warming, pollution, physical damage and ecological connections."
+    ],
+    [
+      "Summary",
+      "Which summary preserves the key relationships in the article without overstating them?",
+      [
+        "Reefs provide shelter and support livelihoods; environmental pressures threaten these benefits, and research can guide protection.",
+        "Reefs provide shelter, but tourism is the main cause of their decline and should be prohibited.",
+        "Reef research has established how to reverse all damage and restore local economies.",
+        "Reefs are important to fish, although their ecological changes rarely affect people."
+      ],
+      0,
+      3,
+      "The article links ecological and economic benefits to threats and evidence-based conservation.",
+      "Paragraphs 1–4: marine shelter, fishing and tourism, environmental pressures, and conservation research."
+    ],
+    [
+      "Main Idea",
+      "Why does the author compare coral reefs to underwater cities in the opening paragraph?",
+      [
+        "To suggest that people have constructed reef habitats.",
+        "To introduce their role as complex habitats supporting many organisms.",
+        "To show that reef communities follow human economic rules.",
+        "To argue that reefs occupy most of the ocean."
+      ],
+      1,
+      0,
+      "The comparison introduces the idea of a complex habitat offering resources and shelter."
+    ]
   ]
 };
