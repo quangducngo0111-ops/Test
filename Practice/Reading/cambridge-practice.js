@@ -224,6 +224,53 @@ function maryDiagram(){
 
  '<div class="mary-review-list">'+reviews+'</div></div>';
 }
+
+/* Passage 1: exam-style question presentation, preserving source text and answer IDs. */
+function p1Instruction(text){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ return '<div class="p1-instruction">'+lines.map(line=>{
+ const match=line.match(/^(TRUE|FALSE|NOT GIVEN|YES|NO)\s+(if\b.*)$/i);
+ if(match)return '<div class="p1-judgement"><b>'+esc(match[1])+'</b><span>'+esc(match[2])+'</span></div>';
+ return '<div>'+esc(line).replace(/\b(?:ONE WORD ONLY|NO MORE THAN (?:ONE|TWO|THREE) WORDS?(?: AND\/OR A NUMBER)?|TWO letters|THREE letters)\b/gi,x=>'<strong>'+x+'</strong>')+'</div>';
+ }).join('')+'</div>';
+}
+function p1HeadingBank(text){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const index=lines.findIndex(x=>/^List of Headings$/i.test(x));
+ if(index<0)return null;
+ const items=[];
+ for(const line of lines.slice(index+1)){
+ const m=line.match(/^([ivxlcdm]+)\s+(.+)$/i);
+ if(m)items.push([m[1],m[2]]);else if(items.length)break;
+ }
+ if(!items.length)return null;
+ return {instruction:lines.slice(0,index).join('\n'),choices:items.map(x=>x[0]),html:'<aside class="p1-bank" aria-label="List of Headings"><h4>List of Headings</h4>'+items.map(([n,t])=>'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(n)+'</span><span>'+esc(t)+'</span></div>').join('')+'</aside>'};
+}
+function p1Notes(text,start,end){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const first=lines.findIndex(x=>! /^(?:Complete the notes|Choose |Write your answers|In boxes )/i.test(x));
+ if(first<0)return null;
+ const prefix=lines.slice(0,first).join('\n'),body=lines.slice(first);
+ const gap=/\b(\d{1,2})\s*[.…·_]{2,}/g;
+ const seen=[...body.join('\n').matchAll(gap)].map(x=>Number(x[1]));
+ if(seen.length!==end-start+1||seen.some((n,i)=>n!==start+i))return null;
+ const title=body.shift();if(!title||/^[•-]/.test(title)||/\b\d{1,2}\s*[.…·_]{2,}/.test(title))return null;
+ const blocks=[];
+ for(const line of body){
+ if(/^[•-]\s*/.test(line)){blocks.push({kind:line.startsWith('•')?'bullet':'sub',text:line.replace(/^[•-]\s*/,'')});continue;}
+ if(blocks.length&&blocks[blocks.length-1].kind!=='heading'&&(/^[a-z]/.test(line)||/^\d{1,2}\s*[.…·_]{2,}/.test(line))){blocks[blocks.length-1].text+=' '+line;continue;}
+ blocks.push({kind:'heading',text:line});
+ }
+ function fill(line){
+ let html='',last=0;
+ for(const m of line.matchAll(gap)){
+ const n=Number(m[1]);html+=esc(line.slice(last,m.index))+'<span class="p1-gap" id="row'+n+'"><span class="p1-gap-number">'+n+'</span>'+answerInput(n,'answer')+'</span>';last=m.index+m[0].length;
+ }return html+esc(line.slice(last));
+ }
+ const reviews=seen.map(n=>'<div class="review" id="review'+n+'" hidden></div>').join('');
+ return {instruction:prefix,html:'<div class="p1-notes"><h4>'+esc(title)+'</h4>'+blocks.map(b=>'<div class="p1-note-'+b.kind+'">'+fill(b.text)+'</div>').join('')+'<div class="p1-note-reviews">'+reviews+'</div></div>'};
+}
+
 let cards='';
 if(groups.length){
  for(let i=0;i<groups.length;i++){
@@ -237,8 +284,17 @@ if(groups.length){
   if(D.id==='cam11-test2-p1'&&gStart===5)instruction=instruction.split(/\bList of Dates\b/i)[0].trim();
   if(D.id==='cam11-test2-p3'&&gStart===31)instruction='Complete the summary using the list of words, A–H, below.\nWrite the correct letters, A–H, in boxes 31–33 on your answer sheet.';
   if(D.id==='cam11-test2-p1'&&gStart===9)instruction=instruction.replace(/Raising the hull of the Mary Rose: Stages one and two\s*$/i,'').trim();
-  cards+='<section class="question-section"><div class="questionsIntro"><div class="instructions"><h3>Questions '+gStart+'–'+gEnd+'</h3><div class="instruction-line">'+instruction.split(/\n+/).map(line=>esc(line.trim())).filter(Boolean).join('<br>')+'</div><div class="rule">'+(/TRUE.*FALSE.*NOT GIVEN/is.test(instruction)?'TRUE / FALSE / NOT GIVEN':/YES.*NO.*NOT GIVEN/is.test(instruction)?'YES / NO / NOT GIVEN':/Choose.*letters?/i.test(instruction)?'MULTIPLE CHOICE':/headings/i.test(instruction)?'MATCHING HEADINGS':/summary/i.test(instruction)?'SUMMARY COMPLETION' : /label the diagram/i.test(instruction)?'DIAGRAM LABEL COMPLETION':'READING QUESTIONS')+'</div></div></div>';
-  if(D.id==='cam11-test2-p1' && gStart===9){cards+=maryDiagram();}else if(D.id==='cam11-test2-p3' && gStart===31){cards+=neuroaestheticsSummary();}else{for(let n=Math.max(beginning,gStart);n<=Math.min(ending,gEnd);n++)cards+=questionCard(n,questionPrompt(groupText,n),instruction,groupText);}
+  const headingBank=D.passage===1?p1HeadingBank(groupText):null;
+  const notes=D.passage===1&&/complete the notes/i.test(groupText)?p1Notes(groupText,gStart,gEnd):null;
+  if(headingBank)instruction=headingBank.instruction;
+  if(notes)instruction=notes.instruction;
+  const rule=/TRUE.*FALSE.*NOT GIVEN/is.test(instruction)?'TRUE / FALSE / NOT GIVEN':/YES.*NO.*NOT GIVEN/is.test(instruction)?'YES / NO / NOT GIVEN':/Choose.*letters?/i.test(instruction)?'MULTIPLE CHOICE':/headings/i.test(instruction)?'MATCHING HEADINGS':/complete the notes/i.test(instruction)?'NOTE COMPLETION':/summary/i.test(instruction)?'SUMMARY COMPLETION':/label the diagram/i.test(instruction)?'DIAGRAM LABELLING':/complete the sentences/i.test(instruction)?'SENTENCE COMPLETION':/match each/i.test(instruction)?'MATCHING FEATURES':/which paragraph/i.test(instruction)?'MATCHING INFORMATION':'READING QUESTIONS';
+  cards+='<section class="question-section'+(D.passage===1?' p1-exam-section':'')+'"><div class="questionsIntro"><div class="instructions"><h3>Questions '+gStart+'–'+gEnd+'</h3>'+(D.passage===1?p1Instruction(instruction):'<div class="instruction-line">'+instruction.split(/\n+/).map(line=>esc(line.trim())).filter(Boolean).join('<br>')+'</div>')+'<div class="rule">'+rule+'</div></div></div>';
+  if(headingBank){
+   cards+=headingBank.html;
+   for(let n=gStart;n<=gEnd;n++)cards+='<div class="question-card p1-heading-question" id="row'+n+'"><div class="question-row"><span class="qno">'+n+'</span><div class="qcopy">'+esc(questionPrompt(groupText,n))+' '+inlineChoice(n,headingBank.choices)+'</div></div><div class="review" id="review'+n+'" hidden></div></div>';
+  }else if(notes){cards+=notes.html;}
+  else if(D.id==='cam11-test2-p1' && gStart===9){cards+=maryDiagram();}else if(D.id==='cam11-test2-p3' && gStart===31){cards+=neuroaestheticsSummary();}else{for(let n=Math.max(beginning,gStart);n<=Math.min(ending,gEnd);n++)cards+=questionCard(n,questionPrompt(groupText,n),instruction,groupText);}
   if(D.id==='cam11-test2-p1' && gStart===5)cards+=maryDateBank();
   cards+='</section>';
  }
