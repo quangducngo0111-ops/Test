@@ -180,6 +180,26 @@ body:has(#reader.lc-testing:not([hidden])) main{max-width:1500px!important}
 #reader.dolphin-reader.lc-testing #lcWorkspace .dolphin-scene-navigation{width:100%}
 #reader:not(.lc-testing) #libraryQuiz{margin-top:22px}
 @media(max-width:850px){#reader.lc-testing #lcWorkspace{grid-template-columns:1fr}#reader.lc-testing #lcWorkspace>.lc-reading-pane,#reader.lc-testing #lcWorkspace>#libraryQuiz{max-height:none;overflow:visible}#reader.lc-testing #lcWorkspace>.lc-reading-pane{border-right:0;border-bottom:1px solid #d5e7f7;padding:16px}#reader.lc-testing .lc-progress{position:static}#reader.dolphin-reader.lc-testing #lcWorkspace .dolphin-reading-split{height:650px}}
+</style><style id="library-topic-folders-v2">
+html body #topics{gap:18px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body #topics>button.topic-card{position:relative!important;isolation:isolate;overflow:hidden!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;padding:22px 24px 24px!important;min-height:192px!important;height:100%!important;width:100%!important;text-align:left!important;border-radius:23px!important;border:1px solid #a8d0f5!important;background:linear-gradient(135deg,#f5fbff 0%,#deefff 54%,#bbdfff 100%)!important;box-shadow:0 5px 0 #c8dff466,0 12px 25px #176bad16!important;transition:transform .2s,box-shadow .2s,border-color .2s!important}
+html body #topics>button.topic-card::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-60%;right:10%;width:115%;height:100%;border-radius:50%;transform:rotate(-20deg);background:linear-gradient(135deg,#ffffffc0,#ffffff15)}
+html body #topics>button.topic-card::after{content:"";position:absolute;z-index:-1;pointer-events:none;bottom:-39px;right:-23px;width:174px;height:72px;border-radius:80% 0 0 0;transform:rotate(-12deg);background:linear-gradient(120deg,#6ac6ff,#1479e6);box-shadow:0 -9px 0 #82cdff80,0 -19px 0 #b1dcff90}
+html body #topics>button.topic-card:hover{transform:translateY(-4px)!important;border-color:#4b9de9!important;box-shadow:0 7px 0 #c5dff477,0 16px 30px #165c9829!important}
+html body #topics .topic-top{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:12px}
+html body #topics .topic-icon{display:grid!important;place-items:center!important;width:56px!important;height:56px!important;flex:0 0 56px!important;border-radius:17px!important;border:1px solid #ffffffaa!important;background:linear-gradient(145deg,#57b6fc,#1378e1)!important;color:white!important;box-shadow:0 5px 12px #1479e630,inset 0 1px 0 #ffffff55!important}
+html body #topics .topic-icon svg{width:31px;height:31px;stroke:currentColor;display:block}
+html body #topics .topic-arrow{display:grid!important;place-items:center!important;width:31px!important;height:31px!important;border:1px solid #b9daf7;border-radius:50%;background:#ffffffb0;color:#1267b9!important}
+html body #topics .topic-arrow svg{width:17px;height:17px}
+html body #topics>button.topic-card:hover .topic-arrow{background:#1479e6;color:white!important;border-color:#1479e6}
+html body #topics>button.topic-card>strong{font-size:21px!important;font-weight:800!important;line-height:1.3!important;letter-spacing:-.025em!important;color:#103a70!important;margin:2px 0 0!important}
+html body #topics .topic-desc{font-size:13px!important;line-height:1.6!important;color:#315b80!important;margin:0!important}
+html body #topics .topic-count{display:inline-flex!important;align-items:center!important;gap:6px!important;margin-top:auto!important;padding:5px 10px!important;border:1px solid #c0dff8!important;border-radius:999px!important;background:#f1f9ffb5!important;color:#1764a5!important;font-weight:750!important;font-size:12px!important}
+html body #topics .topic-count svg{width:14px;height:14px}
+html body #topics>button.topic-card:focus-visible{outline:3px solid #1479e6!important;outline-offset:3px}
+@media(max-width:850px){html body #topics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:550px){html body #topics{grid-template-columns:1fr!important;gap:13px!important}html body #topics>button.topic-card{min-height:170px!important;padding:17px 20px!important}}
+@media(prefers-reduced-motion:reduce){html body #topics>button.topic-card{transition:none!important}}
 </style></head><body class="sc-reading-library sc-foundation-green-theme">
 <header><a class="return" href="../">Foundations</a><span class="brand">📖 Reading Library</span><span id="timer" class="timer sc-library-elapsed" aria-label="Thời gian đọc" role="timer" title="Thời gian đọc" hidden>00:00</span><a class="return" href="../../Vocabulary-Notebook/">📒 Sổ tay</a></header>
 <main>
@@ -316,16 +336,31 @@ function drawCards(){
  });
  $('topicCounter').textContent=data.filter(a=>articleTopic(a)===topicId).length+' bài hiện có';
 }
+const TOPIC_SHAPES={
+ animals:'<path d="M3 12c4-6 10-7 15-2l3-3v10l-3-3c-5 5-11 4-15-2Z"/><circle cx="8" cy="11" r=".7" fill="currentColor"/>',
+ health:'<path d="M20.8 5.8a5 5 0 0 0-7.1 0L12 7.5l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.1a5 5 0 0 0 0-7.1Z"/><path d="M5 12h4l2-3 2 6 2-3h4"/>',
+ fashion:'<path d="m8 3-5 3-2 5 5 2v8h12v-8l5-2-2-5-5-3c0 5-8 5-8 0Z"/>',
+ science:'<path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/><path d="M10 18h.01M15 17h.01"/>',
+ food:'<path d="M3 3v6a4 4 0 0 0 8 0V3M7 3v18M20 3c-4 3-5 7-5 11h5M20 3v18"/>',
+ travel:'<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M7 8v12m10-12v12"/>',
+ space:'<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="4" transform="rotate(-35 12 12)"/><path d="m20 3 1 2 2 1"/>',
+ plants:'<path d="M20 3C8 3 4 8 5 15c1 5 8 6 12 1 3-4 3-9 3-13ZM3 21 16 8M7 17v-5m5 0h5"/>',
+ sports:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10Zm0-4v4M3.5 9 8 10m8 0 4.5-1M9.5 15 7 19.5m7.5-4.5 2.5 4.5"/>'
+};
+function topicSvg(shape){const holder=document.createElement('span');holder.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg>';return holder.firstElementChild}
 function renderTopics(){
  const list=$('topics');list.replaceChildren();
  TOPICS.forEach(t=>{
   const count=data.filter(a=>articleTopic(a)===t.id).length;
   const card=document.createElement('button');card.type='button';card.className='article-card topic-card';
-  const icon=document.createElement('span');icon.className='emoji';icon.textContent=t.icon;
+  const top=document.createElement('div');top.className='topic-top';
+  const icon=document.createElement('span');icon.className='topic-icon';icon.append(topicSvg(TOPIC_SHAPES[t.id]||'<path d="M3 5h18v14H3z"/>'));
+  const arrow=document.createElement('span');arrow.className='topic-arrow';arrow.append(topicSvg('<path d="m9 6 6 6-6 6"/>'));
+  top.append(icon,arrow);
   const title=document.createElement('strong');title.textContent=t.title;
   const desc=document.createElement('span');desc.className='topic-desc';desc.textContent=t.desc;
-  const number=document.createElement('span');number.className='pill';number.textContent=count+' bài đọc';
-  card.append(icon,title,desc,number);
+  const number=document.createElement('span');number.className='topic-count';number.append(topicSvg('<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>'),document.createTextNode(count+' bài đọc'));
+  card.append(top,title,desc,number);
   card.onclick=()=>openTopic(t.id);
   list.append(card);
  });
