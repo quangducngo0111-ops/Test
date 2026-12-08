@@ -29,7 +29,7 @@
 </main>
 <script>
 const TREE='https://api.github.com/repos/quangducngo0111-ops/Test/git/trees/main?recursive=1';
-const ROOT='Practice/Reading/MatchingInformation/';
+const ROOT='Practice/Reading/Matching Information/';
 function student(){try{const s=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(s&&s.name&&s.className)studentInfo.textContent=`${s.name} · ${s.className}`;}catch(e){}}
 function num(s){const m=String(s||'').match(/\d+/);return m?Number(m[0]):9999}
 async function load(){try{const r=await fetch(TREE,{cache:'no-store'});if(!r.ok)throw new Error(r.status);const d=await r.json();const escaped=ROOT.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp('^'+escaped+'\\d+/index\\.html$','i');const items=d.tree.filter(x=>x.type==='blob'&&re.test(x.path)).map(x=>{const folder=x.path.slice(ROOT.length).split('/')[0];return{n:num(folder),folder,url:'./'+folder+'/'};}).sort((a,b)=>a.n-b.n);count.textContent=`${items.length} đề`;grid.innerHTML=items.length?items.map(x=>`<a class="card" href="${x.url}"><div class="badge">${String(x.n).padStart(2,'0')}</div><div class="copy"><b>Matching Information ${String(x.n).padStart(2,'0')}</b><span>Reading practice</span></div><div class="arrow">→</div></a>`).join(''):'<div class="empty">Chưa có đề trong dạng bài này.</div>';}catch(e){grid.innerHTML='<div class="empty">Không tải được danh sách đề.</div>';}}
