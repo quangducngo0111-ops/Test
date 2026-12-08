@@ -1,3567 +1,414 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="practice-title" content="The History of Glass">
-<meta name="practice-description" content="Note Completion + TRUE/FALSE/NOT GIVEN">
-<meta name="practice-questions" content="13">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<!-- Hide the start gate before first paint when Portal identity is already saved. -->
-<style>html.sc-identified-student #start{display:none!important}</style>
-<script>
-(function(){
- try{
-  const p=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');
-  const valid=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
-  if(p&&String(p.name||'').trim()&&valid.some(c=>c.toLowerCase()===String(p.className||'').trim().toLowerCase()))
-   document.documentElement.classList.add('sc-identified-student');
- }catch(e){}
-})();
-</script>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Reading Passage 1 — 01 | The History of Glass</title>
-
-<style>
-
-:root{
-  --purple:#281260;
-  --purple2:#5135a6;
-  --blue:#2f6fdf;
-  --ink:#202636;
-  --muted:#6f7890;
-  --line:#e4e7ef;
-  --bg:#f5f7fb;
-  --good:#16845b;
-  --bad:#b83345;
-}
-
-*{
-  box-sizing:border-box;
-}
-
-html,
-body{
-  margin:0;
-  min-height:100%;
-
-  font-family:
-    Inter,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Arial,
-    sans-serif;
-
-  color:var(--ink);
-  background:var(--bg);
-}
-
-button,
-input,
-select{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.top{
-  position:sticky;
-  top:0;
-  z-index:30;
-
-  background:
-    linear-gradient(
-      100deg,
-      #1c0e49,
-      #281260,
-      #37217e
-    );
-
-  color:#fff;
-
-  box-shadow:
-    0 8px 22px
-    rgba(40,18,96,.14);
-}
-
-.topin{
-  width:min(
-    1400px,
-    calc(100% - 18px)
-  );
-
-  min-height:62px;
-
-  margin:auto;
-
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-
-  gap:10px;
-}
-
-.left{
-  display:flex;
-  align-items:center;
-
-  gap:9px;
-
-  min-width:0;
-}
-
-.back{
-  color:#fff;
-
-  text-decoration:none;
-
-  border:
-    1px solid rgba(255,255,255,.25);
-
-  padding:
-    7px 10px;
-
-  border-radius:9px;
-
-  font-size:11px;
-
-  font-weight:900;
-
-  white-space:nowrap;
-}
-
-.brand{
-  font-weight:950;
-
-  white-space:nowrap;
-
-  overflow:hidden;
-
-  text-overflow:ellipsis;
-}
-
-.student{
-  font-size:11px;
-
-  font-weight:800;
-
-  background:
-    rgba(255,255,255,.1);
-
-  border:
-    1px solid rgba(255,255,255,.18);
-
-  padding:
-    7px 10px;
-
-  border-radius:999px;
-}
-
-.timer{
-  font-variant-numeric:
-    tabular-nums;
-
-  font-size:19px;
-
-  font-weight:950;
-
-  background:
-    rgba(255,255,255,.13);
-
-  padding:
-    8px 11px;
-
-  border-radius:9px;
-}
-
-
-/* =========================================================
-   PAGE
-========================================================= */
-
-.page{
-  width:min(
-    1400px,
-    calc(100% - 18px)
-  );
-
-  margin:auto;
-
-  padding:
-    18px 0 46px;
-}
-
-.hero{
-  display:flex;
-
-  align-items:end;
-
-  justify-content:space-between;
-
-  gap:18px;
-
-  margin-bottom:13px;
-}
-
-.hero h1{
-  margin:0;
-
-  color:#21164b;
-
-  font-size:27px;
-
-  letter-spacing:-.03em;
-}
-
-.hero p{
-  margin:
-    4px 0 0;
-
-  color:var(--muted);
-
-  font-size:11.5px;
-}
-
-.progress-wrap{
-  min-width:245px;
-}
-
-.progress-row{
-  display:flex;
-
-  justify-content:space-between;
-
-  gap:10px;
-
-  color:var(--muted);
-
-  font-size:10.5px;
-
-  font-weight:850;
-
-  margin-bottom:5px;
-}
-
-.progress{
-  height:7px;
-
-  background:#e5e8ef;
-
-  border-radius:999px;
-
-  overflow:hidden;
-}
-
-.progress i{
-  display:block;
-
-  width:0;
-
-  height:100%;
-
-  background:
-    linear-gradient(
-      90deg,
-      var(--purple2),
-      var(--blue)
-    );
-
-  transition:
-    width .2s ease;
-}
-
-
-/* =========================================================
-   WORKSPACE
-========================================================= */
-
-.workspace{
-  display:grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  min-height:
-    calc(100vh - 190px);
-
-  border:
-    1px solid var(--line);
-
-  border-radius:18px;
-
-  overflow:hidden;
-
-  background:#fff;
-
-  box-shadow:
-    0 8px 24px
-    rgba(35,25,75,.05);
-}
-
-.pane{
-  min-width:0;
-
-  overflow:auto;
-
-  max-height:
-    calc(100vh - 205px);
-
-  scroll-behavior:smooth;
-}
-
-.passage{
-  border-right:
-    1px solid var(--line);
-
-  background:#fff;
-}
-
-.questions{
-  background:#fafbfe;
-}
-
-.content{
-  padding:
-    20px 23px;
-}
-
-
-/* =========================================================
-   PASSAGE
-========================================================= */
-
-.passage-title{
-  text-align:center;
-
-  margin-bottom:18px;
-}
-
-.passage-title .label{
-  font-size:10px;
-
-  font-weight:950;
-
-  letter-spacing:.09em;
-
-  color:#6a4db4;
-
-  text-transform:uppercase;
-}
-
-.passage-title h2{
-  margin:
-    5px 0;
-
-  color:#21164b;
-
-  font-size:21px;
-}
-
-.passage-title p{
-  margin:0;
-
-  color:var(--muted);
-
-  font-size:11px;
-
-  text-align:center;
-
-  line-height:1.5;
-}
-
-.passage-paragraph{
-  position:relative;
-
-  padding:
-    0 0 0 34px;
-
-  margin:
-    0 0 17px;
-
-  font-size:13.4px;
-
-  line-height:1.78;
-
-  text-align:justify;
-
-  border-radius:8px;
-}
-
-.paragraph-letter{
-  position:absolute;
-
-  left:0;
-  top:0;
-
-  width:24px;
-  height:24px;
-
-  border-radius:7px;
-
-  display:grid;
-
-  place-items:center;
-
-  background:#eee9ff;
-
-  color:#4b318e;
-
-  font-size:10.5px;
-
-  font-weight:950;
-}
-
-
-/* =========================================================
-   EVIDENCE - CHỈ SÁNG ĐÚNG CÂU
-========================================================= */
-
-.evidence-source{
-  border-radius:4px;
-
-  transition:
-    background .28s ease,
-    box-shadow .28s ease,
-    color .28s ease;
-}
-
-.evidence-source.evidence-focus{
-  background:#fff1a8;
-
-  box-shadow:
-    0 0 0 2px rgba(245,190,35,.24),
-    0 2px 9px rgba(245,190,35,.24);
-
-  color:#202636;
-
-  padding:2px 3px;
-
-  margin:-2px -3px;
-
-  animation:
-    evidencePulse .75s ease 2;
-}
-
-@keyframes evidencePulse{
-
-  0%{
-    background:#fff7c9;
-
-    box-shadow:
-      0 0 0 1px rgba(245,190,35,.14);
-  }
-
-  50%{
-    background:#ffe977;
-
-    box-shadow:
-      0 0 0 4px rgba(245,190,35,.23),
-      0 3px 13px rgba(245,190,35,.3);
-  }
-
-  100%{
-    background:#fff1a8;
-
-    box-shadow:
-      0 0 0 2px rgba(245,190,35,.24),
-      0 2px 9px rgba(245,190,35,.24);
-  }
-
-}
-
-
-
-.tfng-guide{
-  margin:12px 0 4px;
-  display:grid;
-  gap:8px;
-}
-
-.tfng-guide > div{
-  display:grid;
-  grid-template-columns:120px 1fr;
-  gap:12px;
-  align-items:start;
-  color:#303747;
-  font-size:11.5px;
-  line-height:1.55;
-}
-
-.tfng-guide b{
-  color:#21164b;
-  letter-spacing:.01em;
-}
-
-@media(max-width:620px){
-  .tfng-guide > div{
-    grid-template-columns:92px 1fr;
-    gap:8px;
-  }
-}
-
-/* =========================================================
-   QUESTIONS
-========================================================= */
-
-.instructions{
-  margin-bottom:13px;
-}
-
-.instructions h3{
-  margin:
-    0 0 6px;
-
-  color:#21164b;
-
-  font-size:17px;
-}
-
-.instructions p{
-  margin:
-    3px 0;
-
-  color:var(--muted);
-
-  font-size:11.5px;
-
-  line-height:1.55;
-}
-
-.rule{
-  display:inline-block;
-
-  padding:
-    7px 10px;
-
-  margin:
-    7px 0 10px;
-
-  border-radius:8px;
-
-  background:#f0ecff;
-
-  color:#5c43b2;
-
-  font-size:10.5px;
-
-  font-weight:900;
-}
-
-.question-section
-+
-.question-section{
-  margin-top:24px;
-
-  padding-top:22px;
-
-  border-top:
-    1px solid var(--line);
-}
-
-.heading-list{
-  margin:
-    11px 0 14px;
-
-  padding:
-    12px 14px;
-
-  border:
-    1px solid #ddd8f2;
-
-  border-radius:12px;
-
-  background:#fff;
-}
-
-.heading-list-title{
-  font-size:12px;
-
-  font-weight:950;
-
-  color:#21164b;
-
-  margin-bottom:9px;
-}
-
-.heading-grid{
-  display:grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
-  gap:
-    6px 14px;
-}
-
-.heading-item{
-  font-size:10.8px;
-
-  line-height:1.45;
-
-  color:#4d5363;
-}
-
-.heading-item b{
-  display:inline-block;
-
-  width:28px;
-
-  color:#5c43b2;
-}
-
-.question-card{
-  margin:
-    8px 0;
-
-  padding:12px;
-
-  border:
-    1px solid var(--line);
-
-  border-radius:11px;
-
-  background:#fff;
-
-  transition:
-    .15s ease;
-}
-
-.question-card:focus-within{
-  border-color:#c5b8f2;
-
-  box-shadow:
-    0 0 0 3px
-    rgba(81,53,166,.05);
-}
-
-.question-card.correct-card{
-  border-color:#9ddbbc;
-
-  background:#f8fffb;
-}
-
-.question-card.wrong-card{
-  border-color:#efbdc4;
-
-  background:#fffafb;
-}
-
-.question-row{
-  display:flex;
-
-  align-items:center;
-
-  gap:9px;
-}
-
-.qno{
-  display:inline-flex;
-
-  align-items:center;
-
-  justify-content:center;
-
-  flex:
-    0 0 30px;
-
-  height:30px;
-
-  border-radius:8px;
-
-  background:#eee9ff;
-
-  color:#4b318e;
-
-  font-size:10.5px;
-
-  font-weight:950;
-}
-
-.qcopy{
-  flex:1;
-
-  min-width:0;
-
-  font-size:11.7px;
-
-  line-height:1.55;
-
-  color:#303747;
-}
-
-.qcopy b{
-  color:#21164b;
-}
-
-.answer-select{
-  width:210px;
-
-  max-width:44%;
-
-  padding:
-    8px 9px;
-
-  border:
-    1px solid #cdd3df;
-
-  border-radius:8px;
-
-  outline:none;
-
-  background:#fff;
-
-  color:#2d3342;
-
-  font-size:10.8px;
-
-  font-weight:800;
-}
-
-.answer-select:focus{
-  border-color:#6a55bf;
-
-  box-shadow:
-    0 0 0 3px
-    rgba(81,53,166,.08);
-}
-
-.answer-select.correct{
-  border-color:#8ed6b4;
-
-  background:#f4fcf7;
-
-  color:#126b48;
-}
-
-.answer-select.wrong{
-  border-color:#efb7bf;
-
-  background:#fff7f8;
-
-  color:#9b2838;
-}
-
-
-/* =========================================================
-   REVIEW
-========================================================= */
-
-.review-list{
-  margin-top:14px;
-}
-
-.inline-review{
-  margin-top:10px;
-
-  padding:12px;
-
-  border:
-    1px solid #f0d0d5;
-
-  border-left:
-    4px solid var(--bad);
-
-  border-radius:9px;
-
-  background:#fffafb;
-
-  font-size:11px;
-
-  line-height:1.55;
-}
-
-.review-title{
-  font-weight:950;
-
-  color:#21164b;
-
-  margin-bottom:7px;
-}
-
-.review-row{
-  display:grid;
-
-  grid-template-columns:
-    105px 1fr;
-
-  gap:
-    5px 8px;
-
-  margin:
-    4px 0;
-}
-
-.review-label{
-  color:var(--muted);
-
-  font-weight:800;
-}
-
-.review-user{
-  color:var(--bad);
-
-  font-weight:900;
-}
-
-.review-correct{
-  color:var(--good);
-
-  font-weight:900;
-}
-
-.compare-box{
-  margin-top:12px;
-
-  padding:13px;
-
-  background:#f8f7ff;
-
-  border:
-    1px solid #ddd6fb;
-
-  border-radius:10px;
-}
-
-.compare-heading{
-  color:#281260;
-
-  font-weight:950;
-
-  margin-bottom:10px;
-}
-
-.compare-item{
-  margin-top:10px;
-}
-
-.compare-label{
-  margin-bottom:4px;
-
-  color:#6f7890;
-
-  font-size:9.5px;
-
-  font-weight:950;
-
-  text-transform:uppercase;
-
-  letter-spacing:.04em;
-}
-
-.compare-text,
-.compare-analysis{
-  padding:
-    9px 10px;
-
-  background:#fff;
-
-  border:
-    1px solid #e5e7ee;
-
-  border-radius:7px;
-
-  line-height:1.6;
-}
-
-.passage-evidence{
-  position:relative;
-
-  padding:
-    10px 35px 10px 10px;
-
-  background:#eef3ff;
-
-  border:
-    1px solid #d6dffb;
-
-  border-left:
-    3px solid #5773d9;
-
-  border-radius:7px;
-
-  color:#293a70;
-
-  font-style:italic;
-
-  line-height:1.6;
-
-  cursor:pointer;
-
-  transition:
-    .15s ease;
-}
-
-.passage-evidence:hover{
-  background:#e5ecff;
-
-  transform:
-    translateY(-1px);
-}
-
-.passage-evidence::after{
-  content:"↗";
-
-  position:absolute;
-
-  right:12px;
-
-  top:50%;
-
-  transform:
-    translateY(-50%);
-
-  font-size:16px;
-
-  font-style:normal;
-
-  font-weight:950;
-
-  color:#5b43b5;
-}
-
-.evidence-help{
-  margin-top:5px;
-
-  color:#7b8292;
-
-  font-size:9.5px;
-
-  font-style:normal;
-}
-
-.conclusion{
-  margin-top:10px;
-
-  padding:
-    9px 10px;
-
-  border:
-    1px solid #bde5ce;
-
-  background:#f2fff8;
-
-  border-radius:7px;
-
-  color:#126b48;
-
-  font-weight:900;
-}
-
-
-/* =========================================================
-   HIGHLIGHT / NOTE
-========================================================= */
-
-mark.user-highlight{
-  background:#fff29a;
-
-  color:inherit;
-
-  border-radius:3px;
-
-  cursor:pointer;
-}
-
-.note-anchor{
-  background:#ffe6a6;
-
-  border-bottom:
-    2px dotted #e28b19;
-
-  border-radius:2px;
-
-  cursor:pointer;
-}
-
-.selection-menu{
-  position:fixed;
-
-  z-index:90;
-
-  display:none;
-
-  gap:5px;
-
-  padding:6px;
-
-  background:#21164b;
-
-  border-radius:10px;
-
-  box-shadow:
-    0 12px 30px
-    rgba(25,18,65,.22);
-}
-
-.selection-menu.show{
-  display:flex;
-}
-
-.selection-menu button{
-  border:0;
-
-  background:#fff;
-
-  color:#35285e;
-
-  border-radius:7px;
-
-  padding:
-    7px 9px;
-
-  font-size:10.5px;
-
-  font-weight:900;
-
-  white-space:nowrap;
-}
-
-.selection-menu button.danger{
-  color:#a31e31;
-
-  background:#fff1f3;
-}
-
-
-/* =========================================================
-   BOTTOM
-========================================================= */
-
-.bottom{
-  position:sticky;
-
-  bottom:0;
-
-  z-index:20;
-
-  width:min(
-    1400px,
-    calc(100% - 18px)
-  );
-
-  margin:auto;
-
-  padding:
-    9px 0 6px;
-
-  background:
-    linear-gradient(
-      to top,
-      var(--bg) 75%,
-      rgba(245,247,251,.88)
-    );
-
-  display:flex;
-
-  align-items:center;
-
-  gap:10px;
-}
-
-.nav{
-  display:flex;
-
-  gap:5px;
-
-  flex:1;
-
-  overflow-x:auto;
-
-  padding-bottom:2px;
-}
-
-.nav button{
-  flex:
-    0 0 31px;
-
-  width:31px;
-
-  height:31px;
-
-  border:
-    1px solid var(--line);
-
-  background:#fff;
-
-  border-radius:7px;
-
-  font-size:9.5px;
-
-  font-weight:900;
-}
-
-.nav button.answered{
-  background:#e7efff;
-
-  border-color:#c4d5ff;
-}
-
-.nav button.correct{
-  background:#dff0e7;
-
-  border-color:#8ed6b4;
-}
-
-.nav button.wrong{
-  background:#f4ddd8;
-
-  border-color:#f0b5bd;
-}
-
-.submit,
-.btn{
-  border:0;
-
-  background:
-    linear-gradient(
-      100deg,
-      var(--purple),
-      var(--purple2)
-    );
-
-  color:#fff;
-
-  border-radius:9px;
-
-  padding:
-    10px 15px;
-
-  font-weight:900;
-}
-
-
-/* =========================================================
-   OVERLAYS
-========================================================= */
-
-.overlay,
-.start{
-  position:fixed;
-
-  inset:0;
-
-  z-index:100;
-
-  background:
-    rgba(15,11,35,.62);
-
-  display:grid;
-
-  place-items:center;
-
-  padding:18px;
-}
-
-.start{
-  z-index:120;
-}
-
-.hidden{
-  display:none;
-}
-
-.result,
-.start-card{
-  width:min(
-    590px,
-    100%
-  );
-
-  max-height:88vh;
-
-  overflow:auto;
-
-  background:#fff;
-
-  border-radius:18px;
-
-  padding:22px;
-
-  box-shadow:
-    0 24px 70px
-    rgba(18,10,53,.28);
-}
-
-.start-card{
-  width:min(
-    460px,
-    100%
-  );
-}
-
-.score{
-  font-size:38px;
-
-  font-weight:950;
-
-  color:#21164b;
-
-  margin:
-    7px 0;
-}
-
-.field{
-  margin:
-    9px 0;
-}
-
-.field label{
-  display:block;
-
-  margin-bottom:5px;
-
-  font-size:10.5px;
-
-  font-weight:900;
-}
-
-.field input{
-  width:100%;
-
-  padding:10px;
-
-  border:
-    1px solid #d5d9e2;
-
-  border-radius:9px;
-}
-
-.start-card .btn{
-  width:100%;
-
-  margin-top:10px;
-}
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
+<!doctype html><html lang="vi"><head><script>/* Hide the identity gate before first paint only when the student identity came from the Smartcom portal. */(function(){document.documentElement.classList.add('sc-auth-loading');try{var p=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');var valid=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];if(p&&String(p.name||'').trim()&&valid.some(function(c){return c.toLowerCase()===String(p.className||'').trim().toLowerCase()}))document.documentElement.classList.add('sc-identified-student')}catch(e){}document.addEventListener('DOMContentLoaded',function(){document.documentElement.classList.remove('sc-auth-loading')})})();</script><style>html.sc-auth-loading #start{visibility:hidden!important}html.sc-identified-student #start{display:none!important}
+/* Listening Practice 4 Parts: compact in-line answers matching IELTS note sheets. */
+.blank-inline,.ielts-sheet .blank-inline,.blank-question .blank-inline{
+ display:inline-block!important;vertical-align:baseline!important;
+ width:96px!important;min-width:72px!important;max-width:28vw!important;
+ height:31px!important;min-height:31px!important;margin:0 4px!important;
+ padding:2px 7px!important;border:1px solid #b9cfe4!important;
+ border-bottom:2px solid #176FAF!important;border-radius:5px!important;
+ background:white!important;text-align:center!important;font-size:13px!important;
+ font-weight:600!important;box-shadow:none!important
+}
+.blank-inline:focus{outline:2px solid #8fc2e8!important;outline-offset:1px!important}
+.sheet-q-num{color:#176FAF!important;margin-right:3px}
+.paper-notes li{line-height:2!important;margin:9px 0!important}
+
+/* Reading-style post-submission split review, shared by all Listening Practice lessons */
+#reviewWorkspace.review-active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+#reviewWorkspace.review-active #questions{min-width:0;grid-column:2;grid-row:1}
+#reviewWorkspace.review-active #transcriptDetails{display:block!important;grid-column:1;grid-row:1;position:sticky;top:74px;min-width:0;max-height:calc(100vh - 96px);overflow:auto;padding:14px;border:1px solid #bdd6e9;border-radius:15px;background:#fff}
+#reviewWorkspace.review-active #transcriptDetails summary{font-weight:800;color:#176FAF;cursor:default;position:sticky;top:-14px;background:#fff;padding:10px 2px;z-index:2}
+#reviewWorkspace.review-active .transcript{max-height:none;overflow:visible}
+#reviewWorkspace.review-active .transcript-line{line-height:1.9;font-size:13px;padding:9px;border-bottom:1px solid #e7eef5}
+#reviewWorkspace.review-active .transcript-line.focused{background:#fff5cf;border-left:4px solid #dda83d;border-radius:8px}
+#reviewWorkspace.review-active .inline-review{display:block;min-width:0;margin:7px 0 17px}
+#reviewWorkspace.review-active .inline-review .review-deep{margin:0;padding:12px 13px;border:1px solid #c9ddec;border-radius:12px;background:#f8fbff}
+#reviewWorkspace.review-active .inline-review .review-deep h4{margin:0 0 9px;font-size:14px}
+#reviewWorkspace.review-active .inline-review .review-deep .rgrid{font-size:12px}
+#reviewWorkspace.review-active .inline-review .review-deep blockquote{font-size:12px;line-height:1.65}
+#reviewWorkspace.review-active .inline-review .actions{display:flex;flex-wrap:wrap;gap:7px}
+#reviewWorkspace.review-active .inline-review .actions button{font-size:12px;padding:8px 10px}
+#reviewWorkspace.review-active .answerLine,
+#reviewWorkspace.review-active .sheet-feedback-slot,
+#reviewWorkspace.review-active .matching-feedback{display:none}
 @media(max-width:900px){
-
-  .workspace{
-    grid-template-columns:
-      1fr;
-  }
-
-  .passage{
-    border-right:0;
-
-    border-bottom:
-      1px solid var(--line);
-  }
-
-  .pane{
-    max-height:none;
-  }
-
-  .hero{
-    flex-direction:column;
-
-    align-items:stretch;
-  }
-
-  .progress-wrap{
-    min-width:0;
-  }
-
-  .heading-grid{
-    grid-template-columns:
-      1fr;
-  }
-
-  .question-row{
-    align-items:flex-start;
-
-    flex-wrap:wrap;
-  }
-
-  .answer-select{
-    width:100%;
-
-    max-width:none;
-
-    margin-left:39px;
-  }
-
+ #reviewWorkspace.review-active{grid-template-columns:minmax(0,1fr)}
+ #reviewWorkspace.review-active #transcriptDetails{position:relative;top:0;grid-column:1;grid-row:1;max-height:340px}
+ #reviewWorkspace.review-active #questions{grid-column:1;grid-row:2}
 }
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listening Practice 04 · Parts 1–4</title><style>
+:root{--ink:#21164b;--purple:#6540cc;--muted:#697590;--line:#e0e6f2;--bg:#f5f7fc;--good:#16734b;--bad:#ba415b}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#242c41;background:radial-gradient(circle at 3% 0%,#e9e5ff,transparent 30%),linear-gradient(120deg,#faf9ff,#f1f7ff)}a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 17px}.top{background:#fffc;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}.topin{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}.back,.softbtn{background:white;border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:#34226a;font-weight:800;font-size:12px}.brand{font-size:15px;font-weight:900;color:var(--ink)}.hero{margin:26px 0 19px;padding:27px;border:1px solid white;border-radius:24px;background:linear-gradient(115deg,#fff,#f6f2ff,#ecf6ff);box-shadow:0 12px 30px #20124e10}.eyebrow{font-size:11px;font-weight:900;color:var(--purple);letter-spacing:.1em}.hero h1{color:var(--ink);font-size:clamp(27px,3.5vw,36px);margin:8px 0 6px}.hero p,.hint{font-size:13px;color:var(--muted);line-height:1.7}.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 20px #21184b07}.tile{padding:20px}.tile h3{margin:0 0 6px;color:var(--ink)}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.pill{background:#ede8ff;color:#6240c5;padding:5px 10px;border-radius:40px;font-size:11px;font-weight:800}.panel{padding:22px;margin:17px 0}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between}.section-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.section-tabs button{padding:11px 14px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;font-weight:800;font-size:12px}.section-tabs button.active{background:var(--purple);border-color:var(--purple);color:white}.audio{border:1px solid var(--line);border-radius:13px;background:#f8f8ff;padding:14px;margin:17px 0}.audio audio{width:100%;margin-top:10px}.notice{border:1px dashed #d6cafa;background:#fbfaff;border-radius:12px;padding:12px;color:#6d6293;font-size:12px;line-height:1.6}.question{padding:16px;margin:13px 0;border:1px solid var(--line);border-radius:14px;background:#fff}.question h4{margin:0 0 10px;font-size:14px;color:var(--ink);line-height:1.7}.question .n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:#f0ebff;color:var(--purple);font-weight:900;margin-right:8px}.q-input{padding:12px;border:1px solid #cdd4e4;border-radius:10px;width:100%;max-width:450px;font-size:14px}.options{display:grid;gap:8px;margin-top:11px}.option{display:flex;gap:10px;align-items:start;border:1px solid #e4e6ee;border-radius:10px;padding:10px;cursor:pointer;font-size:13px;line-height:1.55}.option:has(input:checked){border-color:#8d73d9;background:#f7f3ff}.option input{margin-top:3px;accent-color:#6440cb}.rowactions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 45px}.primary{background:var(--purple);color:white;padding:12px 17px;border:1px solid var(--purple);border-radius:11px;font-weight:850}.primary:disabled{opacity:.5}.status{font-size:12px;color:var(--muted)}.result{border-radius:18px;border:1px solid #cde8d7;background:#f4fbf7;padding:20px}.result-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:16px}.restart-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(100deg,#6540cc,#347fce);color:#fff;border:0;border-radius:11px;padding:12px 18px;font-size:13px;font-weight:900;box-shadow:0 5px 14px #6540cc24;transition:transform .15s,box-shadow .15s}.restart-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px #6540cc30}.restart-btn:focus-visible{outline:3px solid #a995ed;outline-offset:3px}.score{color:var(--good);font-size:36px;font-weight:950}.correct{border-color:#afe4ca;background:#f8fffb}.wrong{border-color:#f0c3cc;background:#fffafb}.answerLine{font-size:12px;margin-top:10px;line-height:1.65}.answerLine b{color:#19734d}.transcript{white-space:pre-wrap;line-height:1.75;font-size:13px;max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fafbff;padding:18px}.transcript mark{background:#fff1ac;color:inherit;border-radius:3px}.transcriptbox{margin-top:15px}.transcriptbox summary{cursor:pointer;font-weight:800;color:#473185}.footer{margin-top:40px;text-align:center;color:#8992a7;font-size:11px} .hide{display:none!important}@media(max-width:720px){.cards{grid-template-columns:1fr}.panel{padding:15px}.hero{padding:20px}.topin{min-height:58px}.brand{font-size:12px}}
 
+/* Inline note/table completion: answer appears precisely at the blank */
+.question.blank-question{background:#fcfcff;border-color:#e2dcef}
+.blank-question h4{font-size:15px;font-weight:550;line-height:2.35;margin:0}
+.blank-question .n{vertical-align:middle;margin-right:12px}
+.blank-inline{display:inline-block;vertical-align:middle;width:clamp(105px,16vw,190px);max-width:100%;height:38px;margin:3px 5px;padding:5px 11px;border:1.5px solid #b9a8e5;border-bottom:3px solid #7150c8;border-radius:8px;background:#fff;color:#22124b;outline:none;font:700 14px Inter,system-ui,Arial,sans-serif;text-align:center;transition:border-color .2s,box-shadow .2s}
+.blank-inline:focus{border-color:#603bc2;box-shadow:0 0 0 3px #b9a2fa55}
+.blank-inline::placeholder{font-weight:450;color:#aaa2bf;font-size:12px}
+.blank-inline:disabled{background:#f2f2f6;color:#21164b;opacity:1}
+.blank-inline.good-answer{border-color:#36a479;background:#f1fcf6}
+.blank-inline.bad-answer{border-color:#cf6a7f;background:#fff5f6}
+@media(max-width:650px){.blank-question h4{line-height:2.15}.blank-inline{width:130px;max-width:60vw}}
 
-@media(max-width:620px){
+/* Clean IELTS question paper: retains original purple theme */
+.sheet{background:#fff;border:1px solid #e1e5ef;border-radius:17px;padding:22px;margin:16px 0 25px;box-shadow:0 8px 22px #29185f09;overflow-x:auto}
+.sheet h3{color:#281260;margin:0 0 9px;font-size:19px}
+.sheet-instruction{color:#59647b;font-size:13px;line-height:1.7;margin:4px 0}
+.sheet-rule{font-size:13px;font-style:italic;margin:5px 0 20px;color:#392c6b}
+.paper{border:1px solid #dfe2ee;border-radius:10px;overflow:hidden;background:#fff}
+.paper-title{text-align:center;font-weight:900;font-size:18px;background:#f8f6ff;color:#281260;padding:13px;border-bottom:1px solid #e2e1ef}
+.paper-body{padding:15px 19px 18px}
+.paper-line{line-height:2.35;margin:7px 0;font-size:15px;color:#263145}
+.paper-sub{font-size:15px;font-weight:850;margin:15px 0 6px;color:#241654}
+.paper ul{margin:5px 0;padding-left:23px}.paper li{margin:8px 0;line-height:2.3;color:#263145;font-size:15px}
+.paper ul ul{margin-top:3px}
+.paper-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:620px;font-size:14px;color:#293046}
+.paper-table th{font-weight:850;color:#281260;background:#f6f3ff;text-align:left}
+.paper-table td,.paper-table th{padding:13px 14px;vertical-align:top;border:1px solid #e0e3ef;line-height:2}
+.paper-table td p{margin:0 0 9px}
+.blank-wrap{display:inline-flex;gap:6px;align-items:center;vertical-align:middle;white-space:nowrap;margin:2px 3px}
+.blank-num{font-size:12px;color:#6347ba;font-weight:900}
+.blank-inline{display:inline-block!important;width:132px!important;max-width:100%!important;min-width:85px!important;border:1.5px solid #a9a4d5!important;border-bottom:2px solid #7857d6!important;border-radius:8px!important;background:#faf9ff!important;padding:7px 10px!important;font:inherit!important;font-size:14px!important;color:#281260!important;vertical-align:middle!important;outline:0!important}
+.blank-inline:focus{border-color:#6540cc!important;box-shadow:0 0 0 3px #7558d324!important;background:#fff!important}
+.blank-inline.good-answer{background:#ecfff2!important;border-color:#42a772!important}
+.blank-inline.bad-answer{background:#fff2f5!important;border-color:#ce657e!important}
+.sheet .answerLine{font-size:12px;margin-top:5px}
+.blank-wrap.correct input{border-color:#42a772!important;background:#ecfff2!important}.blank-wrap.wrong input{border-color:#ce657e!important;background:#fff2f5!important}
+@media(max-width:720px){.sheet{padding:14px}.paper-body{padding:12px}.paper-line,.paper li{font-size:14px}.paper-table{font-size:13px;min-width:570px}.paper-table td,.paper-table th{padding:9px}.blank-inline{width:112px!important}}
 
-  .student{
-    display:none;
-  }
+/* Audio controls: matches the purple Listening Part 3+4 player */
+.player-box{background:white;border:1px solid #e4e2f0;border-radius:17px;padding:17px;margin:17px 0 19px;box-shadow:0 5px 16px #20124808}
+.player-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
+.player-tab{border:1px solid #dcd5f1;border-radius:9px;background:#fff;color:#452697;padding:10px 12px;font-size:12px;font-weight:850;cursor:pointer}
+.player-tab.active{background:#281260;border-color:#281260;color:white}
+.player-head{display:flex;align-items:center;gap:10px;margin:5px 0 12px}
+.player-icon{font-size:20px;border-radius:11px;background:#efebff;padding:8px}
+.player-head b{font-size:13px;color:#21164b}
+.player-head p{margin:3px 0;color:#8991ad;font-size:11px}
+.player-time{margin-left:auto;white-space:nowrap;color:#281260;font-weight:900;font-size:12px;font-variant-numeric:tabular-nums}
+.player-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.player-controls button{font-family:inherit;font-weight:800;cursor:pointer;border-radius:10px;border:1px solid #e0dced;background:white;color:#291760;min-height:38px;padding:8px 11px}
+.player-controls .player-main{background:#281260;color:white;border-color:#281260;min-width:43px;font-size:17px}
+.player-seek{flex:1 1 200px;min-width:120px;accent-color:#6036bd;cursor:pointer}
+.player-volume{width:78px;accent-color:#6036bd;cursor:pointer}
+.player-controls select{border:1px solid #dddbea;border-radius:9px;background:white;color:#281260;padding:8px 7px;font:inherit}
+.player-controls label{display:inline-flex;gap:7px;align-items:center;font-size:11px;color:#6a7491}
+.player-note{margin-top:11px;padding:10px;background:#f8f6ff;border-radius:9px;color:#7b82a4;font-size:11px;line-height:1.6}
+.player-msg{color:#b4485a;margin-top:8px;font-size:12px}
+@media(max-width:650px){.player-controls{gap:7px}.player-seek{order:3;flex-basis:100%}.player-controls label{flex:1}}
 
-  .brand{
-    font-size:12px;
-  }
+/* Standalone access: ask for student identity only when Portal identity is absent. */
+.start{position:fixed;inset:0;z-index:120;background:rgba(15,11,35,.62);display:grid;place-items:center;padding:18px}
+.start.hidden{display:none!important}
+.start-card{width:min(460px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:19px;padding:23px;box-shadow:0 24px 70px rgba(18,10,53,.28)}
+.start-card h2{margin:5px 0 6px;color:var(--ink)}
+.start-card p{margin:0 0 14px;color:var(--muted);font-size:11.5px;line-height:1.6}
+.start-card .field{margin:9px 0}
+.start-card .field label{display:block;font-size:10.5px;font-weight:900;margin-bottom:5px}
+.start-card .field input{width:100%;padding:10px;border:1px solid #d5d9e2;border-radius:9px;outline:none}
+.start-card .field input:focus{border-color:#6540cc;box-shadow:0 0 0 3px #7558d324}
+.start-card .primary{width:100%;margin-top:10px}
+.start-error{font-size:10.5px;color:#b83345;margin-top:7px;min-height:16px}
 
-  .content{
-    padding:16px;
-  }
-
-  .passage-paragraph{
-    font-size:12.8px;
-  }
-
-  .bottom{
-    align-items:flex-end;
-  }
-
-}
-
-
-/* Completion input belongs exactly in the sentence blank, never on a second line. */
-.question-card .qcopy .inline-gap{display:inline-block!important;vertical-align:baseline!important;width:clamp(102px,16vw,190px)!important;max-width:none!important;height:33px!important;margin:0 4px!important;padding:3px 9px!important;border:1px solid #b5a7d9!important;border-bottom:2px solid #6243b7!important;border-radius:7px!important;background:#fcfaff!important;color:#281260!important;text-align:center!important;font-size:12px!important;font-weight:750!important;box-shadow:none}
-.question-card .qcopy .inline-gap:focus{border-color:#5135a6!important;box-shadow:0 0 0 3px #e8e0fb!important;outline:none}
-.question-card .qcopy .inline-gap::placeholder{font-size:10px;color:#9c91b5}
-.question-card .qcopy{line-height:2.2}
-.instructions{margin-bottom:9px}
-.instructions p{margin:2px 0!important;line-height:1.35!important}
-@media(max-width:620px){.question-card .qcopy .inline-gap{width:120px!important;font-size:14px!important}}
+.review-deep{margin:12px 0 18px;border:1px solid #ddd6f5;border-radius:13px;background:#fdfcff;padding:14px;line-height:1.65}
+.review-deep h4{margin:0 0 10px;color:#281260;font-size:14px}.review-deep .rgrid{display:grid;grid-template-columns:110px 1fr;gap:7px 10px;font-size:12px}.review-deep .rlabel{color:#6f7890;font-weight:800}.review-deep .correct-val{color:#16845b;font-weight:900}.audio-citation-time{display:inline-block;margin:0 0 7px;padding:5px 9px;border:1px solid #d8d1f1;border-radius:7px;background:#f7f4ff;color:#49358f;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums}.audio-citation-time span{color:#7c7890;font-weight:650}.review-deep blockquote{background:#f0f3ff;border-left:3px solid #6144c5;margin:8px 0;padding:12px;border-radius:7px;color:#293963;font-size:12px;white-space:pre-line}.review-deep .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.review-deep button{background:#fff;color:#4733a0;border:1px solid #cfc6f2;padding:8px 11px;border-radius:8px;font-weight:800;cursor:pointer}.review-deep .notice{font-size:11px;color:#72788b;margin:8px 0 0}.review-deep .explanation{background:#f7f5ff;border-radius:8px;padding:9px 11px;margin-top:9px;font-size:12px}
+.review-detail-list{margin-top:22px;border-top:1px solid #e4e7ef;padding-top:15px}.review-detail-list h3{color:#21164b}.review-detail-list .review-deep{margin:12px 0}
+@media(max-width:650px){.review-deep .rgrid{grid-template-columns:1fr}.review-deep{padding:11px}}
 </style>
-<style id="sc-p1-test-look">
-html body .questions .question-section .instructions h3{font-size:18px!important;color:#176775!important;margin:0 0 10px!important}
-html body .questions .question-section .instructions{background:#ebf5f5!important;border-radius:11px!important;padding:13px 15px!important;color:#345866!important;font-size:13px!important;line-height:1.65!important}
-html body .questions .question-section .instructions p{font-size:13px!important;line-height:1.65!important}
-html body .questions .question-section .rule{display:none!important}
-html body .questions .question-section .heading-list{background:#fff!important;border:1px solid #d6e5e8!important;border-radius:13px!important;padding:13px 17px!important}
-html body .questions .question-section .heading-list-title{color:#176775!important;font-size:17px!important}
-html body .questions .question-section .question-card{background:#fff!important;border:1px solid #d6e5e8!important;border-radius:13px!important;padding:13px 15px!important;box-shadow:none!important}
-html body .questions .question-section .qcopy{font-size:14px!important;line-height:1.8!important;color:#17495a!important}
-html body .questions .question-section .qno{background:#def1ef!important;color:#176775!important;border-radius:50%!important}
-html body .questions .question-section .answer-select{background:#f7fafb!important;border:1px solid #cddfe4!important;border-radius:9px!important;min-height:38px!important;font-size:14px!important;color:#17495a!important}
-</style></head>
-<body>
-
-<!-- =========================================================
-     START SCREEN
-========================================================= -->
+<link rel="stylesheet" href="../../listening-unified-theme.css?v=20261112-01"><style>
+.transcript-line{position:relative;padding:10px 13px;margin:3px 0;border-radius:9px;line-height:1.8;scroll-margin-top:110px;}
+.transcript-line:nth-child(even){background:#f8f7ff}
+.transcript-line.focused{background:#fff0a3!important;box-shadow:0 0 0 2px #f5d65a;animation:cuePulse .8s ease 2}
+.transcript-nums{display:inline-block;color:#6345b5;font-size:10px;font-weight:850;margin-right:10px}
+@keyframes cuePulse{50%{box-shadow:0 0 0 5px #f9dc62}}
+</style><link rel="stylesheet" href="../../listening-modern-compat.css?v=20261116-v2"><link rel="stylesheet" href="../../listening-learning-tools.css?v=20261116-v6"><link data-sc-site-theme="1" rel="stylesheet" href="../../../../assets/site-electric-blue.css?v=20261118-blue02"></head><body class="listening-unified sc-listening-modern">
 <div id="start" class="start">
-  <div class="start-card">
-    <div style="font-size:10px;font-weight:950;color:#6a4db4;letter-spacing:.08em">
-      READING PRACTICE
-    </div>
-
-    <h2>Reading Passage 1 — Bài 01</h2>
-
-    <p style="font-size:11.5px;color:#6f7890">
-      The History of Glass · Questions 1–13
-    </p>
-
-    <div class="field">
-      <label>Họ và tên</label>
-      <input id="studentName" placeholder="Nguyễn Văn A">
-    </div>
-
-    <div class="field">
-      <label>Lớp</label>
-      <input id="studentClass" placeholder="11A1">
-    </div>
-
-    <button class="btn" onclick="startPractice()">Bắt đầu luyện</button>
-
-    <div id="startError" style="font-size:10px;color:#b83345;margin-top:7px"></div>
-  </div>
+ <div class="start-card">
+  <div style="font-size:10px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;color:#6540cc">IELTS LISTENING PRACTICE</div>
+  <h2>Listening Practice 04</h2>
+  <p>40 câu hỏi · 4 Parts. Vui lòng xác nhận thông tin học sinh trước khi bắt đầu.</p>
+  <div class="field"><label for="studentName">Họ và tên</label><input id="studentName" type="text" placeholder="Nguyễn Văn A" autocomplete="name"></div>
+  <div class="field"><label for="studentClass">Lớp</label><input id="studentClass" type="text" list="validStudentClasses" placeholder="Tìm lớp, ví dụ XD..." autocomplete="off"></div>
+  <datalist id="validStudentClasses"><option value="XD25A02.1"><option value="XD25A02.2"><option value="XD26A03.1"><option value="SS26.1"><option value="SS25A01.1"><option value="SS25IE2"><option value="OP.AD.07"><option value="OP.ESS.11"><option value="TEST"></datalist>
+  <p style="margin:5px 0 0">Chỉ chọn lớp trong danh sách. Gõ XD, SS hoặc OP để lọc lớp.</p>
+  <button class="primary" id="startButton" type="button">Bắt đầu luyện</button>
+  <div id="startError" class="start-error" role="alert"></div>
+ </div>
 </div>
+<header class="top"><div class="wrap topin"><a class="back" href="../">← Listening Practice</a><div class="brand">🎧 IELTS Listening · Practice</div><span class="status" id="student"></span></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">IELTS PRACTICE · 4 PARTS</div><h1>Listening Practice 04 · Parts 1–4</h1><p>40 câu hỏi trong 4 Section. Hoàn thành bài để xem điểm, đáp án và transcript theo từng phần.</p></section>
+<section class="cards"><div class="tile"><span class="pill">40 QUESTIONS</span><h3>Trọn bộ Listening</h3><p>Section 1: Shopping in Broadbeach · Section 2: Business Exhibition · Section 3: Houses of the Future · Section 4: Music Therapy</p></div><div class="tile"><span class="pill">TỰ LƯU</span><h3>Làm bài theo từng Section</h3><p>Tự lưu câu trả lời trên trình duyệt. Khi nộp sẽ tính điểm trên 40 và mở đáp án cùng transcript.</p></div></section>
+<section class="panel"><div class="toolbar"><div><strong id="sectionTitle"></strong><p class="hint" id="sectionSubtitle"></p></div><span class="pill" id="progress"></span></div><nav class="section-tabs" id="tabs" aria-label="Chọn section"></nav><div id="audioHost"></div><div id="reviewWorkspace"><details class="transcriptbox hide" id="transcriptDetails"><summary>Transcript · Đối chiếu bài nghe</summary><div class="transcript" id="transcript"></div></details><div id="questions"></div></div><div id="result"></div></section>
+<div class="rowactions"><button class="softbtn" id="previous">← Section trước</button><span class="status" id="saveStatus">✓ Tự lưu trên thiết bị</span><div><button class="softbtn" id="next">Section tiếp →</button> <button class="primary" id="submit">Hoàn thành & Chấm bài</button></div></div><p class="footer">IELTS Practice · Lưu trên thiết bị hiện tại. Đây là bài tự luyện, không gửi bài cho giáo viên.</p></main>
+<script>const TEST_DATA={"sections":[{"id":1,"title":"Shopping in Broadbeach","subtitle":"Form Completion · One word only","audio":"./part1.mp3"},{"id":2,"title":"Business Exhibition","subtitle":"Choose TWO · Matching","audio":"./part2.mp3"},{"id":3,"title":"Houses of the Future","subtitle":"Multiple Choice · Matching","audio":"./part3.mp3"},{"id":4,"title":"Music Therapy for Surgical Patients","subtitle":"Note Completion · One word only","audio":"./part4.mp3"}],"questions":[{"n":1,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Name: Martyn _____","ans":["Leigh"]},{"n":2,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Today's journey to Broadbeach town centre: used his _____","ans":["motorbike"]},{"n":3,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Purpose of today’s trip: has visited the _____","ans":["hairdresser"]},{"n":4,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Looking for a new _____","ans":["suit"]},{"n":5,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Collecting _____ (after repair)","ans":["laptop"]},{"n":6,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Preferred day for shopping: _____","ans":["Monday"]},{"n":7,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Too many places selling _____","ans":["coffee"]},{"n":8,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Would like more places to buy _____","ans":["books"]},{"n":9,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Likes the _____ best","ans":["plants"]},{"n":10,"s":1,"g":"Questions 1–10 · ONE WORD ONLY","t":"blank","lead":"Believes the _____ is unnecessary","ans":["cinema"]},{"n":11,"s":2,"g":"Questions 11 and 12 · Choose TWO letters, A–E","t":"pair","lead":"In which TWO areas of the business exhibition did James Craig promote his company last year?","opts":["the Digital Marketing Centre","the TalkCon Zone","the Breakout area","the Business Village","the Business Connections Zone"],"ans":["C","E"],"pair":"11-12"},{"n":12,"s":2,"g":"Questions 11 and 12 · Choose TWO letters, A–E","t":"pair","lead":"In which TWO areas of the business exhibition did James Craig promote his company last year?","opts":["the Digital Marketing Centre","the TalkCon Zone","the Breakout area","the Business Village","the Business Connections Zone"],"ans":["C","E"],"pair":"11-12"},{"n":13,"s":2,"g":"Questions 13 and 14 · Choose TWO letters, A–E","t":"pair","lead":"Which TWO facts are given about discounts on popular brands available to exhibitors?","opts":["They are available to all members of exhibiting companies.","They can be used for both food and clothing.","They only apply if people spend at least £400.","They can be used by family members.","The percentage saved is always the same."],"ans":["A","B"],"pair":"13-14"},{"n":14,"s":2,"g":"Questions 13 and 14 · Choose TWO letters, A–E","t":"pair","lead":"Which TWO facts are given about discounts on popular brands available to exhibitors?","opts":["They are available to all members of exhibiting companies.","They can be used for both food and clothing.","They only apply if people spend at least £400.","They can be used by family members.","The percentage saved is always the same."],"ans":["A","B"],"pair":"13-14"},{"n":15,"s":2,"g":"Questions 15–20 · Choose SIX answers from A–G","t":"choice","lead":"Jim Clowrie","opts":["Supporting job seekers","Dealing with personal problems","Effects of an unexpectedly rapid expansion","A global range of business experiences","Coping with financial set-backs","Developing a company in response to changing markets","Combining business success with contributions to charities"],"ans":["C"]},{"n":16,"s":2,"g":"Questions 15–20 · Choose SIX answers from A–G","t":"choice","lead":"David France","opts":["Supporting job seekers","Dealing with personal problems","Effects of an unexpectedly rapid expansion","A global range of business experiences","Coping with financial set-backs","Developing a company in response to changing markets","Combining business success with contributions to charities"],"ans":["G"]},{"n":17,"s":2,"g":"Questions 15–20 · Choose SIX answers from A–G","t":"choice","lead":"Oliver Stanton","opts":["Supporting job seekers","Dealing with personal problems","Effects of an unexpectedly rapid expansion","A global range of business experiences","Coping with financial set-backs","Developing a company in response to changing markets","Combining business success with contributions to charities"],"ans":["D"]},{"n":18,"s":2,"g":"Questions 15–20 · Choose SIX answers from A–G","t":"choice","lead":"Francesca Heptonstall","opts":["Supporting job seekers","Dealing with personal problems","Effects of an unexpectedly rapid expansion","A global range of business experiences","Coping with financial set-backs","Developing a company in response to changing markets","Combining business success with contributions to charities"],"ans":["A"]},{"n":19,"s":2,"g":"Questions 15–20 · Choose SIX answers from A–G","t":"choice","lead":"Salman Khan","opts":["Supporting job seekers","Dealing with personal problems","Effects of an unexpectedly rapid expansion","A global range of business experiences","Coping with financial set-backs","Developing a company in response to changing markets","Combining business success with contributions to charities"],"ans":["F"]},{"n":20,"s":2,"g":"Questions 15–20 · Choose SIX answers from A–G","t":"choice","lead":"Annie Craven","opts":["Supporting job seekers","Dealing with personal problems","Effects of an unexpectedly rapid expansion","A global range of business experiences","Coping with financial set-backs","Developing a company in response to changing markets","Combining business success with contributions to charities"],"ans":["B"]},{"n":21,"s":3,"g":"Questions 21–23 · Choose A, B or C","t":"choice","lead":"Which aspect of their presentation are Mia and Leo both concerned about?","opts":["Meeting the deadline","Finding suitable examples","Including original ideas"],"ans":["B"]},{"n":22,"s":3,"g":"Questions 21–23 · Choose A, B or C","t":"choice","lead":"The students decide to focus their assignment on housing for","opts":["Family groups","Old people","Single people"],"ans":["A"]},{"n":23,"s":3,"g":"Questions 21–23 · Choose A, B or C","t":"choice","lead":"The students agree that demand for accommodation in urban areas should be met by","opts":["Repurposing offices and factories","Constructing tall buildings","Developing creative ideas for smaller homes"],"ans":["B"]},{"n":24,"s":3,"g":"Questions 24–30 · Choose SEVEN answers from A–I","t":"choice","lead":"Use of roof space for gardens","opts":["This could cause unnecessary anxiety.","This would be especially beneficial for city residents.","This would be challenging for young people.","This would have environmental benefits.","This could encourage creativity.","This could lead to social problems.","This could enable retired people to share a project.","This would help some people but cause problems for others.","This would suit both existing and new members of a household."],"ans":["B"]},{"n":25,"s":3,"g":"Questions 24–30 · Choose SEVEN answers from A–I","t":"choice","lead":"Shared working spaces","opts":["This could cause unnecessary anxiety.","This would be especially beneficial for city residents.","This would be challenging for young people.","This would have environmental benefits.","This could encourage creativity.","This could lead to social problems.","This could enable retired people to share a project.","This would help some people but cause problems for others.","This would suit both existing and new members of a household."],"ans":["E"]},{"n":26,"s":3,"g":"Questions 24–30 · Choose SEVEN answers from A–I","t":"choice","lead":"Moveable internal walls","opts":["This could cause unnecessary anxiety.","This would be especially beneficial for city residents.","This would be challenging for young people.","This would have environmental benefits.","This could encourage creativity.","This could lead to social problems.","This could enable retired people to share a project.","This would help some people but cause problems for others.","This would suit both existing and new members of a household."],"ans":["I"]},{"n":27,"s":3,"g":"Questions 24–30 · Choose SEVEN answers from A–I","t":"choice","lead":"Smart mirrors in bathrooms","opts":["This could cause unnecessary anxiety.","This would be especially beneficial for city residents.","This would be challenging for young people.","This would have environmental benefits.","This could encourage creativity.","This could lead to social problems.","This could enable retired people to share a project.","This would help some people but cause problems for others.","This would suit both existing and new members of a household."],"ans":["A"]},{"n":28,"s":3,"g":"Questions 24–30 · Choose SEVEN answers from A–I","t":"choice","lead":"Bike sheds with charging points","opts":["This could cause unnecessary anxiety.","This would be especially beneficial for city residents.","This would be challenging for young people.","This would have environmental benefits.","This could encourage creativity.","This could lead to social problems.","This could enable retired people to share a project.","This would help some people but cause problems for others.","This would suit both existing and new members of a household."],"ans":["D"]},{"n":29,"s":3,"g":"Questions 24–30 · Choose SEVEN answers from A–I","t":"choice","lead":"Restriction of cars to certain areas","opts":["This could cause unnecessary anxiety.","This would be especially beneficial for city residents.","This would be challenging for young people.","This would have environmental benefits.","This could encourage creativity.","This could lead to social problems.","This could enable retired people to share a project.","This would help some people but cause problems for others.","This would suit both existing and new members of a household."],"ans":["H"]},{"n":30,"s":3,"g":"Questions 24–30 · Choose SEVEN answers from A–I","t":"choice","lead":"Communal vegetable plots","opts":["This could cause unnecessary anxiety.","This would be especially beneficial for city residents.","This would be challenging for young people.","This would have environmental benefits.","This could encourage creativity.","This could lead to social problems.","This could enable retired people to share a project.","This would help some people but cause problems for others.","This would suit both existing and new members of a household."],"ans":["G"]},{"n":31,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"Surgery may cause unwelcome changes to patients’ _____","ans":["routine"]},{"n":32,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"A study reviewed data from about 100 _____","ans":["trials"]},{"n":33,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"Patients listened to music with a _____ effect","ans":["calming"]},{"n":34,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"Music was mostly played through music _____","ans":["pillows"]},{"n":35,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"Patients reported an absence or low levels of _____","ans":["anxiety"]},{"n":36,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"Patients who listened to music needed less _____","ans":["medication"]},{"n":37,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"The best results were achieved when patients were _____","ans":["awake"]},{"n":38,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"Music was effective because it served as a _____","ans":["distraction"]},{"n":39,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"Patients could also listen to sounds from _____","ans":["nature"]},{"n":40,"s":4,"g":"Questions 31–40 · ONE WORD ONLY","t":"blank","lead":"A future study will investigate the best _____ for the music","ans":["volume"]}],"transcripts":{"1":"WOMAN:   Good morning. I'm doing a survey of shoppers in Broadbeach. Would you have a few minutes to spare to answer some questions?\n\nMAN:   Oh...erm...yes, I guess that would be ok.\n\nWOMAN:   Thank you very much. Everybody seems so busy today.\n\nMAN:   Well actually I don't have loads of time, so...\n\nWOMAN:   Oh yes, of course. It really won't take long. Could I start by taking your name please?\n\nMAN:   Martyn Leigh. Martyn's with a Y. (Q1)\n\nWOMAN:   And is your family name spelt L-double-E?\n\nMAN:   It's L-E-I-G-H.\n\nWOMAN:   Thank you. We don't actually publish your name or details. It just makes it easier for me to identify people when I look at all the results at the end.\n\nMAN:   I see.\n\nWOMAN:   And can I ask, how did you get into town today?\n\nMAN:   Well, normally I catch the bus, but I'm on my motorbike today because I'm going to work later. (Q2)\n\nWOMAN:   And could you tell me what you're doing this morning, I mean, the reason for your trip into town?\n\nMAN:   I've just been to the hairdresser. You see, I have a job interview at the council in a few days. (Q3)\n\nWOMAN:   Oh really! Well, good luck with that.\n\nMAN:   Thanks a lot. And now I'm on my way to buy a suit that I can wear to the interview. I don't actually own one at the moment! (Q4)\n\nWOMAN:   OK. Is that everything you're planning to do in town?\n\nMAN:   Yeah. Well, I've got to go and pick up my laptop. It broke a couple of days ago so I took it to the shop to get it fixed. They had to order a spare part, but apparently it's ready for collection now. I can't wait to get it back. (Q5)\n\nWOMAN:   I'm sure. I hate it when my technology breaks down. ...One more thing, it's Saturday today – is that when you like to do your shopping?\n\nMAN:   Well it's more a question of when I'm free. If I'm free on a Monday, that's when I choose to come into town. The shops are less busy then, which I always prefer. (Q6)\n\nWOMAN:   So, I'd like to ask you a few more questions to get your views about shopping in Broadbeach, if that's ok.\n\nMAN:   Sure. What would you like to know specifically?\n\nWOMAN:   What would you say you like best about the shops here?\n\nMAN:   I'd probably say it's the service you get wherever you go.\n\nWOMAN:   OK. And what do you think about the range of shops in Broadbeach?\n\nMAN:   Oh you can get almost anything you want here.\n\nWOMAN:   And what about recent changes? What do you like and dislike about them? For example, there are a lot of new coffee shops now, are you enjoying them? (Q7)\n\nMAN:   No, there are too many of them. It's a shame as those places could be occupied by other kinds of shops.\n\nWOMAN:   What would you like to see instead?\n\nMAN:   Well, I think we have enough clothing shops. But there's only one place that sells books at the moment. It'd be nice to have a choice, you know. (Q8)\n\nWOMAN: Right. And have you been to the new shopping centre outside Broadbeach yet, Martyn?\n\nMAN: Yes, once or twice. It's not that far from where I live.\n\nWOMAN: It's a very modern-looking building, isn't it?\n\nMAN: Yes, and it's lovely. The glass roof is certainly impressive. But my favourite thing is the plants they've put around the building. They're amazing, and so big already. (Q9)\n\nWOMAN: And what about the entertainment facilities? Have you used any of them yet? Like the new cinema? (Q10)\n\nMAN: Nah, not yet. I can't see any advantage in having it there because the one in town is actually bigger.\n\nWOMAN: OK, well thank you so much for...","2":"Hello and welcome to this podcast telling you about our annual business exhibition. This year, as always, it will be full of the very best speakers, features and innovations.\n\nLet me start by reading some feedback from James Craig, who's exhibited with us for the past two years. James says, 'I'm director of a company called TalkCon, which is an office phone system. The first year we exhibited, we had a stand in the Business Village, where we made a lot of useful contacts. We also used the Breakout area where people could sit down and relax, and try out our products, and due to popular request we used that again last year. Last year we also sponsored the innovative Business Connections Zone where people could leave their contact details on a board to contact other companies, and that also effectively raised our corporate profile. We're hoping that in the coming exhibition we'll also have a presence in the Digital Marketing centre, which is clearly a key area for our company. And also maybe have our own Talkcon Zone, at some stage.' (Q11/12)\n\nThe exhibition's open from 8am to 11pm and there's a range of special events for you to enjoy in the evening.\n\nAs well as a unique chance to publicise your company, businesses who exhibit with us can claim discounts on a number of popular brands, including major high street fashion and jewellery outlets, as well as grocery chains. Discounts available range from 3.5% up to an amazing 15%, so you can save a lot of money. In fact, the average saving made by each exhibitor came to over £400! The scheme is available to every member of your organisation so this is a benefit that really does have something for you all. (Q13/14)\n\nNow let me tell you about some of our keynote speakers for this year's exhibition.\n\nJim Clowrie started off selling vegetables from a small plot, then opened a small café. Rather to his surprise this became a bit of a sensation, and in a remarkably short time he had opened an amazing 76 restaurants worldwide. He'll be telling you how it all happened, and how it changed his life. (Q15)\n\nDavid France will be giving an inspirational talk about how as a business-minded teenager he managed to set up his own company, and even to be the first person under 18 to get a business bank account. David's company has gone from strength to strength but he isn't just interested in making money – he also makes regular donations to organisations helping those in need both in the UK and elsewhere in the world. (Q16)\n\nOliver Stanton was born and educated in the UK, and then went to Malaysia where he set up a rubber-wood furniture business. He then built log houses in the mountains in Japan before moving to Hong Kong to set up a digital marketing business. After that he moved back to the UK with his wife Saiphin, and together they opened a Thai café. He’ll be telling you about what he discovered during his travels around the world about business practices in different cultures. (Q17)\n\nFrancesca Heptonstall is a broadcaster and businesswoman who’s known for her down-to-earth attitude. After winning a top job in a TV contest, she launched a number of online deal sites. Her main business interest is in technology, but she’s also passionate about helping people gain employment and organises an annual jobs fair, so she’ll be concentrating on this in her talk. (Q18)\n\nSalman Khan is the Chief Executive of QBF Enterprises, and has turned around this business from a major publishing business to one of the UK’s largest digital marketing service providers. He’ll be talking about the need for flexibility to cope with new directions in today’s business world. (Q19)\n\nFinally, Annie Craven is a consultant and coach who works with people to create lasting changes in their business and life. Her session will offer an interactive look at different obstacles in people’s own lives, not just in business. She also looks at how you can overcome them, whether you’re starting out in business or at the top of your game. (Q20)","3":"MIA:   You know that joint presentation we've got to do this semester, Leo?\n\nLEO:   On houses of the future?\n\nMIA:   That's right. I'm a bit concerned – are we meant to come up with creative new suggestions for these houses?\n\nLEO:   I don't think so. It's more a matter of reporting and evaluating possible developments. But we mustn't be too general, we've got to support our points by referring to specific cases. So that'll need a lot of work. (Q21)\n\nMIA:   I'm afraid so. When's it got to be done by?\n\nLEO:   In about 6 weeks, so that's not too much of a rush.\n\nMIA:   Good. We'd better decide now what type of housing we're going to focus on.\n\nLEO:   How about housing for different generations living together?\n\nMIA:   We could do. Or accommodation for one person?\n\nLEO:   I think someone else is doing that. I was wondering about housing for the elderly? That's likely to become more important.\n\nMIA:   Yeah that's true. But I think your suggestion about intergenerational living might be more interesting – let's go with that. (Q22)\n\nLEO:   OK. Now I think the future demand is mainly going to be for accommodation in urban areas. So one way of meeting that demand might be to use existing commercial buildings and adapt them to form accommodation...\n\nMIA:   ... or come up with original ways of organising space so that people can live in smaller homes. But I think the solution is to design multi-storey apartment blocks.\n\nLEO:   Building up rather than out, yes. (Q23)\n\nMIA:   Let's think of some specific developments for houses of the future.\n\nLEO:   OK. How about increased use of roof space on high-rise buildings for gardens.\n\nMIA:   Yes. In fact it doesn't have to be high-rise, you can do it on a one-storey building in a suburb, but it would greatly improve how you feel if you live in an urban high-rise. (Q24)\n\nLEO:   Especially if you don't have a balcony.\n\nMIA:   Yes. I think homes of the future will all need access to a shared working space, somewhere in the same building or group of houses, where people can go and work instead of just having a laptop on the kitchen table.\n\nLEO:   Yes, so they aren't having to travel to an office but can still interact with others. That's often how new ideas get generated – by chatting to someone from a different profession. (Q25)\n\nMIA:   Yeah. I read about a type of design where the internal walls of an apartment are moveable, so the space can be adapted over time as people's needs change.\n\nLEO:   Like when children leave school and start working but still continue to live with their parents for many years? Or when an elderly relative moves in with the family... it would mean they could still have their own space, specially designed for their needs. (Q26)\n\nMIA:   Yes. Have you heard about those smart bathroom mirrors which can monitor people's health? They recognise signs of illness and contact a doctor automatically?\n\nLEO:   Hmm, not so sure they're a good idea.\n\nMIA:   Nor am I. People might worry about conditions which aren't serious at all. (Q27)\n\nLEO:   What about transport? Wouldn't it be good if there were bike sheds with charging points, so people could store their electric bikes securely and charge them up at the same time.\n\nMIA:   Yes. That would encourage more people to cycle, instead of using their car. Much better for the planet. (Q28)\n\nLEO:   I read about one housing development where cars had to be left just outside it, so the centre was all a pedestrianised area. Great for families with children.\n\nMIA:   Maybe. But what if you're disabled or elderly, and can't walk far? It wouldn't be so good for people like that. (Q29)\n\nLEO:   No.\n\nMIA:   I saw a scheme for communal vegetable plots, where neighbours could decide what to grow together. That'd be a great way for older people to get to know one another, especially if they're no longer going out to work. (Q30)\n\nLEO:   Yes, doing something together's always more enjoyable, isn't it? Do you think...","4":"Today's lecture is about studies that look at how music therapy can be used to help patients who undergo surgery. Now, most people undergo a surgical procedure at some point in their lives. And more than fifty-one million operations are performed annually in the USA. But there's no escaping the fact that most patients feel uncomfortable following surgery. They may have difficulty mobilising, and even sitting up in bed can feel too much. They may also be negatively affected by having their routine disturbed, you know, like if they can't do the things they normally do, or have to devote a lot of time to appointments such as physiotherapy, to aid their recovery.  (Q31)\n\nCurrently, the main strategy for improving recovery is medication to control pain, and this can be administered to patients in the short, medium or longer term, depending on the extent of their surgery. But music is still not an everyday part of the post-surgical phase, despite a wealth of relevant studies supporting its potential in recovery.\n\nEarlier this year, a research team set out to assess all the available evidence so that they could highlight the potential for music in surgical recovery. They identified nearly a hundred trials involving a total of seven thousand patients who were played recorded music as part of their post-operative care. The researchers then looked at what impact the music had on the patients. They discovered that patients who had been played music reported feeling happier and more satisfied in the post-operative phase, and the length of their stay was shorter than for patients who had not listened to any music. (Q32)\n\nThe researchers also explored the patients’ choice of music, and their findings showed that a wide variety of music styles was evident. However, a common factor was that the chosen music had a calming quality (Q33). Some of the patients listened to music with headphones, but it was quiet enough not to prevent them from being able to communicate with nurses and other staff. More often though, the mode of delivery was by what are known as music pillows (Q34). These broadcast sound that is only audible to the person lying on them. The research involved testing music before, during or after operations or a combination. Some patients listened to the music just once a day, while others had several episodes a day.\n\nWhen asked to report their experience of listening to music, surgical patients said that either they had no feelings of anxiety at any point, or those feelings were only slight (Q35). Patients who hadn’t listened to music, on the other hand, reported higher levels of dissatisfaction. This feedback from all of the patients was then cross-checked against their medical notes. And in every case, those who were given music to listen to didn’t need as much medication to ease their pain as those patients who weren’t played music (Q36). The type of music, patient choice and timing, before, during or after the surgery didn’t make much difference. And it even worked when patients were played music under general anaesthetic, although the positive effects were greater when patients were awake. (Q37)\n\nAll the evidence suggests that music has a positive effect on post-operative patients, but it’s not entirely clear how or why this is the case. A lot of people listen to music in daily life as a way to relax and forget their problems, but the researchers came to the conclusion that it worked on patients by distraction. I suppose it was something familiar and gave them something they could control. (Q38)\n\nThe researchers say there is now sufficient research to demonstrate that music should be available to all patients undergoing operations. They say patients should be able to choose what they’d like to listen to, and if they prefer, recordings taken from nature can be just as good as music (Q39). Surgical teams may prefer patients to listen to music before the procedure or as soon as they arrive back onto the ward. Clearly, there’s more to learn about this area, and the team now plan to focus their next research on the most appropriate volume to play the music at. And I look forward to reading the results of their study. (Q40)\n\nIt will be interesting to see ..."}};</script>
 
-<!-- =========================================================
-     HEADER
-========================================================= -->
-<header class="top">
-  <div class="topin">
-    <div class="left">
-      <a class="back" href="../">← Reading Passage 1</a>
-      <div class="brand">📖 Reading Passage 1 — 01</div>
-    </div>
-
-    <div id="studentInfo" class="student"></div>
-    <div id="timer" class="timer">00:00</div>
-  </div>
-</header>
-
-<!-- =========================================================
-     MAIN
-========================================================= -->
-<main class="page">
-
-  <section class="hero">
-    <div>
-      <h1>Reading Passage 1 — Bài 01</h1>
-      <p>The History of Glass · Questions 1–13</p>
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress-row">
-        <span>Tiến độ</span>
-        <span id="progressText">0/13 câu đã trả lời</span>
-      </div>
-      <div class="progress"><i id="progressBar"></i></div>
-    </div>
-  </section>
-
-  <section class="workspace">
-
-    <!-- PASSAGE -->
-    <div class="pane passage">
-      <div id="passageRoot" class="content">
-
-        <div class="passage-title">
-          <div class="label">Reading Passage 1</div>
-          <h2>THE HISTORY OF GLASS</h2>
-          <p>You should spend about 20 minutes on Questions 1–13.</p>
-        </div>
-
-        <div class="passage-paragraph" style="padding-left:0">
-          From our earliest origins, man has been making use of glass. Historians have discovered that
-          <span class="evidence-source" data-evidence="1 2">a type of natural glass – obsidian – formed in places such as the mouth of a volcano as a result of the intense heat of an eruption melting sand – was first used as tips for spears.</span>
-          Archaeologists have even found evidence of
-          <span class="evidence-source" data-evidence="3">man-made glass which dates back to 4000 BC; this took the form of glazes used for coating stone beads.</span>
-          It was not until 1500 BC, however, that the first hollow glass container was made by covering a sand core with a layer of molten glass.
-        </div>
-
-        <div class="passage-paragraph" style="padding-left:0">
-          Glass blowing became the most common way to make glass containers from the first century BC.
-          <span class="evidence-source" data-evidence="4">The glass made during this time was highly coloured due to the impurities of the raw material.</span>
-          In the first century AD, methods of creating colourless glass were developed, which was then tinted by the addition of colouring materials.
-          <span class="evidence-source" data-evidence="5">The secret of glass making was taken across Europe by the Romans during this century. However, they guarded the skills and technology required to make glass very closely, and it was not until their empire collapsed in 476 AD that glass-making knowledge became widespread throughout Europe and the Middle East.</span>
-          From the 10th century onwards, the Venetians gained a reputation for technical skill and artistic ability in the making of glass bottles, and many of the city’s craftsmen left Italy to set up glassworks throughout Europe.
-        </div>
-
-        <div class="passage-paragraph" style="padding-left:0">
-          A major milestone in the history of glass occurred with the invention of lead crystal glass by the English glass manufacturer George Ravenscroft (1632-1683).
-          <span class="evidence-source" data-evidence="6 7">He attempted to counter the effect of clouding that sometimes occurred in blown glass by introducing lead to the raw materials used in the process.</span>
-          The new glass he created was softer and easier to decorate, and had a higher refractive index, adding to its brilliance and beauty, and it proved invaluable to the optical industry. It is thanks to Ravenscroft’s invention that optical lenses, astronomical telescopes, microscopes and the like became possible.
-        </div>
-
-        <div class="passage-paragraph" style="padding-left:0">
-          In Britain, the modern glass industry only really started to develop after the repeal of the Excise Act in 1845.
-          <span class="evidence-source" data-evidence="8">Before that time, heavy taxes had been placed on the amount of glass melted in a glasshouse, and were levied continuously from 1745 to 1845.</span>
-          Joseph Paxton’s Crystal Palace at London’s Great Exhibition of 1851 marked the beginning of glass as a material used in the building industry. This revolutionary new building encouraged the use of glass in public, domestic and horticultural architecture. Glass manufacturing techniques also improved with the advancement of science and the development of better technology.
-        </div>
-
-        <div class="passage-paragraph" style="padding-left:0">
-          From 1887 onwards, glass making developed from traditional mouth-blowing to a semi-automatic process, after
-          <span class="evidence-source" data-evidence="9">factory-owner HM Ashley introduced a machine capable of producing 200 bottles per hour in Castleford, Yorkshire, England – more than three times quicker than any previous production method.</span>
-          Then in 1907,
-          <span class="evidence-source" data-evidence="10">the first fully automated machine was developed in the USA by Michael Owens – founder of the Owens Bottle Machine Company (later the major manufacturers Owens-Illinois) – and installed in its factory.</span>
-          Owens’ invention could produce an impressive 2,500 bottles per hour. Other developments followed rapidly, but it was not until the First World War, when Britain became out off from essential glass suppliers, that glass became part of the scientific sector. Previous to this, glass had been as a craft rather than a precise science.
-        </div>
-
-        <div class="passage-paragraph" style="padding-left:0">
-          <span class="evidence-source" data-evidence="11">Today, glass making is big business. It has become a modern, hi-tech industry operating in a fiercely competitive global market where quality, design and service levels are critical to maintaining market share.</span>
-          Modern glass plants are capable of making millions of glass containers a day in many different colours, with green, brown and clear remaining the most popular. Few of us can imagine modern life without glass. It features in almost every aspect of our lives – in our homes, our cars and whenever we sit down to eat or drink. Glass packaging is used for many products, many beverages are sold in glass, as are numerous foodstuffs, as well as medicines and cosmetics.
-        </div>
-
-        <div class="passage-paragraph" style="padding-left:0">
-          Glass is an ideal material for recycling, and
-          <span class="evidence-source" data-evidence="12">with growing consumer concern for green issues, glass bottles and jars are becoming ever more popular.</span>
-          Glass recycling is good news for the environment. It saves used glass containers being sent to landfill.
-          <span class="evidence-source" data-evidence="13">As less energy is needed to melt recycled glass than to melt down raw materials, this also saves fuel and production costs.</span>
-          Recycling also reduces the need for raw materials to be quarried, thus saving precious resources.
-        </div>
-
-      </div>
-    </div>
-
-    <!-- QUESTIONS -->
-    <div class="pane questions">
-      <div id="questionsRoot" class="content">
-
-        <section class="question-section">
-          <div class="instructions">
-            <h3>Questions 1–8</h3>
-            <p>Complete the notes below.</p>
-            <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
-            <p><em>Write your answers in boxes <b>1–8</b> on your answer sheet.</em></p>
-            <div class="rule">NOTE COMPLETION</div>
-          </div>
-
-          <div class="heading-list">
-            <div class="heading-list-title">The History of Glass</div>
-          </div>
-
-          <div class="question-card" id="q1">
-            <div class="question-row"><span class="qno">1</span><div class="qcopy">Early humans used a material called <input id="a1" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(1,this.value)">.</div></div>
-            
-          </div>
-
-          <div class="question-card" id="q2">
-            <div class="question-row"><span class="qno">2</span><div class="qcopy">They used this material to make the sharp points of their <input id="a2" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(2,this.value)">.</div></div>
-            
-          </div>
-
-          <div class="question-card" id="q3">
-            <div class="question-row"><span class="qno">3</span><div class="qcopy">4000 BC: <input id="a3" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(3,this.value)"> made of stone were covered in a coating of man-made glass.</div></div>
-            
-          </div>
-
-          <div class="question-card" id="q4">
-            <div class="question-row"><span class="qno">4</span><div class="qcopy">First century BC: glass was coloured because of the <input id="a4" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(4,this.value)"> in the material.</div></div>
-            
-          </div>
-
-          <div class="question-card" id="q5">
-            <div class="question-row"><span class="qno">5</span><div class="qcopy">Until 476 AD: Only the <input id="a5" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(5,this.value)"> knew how to make glass.</div></div>
-            
-          </div>
-
-          <div class="question-card" id="q6">
-            <div class="question-row"><span class="qno">6</span><div class="qcopy">17th century: George Ravenscroft developed a process using <input id="a6" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(6,this.value)">.</div></div>
-            
-          </div>
-
-          <div class="question-card" id="q7">
-            <div class="question-row"><span class="qno">7</span><div class="qcopy">The process was intended to avoid the occurrence of <input id="a7" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(7,this.value)"> in blown glass.</div></div>
-            
-          </div>
-
-          <div class="question-card" id="q8">
-            <div class="question-row"><span class="qno">8</span><div class="qcopy">Mid-19th century: British glass production developed after changes to laws concerning <input id="a8" class="answer-select inline-gap"  placeholder="Điền từ" oninput="saveAnswer(8,this.value)">.</div></div>
-            
-          </div>
-        </section>
-
-        <section class="question-section">
-          <div class="instructions">
-            <h3>Questions 9–13</h3>
-            <p>In boxes <b>9–13</b> on your answer sheet, write</p>
-            <div class="tfng-guide">
-              <div><b>TRUE</b><span>if the statement agrees with the information</span></div>
-              <div><b>FALSE</b><span>if the statement contradicts the information</span></div>
-              <div><b>NOT GIVEN</b><span>if there is no information on this</span></div>
-            </div>
-            <div class="rule">TRUE / FALSE / NOT GIVEN</div>
-          </div>
-
-          <div class="question-card" id="q9"><div class="question-row"><span class="qno">9</span><div class="qcopy">In 1887, HM Ashley had the fastest bottle-producing machine that existed at the time.</div><select id="a9" class="answer-select" onchange="saveAnswer(9,this.value)"></select></div></div>
-          <div class="question-card" id="q10"><div class="question-row"><span class="qno">10</span><div class="qcopy">Michael Owens was hired by a large US company to design a fully-automated bottle manufacturing machine for them.</div><select id="a10" class="answer-select" onchange="saveAnswer(10,this.value)"></select></div></div>
-          <div class="question-card" id="q11"><div class="question-row"><span class="qno">11</span><div class="qcopy">Nowadays, most glass is produced by large international manufacturers.</div><select id="a11" class="answer-select" onchange="saveAnswer(11,this.value)"></select></div></div>
-          <div class="question-card" id="q12"><div class="question-row"><span class="qno">12</span><div class="qcopy">Concern for the environment is leading to an increased demand for glass containers.</div><select id="a12" class="answer-select" onchange="saveAnswer(12,this.value)"></select></div></div>
-          <div class="question-card" id="q13"><div class="question-row"><span class="qno">13</span><div class="qcopy">It is more expensive to produce recycled glass than to manufacture new glass.</div><select id="a13" class="answer-select" onchange="saveAnswer(13,this.value)"></select></div></div>
-        </section>
-
-        <div id="reviewList" class="review-list"></div>
-      </div>
-    </div>
-
-  </section>
-</main>
-
-<!-- BOTTOM NAV -->
-<div class="bottom">
-  <div id="nav" class="nav"></div>
-  <button class="submit" onclick="submitPractice()">Nộp bài</button>
-</div>
-
-<!-- HIGHLIGHT MENU -->
-<div id="selectionMenu" class="selection-menu">
-  <button id="menuHighlight" type="button">🖍 Highlight</button>
-  <button id="menuNote" type="button">📝 Take note</button>
-</div>
-
-<!-- RESULT -->
-<div id="resultOverlay" class="overlay hidden">
-  <div class="result">
-    <div style="font-size:10px;font-weight:950;color:#6a4db4;letter-spacing:.08em">KẾT QUẢ LUYỆN TẬP</div>
-    <div id="resultStudent" style="margin-top:5px;font-size:12px;color:#6f7890"></div>
-    <div id="resultScore" class="score">0 / 13</div>
-    <div id="resultPercent"></div>
-    <p style="font-size:11px;color:#6f7890">Các câu sai được giải thích bên dưới phần câu hỏi.</p>
-    <button class="btn" onclick="closeResult()">Xem lại bài</button>
-  </div>
-</div>
-
+<script id="review-evidence-data" type="application/json">{"1":"Martyn Leigh. Martyn's with a Y. ... It's L-E-I-G-H.","2":"Well, normally I catch the bus, but I'm on my motorbike today because I'm going to work later.","3":"I've just been to the hairdresser. You see, I have a job interview at the council in a few days.","4":"And now I'm on my way to buy a suit that I can wear to the interview. I don't actually own one at the moment!","5":"Well, I've got to go and pick up my laptop. It broke a couple of days ago so I took it to the shop to get it fixed. They had to order a spare part, but apparently it's ready for collection now.","6":"If I'm free on a Monday, that's when I choose to come into town. The shops are less busy then, which I always prefer.","7":"For example, there are a lot of new coffee shops now, are you enjoying them? ... No, there are too many of them.","8":"Well, I think we have enough clothing shops. But there's only one place that sells books at the moment. It'd be nice to have a choice, you know.","9":"Yes, and it's lovely. The glass roof is certainly impressive. But my favourite thing is the plants they've put around the building. They're amazing, and so big already.","10":"Like the new cinema? Nah, not yet. I can't see any advantage in having it there because the one in town is actually bigger.","11":"We also used the Breakout area where people could sit down and relax, and try out our products, and due to popular request we used that again last year. Last year we also sponsored the innovative Business Connections Zone where people could leave their contact details on a board to contact other companies, and that also effectively raised our corporate profile.","12":"We also used the Breakout area where people could sit down and relax, and try out our products, and due to popular request we used that again last year. Last year we also sponsored the innovative Business Connections Zone where people could leave their contact details on a board to contact other companies, and that also effectively raised our corporate profile.","13":"Businesses who exhibit with us can claim discounts on a number of popular brands, including major high street fashion and jewellery outlets, as well as grocery chains. Discounts available range from 3.5% up to an amazing 15%, so you can save a lot of money. The scheme is available to every member of your organisation, so this is a benefit that really does have something for you all.","14":"Businesses who exhibit with us can claim discounts on a number of popular brands, including major high street fashion and jewellery outlets, as well as grocery chains. Discounts available range from 3.5% up to an amazing 15%, so you can save a lot of money. The scheme is available to every member of your organisation, so this is a benefit that really does have something for you all.","15":"Jim Clowrie started off selling vegetables from a small plot, then opened a small café. Rather to his surprise, this became a bit of a sensation, and in a remarkably short time he had opened an amazing 76 restaurants worldwide. He'll be telling you how it all happened, and how it changed his life.","16":"David France will be giving an inspirational talk about how as a business-minded teenager he managed to set up his own company, and even to be the first person under 18 to get a business bank account. David's company has gone from strength to strength but he isn't just interested in making money – he also makes regular donations to organisations helping those in need both in the UK and elsewhere in the world.","17":"Oliver Stanton was born and educated in the UK, and then went to Malaysia where he set up a rubber-wood furniture business. He then built log houses in the mountains in Japan before moving to Hong Kong to set up a digital marketing business. After that he moved back to the UK with his wife Saiphin, and together they opened a Thai café. He'll be telling you about what he discovered during his travels around the world about business practices in different cultures.","18":"Francesca Heptonstall is a broadcaster and businesswoman who's known for her down-to-earth attitude. After winning a top job in a TV contest, she launched a number of online deal sites. Her main business interest is in technology, but she's also passionate about helping people gain employment and organises an annual jobs fair, so she'll be concentrating on this in her talk.","19":"Salman Khan is the Chief Executive of QBF Enterprises, and has turned around this business from a major publishing business to one of the UK's largest digital marketing service providers. He'll be talking about the need for flexibility to cope with new directions in today's business world.","20":"Annie Craven is a consultant and coach who works with people to create lasting changes in their business and life. Her session will offer an interactive look at different obstacles in people's own lives, not just in business. She also looks at how you can overcome them, whether you're starting out in business or at the top of your game.","21":"I'm a bit concerned – are we meant to come up with creative new suggestions for these houses? I don't think so. It's more a matter of reporting and evaluating possible developments. But we mustn't be too general, we've got to support our points by referring to specific cases. So that'll need a lot of work.","22":"How about housing for different generations living together? ... But I think your suggestion about intergenerational living might be more interesting – let's go with that.","23":"I think the future demand is mainly going to be for accommodation in urban areas. So one way of meeting that demand might be to use existing commercial buildings and adapt them to form accommodation, or come up with original ways of organising space so that people can live in smaller homes. But I think the solution is to design multi-storey apartment blocks. Building up rather than out, yes.","24":"How about increased use of roof space on high-rise buildings for gardens? ... It would greatly improve how you feel if you live in an urban high-rise. Especially if you don't have a balcony.","25":"I think homes of the future will all need access to a shared working space, somewhere in the same building or group of houses, where people can go and work instead of just having a laptop on the kitchen table. ... They aren't having to travel to an office but can still interact with others. That's often how new ideas get generated by chatting to someone from a different profession.","26":"I read about a type of design where the internal walls of an apartment are moveable, so the space can be adapted over time as people's needs change. Like when children leave school and start working but still continue to live with their parents for many years, or when an elderly relative moves in with the family. It would mean they could still have their own space, specially designed for their needs.","27":"Have you heard about those smart bathroom mirrors which can monitor people's health? They recognise signs of illness and contact a doctor automatically. ... People might worry about conditions which aren't serious at all.","28":"Wouldn't it be good if there were bike sheds with charging points, so people could store their electric bikes securely and charge them up at the same time? ... That would encourage more people to cycle instead of using their car. Much better for the planet.","29":"I read about one housing development where cars had to be left just outside it, so the centre was all a pedestrianised area. Great for families with children. ... But what if you're disabled or elderly, and can't walk far? It wouldn't be so good for people like that.","30":"I saw a scheme for communal vegetable plots, where neighbours could decide what to grow together. That'd be a great way for older people to get to know one another, especially if they're no longer going out to work.","31":"They may also be negatively affected by having their routine disturbed, you know, like if they can't do the things they normally do, or have to devote a lot of time to appointments such as physiotherapy, to aid their recovery.","32":"They identified nearly a hundred trials involving a total of seven thousand patients who were played recorded music as part of their post-operative care.","33":"The researchers also explored the patients' choice of music, and their findings showed that a wide variety of music styles was evident. However, a common factor was that the chosen music had a calming quality.","34":"More often though, the mode of delivery was by what are known as music pillows. These broadcast sound that is only audible to the person lying on them.","35":"Surgical patients said that either they had no feelings of anxiety at any point, or those feelings were only slight.","36":"This feedback from all of the patients was then cross-checked against their medical notes. And in every case, those who were given music to listen to didn't need as much medication to ease their pain as those patients who weren't played music.","37":"It even worked when patients were played music under general anaesthetic, although the positive effects were greater when patients were awake.","38":"The researchers came to the conclusion that it worked on patients by distraction. I suppose it was something familiar and gave them something they could control.","39":"They say patients should be able to choose what they'd like to listen to, and if they prefer, recordings taken from nature can be just as good as music.","40":"The team now plan to focus their next research on the most appropriate volume to play the music at."}</script>
 <script>
-/* =========================================================
-   CONFIG
-========================================================= */
-
-const RESULT_ENDPOINT =
-  'https://script.google.com/macros/s/AKfycbwfwWjJ7Q3VTJEF5ldKGnFKYoziQdntAzRjq1Yqy6HSmbZSc69ijSdOvMCC_Zogbpcm/exec';
-
-
-const ATTEMPT_KEY =
-  'PRACTICE_READINGPASSAGE1_01_HISTORY_OF_GLASS_V1';
-
-
-const QUESTION_NUMBERS = [
-  1,2,3,4,5,6,7,8,
-  9,10,11,12,13
-];
-
-
-const TFNG_NUMBERS = [
-  9,10,11,12,13
-];
-
-
-const TFNG_OPTIONS = [
-  'TRUE',
-  'FALSE',
-  'NOT GIVEN'
-];
-
-
-/* =========================================================
-   ANSWER KEY
-========================================================= */
-
-const KEYS = {
-  1:['obsidian'],
-  2:['spears'],
-  3:['beads'],
-  4:['impurities'],
-  5:['romans'],
-  6:['lead'],
-  7:['clouding'],
-  8:['taxes'],
-  9:['true'],
-  10:['false'],
-  11:['not given'],
-  12:['true'],
-  13:['false']
-};
-
-
-const DISPLAY_KEY = {
-  1:'obsidian',
-  2:'spears',
-  3:'beads',
-  4:'impurities',
-  5:'Romans',
-  6:'lead',
-  7:'clouding',
-  8:'taxes',
-  9:'TRUE',
-  10:'FALSE',
-  11:'NOT GIVEN',
-  12:'TRUE',
-  13:'FALSE'
-};
-
-
-const QUESTION_TEXT = {
-  1:'Early humans used a material called ...',
-  2:'Early humans used this material to make the sharp points of their ...',
-  3:'4000 BC: ... made of stone were covered in a coating of man-made glass.',
-  4:'First century BC: glass was coloured because of the ... in the material.',
-  5:'Until 476 AD: Only the ... knew how to make glass.',
-  6:'17th century: George Ravenscroft developed a process using ...',
-  7:'The process was intended to avoid the occurrence of ... in blown glass.',
-  8:'Mid-19th century: British glass production developed after changes to laws concerning ...',
-  9:'In 1887, HM Ashley had the fastest bottle-producing machine that existed at the time.',
-  10:'Michael Owens was hired by a large US company to design a fully-automated bottle manufacturing machine for them.',
-  11:'Nowadays, most glass is produced by large international manufacturers.',
-  12:'Concern for the environment is leading to an increased demand for glass containers.',
-  13:'It is more expensive to produce recycled glass than to manufacture new glass.'
-};
-
-
-const EVIDENCE = {
-  1:'a type of natural glass – obsidian – ... was first used as tips for spears.',
-  2:'obsidian ... was first used as tips for spears.',
-  3:'man-made glass ... took the form of glazes used for coating stone beads.',
-  4:'The glass made during this time was highly coloured due to the impurities of the raw material.',
-  5:'The secret of glass making was taken across Europe by the Romans ... and it was not until their empire collapsed in 476 AD that glass-making knowledge became widespread.',
-  6:'He attempted to counter the effect of clouding ... by introducing lead to the raw materials used in the process.',
-  7:'He attempted to counter the effect of clouding that sometimes occurred in blown glass by introducing lead ...',
-  8:'Before that time, heavy taxes had been placed on the amount of glass melted in a glasshouse, and were levied continuously from 1745 to 1845.',
-  9:'HM Ashley introduced a machine capable of producing 200 bottles per hour ... more than three times quicker than any previous production method.',
-  10:'the first fully automated machine was developed in the USA by Michael Owens – founder of the Owens Bottle Machine Company – and installed in its factory.',
-  11:'Today, glass making is big business. It has become a modern, hi-tech industry operating in a fiercely competitive global market ...',
-  12:'with growing consumer concern for green issues, glass bottles and jars are becoming ever more popular.',
-  13:'less energy is needed to melt recycled glass than to melt down raw materials, this also saves fuel and production costs.'
-};
-
-
-const ANALYSIS = {
-  1:'Đoạn đầu gọi loại thủy tinh tự nhiên được con người thời kỳ đầu sử dụng là <b>obsidian</b>.',
-  2:'Obsidian được dùng làm phần đầu nhọn của <b>spears</b>.',
-  3:'Khoảng năm 4000 BC, lớp men thủy tinh nhân tạo được dùng để phủ các <b>stone beads</b>, nên đáp án là <b>beads</b>.',
-  4:'Đoạn 2 nói thủy tinh thời kỳ này có màu do <b>impurities</b> trong nguyên liệu.',
-  5:'Người <b>Romans</b> mang bí quyết làm thủy tinh đi khắp châu Âu nhưng giữ kỹ kỹ năng và công nghệ cho tới khi đế chế sụp đổ năm 476 AD.',
-  6:'Ravenscroft cho <b>lead</b> vào nguyên liệu để xử lý vấn đề của thủy tinh thổi.',
-  7:'Vấn đề Ravenscroft muốn khắc phục là hiện tượng <b>clouding</b>.',
-  8:'Trước năm 1845, ngành thủy tinh Anh chịu <b>heavy taxes</b>; việc bãi bỏ luật thuế giúp ngành phát triển. → <b>taxes</b>.',
-  9:'Máy của HM Ashley nhanh hơn <b>more than three times</b> so với mọi phương pháp sản xuất trước đó, nên phát biểu là <b>TRUE</b>.',
-  10:'Bài đọc nói Michael Owens là <b>founder of the Owens Bottle Machine Company</b>, không phải được một công ty lớn thuê để thiết kế máy. → <b>FALSE</b>.',
-  11:'Bài chỉ nói sản xuất thủy tinh hiện nay là ngành công nghệ cao trong thị trường toàn cầu cạnh tranh; không nói <b>most glass</b> do các nhà sản xuất quốc tế lớn làm ra. → <b>NOT GIVEN</b>.',
-  12:'Đoạn cuối nói do mối quan tâm ngày càng tăng về môi trường, chai và lọ thủy tinh đang <b>becoming ever more popular</b>. → <b>TRUE</b>.',
-  13:'Bài nói thủy tinh tái chế cần <b>less energy</b> và giúp tiết kiệm fuel và production costs, trái với phát biểu rằng nó đắt hơn. → <b>FALSE</b>.'
-};
-
-/* =========================================================
-   STATE
-========================================================= */
-
-let startedAt = 0;
-
-let submitted = false;
-
-let savedSelection = null;
-
-let savedZone = null;
-
-let menuMode =
-  'selection';
-
-let menuTarget = null;
-
-let menuZone = null;
-
-
-/* =========================================================
-   ANSWER HELPERS
-========================================================= */
-
-function normalize(value){
-
-  return String(
-    value || ''
-  )
-  .trim()
-  .toLowerCase()
-  .replace(
-    /[’']/g,
-    "'"
-  )
-  .replace(
-    /\s+/g,
-    ' '
-  );
-
-}
-
-
-function isCorrect(
-  number,
-  value
-){
-
-  const answer =
-    normalize(value);
-
-
-  return KEYS[number]
-    .some(
-      key =>
-        normalize(key)
-        ===
-        answer
-    );
-
-}
-
-
-/* =========================================================
-   BUILD CONTROLS
-========================================================= */
-
-function buildControls(){
-
-  TFNG_NUMBERS
-    .forEach(
-      number => {
-
-        const select =
-          document.getElementById(
-            'a' + number
-          );
-
-
-        if(!select){
-          return;
-        }
-
-
-        select.innerHTML =
-
-          '<option value="">— Chọn đáp án —</option>'
-
-          +
-
-          TFNG_OPTIONS
-            .map(
-              value =>
-                `<option value="${value}">${value}</option>`
-            )
-            .join('');
-
-      }
-    );
-
-
-  document
-    .getElementById(
-      'nav'
-    )
-    .innerHTML =
-
-    QUESTION_NUMBERS
-      .map(
-        number =>
-          `
-          <button
-            id="nav${number}"
-            onclick="goQ(${number})"
-          >
-            ${number}
-          </button>
-          `
-      )
-      .join('');
-
-}
-
-
-/* =========================================================
-   STUDENT
-========================================================= */
-
-function readStudent(){
-
-  try{
-
-    return JSON.parse(
-      localStorage.getItem(
-        'IELTS_PRACTICE_STUDENT'
-      )
-      ||
-      'null'
-    );
-
-  }
-  catch(e){
-
-    return null;
-
-  }
-
-}
-
-
-function prefill(){
-
-  const student =
-    readStudent();
-
-
-  if(student){
-
-    document
-      .getElementById(
-        'studentName'
-      )
-      .value =
-      student.name || '';
-
-
-    document
-      .getElementById(
-        'studentClass'
-      )
-      .value =
-      student.className || '';
-
-  }
-
-}
-
-
+'use strict';
+(() => {
+const {sections,questions,transcripts}=TEST_DATA;
+const $=id=>document.getElementById(id);
+const VALID_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
+function readStudent(){try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch(e){return null}}
+function hasPortalIdentity(student){return !!(student&&String(student.name||'').trim()&&VALID_CLASSES.some(c=>c.toLowerCase()===String(student.className||'').trim().toLowerCase()))}
+function prefillStudent(){const student=readStudent();if(student){$('studentName').value=student.name||'';$('studentClass').value=student.className||''}}
 function startPractice(){
-
-  const name =
-    document
-      .getElementById(
-        'studentName'
-      )
-      .value
-      .trim();
-
-
-  const className =
-    document
-      .getElementById(
-        'studentClass'
-      )
-      .value
-      .trim();
-
-
-  if(
-    !name
-    ||
-    !className
-  ){
-
-    document
-      .getElementById(
-        'startError'
-      )
-      .textContent =
-      'Vui lòng nhập đầy đủ Họ tên và Lớp.';
-
-
-    return;
-
-  }
-
-
-  localStorage.setItem(
-
-    'IELTS_PRACTICE_STUDENT',
-
-    JSON.stringify({
-      name,
-      className
-    })
-
-  );
-
-
-  document
-    .getElementById(
-      'studentInfo'
-    )
-    .textContent =
-    `${name} · ${className}`;
-
-
-  document
-    .getElementById(
-      'start'
-    )
-    .classList
-    .add(
-      'hidden'
-    );
-
-
-  startedAt =
-    Date.now();
-
-
-  restoreMarkup();
-
-  buildControls();
-
-  restoreAnswers();
-
-  updateProgress();
-
+ const name=$('studentName').value.trim();
+ const className=$('studentClass').value.trim();
+ if(!name||!className){$('startError').textContent='Vui lòng nhập đầy đủ Họ tên và Lớp.';return}
+ localStorage.setItem('IELTS_PRACTICE_STUDENT',JSON.stringify({name,className}));
+ $('student').textContent=`${name} · ${className}`;
+ $('start').classList.add('hidden');
+}
+$('startButton').addEventListener('click',startPractice);
+$('studentName').addEventListener('keydown',e=>{if(e.key==='Enter')startPractice()});
+$('studentClass').addEventListener('keydown',e=>{if(e.key==='Enter')startPractice()});
+const key='IELTS_LISTENING_FULL_TEST_04_V1';
+let state={section:1,answers:{},submitted:false,submittedAt:null};
+try {const old=JSON.parse(localStorage.getItem(key)||'null');if(old&&typeof old==='object')state={...state,...old,answers:old.answers||{}}}catch(e){}
+const labels=['A','B','C','D','E','F','G','H','I'];
+const norm=s=>String(s??'').toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?,;:]+$/g,'');
+const hasCorrect=(q,v)=>q.ans.some(x=>norm(x)===norm(v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));$('saveStatus').textContent='✓ Đã lưu trên trình duyệt'}catch(e){$('saveStatus').textContent='Không thể lưu trên trình duyệt'}};
+// Render the editable text box inside the original gap, not underneath it.
+function inlineLead(q){
+ const raw=String(q.lead||'');
+ const gap='_____';
+ const pos=raw.indexOf(gap);
+ const field=`<input type="text" class="blank-inline" data-n="${q.n}" aria-label="Đáp án câu ${q.n}" placeholder="Điền từ" value="${esc(state.answers[q.n]||'')}" ${state.submitted?'disabled':''} autocomplete="off" spellcheck="false">`;
+ if(pos===-1)return esc(raw)+' '+field;
+ return esc(raw.slice(0,pos))+field+esc(raw.slice(pos+gap.length));
 }
 
 
-/* =========================================================
-   TIMER
-========================================================= */
+function blankField(n){return `<span class="blank-wrap" id="q-${n}"><span class="blank-num">${n}</span><input type="text" class="blank-inline" data-n="${n}" aria-label="Đáp án câu ${n}" value="${esc(state.answers[n]||'')}" ${state.submitted?'disabled':''} autocomplete="off" spellcheck="false"></span><div class="answerLine" id="fb-${n}"></div>`;}
+function sheet1(){return `<div class="sheet"><h3>Questions 1–10</h3><div class="sheet-instruction">Complete the form below.</div><div class="sheet-rule">Write <b>ONE WORD ONLY</b> for each answer.</div><div class="paper"><div class="paper-title">Survey about shopping in Broadbeach</div><div class="paper-body"><div class="paper-sub">Personal details and purpose of visit</div><div class="paper-line"><b>Name:</b> Martyn ${blankField(1)}</div><div class="paper-line"><b>Today's journey to Broadbeach town centre:</b> used his ${blankField(2)}</div><div class="paper-sub">Purpose of today's trip</div><ul class="paper-notes"><li>has visited the ${blankField(3)}</li><li>looking for a new ${blankField(4)}</li><li>collecting ${blankField(5)} (after repair)</li></ul><div class="paper-line"><b>Preferred day for shopping:</b> ${blankField(6)}</div><div class="paper-sub">Opinions about shopping in the town centre</div><ul class="paper-notes"><li>Finds the service in shops excellent</li><li>Thinks there are too many places selling ${blankField(7)}</li><li>Would like more places to buy ${blankField(8)}</li></ul><div class="paper-sub">Opinions about the new out-of-town Shopping Centre</div><ul class="paper-notes"><li>Likes the ${blankField(9)} best</li><li>Believes the ${blankField(10)} is unnecessary</li></ul></div></div></div>`;}
+function sheet31(){return `<div class="sheet"><h3>Questions 31–40</h3><div class="sheet-instruction">Complete the notes below.</div><div class="sheet-rule">Write <b>ONE WORD ONLY</b> for each answer.</div><div class="paper"><div class="paper-title">Music therapy for surgical patients</div><div class="paper-body"><div class="paper-sub">Background</div><ul class="paper-notes"><li>Surgery impacts patients because they may experience discomfort or unwelcome changes to their ${blankField(31)}</li><li>Current post-surgical strategies focus mainly on pain relief.</li></ul><div class="paper-sub">Recent research</div><ul class="paper-notes"><li>A study reviewed data from about 100 ${blankField(32)} and found that listening to music:<ul><li>improved hospital patients' sense of wellbeing</li><li>reduced the length of their stay</li></ul></li><li>The patients in the study all listened to music with a ${blankField(33)} effect.</li><li>The music was mostly played through music ${blankField(34)}.</li><li>Patients reported an absence or low levels of ${blankField(35)}.</li><li>Medical records confirmed that patients who were played music in hospital needed less ${blankField(36)} than those who weren't played music.</li><li>The best results were achieved when patients were ${blankField(37)}.</li><li>The study concluded that playing music was effective because it served as a ${blankField(38)}.</li><li>The researchers recommend playing either music or sounds from ${blankField(39)} to all surgical patients.</li><li>A future study will investigate the best ${blankField(40)} for the music.</li></ul></div></div></div>`;}
 
-function fmt(sec){
-
-  sec =
-    Math.max(
-      0,
-      Math.floor(sec)
-    );
-
-
-  const hours =
-    Math.floor(
-      sec / 3600
-    );
-
-
-  const minutes =
-    Math.floor(
-      (
-        sec % 3600
-      )
-      /
-      60
-    );
-
-
-  const seconds =
-    sec % 60;
-
-
-  return hours
-
-    ?
-
-    `${
-      String(hours)
-      .padStart(
-        2,
-        '0'
-      )
-    }:${
-      String(minutes)
-      .padStart(
-        2,
-        '0'
-      )
-    }:${
-      String(seconds)
-      .padStart(
-        2,
-        '0'
-      )
-    }`
-
-    :
-
-    `${
-      String(minutes)
-      .padStart(
-        2,
-        '0'
-      )
-    }:${
-      String(seconds)
-      .padStart(
-        2,
-        '0'
-      )
-    }`;
-
+function render(){
+const s=state.section;
+const info=sections.find(x=>x.id===s);
+$('sectionTitle').textContent='SECTION '+s+' · '+info.title;
+$('sectionSubtitle').textContent=info.subtitle+' · Questions '+((s-1)*10+1)+'–'+(s*10);
+$('progress').textContent=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length+'/40 đã trả lời';
+$('tabs').innerHTML=sections.map(z=>`<button type="button" class="${z.id===s?'active':''}" data-section="${z.id}">Section ${z.id}</button>`).join('');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.section=Number(b.dataset.section);save();render()});
+// Custom player is the same across all four sections (speed, seek, +/-10s and volume).
+$('audioHost').innerHTML=`<div class="player-box">
+  <div class="player-head"><span class="player-icon">🎧</span><div><b>Audio Part ${s}</b><p>Nghe lại, tua và đổi tốc độ tùy ý</p></div><span class="player-time" id="playerTime">00:00 / 00:00</span></div>
+  <audio id="audio" preload="metadata" src="${info.audio}"></audio>
+  <div class="player-controls">
+    <button type="button" id="playPause" class="player-main" aria-label="Phát hoặc tạm dừng">▶</button>
+    <button type="button" id="back10" aria-label="Lùi 10 giây">−10s</button>
+    <input id="seekAudio" class="player-seek" type="range" min="0" max="1000" value="0" aria-label="Thanh tua âm thanh">
+    <button type="button" id="forward10" aria-label="Tiến 10 giây">+10s</button>
+    <label>Tốc độ <select id="speedAudio" aria-label="Tốc độ phát"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+    <label>Âm lượng <input id="volumeAudio" class="player-volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+  </div>
+  <div class="player-note">Mỗi Section có audio riêng. Khi chuyển Section, audio đang phát sẽ dừng.</div>
+  <div id="audioStatus" class="player-msg" role="status"></div>
+</div>`;
+const player=$('audio');
+const savedSpeed=localStorage.getItem('IELTS_LISTENING_AUDIO_SPEED')||'1';
+const savedVolume=localStorage.getItem('IELTS_LISTENING_AUDIO_VOLUME')||'1';
+$('speedAudio').value=savedSpeed;
+$('volumeAudio').value=savedVolume;
+player.playbackRate=Number(savedSpeed)||1;
+player.volume=Math.max(0,Math.min(1,Number(savedVolume)));
+const fmt=t=>{t=Number.isFinite(t)?Math.floor(t):0;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+const updatePlayer=()=>{
+ const d=Number.isFinite(player.duration)?player.duration:0;
+ $('playerTime').textContent=fmt(player.currentTime)+' / '+fmt(d);
+ $('seekAudio').value=d?Math.round(player.currentTime/d*1000):0;
+ $('playPause').textContent=player.paused?'▶':'❚❚';
+ $('playPause').setAttribute('aria-label',player.paused?'Phát':'Tạm dừng');
+};
+['loadedmetadata','timeupdate','durationchange','play','pause','ended','ratechange'].forEach(e=>player.addEventListener(e,updatePlayer));
+player.addEventListener('error',()=>{if(!player.isConnected)return;const code=player.error?.code||0;$('audioStatus').textContent='Audio không tải được (mã '+code+'). Nguồn: '+new URL(info.audio,location.href).pathname;});
+$('playPause').onclick=async()=>{if(!player.paused){player.pause();return}try{await player.play()}catch(e){$('audioStatus').textContent='Trình duyệt không phát được audio: '+e.message}};
+$('back10').onclick=()=>{player.currentTime=Math.max(0,player.currentTime-10)};
+$('forward10').onclick=()=>{if(Number.isFinite(player.duration))player.currentTime=Math.min(player.duration,player.currentTime+10)};
+$('seekAudio').oninput=e=>{if(Number.isFinite(player.duration))player.currentTime=(Number(e.target.value)/1000)*player.duration};
+$('speedAudio').onchange=e=>{player.playbackRate=Number(e.target.value);localStorage.setItem('IELTS_LISTENING_AUDIO_SPEED',e.target.value)};
+$('volumeAudio').oninput=e=>{player.volume=Number(e.target.value);localStorage.setItem('IELTS_LISTENING_AUDIO_VOLUME',e.target.value)};
+updatePlayer();
+const qs=questions.filter(x=>x.s===s);let out='',rendered=new Set();let group='';
+for(const q of qs){
+ if(q.n===1)out+=sheet1();
+ if(q.n===31)out+=sheet31();
+ if((q.n>=1 && q.n<=10) || (q.n>=31 && q.n<=40))continue;
+ if(q.g!==group){group=q.g;out+=`<h3 style="color:#21164b;margin:26px 0 8px">${esc(group)}</h3>`;if(s===1&&q.n===1)out+='<p class="hint">Example: Customer heard about Thorndyke’s from a <b>friend</b>.</p>';}
+ if(q.t==='pair'){
+  if(rendered.has(q.pair))continue;rendered.add(q.pair);
+  const nums=questions.filter(x=>x.pair===q.pair).map(x=>x.n);
+  out+=`<div class="question" id="pair-${q.pair}"><h4><span class="n">${nums.join(' & ')}</span>${esc(q.lead)}</h4><p class="hint">Chọn đúng HAI đáp án, không phân biệt thứ tự.</p><div class="options">${q.opts.map((o,i)=>`<label class="option"><input type="checkbox" data-pair="${q.pair}" value="${labels[i]}" ${nums.some(n=>state.answers[n]===labels[i])?'checked':''} ${state.submitted?'disabled':''}><b>${labels[i]}</b> ${esc(o)}</label>`).join('')}</div><div class="answerLine" id="fb-${q.n}"></div></div>`;
+ } else {
+  out+=`<div class="question ${q.t==='blank'?'blank-question':''}" id="q-${q.n}"><h4><span class="n">${q.n}</span>${q.t==='blank'?inlineLead(q):esc(q.lead)}</h4>`;
+  if(q.t!=='blank')out+=`<div class="options">${q.opts.map((o,i)=>`<label class="option"><input type="radio" name="q${q.n}" data-n="${q.n}" value="${labels[i]}" ${state.answers[q.n]===labels[i]?'checked':''} ${state.submitted?'disabled':''}><b>${labels[i]}</b> ${esc(o)}</label>`).join('')}</div>`;
+  out+=`<div class="answerLine" id="fb-${q.n}"></div></div>`;
+ }
+}
+$('questions').innerHTML=out;
+$('questions').querySelectorAll('input[data-n]').forEach(input=>{input.addEventListener(input.type==='text'?'input':'change',()=>{state.answers[input.dataset.n]=input.value;save();$('progress').textContent=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length+'/40 đã trả lời'})});
+$('questions').querySelectorAll('input[data-pair]').forEach(input=>input.addEventListener('change',()=>{const pair=input.dataset.pair;const n=pair.split('-').map(Number);let checked=[...$('questions').querySelectorAll(`input[data-pair="${pair}"]:checked`)];if(checked.length>2){input.checked=false;return}checked=[...$('questions').querySelectorAll(`input[data-pair="${pair}"]:checked`)];state.answers[n[0]]=checked[0]?.value||'';state.answers[n[1]]=checked[1]?.value||'';save();$('progress').textContent=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length+'/40 đã trả lời'}));
+$('previous').disabled=s===1;$('next').disabled=s===4;$('next').textContent=s===4?'Đã hết Section':'Section tiếp →';
+$('previous').onclick=()=>{state.section--;save();render();window.scrollTo({top:0,behavior:'smooth'})};$('next').onclick=()=>{state.section++;save();render();window.scrollTo({top:0,behavior:'smooth'})};
+$('submit').style.display=state.submitted?'none':'inline-block';
+const rd=$('result');rd.innerHTML='';
+const details=$('transcriptDetails');details.classList.toggle('hide',!state.submitted);
+$('transcript').innerHTML=buildTranscriptMarkup(s);
+if(state.submitted){const total=score();rd.innerHTML=`<div class="result"><b>✓ Đã hoàn thành bài Listening</b><div class="score">${total}/40</div><p class="hint">Kết quả đã được lưu. Đáp án và transcript được hiển thị để em đối chiếu. Nếu muốn luyện lại từ đầu, nhấn nút bên dưới; họ tên và lớp vẫn được giữ nguyên.</p><div class="result-actions"><button class="restart-btn" id="restart" type="button">↻ Làm lại bài</button></div></div>`;$('restart').onclick=()=>{if(confirm('Bắt đầu lại Listening Practice 04? Toàn bộ 40 câu trả lời và kết quả đang hiển thị sẽ được xóa khỏi thiết bị này. Họ tên và lớp sẽ được giữ nguyên.')){clearActiveAudioReplay();const currentAudio=$('audio');if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}state={section:1,answers:{},submitted:false,submittedAt:null};save();render();window.scrollTo({top:0,behavior:'smooth'});}};
+ const reviewedPairs=new Set();for(const q of qs){if(q.t==='pair'){if(reviewedPairs.has(q.pair))continue;reviewedPairs.add(q.pair);const box=$('pair-'+q.pair);if(!box)continue;const n=q.pair.split('-').map(Number);const a=n.map(x=>state.answers[x]);const correct=q.ans.every(x=>a.includes(x))&&a.filter(Boolean).length===2;box.classList.add(correct?'correct':'wrong');const fb=$('fb-'+n[0]);if(fb)fb.innerHTML=`<b>${correct?'✓ Đúng':'✕ Cần xem lại'}</b> · Đáp án: <b>${q.ans.join(', ')}</b>`}else{const fb=$('fb-'+q.n);const correct=hasCorrect(q,state.answers[q.n]);$('q-'+q.n)?.classList.add(correct?'correct':'wrong');if(q.t==='blank')$('q-'+q.n)?.querySelector('.blank-inline')?.classList.add(correct?'good-answer':'bad-answer');if(fb)fb.innerHTML=`<b>${correct?'✓ Đúng':'✕ Cần xem lại'}</b> · Đáp án: <b>${esc(q.ans.join(' / '))}</b>`}};
+}
+if(state.submitted)injectReview();
 }
 
-
-setInterval(
-  () => {
-
-    if(startedAt&&!submitted){
-
-      document
-        .getElementById(
-          'timer'
-        )
-        .textContent =
-
-        fmt(
-          (
-            Date.now()
-            -
-            startedAt
-          )
-          /
-          1000
-        );
-
-    }
-
-  },
-
-  500
-);
-
-
-/* =========================================================
-   ANSWERS
-========================================================= */
-
-function saveAnswer(
-  number,
-  value
-){
-
-  if(submitted){
-    return;
-  }
-
-
-  localStorage.setItem(
-
-    `${ATTEMPT_KEY}_q${number}`,
-
-    value
-
-  );
-
-
-  navState(number);
-
-  updateProgress();
-
+const REVIEW_EVIDENCE=JSON.parse(document.getElementById('review-evidence-data').textContent);
+const AUDIO_CUES={"1":{"part":1,"start":81.533,"end":89.872},"2":{"part":1,"start":103.993,"end":114.56},"3":{"part":1,"start":120.46,"end":125.96},"4":{"part":1,"start":130.135,"end":135.76},"5":{"part":1,"start":140.38,"end":151.584},"6":{"part":1,"start":162.901,"end":176.0},"7":{"part":1,"start":252.269,"end":263.8},"8":{"part":1,"start":266.151,"end":274.92},"9":{"part":1,"start":286.545,"end":297.68},"10":{"part":1,"start":300.452,"end":310.0},"11":{"part":2,"start":79.787,"end":105.0},"12":{"part":2,"start":79.787,"end":105.0},"13":{"part":2,"start":134.568,"end":174.56},"14":{"part":2,"start":134.568,"end":174.56},"15":{"part":2,"start":222.73,"end":247.24},"16":{"part":2,"start":247.309,"end":276.179},"17":{"part":2,"start":276.261,"end":311.2},"18":{"part":2,"start":311.262,"end":338.982},"19":{"part":2,"start":339.058,"end":358.8},"20":{"part":2,"start":358.991,"end":387.788},"21":{"part":3,"start":57.286,"end":78.6},"22":{"part":3,"start":87.939,"end":116.0},"23":{"part":3,"start":117.057,"end":148.72},"24":{"part":3,"start":200.072,"end":219.8},"25":{"part":3,"start":221.108,"end":245.36},"26":{"part":3,"start":245.437,"end":270.0},"27":{"part":3,"start":271.06,"end":287.0},"28":{"part":3,"start":289.043,"end":307.0},"29":{"part":3,"start":307.067,"end":326.2},"30":{"part":3,"start":326.4,"end":344.2},"31":{"part":4,"start":104.836,"end":118.94},"32":{"part":4,"start":144.34,"end":163.36},"33":{"part":4,"start":186.345,"end":197.88},"34":{"part":4,"start":206.085,"end":218.0},"35":{"part":4,"start":239.843,"end":248.7},"36":{"part":4,"start":255.601,"end":272.12},"37":{"part":4,"start":279.794,"end":288.98},"38":{"part":4,"start":298.778,"end":315.44},"39":{"part":4,"start":324.182,"end":335.36},"40":{"part":4,"start":346.6,"end":356.8}};
+function formatAudioTime(seconds){
+ const ms=Math.round(seconds*1000);
+ const minutes=Math.floor(ms/60000);
+ const remainder=((ms%60000)/1000).toFixed(3).padStart(6,'0');
+ return String(minutes).padStart(2,'0')+':'+remainder;
+}
+function reviewCard(q){
+ const group=q.t==='pair';const n=group?q.pair.split('-').map(Number):[q.n];
+ const raw=n.map(i=>state.answers[i]||'').filter(Boolean).join(', ')||'Chưa trả lời';
+ const valid=group?q.ans.every(x=>n.some(i=>state.answers[i]===x)):hasCorrect(q,state.answers[q.n]);
+ const expected=q.ans.join(' / ');
+ const optionsText=q.t==='blank'?`Đáp án được nghe và điền trực tiếp trong bài.`:q.ans.map(x=>`${x}. ${q.opts[labels.indexOf(x)]||''}`).join(' · ');
+ const excerpt=REVIEW_EVIDENCE[q.n];
+ const cue=AUDIO_CUES[q.n];
+ const cueLabel=cue?`Part ${cue.part} · ${formatAudioTime(cue.start)}–${formatAudioTime(cue.end)}`:'';
+ const explanation=group?'Đối chiếu cả hai thông tin trong cùng đoạn nghe; hai đáp án đúng có thể xuất hiện liên tiếp trong phần trình bày.':q.t==='blank'?'Đáp án được xác định từ đúng cụm lời nói tại mốc thời gian hiển thị. Kiểm tra thêm giới hạn số từ của đề.':'Dựa vào ý nghĩa lời nói và cách diễn đạt tương đương (paraphrase), không chỉ tìm từ trùng với đáp án.';
+ return `<article class="review-deep" id="review-${q.n}"><h4>Câu ${group?n.join(' & '):q.n} · ${valid?'✓ Chính xác':'✕ Cần xem lại'}</h4><div class="rgrid"><span class="rlabel">Học sinh chọn</span><span>${esc(raw)}</span><span class="rlabel">Đáp án</span><span class="correct-val">${esc(expected)}${q.t==='blank'?'':` — ${esc(optionsText)}`}</span></div><div class="explanation"><b>Giải thích:</b> ${explanation}</div>${excerpt?`<p><b>Trích transcript liên quan:</b></p>${cue?`<div class="audio-citation-time">🎧 Audio Part ${cue.part} · ${formatAudioTime(cue.start)}–${formatAudioTime(cue.end)} <span>· Mốc theo file SRT</span></div>`:''}<blockquote>${esc(excerpt)}</blockquote>`:`<p class="notice">Chưa có trích dẫn transcript cho câu này.</p>`}<div class="actions"><button type="button" data-replay="${q.n}">▶ Nghe đoạn audio${cue?` · ${formatAudioTime(cue.start)}–${formatAudioTime(cue.end)}`:''}</button><button type="button" data-show-transcript="${q.n}">📜 Xem trong transcript</button></div></article>`;
 }
 
-
-function getAnswer(number){
-
-  return localStorage.getItem(
-    `${ATTEMPT_KEY}_q${number}`
-  )
-  ||
-  '';
-
+// Tạo transcript theo các câu/đoạn có thể liên kết trực tiếp từ phiếu chữa.
+function transcriptPieces(section){
+ const raw=String(transcripts[section]||'').replace(/\r/g,'');
+ const parts=raw.split(/(?<=[.!?])\s+(?=[A-Z“"'])|\n{2,}/g).flatMap(t=>t.split(/\n(?=[A-Z][A-Z ]{2,}:)/g));
+ return parts.map(t=>t.trim()).filter(Boolean);
+}
+function simplifyText(x){return String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+function evidenceIndex(q){
+ const pieces=transcriptPieces(q.s);
+ const excerpt=simplifyText(REVIEW_EVIDENCE[q.n]||'');
+ const ans=(q.ans||[]).map(simplifyText).filter(x=>x.length>2);
+ let best=-1,score=0;
+ const tokens=excerpt.split(' ').filter(x=>x.length>3);
+ pieces.forEach((p,i)=>{
+  const t=simplifyText(p);
+  let pts=0;
+  if(excerpt && t && (excerpt.includes(t)||t.includes(excerpt)))pts+=30;
+  pts+=tokens.reduce((v,x)=>v+(t.includes(x)?1:0),0);
+  pts+=ans.some(a=>t.includes(a))?5:0;
+  if(pts>score){best=i;score=pts;}
+ });
+ return score>=3?best:-1;
+}
+function buildTranscriptMarkup(section){
+ const pieces=transcriptPieces(section);
+ const anchorNums=questions.filter(q=>q.s===section);
+ const byIndex={};
+ anchorNums.forEach(q=>{const i=evidenceIndex(q);if(i>=0)(byIndex[i]??=[]).push(q.n)});
+ return pieces.map((t,i)=>`<p class="transcript-line" id="evidence-line-${section}-${i}" data-fraction="${(i+.5)/Math.max(1,pieces.length)}"><span class="transcript-nums">${(byIndex[i]||[]).map(n=>'Q'+n).join(' · ')}</span>${esc(t)}</p>`).join('');
+}
+function jumpToEvidenceText(number){
+ const q=questions.find(x=>x.n===number);if(!q)return;
+ if(state.section!==q.s){state.section=q.s;save();render();}
+ const details=$('transcriptDetails');details.classList.remove('hide');details.open=true;
+ requestAnimationFrame(()=>{
+  document.querySelectorAll('.transcript-line.focused').forEach(x=>x.classList.remove('focused'));
+  const ix=evidenceIndex(q);
+  const line=ix>=0?document.getElementById(`evidence-line-${q.s}-${ix}`):null;
+  if(line){line.classList.add('focused');line.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  else{details.scrollTop=0;}
+ });
+}
+let activeAudioReplay=null;
+function clearActiveAudioReplay(){
+ if(activeAudioReplay){
+  activeAudioReplay.audio.removeEventListener('timeupdate',activeAudioReplay.stop);
+  activeAudioReplay=null;
+ }
+}
+function jumpToEvidenceAudio(number){
+ const q=questions.find(x=>x.n===number);if(!q)return;
+ const cue=AUDIO_CUES[number];
+ if(!cue){jumpToEvidenceText(number);return;}
+ if(state.section!==q.s){state.section=q.s;save();render();}
+ const audio=$('audio');if(!audio)return;
+ const playSegment=()=>{
+  if(!audio.isConnected)return;
+  const duration=Number.isFinite(audio.duration)?audio.duration:0;
+  if(!duration){$('audioStatus').textContent='Chưa đọc được thời lượng audio.';return;}
+  clearActiveAudioReplay();
+  const start=Math.max(0,Math.min(cue.start,duration-0.05));
+  const end=Math.max(start+0.05,Math.min(cue.end,duration));
+  if(end<=start){$('audioStatus').textContent='Mốc audio không hợp lệ.';return;}
+  audio.pause();
+  audio.currentTime=start;
+  const stop=()=>{
+   if(audio.currentTime>=end){
+    audio.pause();
+    audio.removeEventListener('timeupdate',stop);
+    audio.currentTime=end;
+    if(activeAudioReplay&&activeAudioReplay.stop===stop)activeAudioReplay=null;
+   }
+  };
+  activeAudioReplay={audio,stop};
+  audio.addEventListener('timeupdate',stop);
+  audio.play().catch(()=>{$('audioStatus').textContent='Không phát được đoạn audio. Kiểm tra file MP3 trên GitHub.';clearActiveAudioReplay();});
+  $('audioStatus').textContent=`Đang phát đoạn ${formatAudioTime(start)}–${formatAudioTime(end)} của Part ${cue.part}.`;
+  document.getElementById('audioHost')?.scrollIntoView({behavior:'smooth',block:'center'});
+ };
+ if(audio.readyState>=1)playSegment();
+ else audio.addEventListener('loadedmetadata',playSegment,{once:true});
 }
 
-
-function restoreAnswers(){
-
-  QUESTION_NUMBERS
-    .forEach(
-      number => {
-
-        const value =
-          getAnswer(number);
-
-
-        const input =
-          document.getElementById(
-            'a' + number
-          );
-
-
-        if(input){
-
-          input.value =
-            value;
-
-        }
-
-
-        navState(number);
-
-      }
-    );
-
+function injectReview(){
+ document.querySelectorAll('.review-detail-list,.inline-review').forEach(x=>x.remove());
+ const workspace=$('reviewWorkspace');
+ if(workspace)workspace.classList.toggle('review-active',!!state.submitted);
+ if(!state.submitted)return;
+ const host=$('questions');if(!host)return;
+ const selected=questions.filter(q=>q.s===state.section),seen=new Set();
+ selected.forEach(q=>{
+  if(q.t==='pair'){if(seen.has(q.pair))return;seen.add(q.pair)}
+  const target=q.t==='pair'?document.getElementById('pair-'+q.pair):document.getElementById('q-'+q.n);
+  const input=host.querySelector('input.blank-inline[data-n="'+q.n+'"]');
+  const feedback=host.querySelector('[data-feedback="'+q.n+'"]');
+  // For in-text note/table completion, put the analysis immediately after the
+  // row containing the blank. This preserves the original question typography.
+  let parent=target||(input?.closest('li,tr,.note-row,.table-row,.question')||feedback?.parentElement);
+  if(!parent)parent=input?.parentElement;
+  if(!parent)return;
+  const wrapper=document.createElement(parent.tagName==='TR'?'tr':'div');
+  wrapper.className='inline-review';
+  if(parent.tagName==='TR'){
+   const cell=document.createElement('td');cell.colSpan=parent.children.length||1;
+   cell.innerHTML=reviewCard(q);wrapper.appendChild(cell);
+  }else wrapper.innerHTML=reviewCard(q);
+  parent.insertAdjacentElement('afterend',wrapper);
+ });
+ host.querySelectorAll('[data-replay]').forEach(btn=>btn.onclick=()=>{
+  const n=Number(btn.dataset.replay);
+  jumpToEvidenceText(n);jumpToEvidenceAudio(n);
+ });
+ host.querySelectorAll('[data-show-transcript]').forEach(btn=>btn.onclick=()=>jumpToEvidenceText(Number(btn.dataset.showTranscript)));
+ const details=$('transcriptDetails');
+ if(details){details.classList.remove('hide');details.open=true}
 }
-
-
-function navState(number){
-
-  const button =
-    document.getElementById(
-      'nav' + number
-    );
-
-
-  if(button){
-
-    button
-      .classList
-      .toggle(
-        'answered',
-        !!normalize(
-          getAnswer(number)
-        )
-      );
-
-  }
-
-}
-
-
-function updateProgress(){
-
-  const answered =
-
-    QUESTION_NUMBERS
-      .filter(
-        number =>
-          normalize(
-            getAnswer(number)
-          )
-      )
-      .length;
-
-
-  document
-    .getElementById(
-      'progressText'
-    )
-    .textContent =
-    `${answered}/13 câu đã trả lời`;
-
-
-  document
-    .getElementById(
-      'progressBar'
-    )
-    .style
-    .width =
-    (
-      answered
-      /
-      13
-      *
-      100
-    )
-    +
-    '%';
-
-}
-
-
-function goQ(number){
-
-  const target =
-    document.getElementById(
-      'q' + number
-    );
-
-
-  if(!target){
-    return;
-  }
-
-
-  target.scrollIntoView({
-    behavior:'smooth',
-    block:'center'
-  });
-
-
-  setTimeout(
-    () => {
-
-      document
-        .getElementById(
-          'a' + number
-        )
-        ?.focus();
-
-    },
-
-    300
-  );
-
-}
-
-
-/* =========================================================
-   SUBMIT
-========================================================= */
-
-async function submitPractice(){
-
-  if(submitted){
-    return;
-  }
-
-
-  submitted =
-    true;
-
-
-  let score =
-    0;
-
-
-  const answers =
-    {};
-
-
-  document
-    .getElementById(
-      'reviewList'
-    )
-    .innerHTML =
-    '';
-
-
-  QUESTION_NUMBERS
-    .forEach(
-      number => {
-
-        const user =
-          getAnswer(number);
-
-
-        const ok =
-          isCorrect(
-            number,
-            user
-          );
-
-
-        answers[number] =
-          user || '';
-
-
-        if(ok){
-
-          score++;
-
-        }
-
-
-        const card =
-          document.getElementById(
-            'q' + number
-          );
-
-
-        card
-          ?.classList
-          .add(
-            ok
-            ?
-            'correct-card'
-            :
-            'wrong-card'
-          );
-
-
-        const input =
-          document.getElementById(
-            'a' + number
-          );
-
-
-        if(input){
-
-          input.disabled =
-            true;
-
-
-          input
-            .classList
-            .add(
-              ok
-              ?
-              'correct'
-              :
-              'wrong'
-            );
-
-        }
-
-
-        const navButton =
-          document.getElementById(
-            'nav' + number
-          );
-
-
-        navButton
-          ?.classList
-          .add(
-            ok
-            ?
-            'correct'
-            :
-            'wrong'
-          );
-
-
-        if(!ok){
-
-          renderReview(
-            number,
-            user
-          );
-
-        }
-
-      }
-    );
-
-
-  const durationSeconds =
-
-    Math.floor(
-      (
-        Date.now()
-        -
-        startedAt
-      )
-      /
-      1000
-    );
-
-
-  const student =
-    readStudent();
-
-
-  document
-    .getElementById(
-      'resultStudent'
-    )
-    .textContent =
-
-    student
-
-    ?
-
-    `${student.name} · ${student.className}`
-
-    :
-
-    '';
-
-
-  document
-    .getElementById(
-      'resultScore'
-    )
-    .textContent =
-    `${score} / 13`;
-
-
-  document
-    .getElementById(
-      'resultPercent'
-    )
-    .textContent =
-
-    `${
-      Math.round(
-        score
-        /
-        13
-        *
-        100
-      )
-    }% đúng · Thời gian ${
-      fmt(durationSeconds)
-    }`;
-
-
-  document
-    .getElementById(
-      'resultOverlay'
-    )
-    .classList
-    .remove(
-      'hidden'
-    );
-
-
-  const details =
-    JSON.stringify({
-
-      title:
-        'The History of Glass - Reading Passage 1 - 01',
-
-      answers,
-
-      correctAnswers:
-        DISPLAY_KEY
-
-    });
-
-
-  const body =
-    new URLSearchParams({
-
-      mode:
-        'PRACTICE',
-
-      name:
-        student?.name || '',
-
-      className:
-        student?.className || '',
-
-      skill:
-        'Reading',
-
-      practiceType:
-        'Reading Passage 1',
-
-      practiceId:
-        '01',
-
-      score:
-        String(score),
-
-      total:
-        '13',
-
-      durationSeconds:
-        String(
-          durationSeconds
-        ),
-
-      details,
-
-      submittedAt:
-        new Date()
-        .toISOString()
-
-    });
-
-
-  try{
-
-    await fetch(
-
-      RESULT_ENDPOINT,
-
-      {
-
-        method:
-          'POST',
-
-        mode:
-          'no-cors',
-
-        headers:{
-          'Content-Type':
-            'application/x-www-form-urlencoded;charset=UTF-8'
-        },
-
-        body:
-          body.toString()
-
-      }
-
-    );
-
-  }
-  catch(err){
-
-    console.warn(
-      'Không gửi được kết quả Practice:',
-      err
-    );
-
-  }
-
-}
-
-
-/* =========================================================
-   REVIEW
-========================================================= */
-
-function renderReview(
-  number,
-  user
-){
-
-  document
-    .getElementById(
-      'reviewList'
-    )
-    .insertAdjacentHTML(
-
-      'beforeend',
-
-      `
-      <div class="inline-review">
-
-        <div class="review-title">
-          Câu ${number}
-        </div>
-
-        <div class="review-row">
-
-          <div class="review-label">
-            Câu hỏi
-          </div>
-
-          <div>
-            ${escapeHTML(
-              QUESTION_TEXT[number]
-            )}
-          </div>
-
-        </div>
-
-        <div class="review-row">
-
-          <div class="review-label">
-            Đáp án em chọn
-          </div>
-
-          <div class="review-user">
-            ${escapeHTML(
-              user
-              ||
-              'Chưa trả lời'
-            )}
-          </div>
-
-        </div>
-
-        <div class="review-row">
-
-          <div class="review-label">
-            Đáp án đúng
-          </div>
-
-          <div class="review-correct">
-            ${DISPLAY_KEY[number]}
-          </div>
-
-        </div>
-
-
-        <div class="compare-box">
-
-          <div class="compare-heading">
-            🔎 Đối chiếu với bài đọc
-          </div>
-
-
-          <div class="compare-item">
-
-            <div class="compare-label">
-              Passage
-            </div>
-
-            <div
-              class="passage-evidence"
-              role="button"
-              tabindex="0"
-              onclick="focusEvidence(${number})"
-              onkeydown="
-                if(
-                  event.key==='Enter'
-                  ||
-                  event.key===' '
-                ){
-                  event.preventDefault();
-                  focusEvidence(${number});
-                }
-              "
-            >
-
-              “${EVIDENCE[number]}”
-
-              <div class="evidence-help">
-                Nhấn để xem vị trí trong bài đọc
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <div class="compare-item">
-
-            <div class="compare-label">
-              Phân tích
-            </div>
-
-            <div class="compare-analysis">
-              ${ANALYSIS[number]}
-            </div>
-
-          </div>
-
-
-          <div class="conclusion">
-            Đáp án: ${DISPLAY_KEY[number]}
-          </div>
-
-        </div>
-
-      </div>
-      `
-
-    );
-
-}
-
-
-/* =========================================================
-   EVIDENCE FOCUS
-========================================================= */
-
-function focusEvidence(number){
-
-  document
-    .querySelectorAll(
-      '.evidence-source.evidence-focus'
-    )
-    .forEach(
-      element => {
-
-        element
-          .classList
-          .remove(
-            'evidence-focus'
-          );
-
-      }
-    );
-
-
-  const targets = [
-
-    ...document
-      .querySelectorAll(
-        `[data-evidence~="${number}"]`
-      )
-
-  ];
-
-
-  if(
-    !targets.length
-  ){
-
-    return;
-
-  }
-
-
-  targets
-    .forEach(
-      target => {
-
-        target
-          .classList
-          .add(
-            'evidence-focus'
-          );
-
-      }
-    );
-
-
-  targets[0]
-    .scrollIntoView({
-
-      behavior:'smooth',
-
-      block:'center'
-
-    });
-
-
-  targets
-    .forEach(
-      target => {
-
-        target.style.animation =
-          'none';
-
-
-        void target.offsetWidth;
-
-
-        target.style.animation =
-          '';
-
-      }
-    );
-
-}
-
-
-/* =========================================================
-   RESULT
-========================================================= */
-
-function closeResult(){
-
-  document
-    .getElementById(
-      'resultOverlay'
-    )
-    .classList
-    .add(
-      'hidden'
-    );
-
-}
-
-
-/* =========================================================
-   HIGHLIGHT + NOTES
-========================================================= */
-
-const selectionMenu =
-  document.getElementById(
-    'selectionMenu'
-  );
-
-
-const menuHighlight =
-  document.getElementById(
-    'menuHighlight'
-  );
-
-
-const menuNote =
-  document.getElementById(
-    'menuNote'
-  );
-
-
-function zoneRoot(zone){
-
-  return document.getElementById(
-
-    zone ===
-    'passage'
-
-    ?
-
-    'passageRoot'
-
-    :
-
-    'questionsRoot'
-
-  );
-
-}
-
-
-function markupKey(zone){
-
-  return `${ATTEMPT_KEY}_markup_${zone}`;
-
-}
-
-
-function saveMarkup(zone){
-
-  document
-    .querySelectorAll(
-      '.evidence-source.evidence-focus'
-    )
-    .forEach(
-      element =>
-
-        element
-          .classList
-          .remove(
-            'evidence-focus'
-          )
-
-    );
-
-
-  localStorage.setItem(
-
-    markupKey(zone),
-
-    zoneRoot(zone)
-      .innerHTML
-
-  );
-
-}
-
-
-function restoreMarkup(){
-
-  [
-    'passage',
-    'questions'
-  ]
-  .forEach(
-    zone => {
-
-      const html =
-        localStorage.getItem(
-          markupKey(zone)
-        );
-
-
-      if(html){
-
-        zoneRoot(zone)
-          .innerHTML =
-          html;
-
-      }
-
-
-      bindContext(zone);
-
-    }
-  );
-
-}
-
-
-function resetMenu(){
-
-  menuMode =
-    'selection';
-
-
-  menuTarget =
-    null;
-
-
-  menuZone =
-    null;
-
-
-  menuHighlight
-    .style
-    .display =
-    '';
-
-
-  menuNote
-    .style
-    .display =
-    '';
-
-
-  menuHighlight
-    .textContent =
-    '🖍 Highlight';
-
-
-  menuNote
-    .textContent =
-    '📝 Take note';
-
-
-  menuHighlight
-    .classList
-    .remove(
-      'danger'
-    );
-
-
-  menuNote
-    .classList
-    .remove(
-      'danger'
-    );
-
-}
-
-
-function hideMenu(){
-
-  selectionMenu
-    .classList
-    .remove(
-      'show'
-    );
-
-
-  resetMenu();
-
-}
-
-
-function showMenu(rect){
-
-  selectionMenu
-    .classList
-    .add(
-      'show'
-    );
-
-
-  requestAnimationFrame(
-    () => {
-
-      const width =
-        selectionMenu.offsetWidth
-        ||
-        180;
-
-
-      const left =
-        Math.min(
-
-          window.innerWidth
-          -
-          width
-          -
-          10,
-
-          Math.max(
-
-            10,
-
-            rect.left
-            +
-            rect.width / 2
-            -
-            width / 2
-
-          )
-
-        );
-
-
-      selectionMenu
-        .style
-        .left =
-        left + 'px';
-
-
-      selectionMenu
-        .style
-        .top =
-        Math.max(
-          10,
-          rect.top - 47
-        )
-        +
-        'px';
-
-    }
-  );
-
-}
-
-
-function captureSelection(zone){
-
-  const selection =
-    window.getSelection();
-
-
-  if(
-    !selection
-    ||
-    selection.rangeCount === 0
-    ||
-    selection.isCollapsed
-  ){
-
-    return;
-
-  }
-
-
-  const range =
-    selection.getRangeAt(0);
-
-
-  if(
-    !zoneRoot(zone)
-      .contains(
-        range.commonAncestorContainer
-      )
-  ){
-
-    return;
-
-  }
-
-
-  savedSelection =
-    range.cloneRange();
-
-
-  savedZone =
-    zone;
-
-
-  resetMenu();
-
-
-  showMenu(
-    range.getBoundingClientRect()
-  );
-
-}
-
-
-function clearSelection(){
-
-  const selection =
-    window.getSelection();
-
-
-  if(selection){
-
-    selection
-      .removeAllRanges();
-
-  }
-
-
-  savedSelection =
-    null;
-
-
-  savedZone =
-    null;
-
-}
-
-
-function addHighlight(){
-
-  if(
-    menuMode ===
-    'delete-highlight'
-  ){
-
-    removeMark();
-
-    return;
-
-  }
-
-
-  if(
-    !savedSelection
-    ||
-    !savedZone
-  ){
-
-    return;
-
-  }
-
-
-  try{
-
-    const range =
-      savedSelection
-      .cloneRange();
-
-
-    const mark =
-      document.createElement(
-        'mark'
-      );
-
-
-    mark.className =
-      'user-highlight';
-
-
-    mark.appendChild(
-      range.extractContents()
-    );
-
-
-    range.insertNode(
-      mark
-    );
-
-
-    saveMarkup(
-      savedZone
-    );
-
-
-    clearSelection();
-
-    hideMenu();
-
-  }
-  catch(e){
-
-    alert(
-      'Hãy chọn một đoạn chữ ngắn hơn.'
-    );
-
-  }
-
-}
-
-
-function addNote(){
-
-  if(
-    menuMode ===
-    'delete-note'
-  ){
-
-    removeMark();
-
-    return;
-
-  }
-
-
-  if(
-    !savedSelection
-    ||
-    !savedZone
-  ){
-
-    return;
-
-  }
-
-
-  const text =
-    prompt(
-      'Nhập ghi chú:'
-    );
-
-
-  if(
-    text === null
-    ||
-    !text.trim()
-  ){
-
-    return;
-
-  }
-
-
-  try{
-
-    const range =
-      savedSelection
-      .cloneRange();
-
-
-    const span =
-      document.createElement(
-        'span'
-      );
-
-
-    span.className =
-      'note-anchor';
-
-
-    span.dataset.note =
-      text.trim();
-
-
-    span.appendChild(
-      range.extractContents()
-    );
-
-
-    range.insertNode(
-      span
-    );
-
-
-    saveMarkup(
-      savedZone
-    );
-
-
-    clearSelection();
-
-    hideMenu();
-
-  }
-  catch(e){
-
-    alert(
-      'Hãy chọn một đoạn chữ ngắn hơn.'
-    );
-
-  }
-
-}
-
-
-function showDeleteMenu(
-  target,
-  zone,
-  type
-){
-
-  menuTarget =
-    target;
-
-
-  menuZone =
-    zone;
-
-
-  clearSelection();
-
-
-  if(
-    type ===
-    'highlight'
-  ){
-
-    menuMode =
-      'delete-highlight';
-
-
-    menuHighlight
-      .textContent =
-      '✕ Xóa highlight';
-
-
-    menuHighlight
-      .classList
-      .add(
-        'danger'
-      );
-
-
-    menuNote
-      .style
-      .display =
-      'none';
-
-  }
-  else{
-
-    menuMode =
-      'delete-note';
-
-
-    menuNote
-      .textContent =
-      '✕ Xóa note';
-
-
-    menuNote
-      .classList
-      .add(
-        'danger'
-      );
-
-
-    menuHighlight
-      .style
-      .display =
-      'none';
-
-  }
-
-
-  showMenu(
-    target.getBoundingClientRect()
-  );
-
-}
-
-
-function removeMark(){
-
-  if(
-    !menuTarget
-  ){
-
-    return;
-
-  }
-
-
-  const parent =
-    menuTarget.parentNode;
-
-
-  while(
-    menuTarget.firstChild
-  ){
-
-    parent.insertBefore(
-
-      menuTarget.firstChild,
-
-      menuTarget
-
-    );
-
-  }
-
-
-  menuTarget.remove();
-
-
-  parent.normalize();
-
-
-  saveMarkup(
-    menuZone
-  );
-
-
-  hideMenu();
-
-}
-
-
-function bindContext(zone){
-
-  const root =
-    zoneRoot(zone);
-
-
-  if(!root){
-
-    return;
-
-  }
-
-
-  root.addEventListener(
-
-    'mouseup',
-
-    () =>
-      setTimeout(
-        () =>
-          captureSelection(zone),
-        0
-      )
-
-  );
-
-
-  root.addEventListener(
-
-    'touchend',
-
-    () =>
-      setTimeout(
-        () =>
-          captureSelection(zone),
-        120
-      )
-
-  );
-
-
-  root.addEventListener(
-
-    'click',
-
-    event => {
-
-      const highlight =
-        event.target
-          .closest(
-            'mark.user-highlight'
-          );
-
-
-      const note =
-        event.target
-          .closest(
-            '.note-anchor'
-          );
-
-
-      if(highlight){
-
-        event.stopPropagation();
-
-
-        showDeleteMenu(
-          highlight,
-          zone,
-          'highlight'
-        );
-
-
-        return;
-
-      }
-
-
-      if(note){
-
-        event.stopPropagation();
-
-
-        showDeleteMenu(
-          note,
-          zone,
-          'note'
-        );
-
-      }
-
-    }
-
-  );
-
-}
-
-
-menuHighlight
-  .addEventListener(
-    'click',
-    addHighlight
-  );
-
-
-menuNote
-  .addEventListener(
-    'click',
-    addNote
-  );
-
-
-document
-  .addEventListener(
-    'mousedown',
-    event => {
-
-      if(
-        !selectionMenu
-          .contains(
-            event.target
-          )
-
-        &&
-
-        !event.target
-          .closest(
-            '.user-highlight'
-          )
-
-        &&
-
-        !event.target
-          .closest(
-            '.note-anchor'
-          )
-      ){
-
-        hideMenu();
-
-      }
-
-    }
-  );
-
-
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
-
-function escapeHTML(value){
-
-  return String(value)
-    .replace(
-      /[&<>"']/g,
-      char => ({
-        '&':'&amp;',
-        '<':'&lt;',
-        '>':'&gt;',
-        '"':'&quot;',
-        "'":'&#39;'
-      })[char]
-    );
-
-}
-
-
-/* =========================================================
-   INIT
-========================================================= */
-
-buildControls();
-
-prefill();
-
-
-</script>
-
-<script src="../../reading-standard.js?v=20261127-silk-dict-note-unified01"></script>
-<script src="../../../../assets/student-entry.js?v=20261126-results-receiver04"></script>
-
-<script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
-</body>
-</html>
+function score(){let total=0;const done=new Set();for(const q of questions){if(q.t==='pair'){if(done.has(q.pair))continue;done.add(q.pair);const ns=q.pair.split('-').map(Number);const given=ns.map(n=>state.answers[n]);const matched=q.ans.filter(x=>given.includes(x)).length;total+=matched;}else if(hasCorrect(q,state.answers[q.n]))total++}return total}
+$('submit').onclick=()=>{const count=questions.filter(x=>state.answers[x.n]&&String(state.answers[x.n]).trim()).length;if(count===0){alert('Bạn chưa điền câu trả lời nào.');return}if(count<40&&!confirm(`Bạn mới trả lời ${count}/40 câu. Vẫn hoàn thành và chấm bài?`))return;state.submitted=true;state.submittedAt=new Date().toISOString();save();
+const payload={kind:'Test',skill:'Listening',title:document.title,exerciseId:'Listening Full Test 04',path:location.pathname,score:score(),total:40,answers:state.answers,submittedAt:state.submittedAt};
+if(window.SmartcomHistory?.report)window.SmartcomHistory.report(payload);
+else window.dispatchEvent(new CustomEvent('sc:attempt-completed',{detail:payload}));
+render();window.scrollTo({top:0,behavior:'smooth'})};
+const savedStudent=readStudent();if(hasPortalIdentity(savedStudent)){$('student').textContent=`${savedStudent.name} · ${savedStudent.className}`;$('start').classList.add('hidden')}else{prefillStudent();$('student').textContent=''}render();
+})();
+</script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
+<script src="../../listening-learning-tools.js?v=20261116-v6"></script></body></html>
