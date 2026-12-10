@@ -223,25 +223,30 @@ const quickIconPaths={
 };
 const groups=[
  {heading:'Mock Tests',links:[
-  ['🎧','Thi thử nghe','Tests/?skill=listening'],['📖','Thi thử đọc','Tests/?skill=reading'],
-  ['✍️','Thi thử viết','Tests/?skill=writing'],['🎙️','Thi thử nói','Tests/?skill=speaking']
+  ['🎯','Thi thử IELTS','Tests/',[
+   ['🎧','Listening','Tests/?skill=listening'],
+   ['📖','Reading','Tests/?skill=reading'],
+   ['✍️','Writing','Tests/?skill=writing'],
+   ['🎙️','Speaking','Tests/?skill=speaking']
+  ]]
  ]},
  {heading:'Skill Practice',links:[
-  ['🎧','Luyện nghe','Practice/Listening/'],
-  ['📖','Luyện đọc','Practice/Reading/'],
-  ['✍️','Luyện viết','Practice/Writing/',[
-   ['📖','Tổng quan luyện viết','Practice/Writing/'],
+  ['🎧','Listening','Practice/Listening/'],
+  ['📖','Reading','Practice/Reading/'],
+  ['✍️','Writing','Practice/Writing/',[
+   ['📖','Tổng quan Writing','Practice/Writing/'],
    ['✍️','Writing Task 1','Practice/WritingTask1/'],
    ['📝','Writing Task 2','Practice/WritingTask2/']
   ]],
-  ['💬','Luyện nói','Practice/Speaking/']
+  ['💬','Speaking','Practice/Speaking/']
  ]},
  {heading:'Foundations',links:[
-  ['🧩','Tổng quan kiến thức bổ trợ','Foundations/'],
+  ['🧩','Kiến thức bổ trợ','Foundations/'],
   ['🎙️','Luyện nghe Pre-IELTS','Practice/Listening/Intensive%20Listening/'],
   ['🌍','Nghe chép chính tả theo chủ đề','Foundations/Topic-based-Listening/'],
   ['📰','Thư viện đọc','Foundations/Reading-Library/'],
-  ['📗','Ngữ pháp','Practice/Grammar/'],['🧠','Từ vựng','Practice/Vocabulary/'],
+  ['📗','Ngữ pháp','Practice/Grammar/'],
+  ['🧠','Từ vựng','Practice/Vocabulary/'],
   ['✍️','Luyện viết','Foundations/Writing/',[
    ['📖','Tổng quan luyện viết','Foundations/Writing/'],
    ['✍️','Writing Task 1','Foundations/Writing/Task1/'],
@@ -253,21 +258,18 @@ const groups=[
   ]],
   ['💬','Luyện nói','Foundations/Speaking/',[
    ['🌍','English Abroad','Practice/Speaking/english-abroad/']
-  ]]
- ]},
- {heading:'Study Tools',links:[
+  ]],
   ['📒','Sổ tay từ vựng','Vocabulary-Notebook/'],
   ['⏰','Nhắc từ vựng','Vocabulary-Notebook/#vocabReminder']
  ]},
  {heading:'Progress',links:[
-  ['📊','Tiến độ học tập','Progress/'],['📋','Lịch sử làm bài','Progress/#historyBody']
+  ['📊','Tiến độ học tập','Progress/'],
+  ['📋','Lịch sử làm bài','Progress/#historyBody']
  ]}
- // Trang chủ is already available as the Home icon in the lesson header.
 ]
-
-/* Quick access shares the header row with Back & Home (icon-only). */
-const categoryTitles={'Mock Tests':'Thi thử','Skill Practice':'Luyện tập','Foundations':'Kiến thức bổ trợ','Study Tools':'Công cụ','Progress':'Tiến độ'};
-const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Study Tools':'📒','Progress':'📊'};
+/* Match the four official sections on the main portal homepage. */
+const categoryTitles={'Mock Tests':'Thi thử IELTS','Skill Practice':'Luyện tập kỹ năng','Foundations':'Kiến thức bổ trợ','Progress':'Tiến độ học tập'};
+const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Progress':'📊'};
 const categoryColors={
  'Mock Tests':['#FFD26B','#FF6485'],
  'Skill Practice':['#67EFF5','#42B5FF'],
