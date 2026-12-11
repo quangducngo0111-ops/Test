@@ -769,7 +769,7 @@ function vocabVisual(index,term){
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Italian_honeybee_eggs_and_larvae.jpg?width=1200','Honey bee eggs and newly hatched larvae in brood cells'],
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Bienenwabe_mit_Eiern_und_Brut_5.jpg?width=1200','Young honey bee larvae developing in honeycomb cells'],
       ['https://commons.wikimedia.org/wiki/Special:FilePath/HoneyComb.jpg?width=1200','Honeycomb showing several stages of larval development'],
-      ['https://commons.wikimedia.org/wiki/Special:FilePath/Italian_honeybee_eggs_and_larvae.jpg?width=1200','Growing honey bee larvae at different developmental stages'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Bee_was_born._Photo_8.jpg?width=1200','A later stage of honey bee development inside the brood cell'],
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Schluepfende_Biene.jpg?width=1200','A fully developed young honey bee emerging from its cell'],
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Honeybee_worker.JPG?width=1200','Newly emerged adult worker honey bee'],
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Honeybee_queens_laying_egg_14.jpg?width=1200','Queen honey bee laying eggs in the honeycomb']
