@@ -765,7 +765,7 @@ function diagramVocabVisual(term){
 function vocabVisual(index,term){
   if(ID==='16'){
     const salmonPhotos=[
-      ['https://www.natura2000.sachsen.de/img/natur/004919_Fiedler_Lachs_Eier_fuer_Wiederansiedlungsprogramm_Sachsen_im_Kies_eines_Bachbettes_413_rdax_87s.jpg','Atlantic salmon eggs developing among freshwater riverbed gravel'],
+      ['https://wildsalmonunlimited.com/portals/4/eggs.jpg','Atlantic salmon eggs developing among freshwater riverbed gravel'],
       ['https://wildsalmonunlimited.com/portals/4/alevin.jpg','Newly hatched Atlantic salmon alevins with attached orange yolk sacs resting among stones'],
       ['https://www.chytej.cz/foto/clanky/2010/883/002.jpg','Young free-swimming Atlantic salmon fry emerging from the gravel'],
       ['https://www.goodfreephotos.com/albums/animals/fish/atlantic-salmon-par-salmo-salar.jpg','Juvenile Atlantic salmon parr with dark vertical markings swimming above stream stones'],
