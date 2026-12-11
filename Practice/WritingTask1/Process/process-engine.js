@@ -763,6 +763,24 @@ function diagramVocabVisual(term){
  '<span class="vocab-image-label">Sơ đồ bài học</span></span>';
 }
 function vocabVisual(index,term){
+  if(ID==='15'){
+    const turtlePhotos=[
+      ['https://assets.worldwildlife.org/www-prd/images/Turtle-beach_WW1467765.2e16d0ba.format-jpeg.fill-960x540.jpg','A female sea turtle digging a nest on a sandy beach at night'],
+      ['https://bibliotecadigital.ilce.edu.mx/Colecciones/EduAmbiental/tortugas/imgs/25.jpg','A cross-section illustration of sea turtle eggs incubating beneath beach sand'],
+      ['https://images.squarespace-cdn.com/content/v1/6724a46af12e9e0efd87c29d/6e72748d-fd6c-40c9-9ac7-52273e80cc80/Turtle-icon%2B%284%29.jpg','Newly hatched sea turtle babies emerging together from the nest'],
+      ['https://www.ucf.edu/wp-content/blogs.dir/20/files/2021/05/2_Gustavo_Stahelin_Green_turtle_sargassum_release_NMFSPermit_19508.jpg','A juvenile green sea turtle swimming among floating Sargassum in the open ocean'],
+      ['https://www.detsi.qld.gov.au/__data/assets/image/0029/239726/Green-sea-turtle-juvenile-under-water-Heron-Island.jpg','A juvenile green sea turtle swimming in shallow coastal waters'],
+      ['https://i.natgeofe.com/n/0fccdc75-6612-44ac-896d-d2cc06545b8c/01-protect-high-seas_3x2.jpg','An adult sea turtle swimming through deep open-ocean waters'],
+      ['https://www.costarica-spirit.com/images/guides/tortuguero-turtle-nesting-guide.jpg','A female sea turtle coming ashore from the ocean onto a sandy beach at night'],
+      ['https://explorer-mag.nationalgeographic.org/nationalgeographic/pioneer_january_february_2020/struggle_for_survival_and_trip_to_the_sea/606348/turtle_3.960_0_1.jpg','A female sea turtle laying eggs in a nest dug into the sand']
+    ];
+    const photo=turtlePhotos[index];
+    const diagram=ENGINE_ASSET_BASE+String(task.image||'sea-turtle-life-cycle.png').split('?')[0];
+    if(photo)return '<span class="vocab-picture vocab-turtle-stage-picture">'+
+      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" data-fallback="'+esc(diagram)+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer">'+
+      '<span class="vocab-image-label">Ảnh minh họa · Sea turtle life cycle</span></span>';
+  }
+
   if(ID==='05'){
     const beePhotos=[
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Bee_was_born._Photo_10.jpg?width=1200','Queen bee laying an egg in a honeycomb cell'],
