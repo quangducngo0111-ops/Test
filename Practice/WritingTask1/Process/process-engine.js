@@ -763,6 +763,24 @@ function diagramVocabVisual(term){
  '<span class="vocab-image-label">Sơ đồ bài học</span></span>';
 }
 function vocabVisual(index,term){
+  if(ID==='10'){
+    const carbonPhotos=[
+      ['https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&h=650&fit=crop&auto=format','Misty atmosphere above a forest'],
+      ['https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&h=650&fit=crop&auto=format','Green leaves absorbing sunlight'],
+      ['https://images.unsplash.com/photo-1483794344563-d27a8d18014e?w=900&h=650&fit=crop&auto=format','Close-up of green plant leaves'],
+      ['https://images.unsplash.com/photo-1552053831-71594a27632d?w=900&h=650&fit=crop&auto=format','Animal breathing, close-up portrait of a dog'],
+      ['https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=900&h=650&fit=crop&auto=format','Organic plant material and leaves'],
+      ['https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900&h=650&fit=crop&auto=format','Forest ecosystem and natural organic matter'],
+      ['https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=900&h=650&fit=crop&auto=format','Industrial energy and fossil fuel use'],
+      ['https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900&h=650&fit=crop&auto=format','Industrial facilities and emissions'],
+      ['https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&h=650&fit=crop&auto=format','Ocean surface and waves']
+    ];
+    const photo=carbonPhotos[index];
+    if(photo)return '<span class="vocab-picture vocab-carbon-picture">'+
+      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add(\'photo-unavailable\')">'+
+      '<span class="vocab-image-label">Ảnh minh họa · Unsplash</span></span>';
+  }
+
   if(ID==='02'){
     const stageUrl=NOODLE_STAGE_PHOTOS[index];
     const diagram=ENGINE_ASSET_BASE+String(task.image||'instant-noodles.png').split('?')[0];
