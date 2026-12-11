@@ -245,7 +245,7 @@ const groups=[
   ['🎙️','Luyện nghe Pre-IELTS','Practice/Listening/Intensive%20Listening/'],
   ['🌍','Nghe chép chính tả theo chủ đề','Foundations/Topic-based-Listening/'],
   ['📰','Thư viện đọc','Foundations/Reading-Library/'],
-  ['📗','Ngữ pháp','Practice/Grammar/'],
+  ['📗','Grammar','Foundations/Grammar/'],
   ['🧠','Từ vựng','Practice/Vocabulary/'],
   ['✍️','Luyện viết','Foundations/Writing/',[
    ['📖','Tổng quan luyện viết','Foundations/Writing/'],
