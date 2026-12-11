@@ -763,6 +763,24 @@ function diagramVocabVisual(term){
  '<span class="vocab-image-label">Sơ đồ bài học</span></span>';
 }
 function vocabVisual(index,term){
+  if(ID==='11'){
+    const nitrogenPhotos=[
+      ['https://www.asc-csa.gc.ca/images/recherche/hi-res/2a490c36-51f1-432f-bb29-9bee3646e90f.jpg','Earth viewed from space, showing the thin blue layer of the atmosphere where nitrogen gas is abundant'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Nitrogen-fixing_nodules_in_the_roots_of_legumes..JPG?width=1200','Close-up of root nodules on a legume plant where nitrogen-fixing bacteria convert atmospheric nitrogen into usable compounds'],
+      ['https://images.pexels.com/photos/7232905/pexels-photo-7232905.jpeg?auto=compress&cs=tinysrgb&w=1200','Close-up photograph of dark, damp soil containing organic material and fine particles'],
+      ['https://cdn.prod.website-files.com/6153e4caef0fe37487021c66/616e84bfbb1081024d960863_vi-khuan-nitrat-hoa-tu-duong-la-gi.jpg','Microscope images of Nitrosomonas and Nitrobacter bacteria involved in converting ammonium into nitrites and nitrates'],
+      ['https://d2xsxph8kpxj0f.cloudfront.net/310519663293829656/EUPgm2KLyMD4iFsm5ZqN2L/suelo_raices-jPxw5DuTEmHwah9mp6Azcw.webp','A young plant with an extensive root system spreading through the soil to absorb nutrients'],
+      ['https://www.fibl.org/fileadmin/images/allgemein/news/2021/Thomas_Alfoeldi_KueheWeideSept05_140.JPG_bio_media_library.jpg','Cattle grazing on green pasture, taking nitrogen into their bodies through feeding'],
+      ['https://cff2.earth.com/uploads/2020/10/18084031/understanding-fungi_mushrooms_log_1m.jpg','Mushrooms and fungal growth breaking down a fallen, decaying log on the forest floor'],
+      ['https://cdn.dsmz.de/images/strain/6314/EM_DSM_20603_1.jpg','Scanning electron micrograph of denitrifying Jonesia bacteria that help return nitrogen to the atmosphere']
+    ];
+    const photo=nitrogenPhotos[index];
+    const diagram=ENGINE_ASSET_BASE+String(task.image||'nitrogen-cycle-realistic-20261127.webp').split('?')[0];
+    if(photo)return '<span class="vocab-picture vocab-nitrogen-cycle-picture">'+
+      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" data-fallback="'+esc(diagram)+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer">'+
+      '<span class="vocab-image-label">Ảnh minh họa · The nitrogen cycle</span></span>';
+  }
+
   if(ID==='12'){
     const rockPhotos=[
       ['https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/multimediaFile-4437.jpg?itok=ShYlfaGy','Bright orange molten lava representing magma beneath the Earth’s surface'],
