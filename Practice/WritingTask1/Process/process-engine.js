@@ -763,6 +763,24 @@ function diagramVocabVisual(term){
  '<span class="vocab-image-label">Sơ đồ bài học</span></span>';
 }
 function vocabVisual(index,term){
+  if(ID==='12'){
+    const rockPhotos=[
+      ['https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/multimediaFile-4437.jpg?itok=ShYlfaGy','Bright orange molten lava representing magma beneath the Earth’s surface'],
+      ['https://www.nhm.ac.uk/resources/visit/wpy/2016/medium/69.jpg','A dark cooled lava crust splitting open to reveal glowing molten rock beneath'],
+      ['https://i0.wp.com/www.volcanocafe.org/wp-content/uploads/2022/01/word-image-scaled.jpeg?ssl=1','Close-up photograph of a coarse-grained igneous rock specimen'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Rocks_worn_and_cracked_away_by_the_elements_(e1b0adec-9bf8-409d-9fcb-971bac8b19f3).JPG?width=1200','Weathered rocks with deep cracks formed by long-term exposure to natural elements'],
+      ['https://upload.wikimedia.org/wikipedia/commons/e/e1/Layers_of_sedimentary_rock_in_Makhtesh_Ramon_%2850754%29.jpg','Exposed sedimentary rock layers in a desert cliff'],
+      ['https://upload.wikimedia.org/wikipedia/commons/9/99/Gneiss_%28Archean%3B_Ennis_Lake_North_roadcut%2C_Madison_County%2C_Montana%2C_USA%29_3_%2831653981988%29.jpg','Strongly folded mineral bands in gneiss formed under heat and pressure'],
+      ['https://www.le-comptoir-geologique.com/_media/img/large/gneiss.webp','A close-up specimen of metamorphic gneiss with alternating light and dark mineral bands'],
+      ['https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/teaser/public/vhp_img2390.jpg?itok=yGaFctcv','Glowing molten lava emerging through a layer of hardened volcanic rock']
+    ];
+    const photo=rockPhotos[index];
+    const diagram=ENGINE_ASSET_BASE+String(task.image||'rock-cycle-realistic-20261127.webp').split('?')[0];
+    if(photo)return '<span class="vocab-picture vocab-rock-cycle-picture">'+
+      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" data-fallback="'+esc(diagram)+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add(\\'photo-unavailable\\')">'+
+      '<span class="vocab-image-label">Ảnh minh họa · The rock cycle</span></span>';
+  }
+
   if(ID==='16'){
     const salmonPhotos=[
       ['https://wildsalmonunlimited.com/portals/4/eggs.jpg','Atlantic salmon eggs developing among freshwater riverbed gravel'],
