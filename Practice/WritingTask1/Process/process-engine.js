@@ -768,11 +768,11 @@ function vocabVisual(index,term){
       ['https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&h=650&fit=crop&auto=format','Misty atmosphere above a forest'],
       ['https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=900&h=650&fit=crop&auto=format','Green leaves absorbing sunlight'],
       ['https://images.unsplash.com/photo-1483794344563-d27a8d18014e?w=900&h=650&fit=crop&auto=format','Close-up of green plant leaves'],
-      ['https://images.unsplash.com/photo-1552053831-71594a27632d?w=900&h=650&fit=crop&auto=format','Animal breathing, close-up portrait of a dog'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Dog_nose2.jpg?width=1200','Close-up photograph of a dog nose and nostrils'],
       ['https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=900&h=650&fit=crop&auto=format','Organic plant material and leaves'],
-      ['https://images.unsplash.com/photo-1472396961693-142e6e269027?w=900&h=650&fit=crop&auto=format','Forest ecosystem and natural organic matter'],
-      ['https://images.unsplash.com/photo-1516937941344-00b4e0337589?w=900&h=650&fit=crop&auto=format','Industrial energy and fossil fuel use'],
-      ['https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900&h=650&fit=crop&auto=format','Industrial facilities and emissions'],
+      ['https://images.pexels.com/photos/28990492/pexels-photo-28990492.jpeg?auto=compress&cs=tinysrgb&w=1200','Mushrooms growing on a decaying log, illustrating decomposition'],
+      ['https://images.pexels.com/photos/9092830/pexels-photo-9092830.jpeg?auto=compress&cs=tinysrgb&w=1200','Large stockpiles of coal at a coal processing site, illustrating fossil fuels'],
+      ['https://images.pexels.com/photos/9861245/pexels-photo-9861245.jpeg?auto=compress&cs=tinysrgb&w=1200','Factory smokestacks releasing emissions into the air'],
       ['https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&h=650&fit=crop&auto=format','Ocean surface and waves']
     ];
     const photo=carbonPhotos[index];
