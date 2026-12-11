@@ -777,7 +777,7 @@ function vocabVisual(index,term){
     const photo=rockPhotos[index];
     const diagram=ENGINE_ASSET_BASE+String(task.image||'rock-cycle-realistic-20261127.webp').split('?')[0];
     if(photo)return '<span class="vocab-picture vocab-rock-cycle-picture">'+
-      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" data-fallback="'+esc(diagram)+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add(\\'photo-unavailable\\')">'+
+      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" data-fallback="'+esc(diagram)+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer">'+
       '<span class="vocab-image-label">Ảnh minh họa · The rock cycle</span></span>';
   }
 
