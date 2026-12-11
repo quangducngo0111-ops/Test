@@ -763,6 +763,24 @@ function diagramVocabVisual(term){
  '<span class="vocab-image-label">Sơ đồ bài học</span></span>';
 }
 function vocabVisual(index,term){
+  if(ID==='05'){
+    const beePhotos=[
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Bee_was_born._Photo_10.jpg?width=1200','Queen bee laying an egg in a honeycomb cell'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Italian_honeybee_eggs_and_larvae.jpg?width=1200','Honey bee eggs and newly hatched larvae in brood cells'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Bienenwabe_mit_Eiern_und_Brut_5.jpg?width=1200','Young honey bee larvae developing in honeycomb cells'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/HoneyComb.jpg?width=1200','Honeycomb showing several stages of larval development'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Italian_honeybee_eggs_and_larvae.jpg?width=1200','Growing honey bee larvae at different developmental stages'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Schluepfende_Biene.jpg?width=1200','A fully developed young honey bee emerging from its cell'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Honeybee_worker.JPG?width=1200','Newly emerged adult worker honey bee'],
+      ['https://commons.wikimedia.org/wiki/Special:FilePath/Honeybee_queens_laying_egg_14.jpg?width=1200','Queen honey bee laying eggs in the honeycomb']
+    ];
+    const photo=beePhotos[index];
+    const diagram=ENGINE_ASSET_BASE+String(task.image||'bee-life-cycle-premium.webp').split('?')[0];
+    if(photo)return '<span class="vocab-picture vocab-bee-picture">'+
+      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" data-fallback="'+esc(diagram)+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true;this.parentElement.classList.add(\'photo-unavailable\')">'+
+      '<span class="vocab-image-label">Ảnh minh họa · Bee life cycle</span></span>';
+  }
+
   if(ID==='10'){
     const carbonPhotos=[
       ['https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&h=650&fit=crop&auto=format','Misty atmosphere above a forest'],
