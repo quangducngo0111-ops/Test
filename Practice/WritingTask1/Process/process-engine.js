@@ -763,6 +763,24 @@ function diagramVocabVisual(term){
  '<span class="vocab-image-label">Sơ đồ bài học</span></span>';
 }
 function vocabVisual(index,term){
+  if(ID==='16'){
+    const salmonPhotos=[
+      ['https://www.natura2000.sachsen.de/img/natur/004919_Fiedler_Lachs_Eier_fuer_Wiederansiedlungsprogramm_Sachsen_im_Kies_eines_Bachbettes_413_rdax_87s.jpg','Atlantic salmon eggs developing among freshwater riverbed gravel'],
+      ['https://wildsalmonunlimited.com/portals/4/alevin.jpg','Newly hatched Atlantic salmon alevins with attached orange yolk sacs resting among stones'],
+      ['https://www.chytej.cz/foto/clanky/2010/883/002.jpg','Young free-swimming Atlantic salmon fry emerging from the gravel'],
+      ['https://www.goodfreephotos.com/albums/animals/fish/atlantic-salmon-par-salmo-salar.jpg','Juvenile Atlantic salmon parr with dark vertical markings swimming above stream stones'],
+      ['https://www.wwf.ch/sites/default/files/styles/slide_image/public/2017-03/Smolts-auf-dem-Weg-ins-Meer.jpg.webp?itok=WXyPtC-S','Silvery Atlantic salmon smolts migrating downstream towards the sea'],
+      ['https://lovlu.ru/uploads/fish/file/823/main_mobile.jpg','Adult Atlantic salmon swimming in deep open water during its ocean feeding stage'],
+      ['https://i0.wp.com/bdn-data.s3.amazonaws.com/uploads/2024/07/Nick-Hawkins-Atlantic-salmon-ASF-archive-8037.jpg?fit=1200%2C800&ssl=1','Mature Atlantic salmon swimming over a rocky freshwater riverbed on its return upstream'],
+      ['https://atlanticsalmontrust.org/wp-content/uploads/2024/02/The-moment-of-fertilisation-as-a-female-Atlantic-salmon-lays-her-eggs-in-a-redd-or-nest-in-the-river-bed-1-1800x1013.jpg','Adult Atlantic salmon spawning over a gravel redd in a freshwater river']
+    ];
+    const photo=salmonPhotos[index];
+    const diagram=ENGINE_ASSET_BASE+String(task.image||'salmon-life-cycle-watercolor-20261126.webp').split('?')[0];
+    if(photo)return '<span class="vocab-picture vocab-salmon-stage-picture">'+
+      '<img class="vocab-real-photo vocab-real-photo-hq vocab-photo" src="'+esc(photo[0])+'" data-fallback="'+esc(diagram)+'" alt="'+esc(photo[1])+'" width="780" height="580" loading="eager" decoding="async" referrerpolicy="no-referrer">'+
+      '<span class="vocab-image-label">Ảnh minh họa · Atlantic salmon life cycle</span></span>';
+  }
+
   if(ID==='15'){
     const turtlePhotos=[
       ['https://assets.worldwildlife.org/www-prd/images/Turtle-beach_WW1467765.2e16d0ba.format-jpeg.fill-960x540.jpg','A female sea turtle digging a nest on a sandy beach at night'],
