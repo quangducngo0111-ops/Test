@@ -772,7 +772,7 @@ function vocabVisual(index,term){
       ['https://www.wwf.ch/sites/default/files/styles/slide_image/public/2017-03/Smolts-auf-dem-Weg-ins-Meer.jpg.webp?itok=WXyPtC-S','Silvery Atlantic salmon smolts migrating downstream towards the sea'],
       ['https://lovlu.ru/uploads/fish/file/823/main_mobile.jpg','Adult Atlantic salmon swimming in deep open water during its ocean feeding stage'],
       ['https://i0.wp.com/bdn-data.s3.amazonaws.com/uploads/2024/07/Nick-Hawkins-Atlantic-salmon-ASF-archive-8037.jpg?fit=1200%2C800&ssl=1','Mature Atlantic salmon swimming over a rocky freshwater riverbed on its return upstream'],
-      ['https://atlanticsalmontrust.org/wp-content/uploads/2024/02/The-moment-of-fertilisation-as-a-female-Atlantic-salmon-lays-her-eggs-in-a-redd-or-nest-in-the-river-bed-1-1800x1013.jpg','Adult Atlantic salmon spawning over a gravel redd in a freshwater river']
+      ['https://lakseelver.no/sites/default/files/styles/wide_xxlarge/public/_migrated/gyting_arnt_mollan.jpg.webp?itok=xIuzVkU9','Adult Atlantic salmon spawning over a gravel redd in a freshwater river']
     ];
     const photo=salmonPhotos[index];
     const diagram=ENGINE_ASSET_BASE+String(task.image||'salmon-life-cycle-watercolor-20261126.webp').split('?')[0];
