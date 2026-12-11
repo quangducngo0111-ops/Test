@@ -86,7 +86,7 @@ input#answer:focus{border-color:#238BB0}
 <div id="feedback" class="feedback" hidden role="status" aria-live="polite"></div>
 <div class="stats"><span id="score">Đúng 0 / 0 câu đã kiểm tra</span><div class="progress" role="progressbar" aria-label="Tiến độ bộ câu" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div></div>
 </section>
-<p class="note"><b>Lưu ý:</b> Audio dùng giọng đọc tiếng Anh có sẵn trên thiết bị (ưu tiên en-GB). Trình duyệt cần hỗ trợ Speech Synthesis và có giọng đọc tiếng Anh. Kết quả đây là bài <b>Practice</b>, không tính vào IELTS Test Band.</p>
+<p class="note"><b>Lưu ý:</b> Audio dùng giọng đọc tiếng Anh có sẵn trên thiết bị (ưu tiên en-GB). Ở phần đánh vần và postcode, chữ M được đọc kèm “as in Mike”, chữ N kèm “as in November” để dễ phân biệt. Trình duyệt cần hỗ trợ Speech Synthesis và có giọng đọc tiếng Anh. Đây là bài <b>Practice</b>, không tính vào IELTS Test Band.</p>
 </main>
 <script>
 (()=>{
@@ -119,8 +119,14 @@ function englishVoice(){
 }
 function buildSpeech(){
  const ans=getAnswer(),letters=tokens(ans),rate=Number($('speed').value);
- // Each character is spoken independently so letters/numbers are not read as whole words.
- const utterances=letters.map(char=>({text:char==='0'?'zero':char,rate:rate*(mode==='names'?0.9:1)}));
+ // Keep one character per step. Reinforce the two commonly confused letter names
+ // with the standard ICAO/NATO examples, without changing the answer being tested.
+ const utterances=letters.map(char=>{
+  let text=char==='0'?'zero':char;
+  if((mode==='names'||mode==='postcodes')&&char==='M')text='M as in Mike';
+  if((mode==='names'||mode==='postcodes')&&char==='N')text='N as in November';
+  return {text,rate:rate*(mode==='names'?0.9:1)};
+ });
  return {utterances,rate};
 }
 async function speak(){
