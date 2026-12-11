@@ -373,3 +373,62 @@ body.sc-portal-redesign #homeHero .sc-hero-blob{animation:sc-drift-mint 8s ease-
 @keyframes sc-drift-blue{from{transform:translate3d(0,0,0)}to{transform:translate3d(52px,-30px,0)}}
 @keyframes sc-drift-mint{from{transform:translate3d(0,0,0)}to{transform:translate3d(34px,-32px,0)}}
 @media(prefers-reduced-motion:reduce){body.sc-portal-redesign #homeHero::before,body.sc-portal-redesign #homeHero::after,body.sc-portal-redesign #homeHero .sc-hero-blob{animation:none!important;will-change:auto}}
+
+
+/* Vertical folder directory: balanced with any number of homepage areas. */
+body.sc-portal-redesign #homeSkills.portal-main-grid{
+ display:flex!important;flex-direction:column!important;gap:13px!important;
+ width:min(100%,1080px)!important;margin:0 auto 32px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto auto!important;
+ grid-template-areas:"head action" "meta action"!important;
+ align-items:center!important;column-gap:24px!important;row-gap:11px!important;
+ min-height:0!important;height:auto!important;padding:18px 22px!important;
+ border-radius:23px!important;cursor:pointer!important;text-decoration:none!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category.mock{--a:#7c3aed;--b:#c084fc}
+body.sc-portal-redesign #homeSkills .portal-category.notebook{--a:#d97706;--b:#fbbf24}
+body.sc-portal-redesign #homeSkills .portal-card-head{grid-area:head;min-width:0!important;gap:16px!important}
+body.sc-portal-redesign #homeSkills .portal-icon-tile{
+ width:62px!important;height:62px!important;border-radius:19px!important;transform:rotate(-3deg)!important;
+}
+body.sc-portal-redesign #homeSkills .portal-icon-tile svg{width:33px!important;height:33px!important}
+body.sc-portal-redesign #homeSkills .portal-head-copy h3{font-size:21px!important;line-height:1.2!important}
+body.sc-portal-redesign #homeSkills .portal-head-copy p{font-size:12px!important;line-height:1.45!important}
+body.sc-portal-redesign #homeSkills .portal-card-badges{
+ grid-area:meta;min-width:0!important;gap:7px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-card-badges span{padding:6px 10px!important;font-size:10.5px!important}
+body.sc-portal-redesign #homeSkills .portal-card-metric{
+ grid-area:meta;display:grid!important;
+ grid-template-columns:auto minmax(100px,1fr) auto!important;
+ align-items:center!important;gap:12px!important;min-width:0!important;
+}
+body.sc-portal-redesign #homeSkills .portal-progress-track{max-width:360px!important}
+body.sc-portal-redesign #homeSkills .portal-action{
+ grid-area:action;align-self:center!important;justify-self:end!important;
+ margin:0!important;padding:11px 16px!important;white-space:nowrap!important;
+ border-radius:14px!important;font-size:11.5px!important;
+}
+body.sc-portal-redesign #homeSkills .portal-category:hover{transform:translateX(4px)!important}
+body.sc-portal-redesign #homeSkills .portal-category:hover .portal-icon-tile{transform:rotate(2deg) scale(1.05)!important}
+@media(max-width:700px){
+ body.sc-portal-redesign #homeSkills .portal-category{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  grid-template-areas:"head" "meta" "action"!important;
+  row-gap:12px!important;padding:16px 17px!important;border-radius:19px!important;
+ }
+ body.sc-portal-redesign #homeSkills .portal-card-head{gap:13px!important}
+ body.sc-portal-redesign #homeSkills .portal-icon-tile{width:54px!important;height:54px!important;border-radius:17px!important}
+ body.sc-portal-redesign #homeSkills .portal-icon-tile svg{width:29px!important;height:29px!important}
+ body.sc-portal-redesign #homeSkills .portal-head-copy h3{font-size:18px!important}
+ body.sc-portal-redesign #homeSkills .portal-head-copy p{font-size:11px!important}
+ body.sc-portal-redesign #homeSkills .portal-card-badges span{font-size:10px!important;padding:6px 9px!important}
+ body.sc-portal-redesign #homeSkills .portal-card-metric{grid-template-columns:1fr!important;gap:7px!important}
+ body.sc-portal-redesign #homeSkills .portal-progress-track{max-width:none!important}
+ body.sc-portal-redesign #homeSkills .portal-action{justify-self:start!important;padding:9px 13px!important}
+}
