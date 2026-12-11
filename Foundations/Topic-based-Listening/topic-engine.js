@@ -58,7 +58,9 @@ function playFrom(index,one=false){
   const arr=sentences();
   if(player.cursor>=arr.length){player.cursor=0;stopAudio();textStatus('✓ Đã nghe hết bài. Bấm ▶ để nghe lại.');return}
   const text=arr[player.cursor];
-  scene.setSentence(text,player.cursor);$('sceneCaption').textContent=text;
+  // Never put the spoken sentence on screen during dictation.
+  scene.setSentence('',player.cursor);
+  $('sceneCaption').textContent='Đang nghe câu '+(player.cursor+1)+' · Hãy chép lại điều bạn nghe.';
   textStatus('🔊 Đang đọc câu '+(player.cursor+1));
   controls();
   speakSentence(text,()=>{
