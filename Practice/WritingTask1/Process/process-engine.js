@@ -766,11 +766,11 @@ function vocabVisual(index,term){
   if(ID==='12'){
     const rockPhotos=[
       ['https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/multimediaFile-4437.jpg?itok=ShYlfaGy','Bright orange molten lava representing magma beneath the Earth’s surface'],
-      ['https://www.nhm.ac.uk/resources/visit/wpy/2016/medium/69.jpg','A dark cooled lava crust splitting open to reveal glowing molten rock beneath'],
+      ['https://myrollerstone.com/cdn/shop/articles/1582365487_1582365483_1582365469_041_e4e690ff-161c-48dd-ae9c-6abb372ebe09_800x800.jpg?v=1582365490','Molten lava flowing beneath a dark crust as it cools and solidifies into basalt'],
       ['https://i0.wp.com/www.volcanocafe.org/wp-content/uploads/2022/01/word-image-scaled.jpeg?ssl=1','Close-up photograph of a coarse-grained igneous rock specimen'],
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Rocks_worn_and_cracked_away_by_the_elements_(e1b0adec-9bf8-409d-9fcb-971bac8b19f3).JPG?width=1200','Weathered rocks with deep cracks formed by long-term exposure to natural elements'],
       ['https://upload.wikimedia.org/wikipedia/commons/e/e1/Layers_of_sedimentary_rock_in_Makhtesh_Ramon_%2850754%29.jpg','Exposed sedimentary rock layers in a desert cliff'],
-      ['https://upload.wikimedia.org/wikipedia/commons/9/99/Gneiss_%28Archean%3B_Ennis_Lake_North_roadcut%2C_Madison_County%2C_Montana%2C_USA%29_3_%2831653981988%29.jpg','Strongly folded mineral bands in gneiss formed under heat and pressure'],
+      ['https://ourheritage.ch/img/media/ratio/1600/15f0a9bf-68ec-409d-a697-8e033fdbba9d.jpg','Close-up of folded gneiss layers formed deep underground under intense heat and pressure'],
       ['https://www.le-comptoir-geologique.com/_media/img/large/gneiss.webp','A close-up specimen of metamorphic gneiss with alternating light and dark mineral bands'],
       ['https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/teaser/public/vhp_img2390.jpg?itok=yGaFctcv','Glowing molten lava emerging through a layer of hardened volcanic rock']
     ];
