@@ -62,7 +62,7 @@ function speakSentence(sentenceText,doneCallback){
  try{speechSynthesis.speak(u)}catch(e){player.mode='idle';controls();textStatus('Không thể phát audio: '+e.message)}
 }
 function playFrom(index,one=false){
- if(!canSpeak()){textStatus('Không thể phát audio trên thiết bị này.');return}
+ if(!canSpeak()){textStatus('Trình duyệt này không hỗ trợ phát giọng đọc. Hãy mở bằng Chrome hoặc Edge.');return}
  stopAudio();player.cursor=index;player.mode='playing';controls();
  if(isDolphinLesson()&&dolphinFootage){if(dolphinFootage.ended)dolphinFootage.currentTime=0;dolphinFootage.play().catch(()=>textStatus('Video chưa thể tự phát. Audio bài học vẫn phát bình thường.'))}
  const serial=player.serial;
@@ -146,7 +146,7 @@ function openLesson(i){
  $('lessonCrumb').textContent=t.name+' · '+l.id;$('lessonTopic').textContent=t.icon+' '+t.name+' · Bài '+l.id;
  $('lessonTitle').textContent=l.title;$('lessonMeta').textContent=l.text.split(/\s+/).length+' từ · '+sentences().length+' câu';
  if(isDolphinLesson()){scene.stop();if(dolphinFootage){dolphinFootage.pause();dolphinFootage.currentTime=0}}else{scene.start(t,l)}configureLessonVisual();clearAnswer();display('exerciseView');
- textStatus('Sẵn sàng. Bấm ▶ Nghe toàn bài để phát giọng đọc.');
+ textStatus('Audio sẵn sàng · Bấm ▶ Nghe toàn bài để phát giọng đọc tiếng Anh.');
 }
 function drawDiff(diff){
  const panel=$('wordFeedback');panel.replaceChildren();
