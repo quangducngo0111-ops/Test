@@ -16,6 +16,18 @@ const completed=()=>{try{return JSON.parse(localStorage.getItem(storageKey())||'
 function saveProgress(){try{const all=completed();all[subject().id+'-'+item().id]={correct:correct.size,total:sentences().length,completed:correct.size===sentences().length,date:new Date().toISOString()};localStorage.setItem(storageKey(),JSON.stringify(all))}catch(e){}}
 function done(t,l){return Boolean(completed()[t.id+'-'+l.id]?.completed)}
 const scene=window.SmartcomLessonScene.create($('sceneCanvas'),$('sceneCaption'));
+const dolphinFootage=$('dolphinFootage');
+function isDolphinLesson(){return topic>=0&&lesson>=0&&subject().id==='animals'&&item().id==='01'}
+function configureLessonVisual(){
+ const realDolphins=isDolphinLesson();
+ if(dolphinFootage)dolphinFootage.hidden=!realDolphins;
+ $('sceneCanvas').hidden=realDolphins;
+ $('sceneCaption').hidden=realDolphins;
+ $('videoHeading').textContent=realDolphins?'🐬 Cá heo thật · Spinner dolphins in Hawaii':'🎬 Video hoạt hình minh họa theo bài nghe';
+ $('videoStatus').textContent=realDolphins?'Footage thật · CC BY 3.0':'Nội dung tự dựng';
+ $('videoNote').hidden=realDolphins;
+ $('videoCredit').hidden=!realDolphins;
+}
 const player={cursor:0,mode:'idle',paused:false,serial:0,speech:null,rate:.9};
 function canSpeak(){return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}
 function textStatus(msg){$('audioStatus').textContent=msg}
@@ -29,7 +41,7 @@ function controls(){const n=lesson>=0?sentences().length:1;
 }
 function stopAudio(){
  player.serial++;player.mode='idle';player.paused=false;
- if(canSpeak())window.speechSynthesis.cancel();controls();textStatus('Sẵn sàng nghe');
+ if(canSpeak())window.speechSynthesis.cancel();if(isDolphinLesson()&&dolphinFootage)dolphinFootage.pause();controls();textStatus('Sẵn sàng nghe');
  scene?.setSentence(lesson>=0?sentences()[player.cursor]:'',player.cursor);
 }
 function changeCursor(value,autoplay=false){
@@ -52,6 +64,7 @@ function speakSentence(sentenceText,doneCallback){
 function playFrom(index,one=false){
  if(!canSpeak()){textStatus('Không thể phát audio trên thiết bị này.');return}
  stopAudio();player.cursor=index;player.mode='playing';controls();
+ if(isDolphinLesson()&&dolphinFootage){if(dolphinFootage.ended)dolphinFootage.currentTime=0;dolphinFootage.play().catch(()=>textStatus('Video chưa thể tự phát. Audio bài học vẫn phát bình thường.'))}
  const serial=player.serial;
  const read=()=>{
   if(serial!==player.serial||player.mode==='idle')return;
@@ -73,10 +86,10 @@ function playFrom(index,one=false){
 }
 function togglePlay(){
  if(player.mode==='playing'){
-  if(canSpeak())speechSynthesis.pause();player.mode='paused';controls();textStatus('⏸ Đã tạm dừng');return;
+  if(canSpeak())speechSynthesis.pause();if(isDolphinLesson()&&dolphinFootage)dolphinFootage.pause();player.mode='paused';controls();textStatus('⏸ Đã tạm dừng');return;
  }
  if(player.mode==='paused'){
-  if(canSpeak())speechSynthesis.resume();player.mode='playing';controls();textStatus('▶ Tiếp tục phát');return;
+  if(canSpeak())speechSynthesis.resume();if(isDolphinLesson()&&dolphinFootage)dolphinFootage.play().catch(()=>{});player.mode='playing';controls();textStatus('▶ Tiếp tục phát');return;
  }
  playFrom(player.cursor);
 }
@@ -132,7 +145,7 @@ function openLesson(i){
  const t=subject(),l=item();
  $('lessonCrumb').textContent=t.name+' · '+l.id;$('lessonTopic').textContent=t.icon+' '+t.name+' · Bài '+l.id;
  $('lessonTitle').textContent=l.title;$('lessonMeta').textContent=l.text.split(/\s+/).length+' từ · '+sentences().length+' câu';
- scene.start(t,l);clearAnswer();display('exerciseView');
+ if(isDolphinLesson()){scene.stop();if(dolphinFootage){dolphinFootage.pause();dolphinFootage.currentTime=0}}else{scene.start(t,l)}configureLessonVisual();clearAnswer();display('exerciseView');
  textStatus('Sẵn sàng. Bấm ▶ Nghe toàn bài để phát giọng đọc.');
 }
 function drawDiff(diff){
