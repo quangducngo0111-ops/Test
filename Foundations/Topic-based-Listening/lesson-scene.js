@@ -89,23 +89,19 @@ window.SmartcomLessonScene={
    rows.forEach((r,i)=>ctx.fillText(r,480,268+i*39));
    ctx.font='16px system-ui';ctx.fillStyle='#e8eaff';
    ctx.fillText(topic.name.toUpperCase()+'  •  LESSON '+lesson.id,480,325+Math.max(0,rows.length-1)*27);
+   // This is a dictation activity: never render the transcript or spoken sentence
+   // inside the visual scene. Keep only a neutral listening instruction.
    ctx.fillStyle='rgba(0,0,0,.40)';rounded(45,415,870,93,20);ctx.fill();
-   ctx.fillStyle='white';ctx.font='20px system-ui';
-   const caption=line||'Nhấn Nghe toàn bài để bắt đầu.';
-   const textRows=[];let current='';
-   for(const w of caption.split(' ')){
-    const next=current?current+' '+w:w;
-    if(ctx.measureText(next).width>780&&current){textRows.push(current);current=w}else current=next;
-   }
-   if(current)textRows.push(current);
-   textRows.slice(0,3).forEach((r,i)=>ctx.fillText(r,480,446+i*24));
+   ctx.fillStyle='white';ctx.font='bold 22px system-ui';
+   ctx.textAlign='center';
+   ctx.fillText('LISTEN CAREFULLY · WRITE WHAT YOU HEAR',480,466);
    ctx.textAlign='left';
    ctx.fillStyle='#f4dd91';ctx.fillRect(50,520,Math.max(0,860*((idx+1)/Math.max(1,lesson.text.split(/[.!?]/).filter(Boolean).length))),5);
    handle=requestAnimationFrame(draw);
   }
   return {
-   start(t,l){this.stop();topic=t;lesson=l;line='';idx=0;frame=0;canvas.hidden=false;subtitle.textContent='Video minh họa theo chủ đề và transcript';draw()},
-   setSentence(text,index){line=String(text||'');idx=Number(index)||0;subtitle.textContent=line||'Nhấn Nghe toàn bài để bắt đầu.'},
+   start(t,l){this.stop();topic=t;lesson=l;line='';idx=0;frame=0;canvas.hidden=false;subtitle.textContent='Video minh họa · Transcript đang ẩn';draw()},
+   setSentence(_text,index){line='';idx=Number(index)||0;subtitle.textContent='Đang nghe câu '+(idx+1)+' · Hãy chép lại điều bạn nghe.'},
    stop(){if(handle)cancelAnimationFrame(handle);handle=null;topic=null;lesson=null}
   };
  }
