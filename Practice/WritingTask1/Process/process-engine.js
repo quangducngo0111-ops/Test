@@ -766,7 +766,7 @@ function vocabVisual(index,term){
   if(ID==='12'){
     const rockPhotos=[
       ['https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/multimediaFile-4437.jpg?itok=ShYlfaGy','Bright orange molten lava representing magma beneath the Earth’s surface'],
-      ['https://myrollerstone.com/cdn/shop/articles/1582365487_1582365483_1582365469_041_e4e690ff-161c-48dd-ae9c-6abb372ebe09_800x800.jpg?v=1582365490','Molten lava flowing beneath a dark crust as it cools and solidifies into basalt'],
+      ['https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/20030117-0445_DAS_large.jpg','A close-up of molten lava cooling beneath a dark, wrinkled crust and gradually solidifying into rock'],
       ['https://i0.wp.com/www.volcanocafe.org/wp-content/uploads/2022/01/word-image-scaled.jpeg?ssl=1','Close-up photograph of a coarse-grained igneous rock specimen'],
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Rocks_worn_and_cracked_away_by_the_elements_(e1b0adec-9bf8-409d-9fcb-971bac8b19f3).JPG?width=1200','Weathered rocks with deep cracks formed by long-term exposure to natural elements'],
       ['https://upload.wikimedia.org/wikipedia/commons/e/e1/Layers_of_sedimentary_rock_in_Makhtesh_Ramon_%2850754%29.jpg','Exposed sedimentary rock layers in a desert cliff'],
