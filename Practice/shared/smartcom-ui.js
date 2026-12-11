@@ -258,7 +258,9 @@ const groups=[
   ]],
   ['💬','Luyện nói','Foundations/Speaking/',[
    ['🌍','English Abroad','Practice/Speaking/english-abroad/']
-  ]],
+  ]]
+ ]},
+ {heading:'Study Tools',links:[
   ['📒','Sổ tay từ vựng','Vocabulary-Notebook/'],
   ['⏰','Nhắc từ vựng','Vocabulary-Notebook/#vocabReminder']
  ]},
@@ -267,9 +269,9 @@ const groups=[
   ['📋','Lịch sử làm bài','Progress/#historyBody']
  ]}
 ]
-/* Match the four official sections on the main portal homepage. */
-const categoryTitles={'Mock Tests':'Thi thử IELTS','Skill Practice':'Luyện tập kỹ năng','Foundations':'Kiến thức bổ trợ','Progress':'Tiến độ học tập'};
-const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Progress':'📊'};
+/* Match the main portal sections and keep study tools outside Foundations. */
+const categoryTitles={'Mock Tests':'Thi thử IELTS','Skill Practice':'Luyện tập kỹ năng','Foundations':'Kiến thức bổ trợ','Study Tools':'Công cụ học tập','Progress':'Tiến độ học tập'};
+const categoryIcons={'Mock Tests':'🎯','Skill Practice':'📖','Foundations':'🧩','Study Tools':'📒','Progress':'📊'};
 const categoryColors={
  'Mock Tests':['#FFD26B','#FF6485'],
  'Skill Practice':['#67EFF5','#42B5FF'],
