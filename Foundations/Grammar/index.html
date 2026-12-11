@@ -21,6 +21,16 @@
 .exercise{border:1px solid #dceaf3;border-radius:16px;overflow:hidden;margin:18px 0;background:white}.bar{background:linear-gradient(90deg,#2185c4,#39a0bd);color:white;padding:12px 16px;font-weight:900;display:flex;justify-content:space-between;gap:10px}.intro{background:#f3f9fd;padding:10px 16px;color:#61798d;font-size:12px}.q{padding:14px 16px;border-top:1px solid #e9f0f5}.q label{display:block;font-weight:750;font-size:13px;margin-bottom:8px}.num{color:#2386c8;font-weight:950;display:inline-block;min-width:28px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:6px;border:1px solid #d3e2ec;border-radius:9px;padding:7px 11px;font-size:13px;cursor:pointer;background:#fff}.choice:has(input:checked){background:#edf7ff;border-color:#5ca6d3}.choice input{accent-color:#2185c4}.answer{width:100%;max-width:760px;border:1px solid #c8dce9;border-radius:9px;padding:10px 11px;font:inherit;font-size:13px}.feedback{margin-top:9px;padding:10px 12px;border-left:4px solid #16865b;background:#eff9f3;border-radius:8px;font-size:12px}.feedback.bad{border-left-color:#bd4753;background:#fff4f4}.feedback b{display:block;margin-bottom:3px}.q-result{display:none}.q-result.show{display:block}
 .actions{padding:13px 16px;background:#f7fbfd;border-top:1px solid #e5eef4;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:10px;background:#197db9;color:#fff;padding:10px 15px;font-weight:850;font-size:13px}.btn.secondary{background:white;color:#1a689a;border:1px solid #b9d8eb}.btn:disabled{opacity:.55;cursor:not-allowed}
 .score{font-weight:850;color:#185d96;font-size:13px}.overall{background:#f0f8ff;border:1px solid #cfe4f3;padding:18px;border-radius:14px;margin:18px 0;display:none}.overall.show{display:block}.overall strong{font-size:28px;color:#176da5}.footnote{font-size:12px;color:#6c8192}
+.phase-nav{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px;background:#fff;border:1px solid #dceaf3;border-radius:16px;box-shadow:0 7px 20px #1b63800a}
+.phase-tab{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;padding:11px 14px;border:1px solid transparent;border-radius:12px;background:#f6fafe;color:#537188;cursor:pointer}
+.phase-tab.active{background:linear-gradient(110deg,#e8f5ff,#edf9f1);border-color:#b9dced;color:#185d96}
+.phase-no{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#e1edf5;color:#38769b;font-weight:950}
+.phase-tab.active .phase-no{background:#2185c4;color:white}
+.phase-tab b,.phase-tab small{display:block}.phase-tab b{font-size:14px}.phase-tab small{font-size:11px;opacity:.8;margin-top:2px}.phase-arrow{font-size:20px;color:#8aa9bb;font-weight:900}
+.phase-next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;padding:18px 20px;border:1px solid #cfe4f3;border-radius:16px;background:linear-gradient(110deg,#f1f9ff,#f0faf4)}
+.phase-next b,.phase-next span{display:block}.phase-next b{color:#185d96}.phase-next span{font-size:12px;color:#61798d;margin-top:3px}
+.phase-back{display:flex;justify-content:flex-start;margin-top:18px;padding-top:14px;border-top:1px solid #e5eef4}
+#testPhase[hidden],#learnPhase[hidden]{display:none!important}
 @media(max-width:760px){.rule-grid{grid-template-columns:1fr}.top{padding:10px 13px}.top strong{font-size:11px}.top .person{display:none}.wrap{padding:16px 12px 55px}.hero{padding:22px 19px}.panel{padding:16px}.pairs{min-width:620px}}
 [hidden]{display:none!important}
 </style>
@@ -29,6 +39,8 @@
 <header class="top"><a href="../">← Kiến thức bổ trợ</a><strong>GRAMMAR · WORD FORMS & SENTENCE STRUCTURES</strong><span class="person" id="personLabel"></span></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">GRAMMAR BOOSTER · WORD FORMS</div><h1>Phân biệt động từ và tính từ trong câu</h1><p>Nhận diện chức năng của từ, chọn đúng cấu trúc sau chủ ngữ và tránh những lỗi thường gặp như “are depend”, “are believe” hay “feel stressful”.</p></section>
+<nav class="phase-nav" aria-label="Tiến trình bài học"><button type="button" class="phase-tab active" data-phase="learn"><span class="phase-no">01</span><span><b>Học kiến thức</b><small>3 phần lý thuyết</small></span></button><span class="phase-arrow">→</span><button type="button" class="phase-tab" data-phase="test"><span class="phase-no">02</span><span><b>Kiểm tra</b><small>30 câu luyện tập</small></span></button></nav>
+<div id="learnPhase">
 <section class="panel">
 <h2>1. Bốn cấu trúc câu cần nhớ</h2><p class="muted">Đừng chỉ nhìn thấy am / is / are rồi đoán từ tiếp theo. Hãy xác định từ đó đang đóng vai trò gì trong câu.</p>
 <div class="rule-grid">
@@ -57,7 +69,11 @@
 <ol><li><b>Xác định ý muốn diễn đạt:</b> hành động, trạng thái hay đặc điểm?</li><li><b>Chọn đúng cấu trúc:</b> S + V, S + be + Adj, S + be + V-ing hay S + be + V3/ed?</li><li><b>Kiểm tra dạng từ:</b> động từ có cần chia theo chủ ngữ/thì không? Tính từ có cần be hoặc linking verb không?</li><li><b>Kiểm tra giới từ:</b> depend <b>on</b>, interested <b>in</b>, satisfied <b>with</b>...</li></ol>
 <div class="note"><b>Ví dụ:</b><br>✗ Many children <b>are depend</b> on their parents.<br>✓ Many children <b>depend</b> on their parents. (động từ thường)<br>✓ Many children <b>are dependent</b> on their parents. (be + tính từ)</div>
 </section>
-<div class="panel"><h2>4. Practice · 30 câu</h2><p class="muted">Làm lần lượt từng phần. Nhấn “Chấm phần này” để xem điểm, đáp án và giải thích ngay bên dưới từng câu. Điểm tổng sẽ được cập nhật sau mỗi phần.</p><div id="overall" class="overall"><div class="muted">KẾT QUẢ HIỆN TẠI</div><strong id="totalScore">0/30</strong><div id="totalText" class="muted"></div></div><div id="exercises"></div><p class="footnote">Lưu ý: Ở phần sửa lỗi, hãy viết lại toàn bộ câu đúng. Hệ thống chấp nhận một số cách viết tương đương về dấu câu và viết hoa.</p></div>
+<div class="phase-next"><div><b>Đã hoàn thành phần kiến thức?</b><span>Chuyển sang bài kiểm tra để áp dụng ngay những gì vừa học.</span></div><button type="button" class="btn" data-go-phase="test">Bắt đầu kiểm tra →</button></div>
+</div>
+<div id="testPhase" hidden>
+<div class="panel"><h2>Kiểm tra · 30 câu</h2><p class="muted">Làm lần lượt từng phần. Nhấn “Chấm phần này” để xem điểm, đáp án và giải thích ngay bên dưới từng câu. Điểm tổng sẽ được cập nhật sau mỗi phần.</p><div id="overall" class="overall"><div class="muted">KẾT QUẢ HIỆN TẠI</div><strong id="totalScore">0/30</strong><div id="totalText" class="muted"></div></div><div id="exercises"></div><p class="footnote">Lưu ý: Ở phần sửa lỗi, hãy viết lại toàn bộ câu đúng. Hệ thống chấp nhận một số cách viết tương đương về dấu câu và viết hoa.</p><div class="phase-back"><button type="button" class="btn secondary" data-go-phase="learn">← Quay lại phần kiến thức</button></div></div>
+</div>
 </main>
 <script>
 (function(){
@@ -148,7 +164,16 @@ function updateTotal(){
  const total=scores.reduce((n,x)=>n+(x===null?0:x),0);document.getElementById('overall').classList.add('show');document.getElementById('totalScore').textContent=total+'/30';
  document.getElementById('totalText').textContent='Đã hoàn thành '+done+'/4 phần. '+(done===4?(total>=26?'Rất tốt! Bạn đã nắm khá chắc cách phân biệt từ loại và cấu trúc câu.':total>=21?'Khá tốt. Hãy xem lại các câu sai và luyện thêm cách chọn dạng từ.':'Bạn nên đọc lại phần kiến thức, sau đó làm lại những phần chưa chắc chắn.'):'Hoàn thành các phần còn lại để xem nhận xét tổng kết.');
 }
-render();
+function setPhase(name){
+ const learning=name==='learn';
+ document.getElementById('learnPhase').hidden=!learning;
+ document.getElementById('testPhase').hidden=learning;
+ document.querySelectorAll('[data-phase]').forEach(b=>{const active=b.dataset.phase===name;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'step':'false')});
+ window.scrollTo({top:document.querySelector('.phase-nav').getBoundingClientRect().top+window.scrollY-12,behavior:'smooth'});
+}
+document.querySelectorAll('[data-phase]').forEach(b=>b.addEventListener('click',()=>setPhase(b.dataset.phase)));
+document.querySelectorAll('[data-go-phase]').forEach(b=>b.addEventListener('click',()=>setPhase(b.dataset.goPhase)));
+render();setPhase('learn');
 })();
 </script>
 <script src="../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
