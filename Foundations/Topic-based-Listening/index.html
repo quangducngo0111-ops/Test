@@ -54,7 +54,7 @@ textarea{width:100%;min-height:115px;resize:vertical;padding:14px;border-radius:
 .lesson-video{padding:17px;border:1px solid #e4d9f2;border-radius:19px;background:#faf8ff;margin:16px 0}
 .video-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
 #videoStatus{font-size:12px;color:#715990}
-.video-stage{position:relative;aspect-ratio:16/9;background:#12152b;border-radius:16px;overflow:hidden}
+.video-stage{position:relative;display:block;width:100%;aspect-ratio:16/9;min-height:180px;background:#061d35;border-radius:16px;overflow:hidden}
 #lessonVideo{display:none;width:100%;height:100%;object-fit:cover}
 #lessonVideo.available{display:block}
 .video-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:white;gap:10px;text-align:center;padding:30px}
@@ -64,7 +64,7 @@ textarea{width:100%;min-height:115px;resize:vertical;padding:14px;border-radius:
 #videoCredit a{color:#532cb2;text-decoration:underline}
 
 .lesson-video{max-width:none!important}
-.lesson-video canvas{display:block;width:100%;aspect-ratio:16/9;max-height:none}#dolphinFootage{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;background:#061d35}#dolphinFootage[hidden]{display:none}
+.lesson-video canvas{display:block;width:100%;aspect-ratio:16/9;max-height:none}#dolphinFootage{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;background:#061d35}#dolphinFootage[hidden]{display:none}
 .video-caption{margin:8px 0 12px;padding:10px;background:#21194a;color:#fff;border-radius:10px;text-align:center;font-size:13px}
 .audio-player-controls{display:grid;gap:10px;margin:18px 0;padding:18px;border-radius:17px;background:#edf6ff;border:2px solid #8dbbe8;box-shadow:0 8px 24px #245b8e15}.audio-title{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;color:#154878}.audio-title strong{font-size:16px;letter-spacing:.04em}.audio-title span{font-size:12px;color:#41698b}
 .audio-topline,.seek-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -106,7 +106,7 @@ textarea{width:100%;min-height:115px;resize:vertical;padding:14px;border-radius:
  
   <div id="videoPanel" class="lesson-video">
  <div class="video-heading"><strong id="videoHeading">🎬 Video minh họa theo bài nghe</strong><span id="videoStatus" class="video-status">Nội dung minh họa</span></div>
- <div class="video-stage"><video id="dolphinFootage" hidden muted loop playsinline preload="none" disablepictureinpicture aria-label="Real spinner dolphins swimming off the coast of Hawaii"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/Spinner_dolphins_in_Hawaii.webm/Spinner_dolphins_in_Hawaii.webm.360p.webm" type="video/webm"></video><canvas id="sceneCanvas" width="960" height="540" aria-label="Video minh họa chuyển động theo chủ đề và lời đọc tiếng Anh"></canvas></div>
+ <div class="video-stage"><video id="dolphinFootage" hidden muted autoplay loop playsinline preload="auto" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Spinner_dolphins_in_Hawaii.webm/800px--Spinner_dolphins_in_Hawaii.webm.jpg" disablepictureinpicture aria-label="Real spinner dolphins swimming off the coast of Hawaii"><source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7d/Spinner_dolphins_in_Hawaii.webm/Spinner_dolphins_in_Hawaii.webm.360p.webm" type="video/webm"></video><canvas id="sceneCanvas" width="960" height="540" aria-label="Video minh họa chuyển động theo chủ đề và lời đọc tiếng Anh"></canvas></div>
  <div class="video-caption" id="sceneCaption">Nhấn Nghe toàn bài để bắt đầu.</div>
  <p id="videoNote" class="section-note">Video minh họa được tạo theo chủ đề bài học.</p><p id="videoCredit" hidden>Footage: <strong>“Spinner dolphins in Hawaii”</strong> — Samuel Nowack. <a href="https://commons.wikimedia.org/wiki/File:Spinner_dolphins_in_Hawaii.webm" target="_blank" rel="noopener noreferrer">Nguồn video trên Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 3.0 (CC BY 3.0)</a>. Clip gốc đã được đăng tải không có âm thanh; video được phát lặp lại trong khi audio bài học vẫn giữ nguyên.</p></div>
  <div class="progress-track"><span id="bar" style="width:0"></span></div>
@@ -123,7 +123,7 @@ textarea{width:100%;min-height:115px;resize:vertical;padding:14px;border-radius:
 </main>
 <script src="./lessons.js?v=20261116-02"></script>
 <script src="./dictation-grader.js?v=20261116-02"></script>
-<script src="./lesson-scene.js?v=20261211-audio-panel02"></script>
-<script src="./topic-engine.js?v=20261211-audio-panel02"></script>
+<script src="./lesson-scene.js?v=20261211-dolphin-video03"></script>
+<script src="./topic-engine.js?v=20261211-dolphin-video03"></script>
 <script src="../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script>
 </body></html>
