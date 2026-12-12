@@ -74,7 +74,7 @@ input#answer:focus{border-color:#238BB0}
 <div class="player">
 <button class="play" type="button" id="play"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></svg> Nghe câu hỏi</button>
 <button class="secondary" type="button" id="replay">↻ Nghe lại</button>
-<label for="speed">Tốc độ</label><select id="speed" aria-label="Tốc độ giọng đọc"><option value="0.72">Chậm</option><option value="0.9" selected>Bình thường</option><option value="1">Nhanh hơn</option></select>
+<label for="speed">Tốc độ</label><select id="speed" aria-label="Tốc độ giọng đọc"><option value="0.72">Chậm</option><option value="0.9" selected>Bình thường</option><option value="1">Nhanh</option><option value="1.2">Rất nhanh</option></select>
 <div class="audio-status" id="audioStatus" role="status" aria-live="polite">Nhấn “Nghe câu hỏi” để bắt đầu.</div>
 </div>
 <form id="answerForm" class="entry">
@@ -86,7 +86,7 @@ input#answer:focus{border-color:#238BB0}
 <div id="feedback" class="feedback" hidden role="status" aria-live="polite"></div>
 <div class="stats"><span id="score">Đúng 0 / 0 câu đã kiểm tra</span><div class="progress" role="progressbar" aria-label="Tiến độ bộ câu" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div></div>
 </section>
-<p class="note"><b>Lưu ý:</b> Audio dùng giọng đọc tiếng Anh có sẵn trên thiết bị (ưu tiên en-GB). Ở phần đánh vần và postcode, chữ M được đọc kèm “as in Mike”, chữ N kèm “as in November” để dễ phân biệt. Trình duyệt cần hỗ trợ Speech Synthesis và có giọng đọc tiếng Anh. Đây là bài <b>Practice</b>, không tính vào IELTS Test Band.</p>
+<p class="note"><b>Lưu ý:</b> Audio dùng giọng đọc tiếng Anh có sẵn trên thiết bị (ưu tiên en-GB). Ở phần đánh vần và postcode, từng chữ cái được đọc riêng lẻ: M là /em/, N là /en/. Không thêm từ minh họa sau chữ cái. Trình duyệt cần hỗ trợ Speech Synthesis và có giọng đọc tiếng Anh. Đây là bài <b>Practice</b>, không tính vào IELTS Test Band.</p>
 </main>
 <script>
 (()=>{
@@ -119,14 +119,11 @@ function englishVoice(){
 }
 function buildSpeech(){
  const ans=getAnswer(),letters=tokens(ans),rate=Number($('speed').value);
- // Keep one character per step. Reinforce the two commonly confused letter names
- // with the standard ICAO/NATO examples, without changing the answer being tested.
- const utterances=letters.map(char=>{
-  let text=char==='0'?'zero':char;
-  if((mode==='names'||mode==='postcodes')&&char==='M')text='M as in Mike';
-  if((mode==='names'||mode==='postcodes')&&char==='N')text='N as in November';
-  return {text,rate:rate*(mode==='names'?0.9:1)};
- });
+ // Speak one character at a time. Do not append example words such as “Mike” or “November”.
+ const utterances=letters.map(char=>({
+  text:char==='0'?'zero':char,
+  rate
+ }));
  return {utterances,rate};
 }
 async function speak(){
