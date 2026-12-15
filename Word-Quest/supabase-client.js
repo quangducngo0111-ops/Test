@@ -12,9 +12,24 @@ function setHud(){text('player-name',first());$('player-status')?.classList.remo
 async function refreshWallet(){if(!client||!profile)return;const w=await client.from('wallets').select('coins').eq('user_id',profile.id).maybeSingle();if(!w.error&&w.data)text('coin-balance',w.data.coins);const r=await client.from('review_queue').select('id',{count:'exact',head:true}).eq('user_id',profile.id);if(r.count!==null&&r.count!==undefined)text('review-count',r.count)}
 function codeScreen(value,note){text('recovery-code',value);text('recovery-note',note||'Hãy ghi lại hoặc chụp ảnh mã này. Máy chủ chỉ lưu mã dưới dạng hash.');show('code-screen',true)}
 function fillClasses(rows){const s=$('auth-class');if(!s)return;s.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Chọn lớp của bạn';s.append(blank);rows.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;s.append(o)});const p=portal();if(p?.className){const match=rows.find(r=>r.name.toUpperCase()===String(p.className).toUpperCase());if(match)s.value=match.id}if(p?.name)$('auth-name').value=norm(p.name)}
+function enableDemoGate(message){
+ text('setup-message',message);
+ show('auth-screen',true);
+ show('setup-note',true);
+ show('auth-form',false);
+ show('demo-mode',true);
+ show('exit-game-link',true);
+}
+function enterDemo(){
+ show('auth-screen',false);
+ show('profile-open',false);
+ text('player-name','Khách tham quan');
+ text('coin-balance','—');
+ toast('Đã vào làng chơi thử. Tiến trình sẽ không được lưu.');
+}
 async function initialize(){
- if(!sdk?.createClient){text('setup-message','Chưa tải được thư viện Supabase. Hãy tải lại trang.');show('auth-screen',true);show('setup-note',true);show('auth-form',false);show('demo-mode',true);return}
- if(!cfg.url||!cfg.anonKey){text('setup-message','Đang ở chế độ xem thử. Để lưu nhân vật, coin và tiến trình cần cấu hình Supabase URL + anon key và bật Anonymous Sign-ins. Không dùng service_role key.');show('auth-screen',true);show('setup-note',true);show('auth-form',false);return}
+ if(!sdk?.createClient){enableDemoGate('Không tải được thư viện Supabase. Em vẫn có thể vào làng để chơi thử; tiến trình sẽ không được lưu.');return}
+ if(!cfg.url||!cfg.anonKey){enableDemoGate('Game chưa được kết nối Supabase nên chưa thể lưu nhân vật, coin hoặc tiến trình. Em có thể vào chơi thử ngay; không cần tạo tài khoản.');return}
  try{
   client=sdk.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let {data:{session},error}=await client.auth.getSession();if(error)throw error;
@@ -24,7 +39,7 @@ async function initialize(){
   const cl=await client.from('classes').select('id,name').eq('is_active',true).order('name');if(cl.error)throw cl.error;
   fillClasses(cl.data||[]);show('auth-screen',true);show('setup-note',false);show('auth-form',true);
   if(!cl.data?.length)text('auth-error','Chưa có lớp trong Supabase. Giáo viên cần thêm lớp trước khi đăng ký.');
- }catch(e){console.error(e);text('setup-message','Không kết nối được Supabase: '+(e.message||e)+' Hãy kiểm tra URL, anon key và Anonymous Sign-ins.');show('auth-screen',true);show('setup-note',true);show('auth-form',false);show('demo-mode',true)}
+ }catch(e){console.error(e);enableDemoGate('Chưa kết nối được Supabase: '+(e.message||e)+'. Em vẫn có thể vào làng chơi thử; hãy kiểm tra cấu hình Supabase sau.')}
 }
 async function register(e){
  e.preventDefault();text('auth-error','');if(!client)return;
@@ -70,7 +85,7 @@ async function openNpcQuiz(topic,name){
 async function rotateCode(){if(!ready||!client)return;const b=$('profile-open');if(b)b.disabled=true;try{const {data,error}=await client.rpc('rotate_recovery_code');if(error)throw error;codeScreen(data,'Đây là mã mới. Mã cũ đã bị vô hiệu hóa. Hãy lưu mã này ở nơi an toàn.')}catch(e){toast('Không tạo được mã: '+e.message)}finally{if(b)b.disabled=false}}
 function setup(){
  $('auth-form')?.addEventListener('submit',register);
- $('demo-mode')?.addEventListener('click',()=>{show('auth-screen',false);toast('Đang chơi thử; tiến trình chưa được lưu.')});
+ $('demo-mode')?.addEventListener('click',enterDemo);
  $('code-close')?.addEventListener('click',()=>show('code-screen',false));
  $('profile-open')?.addEventListener('click',rotateCode);
  $('quiz-submit')?.addEventListener('click',submitAnswer);$('quiz-next')?.addEventListener('click',nextQuestion);$('quiz-close')?.addEventListener('click',()=>show('quiz-dialog',false));
