@@ -6,10 +6,12 @@ let game: any;
 function toast(s: string): void { const e = $('toast'); if (e) { e.textContent = s; e.classList.add('show'); window.setTimeout(() => e.classList.remove('show'), 1900); } }
 function close(): void { $('dialog')?.setAttribute('hidden', ''); }
 function talk(n: any): void {
+  const backend = (window as any).WordQuestBackend;
+  if (backend?.isReady()) { backend.openNpcQuiz(String(n.topic), n.name); return; }
   $('dialog-title')!.textContent = n.name;
   $('dialog-icon')!.textContent = n.emoji || '🧑‍🌾';
   $('dialog-topic')!.textContent = 'CHỦ ĐỀ · ' + n.topic.toUpperCase();
-  $('dialog-text')!.textContent = n.role + ' · ' + n.description + ' Quiz và coin sẽ mở ở Mốc 2.';
+  $('dialog-text')!.textContent = n.role + ' · ' + n.description + ' Hãy cấu hình Supabase để mở quiz và lưu coin.';
   $('dialog')!.removeAttribute('hidden');
 }
 function canvas(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): HTMLCanvasElement {
@@ -35,7 +37,7 @@ class Village extends P.Scene {
   preload():void { this.load.tilemapTiledJSON('map','./maps/village.json'); }
   create():void {
     this.textures.addCanvas('tiles',tiles()); this.textures.addCanvas('hero',person('#4c9d8a')); this.textures.addCanvas('tree',tree());
-    ['#c17a43','#698bc1','#9b73b7','#74a66c'].forEach((c,i)=>this.textures.addCanvas('npc'+i,person(c)));
+    ['#c17a43','#698bc1','#9b73b7','#74a66c','#c5a04e'].forEach((c,i)=>this.textures.addCanvas('npc'+i,person(c)));
     const m=this.make.tilemap({key:'map'}),set=m.addTilesetImage('terrain','tiles',32,32,0,0),ground=m.createLayer('Ground',set,0,0); ground.setCollision([3]);
     this.physics.world.setBounds(0,0,m.widthInPixels,m.heightInPixels); this.cameras.main.setBounds(0,0,m.widthInPixels,m.heightInPixels);
     const sp=m.getObjectLayer('Spawn').objects[0]; this.player=this.physics.add.sprite(sp.x,sp.y,'hero').setCollideWorldBounds(true); this.player.body.setSize(16,18).setOffset(4,10);
@@ -55,7 +57,7 @@ class Village extends P.Scene {
     this.near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<74).sort((a,b)=>a.d-b.d)[0]?.v||null;
     const h=$('interaction-hint');if(h){h.textContent=this.near?'E / CHẠM · '+this.near.name:'';h.hidden=!this.near;}
     if(P.Input.Keyboard.JustDown(this.action.E)||P.Input.Keyboard.JustDown(this.action.SPACE)||touch.action){
-      touch.action=false;if(this.near){talk(this.near);this.visited.add(this.near.id);const s=document.querySelector('.hud-quest small'),b=document.querySelector('.quest-progress span') as HTMLElement|null;if(s)s.textContent='Đã gặp '+this.visited.size+'/4 NPC';if(b)b.style.width=Math.min(100,this.visited.size/4*100)+'%';}else toast('Hãy đến gần một NPC để trò chuyện.');
+      touch.action=false;if(this.near){talk(this.near);this.visited.add(this.near.id);const s=document.querySelector('.hud-quest small'),b=document.querySelector('.quest-progress span') as HTMLElement|null;if(s)s.textContent='Đã gặp '+this.visited.size+'/5 NPC';if(b)b.style.width=Math.min(100,this.visited.size/4*100)+'%';}else toast('Hãy đến gần một NPC để trò chuyện.');
     }
   }
 }

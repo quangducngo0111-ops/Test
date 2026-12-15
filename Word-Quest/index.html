@@ -6,12 +6,43 @@
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
 </head><body><main id="game-shell">
 <div id="game-root" aria-label="Thế giới Word Quest"></div>
-<header class="hud-top"><a class="back-link" href="../">← Trang chủ</a><div class="brand-mark"><span class="brand-gem">✦</span><span><b>WORD QUEST</b><small>THE FIRST VILLAGE</small></span></div><div class="player-status"><span class="status-dot"></span><span>Nhà thám hiểm</span><span class="level-chip">MỐC 1</span></div></header>
-<section class="hud-quest"><div class="quest-kicker">NHIỆM VỤ ĐẦU TIÊN</div><strong>Khám phá ngôi làng</strong><p>Đi đến các NPC và làm quen với những khu vực học tập.</p><div class="quest-progress"><span></span></div><small>Đã gặp 0/4 NPC</small></section>
+<header class="hud-top"><a class="back-link" href="../">← Trang chủ</a><div class="brand-mark"><span class="brand-gem">✦</span><span><b>WORD QUEST</b><small>THE FIRST VILLAGE</small></span></div><div class="player-status" id="player-status"><span class="status-dot"></span><span id="player-name">Nhà thám hiểm</span><span class="coin-chip">🪙 <b id="coin-balance">0</b></span><button id="profile-open" type="button" title="Tạo mã khôi phục mới">Mã dự phòng</button></div></header>
+<section class="hud-quest"><div class="quest-kicker">NHIỆM VỤ ĐẦU TIÊN</div><strong>Khám phá ngôi làng</strong><p>Đi đến các NPC và làm quen với những khu vực học tập.</p><div class="quest-progress"><span></span></div><small>Đã gặp 0/5 NPC</small></section>
 <div class="hud-bottom-left"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="keycap">E</span><span>Tương tác</span></div>
 <div class="interaction-hint" id="interaction-hint" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <section class="dialog" id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon" id="dialog-icon">🏡</span><span class="dialog-tag">CƯ DÂN · WORD QUEST</span><button class="dialog-close" id="dialog-close" type="button" aria-label="Đóng">×</button></div><h2 id="dialog-title">Chào mừng!</h2><p id="dialog-text"></p><div class="dialog-footer"><span id="dialog-topic"></span><button id="dialog-continue" type="button">Tiếp tục khám phá</button></div></section>
 <div class="mobile-controls"><div class="joystick" id="joystick" aria-label="Joystick di chuyển"><div class="joystick-ring"></div><div class="joystick-knob" id="joystick-knob"></div></div><button class="interact-button" id="interact-button" type="button"><span>✦</span><b>TƯƠNG TÁC</b></button></div>
 <div class="portrait-hint"><span>↻</span><b>Hãy xoay ngang điện thoại</b><small>Word Quest được thiết kế để chơi ở chế độ màn hình ngang.</small></div>
 <div class="loading-cover" id="loading-cover"><div class="loading-logo">✦ WORD QUEST</div><div class="loading-track"><span></span></div><small>Đang mở cổng vào ngôi làng...</small></div>
-<noscript>Word Quest cần JavaScript. Hãy bật JavaScript rồi tải lại.</noscript></main><script defer src="./game.js"></script></body></html>
+<noscript>Word Quest cần JavaScript. Hãy bật JavaScript rồi tải lại.</noscript></main>
+<section class="auth-screen" id="auth-screen" hidden aria-labelledby="auth-title">
+ <div class="auth-card">
+  <div class="auth-emblem">✦</div><div class="auth-eyebrow">WORD QUEST · HỒ SƠ NHÀ THÁM HIỂM</div>
+  <h1 id="auth-title">Bắt đầu hành trình</h1><p class="auth-intro">Chọn lớp và nhập họ tên để tạo nhân vật của em. Lần sau, game sẽ tự đăng nhập trên trình duyệt này.</p>
+  <form id="auth-form" class="auth-form">
+   <label for="auth-class">Lớp học</label><select id="auth-class" required><option value="">Đang tải danh sách lớp...</option></select>
+   <label for="auth-name">Họ và tên</label><input id="auth-name" name="name" maxlength="80" autocomplete="name" placeholder="Nhập họ tên" required>
+   <label for="auth-style">Em thích khám phá theo hướng</label><select id="auth-style"><option value="builder">Builder · Xây dựng làng</option><option value="adventurer">Adventurer · Phiêu lưu</option></select>
+   <div class="auth-recovery-wrap" id="auth-recovery-wrap" hidden><label for="auth-recovery">Mã khôi phục 6 ký tự</label><input id="auth-recovery" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="VD: 7K3M9Q"></div>
+   <p id="auth-error" class="auth-error" role="alert"></p><button id="auth-submit" type="submit">Tạo nhân vật & vào làng</button>
+  </form>
+  <div class="setup-note" id="setup-note" hidden><p id="setup-message"></p><button id="demo-mode" type="button" hidden>Chơi thử không lưu tiến trình</button></div>
+  <small class="auth-privacy">Không có chat tự do. Game chỉ dùng tên hiển thị và lớp học.</small>
+ </div>
+</section>
+<section class="code-screen" id="code-screen" hidden role="dialog" aria-modal="true" aria-labelledby="code-title">
+ <div class="code-card"><span>🔐</span><div class="auth-eyebrow">MÃ KHÔI PHỤC NHÂN VẬT</div><h2 id="code-title">Lưu mã của em</h2><p id="recovery-note"></p><strong id="recovery-code" class="recovery-code">------</strong><button id="code-close" type="button">Em đã lưu mã · Tiếp tục</button></div>
+</section>
+<section class="quiz-screen" id="quiz-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-title">
+ <div class="quiz-card"><div class="quiz-top"><div><span class="auth-eyebrow" id="quiz-npc">WORD QUEST</span><h2 id="quiz-title">Thử thách từ vựng</h2><small id="quiz-topic"></small></div><button id="quiz-close" type="button" aria-label="Đóng">×</button></div>
+  <div class="quiz-progress-row"><span id="quiz-step">CÂU 1 / 5</span><span>🪙 Học để nhận coin</span></div><h3 id="quiz-prompt"></h3><p class="quiz-hint" id="quiz-hint"></p>
+  <div class="quiz-options" id="quiz-options"></div><div class="quiz-answer-wrap" id="quiz-answer-wrap" hidden><label for="quiz-answer">Câu trả lời của em</label><input id="quiz-answer" type="text" autocomplete="off" maxlength="300" placeholder="Nhập từ hoặc cụm từ tiếng Anh"></div>
+  <button class="quiz-submit" id="quiz-submit" type="button">Nộp câu trả lời</button>
+  <div class="quiz-feedback" id="quiz-feedback" hidden><strong id="quiz-result-title"></strong><p id="quiz-feedback-text"></p><b id="quiz-reward"></b></div>
+  <button class="quiz-next" id="quiz-next" type="button" hidden>Câu tiếp theo →</button>
+ </div>
+</section>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script defer src="./supabase-config.js"></script>
+<script defer src="./supabase-client.js"></script>
+<script defer src="./game.js"></script></body></html>
