@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b2c"><meta name="description" content="Word Quest - Khám phá thế giới và học từ vựng tiếng Anh qua game.">
+<title>Word Quest · Làng khởi đầu</title><link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+</head><body><main id="game-shell">
+<div id="game-root" aria-label="Thế giới Word Quest"></div>
+<header class="hud-top"><a class="back-link" href="../">← Trang chủ</a><div class="brand-mark"><span class="brand-gem">✦</span><span><b>WORD QUEST</b><small>THE FIRST VILLAGE</small></span></div><div class="player-status"><span class="status-dot"></span><span>Nhà thám hiểm</span><span class="level-chip">MỐC 1</span></div></header>
+<section class="hud-quest"><div class="quest-kicker">NHIỆM VỤ ĐẦU TIÊN</div><strong>Khám phá ngôi làng</strong><p>Đi đến các NPC và làm quen với những khu vực học tập.</p><div class="quest-progress"><span></span></div><small>Đã gặp 0/4 NPC</small></section>
+<div class="hud-bottom-left"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="keycap">E</span><span>Tương tác</span></div>
+<div class="interaction-hint" id="interaction-hint" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section class="dialog" id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon" id="dialog-icon">🏡</span><span class="dialog-tag">CƯ DÂN · WORD QUEST</span><button class="dialog-close" id="dialog-close" type="button" aria-label="Đóng">×</button></div><h2 id="dialog-title">Chào mừng!</h2><p id="dialog-text"></p><div class="dialog-footer"><span id="dialog-topic"></span><button id="dialog-continue" type="button">Tiếp tục khám phá</button></div></section>
+<div class="mobile-controls"><div class="joystick" id="joystick" aria-label="Joystick di chuyển"><div class="joystick-ring"></div><div class="joystick-knob" id="joystick-knob"></div></div><button class="interact-button" id="interact-button" type="button"><span>✦</span><b>TƯƠNG TÁC</b></button></div>
+<div class="portrait-hint"><span>↻</span><b>Hãy xoay ngang điện thoại</b><small>Word Quest được thiết kế để chơi ở chế độ màn hình ngang.</small></div>
+<div class="loading-cover" id="loading-cover"><div class="loading-logo">✦ WORD QUEST</div><div class="loading-track"><span></span></div><small>Đang mở cổng vào ngôi làng...</small></div>
+<noscript>Word Quest cần JavaScript. Hãy bật JavaScript rồi tải lại.</noscript></main><script defer src="./game.js"></script></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "word-quest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && tsc --target ES2020 --module none --lib ES2020,DOM --outFile game.js --skipLibCheck --noEmitOnError --strict app/src/main.ts && vite build --config vite.config.ts"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5"
+  }
+}

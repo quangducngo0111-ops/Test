@@ -1,0 +1,46 @@
+name: Build and deploy IELTS Portal + Word Quest
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Word Quest dependencies
+        working-directory: Word-Quest
+        run: npm install --no-audit --no-fund
+      - name: Type-check and build Word Quest
+        working-directory: Word-Quest
+        run: npm run build
+      - name: Prepare the complete portal for Pages
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git/' --exclude='**/node_modules/' --exclude='_site/' --exclude='Word-Quest/dist/' ./ _site/
+          touch _site/.nojekyll
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload complete portal
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
