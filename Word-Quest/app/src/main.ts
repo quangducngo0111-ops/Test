@@ -20,16 +20,60 @@ function canvas(w: number, h: number, draw: (c: CanvasRenderingContext2D) => voi
   c.imageSmoothingEnabled = false; draw(c); return a;
 }
 function tiles(): HTMLCanvasElement {
-  return canvas(128, 32, c => ['#80b96c','#c69a62','#4a9390','#a4a68b'].forEach((v,i) => {
-    c.fillStyle = v; c.fillRect(i*32,0,32,32); c.fillStyle = ['#6d9d5d','#a9784a','#327679','#85866d'][i];
-    for (let n=0;n<7;n++) c.fillRect(i*32+n*13%28,n*11%28,3,2);
-  }));
+  return canvas(128, 32, c => {
+    const x = [0, 32, 64, 96];
+    // Four hand-drawn 32px tiles: grass, packed earth, water and pale stone.
+    c.fillStyle = '#79b96b'; c.fillRect(x[0], 0, 32, 32);
+    c.fillStyle = '#6ba65e';
+    [[3,5,4,2],[18,3,3,3],[9,14,3,2],[24,18,4,2],[4,25,3,3],[17,27,5,2]].forEach(([a,b,w,h]) => c.fillRect(a,b,w,h));
+    c.fillStyle = '#9bd27a';
+    [[12,4,2,2],[25,9,2,2],[4,17,2,2],[15,21,3,2],[28,27,2,2]].forEach(([a,b,w,h]) => c.fillRect(a,b,w,h));
+    c.fillStyle = '#d2ad73'; c.fillRect(x[1], 0, 32, 32);
+    c.fillStyle = '#bd945d';
+    [[2,4,5,3],[19,2,4,2],[10,11,6,2],[25,15,4,3],[4,23,4,3],[17,27,7,2]].forEach(([a,b,w,h]) => c.fillRect(32+a,b,w,h));
+    c.fillStyle = '#e4c58c';
+    [[11,5,2,2],[24,9,3,2],[4,17,2,2],[16,20,3,2],[27,25,2,2]].forEach(([a,b,w,h]) => c.fillRect(32+a,b,w,h));
+    c.fillStyle = '#4b9696'; c.fillRect(x[2], 0, 32, 32);
+    c.fillStyle = '#367d82';
+    [[0,7,11,2],[17,2,9,2],[5,19,12,2],[21,25,10,2]].forEach(([a,b,w,h]) => c.fillRect(64+a,b,w,h));
+    c.fillStyle = '#8bd0bd';
+    [[3,5,8,1],[19,4,7,1],[10,17,9,1],[23,23,6,1]].forEach(([a,b,w,h]) => c.fillRect(64+a,b,w,h));
+    c.fillStyle = '#b9bea0'; c.fillRect(x[3], 0, 32, 32);
+    c.fillStyle = '#92977d';
+    [[2,3,5,3],[18,7,4,2],[8,14,7,2],[25,17,4,3],[3,25,5,2],[17,27,6,2]].forEach(([a,b,w,h]) => c.fillRect(96+a,b,w,h));
+    c.fillStyle = '#d9d8b9';
+    [[10,4,2,2],[25,10,3,2],[4,19,2,2],[18,21,3,2],[28,28,2,2]].forEach(([a,b,w,h]) => c.fillRect(96+a,b,w,h));
+    c.fillStyle = '#ffffff18';
+    [0,32,64,96].forEach(a => c.fillRect(a,0,32,1));
+  });
 }
 function person(color: string): HTMLCanvasElement {
-  return canvas(24,30,c => { c.fillStyle='#0003';c.fillRect(3,27,18,2);c.fillStyle='#493a2e';c.fillRect(6,2,12,7);c.fillStyle='#f0bb88';c.fillRect(7,6,10,9);c.fillStyle='#322b25';c.fillRect(9,10,2,2);c.fillRect(14,10,2,2);c.fillStyle=color;c.fillRect(4,15,16,9);c.fillStyle='#5e4b3c';c.fillRect(6,23,5,5);c.fillRect(14,23,5,5); });
+  return canvas(24,30,c => {
+    c.fillStyle = '#0005'; c.fillRect(3,27,18,2);
+    c.fillStyle = '#493629'; c.fillRect(5,2,14,7); c.fillRect(4,5,3,8); c.fillRect(17,5,3,8);
+    c.fillStyle = '#6d4932'; c.fillRect(7,4,10,3);
+    c.fillStyle = '#f2c18f'; c.fillRect(7,7,10,9); c.fillRect(9,15,6,2);
+    c.fillStyle = '#3b3028'; c.fillRect(9,10,2,2); c.fillRect(14,10,2,2);
+    c.fillStyle = '#fff0cf'; c.fillRect(8,9,2,1); c.fillRect(14,9,2,1);
+    c.fillStyle = '#b87561'; c.fillRect(11,13,3,1);
+    c.fillStyle = '#f0c28f'; c.fillRect(3,16,3,7); c.fillRect(18,16,3,7);
+    c.fillStyle = '#244d49'; c.fillRect(5,16,14,8);
+    c.fillStyle = color; c.fillRect(6,16,12,7);
+    c.fillStyle = '#f0d18a'; c.fillRect(10,16,4,3);
+    c.fillStyle = '#5b4938'; c.fillRect(6,23,5,5); c.fillRect(14,23,5,5);
+    c.fillStyle = '#d8c69b'; c.fillRect(6,27,5,1); c.fillRect(14,27,5,1);
+  });
 }
 function tree(): HTMLCanvasElement {
-  return canvas(40,46,c => { c.fillStyle='#795437';c.fillRect(17,25,7,18);c.fillStyle='#326b48';c.fillRect(4,14,32,23);c.fillRect(10,5,21,20);c.fillRect(15,1,12,11);c.fillStyle='#80b96c';c.fillRect(9,17,6,5);c.fillRect(26,10,6,5); });
+  return canvas(48,56,c => {
+    c.fillStyle = '#62452f'; c.fillRect(21,29,8,24); c.fillStyle = '#8d6240'; c.fillRect(23,34,3,16);
+    c.fillStyle = '#244d39'; c.fillRect(5,19,38,27); c.fillRect(10,9,28,26); c.fillRect(16,3,17,17);
+    c.fillStyle = '#34764b'; c.fillRect(3,19,17,19); c.fillRect(27,14,17,23); c.fillRect(12,7,25,25);
+    c.fillStyle = '#65a95e'; c.fillRect(9,17,9,7); c.fillRect(19,6,9,7); c.fillRect(30,20,10,7); c.fillRect(14,29,8,6);
+    c.fillStyle = '#91c873'; c.fillRect(13,13,4,3); c.fillRect(24,9,5,3); c.fillRect(33,17,4,3); c.fillRect(7,26,4,3);
+    c.fillStyle = '#b2d781'; c.fillRect(19,19,3,2); c.fillRect(30,28,3,2);
+    c.fillStyle = '#765338'; c.fillRect(18,51,14,3);
+  });
 }
 class Village extends P.Scene {
   player:any; keys:any; wasd:any; action:any; npcs:any[]=[]; near:any=null; visited=new Set<number>();
@@ -41,12 +85,48 @@ class Village extends P.Scene {
     const m=this.make.tilemap({key:'map'}),set=m.addTilesetImage('terrain','tiles',32,32,0,0),ground=m.createLayer('Ground',set,0,0); ground.setCollision([3]);
     this.physics.world.setBounds(0,0,m.widthInPixels,m.heightInPixels); this.cameras.main.setBounds(0,0,m.widthInPixels,m.heightInPixels);
     const sp=m.getObjectLayer('Spawn').objects[0]; this.player=this.physics.add.sprite(sp.x,sp.y,'hero').setCollideWorldBounds(true); this.player.body.setSize(16,18).setOffset(4,10);
-    m.getObjectLayer('Buildings').objects.forEach((o:any)=>{const g=this.add.graphics(),x=o.x,y=o.y,w=o.width,h=o.height;g.fillStyle(0xe9d7ad).fillRoundedRect(x,y+8,w,h-8,7);g.fillStyle(0x416a4d).fillRoundedRect(x-3,y,w+6,24,6);g.fillStyle(0x8b6245).fillRect(x+w/2-9,y+h-27,18,27);g.setDepth(y+h);this.add.text(x+w/2,y-4,o.name,{fontSize:'9px',fontFamily:'monospace',color:'#fff5d4',backgroundColor:'#244c39',padding:{x:5,y:4}}).setOrigin(.5,1);const b=this.add.rectangle(x+w/2,y+h/2,w-12,h-20,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);});
+    m.getObjectLayer('Buildings').objects.forEach((o:any)=>{
+      const g=this.add.graphics(),x=Math.round(o.x),y=Math.round(o.y),w=Math.round(o.width),h=Math.round(o.height);
+      g.fillStyle(0x40553c).fillRect(x+5,y+68,w-10,10);
+      g.fillStyle(0x344d37).fillRect(x-3,y+17,w+6,h-17);
+      g.fillStyle(0xe3d2a7).fillRect(x+3,y+22,w-6,h-22);
+      g.fillStyle(0xc4b389).fillRect(x+3,y+61,w-6,5);
+      g.fillStyle(0x254b38).fillRect(x-4,y+5,w+8,22);
+      g.fillStyle(0x477e50).fillRect(x,y,w,22);
+      g.fillStyle(0x74a75c).fillRect(x+4,y+3,w-8,5);
+      g.fillStyle(0x315b42).fillRect(x+10,y+12,w-20,3);
+      g.fillStyle(0x76533c).fillRect(x+13,y+35,20,19);
+      g.fillStyle(0x6cb1b0).fillRect(x+15,y+37,16,15);
+      g.fillStyle(0xd7e5b1).fillRect(x+16,y+38,3,3);
+      g.fillStyle(0x76533c).fillRect(x+w-33,y+35,20,19);
+      g.fillStyle(0x6cb1b0).fillRect(x+w-31,y+37,16,15);
+      g.fillStyle(0xd7e5b1).fillRect(x+w-30,y+38,3,3);
+      g.fillStyle(0x684832).fillRect(x+w/2-10,y+h-30,20,30);
+      g.fillStyle(0xa9774d).fillRect(x+w/2-7,y+h-27,14,27);
+      g.fillStyle(0xe5c17e).fillRect(x+w/2+4,y+h-16,2,2);
+      g.setDepth(y+h);
+      this.add.text(x+w/2,y-7,o.name,{fontSize:'11px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff8df',stroke:'#173927',strokeThickness:3,backgroundColor:'#244c39',padding:{x:7,y:5}}).setOrigin(.5,1).setDepth(y+h+1);
+      const b=this.add.rectangle(x+w/2,y+h/2,w-12,h-20,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);
+    });
     m.getObjectLayer('Decorations').objects.forEach((o:any)=>{this.add.image(o.x,o.y,'tree').setOrigin(.5,.8).setDepth(o.y);const b=this.add.rectangle(o.x,o.y+6,14,12,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);});
-    this.npcs=m.getObjectLayer('NPCs').objects.map((o:any,i:number)=>{const p=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value]));this.add.image(o.x,o.y,'npc'+i).setDepth(o.y+2);this.add.text(o.x,o.y-23,o.name,{fontSize:'8px',fontFamily:'monospace',color:'#fff',backgroundColor:'#31553f',padding:{x:4,y:3}}).setOrigin(.5,1);return {...o,...p};});
-    this.physics.add.collider(this.player,ground);this.cameras.main.startFollow(this.player,true,.1,.1);this.cameras.main.setZoom(Math.min(1.2,Math.max(.88,innerWidth/900)));
+    this.npcs=m.getObjectLayer('NPCs').objects.map((o:any,i:number)=>{
+      const p=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value]));
+      this.add.image(o.x,o.y,'npc'+i).setDepth(o.y+2);
+      this.add.text(o.x,o.y-27,o.name,{fontSize:'10px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fffdf0',stroke:'#183927',strokeThickness:3,backgroundColor:'#28543b',padding:{x:7,y:5}}).setOrigin(.5,1).setDepth(o.y+4);
+      return {...o,...p};
+    });
+    this.physics.add.collider(this.player,ground);
+    const camera=this.cameras.main;
+    const setCrispZoom=()=>{
+      const width=this.scale.gameSize.width,height=this.scale.gameSize.height;
+      camera.setZoom(width>=1150&&height>=650?2:1);
+      camera.setRoundPixels(true);
+    };
+    setCrispZoom();
+    this.scale.on('resize',setCrispZoom);
+    camera.startFollow(this.player,true,.18,.18);
     this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
-    this.add.text(14,14,'LÀNG KHỞI ĐẦU',{fontSize:'11px',fontFamily:'monospace',color:'#fff4ce',backgroundColor:'#204c3a',padding:{x:8,y:6}}).setScrollFactor(0).setDepth(999);
+    this.add.text(14,14,'LÀNG KHỞI ĐẦU',{fontSize:'12px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:3,backgroundColor:'#204c3a',padding:{x:9,y:7}}).setScrollFactor(0).setDepth(999);
     $('loading-cover')?.classList.add('done');toast('Chào mừng đến Word Quest!');
   }
   update():void {
@@ -71,7 +151,12 @@ function controls():void {
 function start():void {
   ['dialog-close','dialog-continue'].forEach(id=>$(id)?.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   if(!P){const s=$('loading-cover')?.querySelector('small');if(s)s.textContent='Không tải được Phaser 3. Hãy tải lại trang.';return;}
-  controls();game=new P.Game({type:P.AUTO,parent:'game-root',width:innerWidth,height:innerHeight,backgroundColor:'#80b96c',scale:{mode:P.Scale.RESIZE,autoCenter:P.Scale.CENTER_BOTH},pixelArt:true,physics:{default:'arcade',arcade:{debug:false}},scene:[Village]});
+  controls();game=new P.Game({
+    type:P.AUTO,parent:'game-root',width:innerWidth,height:innerHeight,backgroundColor:'#79b96b',
+    scale:{mode:P.Scale.RESIZE,autoCenter:P.Scale.CENTER_BOTH},
+    pixelArt:true,antialias:false,antialiasGL:false,roundPixels:true,
+    physics:{default:'arcade',arcade:{debug:false}},scene:[Village]
+  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 window.addEventListener('pagehide',()=>game?.destroy(true));
