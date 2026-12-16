@@ -91,3 +91,6 @@
 .hud-quest.expanded .quest-details{display:block!important}
 .quest-details p{font-size:10px;line-height:1.45;margin:0 0 6px}
 @media(max-width:850px){.hud-quest{top:72px!important;left:8px!important;width:190px!important}.mouse-hint{display:none}}
+
+/* Make the portal row readable behind the upper HUD. */
+.portal-row-label{font-weight:900}

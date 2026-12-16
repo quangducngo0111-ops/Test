@@ -54,6 +54,21 @@ function tiles(): HTMLCanvasElement {
     [0,32,64,96].forEach(a => c.fillRect(a,0,32,1));
   });
 }
+function portalSprite(glow: string): HTMLCanvasElement {
+  return canvas(56,72,c => {
+    // Dark stone frame and bright portal opening (pixel-art, no external assets).
+    c.fillStyle='#0007'; c.fillRect(9,66,38,4);
+    c.fillStyle='#173c35'; c.fillRect(7,8,42,58);
+    c.fillStyle='#f4d58b'; c.fillRect(7,8,8,58); c.fillRect(41,8,8,58);
+    c.fillStyle='#ffe9a8'; c.fillRect(15,4,26,8); c.fillRect(15,60,26,6);
+    c.fillStyle='#a77a3e'; c.fillRect(2,18,6,40); c.fillRect(48,18,6,40);
+    c.fillStyle=glow; c.fillRect(16,14,24,43);
+    c.fillStyle='#d9fff0'; c.fillRect(21,20,14,30);
+    c.fillStyle='#ffffff'; c.fillRect(24,25,4,4); c.fillRect(31,39,4,4);
+    c.fillStyle='#f8e7a2'; c.fillRect(26,9,4,4); c.fillRect(4,8,4,4); c.fillRect(48,8,4,4);
+    c.fillStyle='#765337'; c.fillRect(3,63,50,5);
+  });
+}
 function person(color: string): HTMLCanvasElement {
   return canvas(24,30,c => {
     c.fillStyle = '#0005'; c.fillRect(3,27,18,2);
@@ -90,7 +105,7 @@ class Village extends P.Scene {
     this.load.tilemapTiledJSON('map','./maps/village.json');
   }
   create():void {
-    this.textures.addCanvas('tiles',tiles()); this.textures.addCanvas('hero',person('#4c9d8a')); this.textures.addCanvas('tree',tree());
+    this.textures.addCanvas('tiles',tiles()); this.textures.addCanvas('hero',person('#4c9d8a')); this.textures.addCanvas('tree',tree());\n    ['#38cbd0','#f1a64c','#75c7eb','#b38be8','#63d6b4','#9bd46b','#6ea4ec','#e0a66b'].forEach((color,i)=>this.textures.addCanvas('learning-portal-'+i,portalSprite(color)));
     ['#c17a43','#698bc1','#9b73b7','#74a66c','#c5a04e'].forEach((c,i)=>this.textures.addCanvas('npc'+i,person(c)));
     const m=this.make.tilemap({key:'map'}),set=m.addTilesetImage('terrain','tiles',32,32,0,0),ground=m.createLayer('Ground',set,0,0); ground.setCollision([3]);
     this.physics.world.setBounds(0,0,m.widthInPixels,m.heightInPixels); this.cameras.main.setBounds(0,0,m.widthInPixels,m.heightInPixels);
@@ -120,18 +135,21 @@ class Village extends P.Scene {
     });
     m.getObjectLayer('Decorations').objects.forEach((o:any)=>{this.add.image(o.x,o.y,'tree').setOrigin(.5,.8).setDepth(o.y);const b=this.add.rectangle(o.x,o.y+6,14,12,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);});
     this.gates=WQ_ZONES.map((z:any,i:number)=>{
-      // The paved avenue runs through map row 7-8 (y=224..288). Put each portal on it.
-      const x=56+i*98, y=256;
-      const g=this.add.graphics();
-      g.fillStyle(0x173c35,0.96).fillRoundedRect(x-18,y-27,36,52,12);
-      g.lineStyle(4,0xf4d58b,1).strokeRoundedRect(x-18,y-27,36,52,12);
-      g.fillStyle(0x4aa99a,0.95).fillEllipse(x,y-5,23,31);
-      g.lineStyle(3,0xc5f4d9,1).strokeEllipse(x,y-5,27,35);
-      g.fillStyle(0xf8e7a2,1).fillCircle(x,y-5,5);
-      g.fillStyle(0x173c35,1).fillRect(x-4,y+16,8,8);
-      g.setDepth(y+8);
-      this.add.text(x,y-49,'CỔNG '+(i+1)+' · '+z.label,{fontSize:'8px',fontStyle:'bold',color:'#fff8df',stroke:'#173927',strokeThickness:4,backgroundColor:'#204c3a',padding:{x:5,y:4}}).setOrigin(.5,1).setDepth(y+20);
-      return {zoneKey:z.key,name:'Cổng '+z.title,x,y};
+      // Eight large, individually coloured portals across the central paved road.
+      const x=58+i*98, y=268;
+      const portal=this.add.image(x,y+14,'learning-portal-'+i).setOrigin(.5,1).setDepth(y+45).setScale(1.12);
+      portal.setInteractive({useHandCursor:true});
+      portal.on('pointerdown',()=>{
+        this.mouseMoveActive=false;
+        this.scene.start('Zone_'+z.key);
+        (window as any).WordQuestTravel?.setCurrent(z.key);
+      });
+      const label=this.add.text(x,y-67,'CỔNG '+(i+1)+' · '+z.label,{
+        fontSize:'9px',fontFamily:'Arial, sans-serif',fontStyle:'bold',
+        color:'#fff9e7',stroke:'#143a30',strokeThickness:4,
+        backgroundColor:'#173f35',padding:{x:5,y:4},align:'center'
+      }).setOrigin(.5,1).setDepth(y+60);
+      return {zoneKey:z.key,name:'Cổng '+z.title,x,y,portal,label};
     });
     (window as any).WordQuestTravel?.setCurrent('village');
     this.npcs=m.getObjectLayer('NPCs').objects.map((o:any,i:number)=>{
@@ -165,7 +183,7 @@ class Village extends P.Scene {
     let y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0)+touch.y;
     if(this.mouseMoveActive&&x===0&&y===0){const dx=this.mouseTarget.x-this.player.x,dy=this.mouseTarget.y-this.player.y,d=Math.hypot(dx,dy);if(d>12){x=dx/d;y=dy/d;}else{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);}}
     const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}this.player.setVelocity(x*140,y*140).setDepth(this.player.y+5);
-    const npcNear=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<74).sort((a,b)=>a.d-b.d)[0];const gateNear=this.gates.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<48).sort((a,b)=>a.d-b.d)[0];this.near=gateNear&&(!npcNear||gateNear.d<npcNear.d)?gateNear.v:(npcNear?.v||null);
+    const npcNear=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<74).sort((a,b)=>a.d-b.d)[0];const gateNear=this.gates.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<82).sort((a,b)=>a.d-b.d)[0];this.near=gateNear&&(!npcNear||gateNear.d<npcNear.d)?gateNear.v:(npcNear?.v||null);
     const h=$('interaction-hint');if(h){h.textContent=this.near?'E / CHẠM · '+this.near.name:'';h.hidden=!this.near;}
     if(P.Input.Keyboard.JustDown(this.action.E)||P.Input.Keyboard.JustDown(this.action.SPACE)||touch.action){
       touch.action=false;if(this.near){if(this.near.zoneKey){this.scene.start('Zone_'+this.near.zoneKey);(window as any).WordQuestTravel?.setCurrent(this.near.zoneKey);return;}talk(this.near);this.visited.add(this.near.id);const s=document.querySelector('.hud-quest small'),b=document.querySelector('.quest-progress span') as HTMLElement|null;if(s)s.textContent='Đã gặp '+this.visited.size+'/5 NPC';const count=$('quest-toggle-count');if(count)count.textContent=this.visited.size+'/5';if(b)b.style.width=Math.min(100,this.visited.size/4*100)+'%';}else toast('Hãy đến gần một NPC để trò chuyện.');

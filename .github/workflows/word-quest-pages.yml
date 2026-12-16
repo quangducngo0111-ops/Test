@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -36,6 +36,16 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.WQ_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.WQ_SUPABASE_ANON_KEY }}
         run: npm run build
+      - name: Sync compiled game runtime into the source tree
+        run: |
+          cp Word-Quest/dist/game.js Word-Quest/game.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Word-Quest/game.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(word-quest): sync compiled runtime"
+            git push origin HEAD:main
+          fi
       - name: Save the compiled Word Quest runtime for branch Pages
         uses: actions/upload-artifact@v4
         with:
