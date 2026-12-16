@@ -105,7 +105,8 @@ class Village extends P.Scene {
     this.load.tilemapTiledJSON('map','./maps/village.json');
   }
   create():void {
-    this.textures.addCanvas('tiles',tiles()); this.textures.addCanvas('hero',person('#4c9d8a')); this.textures.addCanvas('tree',tree());\n    ['#38cbd0','#f1a64c','#75c7eb','#b38be8','#63d6b4','#9bd46b','#6ea4ec','#e0a66b'].forEach((color,i)=>this.textures.addCanvas('learning-portal-'+i,portalSprite(color)));
+    this.textures.addCanvas('tiles',tiles()); this.textures.addCanvas('hero',person('#4c9d8a')); this.textures.addCanvas('tree',tree());
+    ['#38cbd0','#f1a64c','#75c7eb','#b38be8','#63d6b4','#9bd46b','#6ea4ec','#e0a66b'].forEach((color,i)=>this.textures.addCanvas('learning-portal-'+i,portalSprite(color)));
     ['#c17a43','#698bc1','#9b73b7','#74a66c','#c5a04e'].forEach((c,i)=>this.textures.addCanvas('npc'+i,person(c)));
     const m=this.make.tilemap({key:'map'}),set=m.addTilesetImage('terrain','tiles',32,32,0,0),ground=m.createLayer('Ground',set,0,0); ground.setCollision([3]);
     this.physics.world.setBounds(0,0,m.widthInPixels,m.heightInPixels); this.cameras.main.setBounds(0,0,m.widthInPixels,m.heightInPixels);
