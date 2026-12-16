@@ -40,7 +40,12 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude='.git/' --exclude='**/node_modules/' --exclude='_site/' --exclude='Word-Quest/dist/' ./ _site/
-          # Publish the compiled Vite output, not the stale source-side game.js.\n          rsync -a Word-Quest/dist/ _site/Word-Quest/\n          touch _site/.nojekyll
+          # Publish the compiled Vite output, not the stale source-side game.js.
+          rsync -a Word-Quest/dist/ _site/Word-Quest/
+          node --check _site/Word-Quest/game.js
+          grep -q "mouseMoveActive=true" _site/Word-Quest/game.js
+          grep -q "CỔNG " _site/Word-Quest/game.js
+          touch _site/.nojekyll
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload complete portal

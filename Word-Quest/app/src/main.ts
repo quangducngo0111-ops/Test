@@ -120,15 +120,17 @@ class Village extends P.Scene {
     });
     m.getObjectLayer('Decorations').objects.forEach((o:any)=>{this.add.image(o.x,o.y,'tree').setOrigin(.5,.8).setDepth(o.y);const b=this.add.rectangle(o.x,o.y+6,14,12,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);});
     this.gates=WQ_ZONES.map((z:any,i:number)=>{
-      // Put all portals along the open central avenue, not against the outer map walls.
-      const side=i<4?-1:1, row=i%4, x=side<0?292:508, y=112+row*112;
+      // The paved avenue runs through map row 7-8 (y=224..288). Put each portal on it.
+      const x=56+i*98, y=256;
       const g=this.add.graphics();
-      g.fillStyle(0x173c35,0.88).fillRoundedRect(x-19,y-23,38,48,15);
-      g.lineStyle(4,0xf4d58b,1).strokeRoundedRect(x-19,y-23,38,48,15);
-      g.fillStyle(0x4aa99a,0.85).fillCircle(x,y-2,12);
-      g.lineStyle(3,0xb8f1d4,1).strokeCircle(x,y-2,15);
-      g.fillStyle(0xe9d38d,1).fillCircle(x,y-2,4);
-      this.add.text(x,y+31,'CỔNG '+(i+1)+' · '+z.label,{fontSize:'8px',fontStyle:'bold',color:'#fff8df',stroke:'#173927',strokeThickness:4,backgroundColor:'#204c3a',padding:{x:5,y:4}}).setOrigin(.5,0);
+      g.fillStyle(0x173c35,0.96).fillRoundedRect(x-18,y-27,36,52,12);
+      g.lineStyle(4,0xf4d58b,1).strokeRoundedRect(x-18,y-27,36,52,12);
+      g.fillStyle(0x4aa99a,0.95).fillEllipse(x,y-5,23,31);
+      g.lineStyle(3,0xc5f4d9,1).strokeEllipse(x,y-5,27,35);
+      g.fillStyle(0xf8e7a2,1).fillCircle(x,y-5,5);
+      g.fillStyle(0x173c35,1).fillRect(x-4,y+16,8,8);
+      g.setDepth(y+8);
+      this.add.text(x,y-49,'CỔNG '+(i+1)+' · '+z.label,{fontSize:'8px',fontStyle:'bold',color:'#fff8df',stroke:'#173927',strokeThickness:4,backgroundColor:'#204c3a',padding:{x:5,y:4}}).setOrigin(.5,1).setDepth(y+20);
       return {zoneKey:z.key,name:'Cổng '+z.title,x,y};
     });
     (window as any).WordQuestTravel?.setCurrent('village');
@@ -148,7 +150,15 @@ class Village extends P.Scene {
     setCrispZoom();
     this.scale.on('resize',setCrispZoom);
     camera.startFollow(this.player,true,.18,.18);
-    this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);\n    this.mouseMarker=this.add.circle(0,0,8,0xf4d58b,0.8).setStrokeStyle(2,0x173927,1).setDepth(2000).setVisible(false);\n    this.input.on('pointerdown',(pointer:any)=>{if(pointer.leftButtonDown()){this.mouseMoveActive=true;this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y).setVisible(true);}});\n    this.input.on('pointermove',(pointer:any)=>{if(this.mouseMoveActive&&pointer.isDown){this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y);}});\n    const stopMouseMove=()=>{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);};this.input.on('pointerup',stopMouseMove);this.input.on('pointerupoutside',stopMouseMove);
+    this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
+    this.mouseMarker=this.add.circle(0,0,8,0xf4d58b,0.85).setStrokeStyle(2,0x173927,1).setDepth(2000).setVisible(false);
+    this.input.on('pointerdown',(pointer:any)=>{if(pointer.leftButtonDown()){this.mouseMoveActive=true;this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y).setVisible(true);}});
+    this.input.on('pointermove',(pointer:any)=>{if(this.mouseMoveActive&&pointer.isDown){this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y);}});
+    const stopMouseMove=()=>{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);};this.input.on('pointerup',stopMouseMove);this.input.on('pointerupoutside',stopMouseMove);
+    this.mouseMarker=this.add.circle(0,0,8,0xf4d58b,0.8).setStrokeStyle(2,0x173927,1).setDepth(2000).setVisible(false);
+    this.input.on('pointerdown',(pointer:any)=>{if(pointer.leftButtonDown()){this.mouseMoveActive=true;this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y).setVisible(true);}});
+    this.input.on('pointermove',(pointer:any)=>{if(this.mouseMoveActive&&pointer.isDown){this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y);}});
+    const stopMouseMove=()=>{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);};this.input.on('pointerup',stopMouseMove);this.input.on('pointerupoutside',stopMouseMove);
     this.add.text(14,14,'LÀNG KHỞI ĐẦU',{fontSize:'12px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:3,backgroundColor:'#204c3a',padding:{x:9,y:7}}).setScrollFactor(0).setDepth(999);
     $('quest-toggle')?.addEventListener('click',()=>{const panel=$('hud-quest');const button=$('quest-toggle');const expanded=panel?.classList.toggle('expanded')||false;button?.setAttribute('aria-expanded',String(expanded));});
     $('loading-cover')?.classList.add('done');toast('Chào mừng đến Word Quest!');
@@ -157,6 +167,7 @@ class Village extends P.Scene {
     if(!this.player||!this.keys)return;
     let x=(this.keys.left.isDown||this.wasd.A.isDown?-1:0)+(this.keys.right.isDown||this.wasd.D.isDown?1:0)+touch.x;
     let y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0)+touch.y;
+    if(this.mouseMoveActive&&x===0&&y===0){const dx=this.mouseTarget.x-this.player.x,dy=this.mouseTarget.y-this.player.y,d=Math.hypot(dx,dy);if(d>12){x=dx/d;y=dy/d;}else{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);}}
     const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}this.player.setVelocity(x*140,y*140).setDepth(this.player.y+5);
     const npcNear=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<74).sort((a,b)=>a.d-b.d)[0];const gateNear=this.gates.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<48).sort((a,b)=>a.d-b.d)[0];this.near=gateNear&&(!npcNear||gateNear.d<npcNear.d)?gateNear.v:(npcNear?.v||null);
     const h=$('interaction-hint');if(h){h.textContent=this.near?'E / CHẠM · '+this.near.name:'';h.hidden=!this.near;}
@@ -188,6 +199,10 @@ function makeZoneScene(cfg:any):any {
    const p=this.physics.add.sprite(400,380,'zonehero').setCollideWorldBounds(true);this.player=p;this.physics.world.setBounds(0,0,800,512);this.cameras.main.setBounds(0,0,800,512).startFollow(p,true,.18,.18).setRoundPixels(true).setZoom(innerWidth>1100?1.5:1);
    cfg.people.forEach((row:any,i:number)=>{const x=200+(i%2)*400,y=250+Math.floor(i/2)*100,npc:any={npcKey:row[0],name:row[1],emoji:row[2],description:row[3],topic:row[4]||cfg.topic,role:row[4]==='REVIEW'?'Người hướng dẫn ôn tập':'Cư dân · '+cfg.title,x,y};const color=['#c17a43','#698bc1','#9b73b7','#74a66c'][i],tex='zone_npc_'+i;if(!this.textures.exists(tex))this.textures.addCanvas(tex,person(color));this.add.image(x,y,tex).setDepth(y+1);this.add.text(x,y-25,row[1],{fontSize:'10px',fontStyle:'bold',color:'#fffdf0',stroke:'#183927',strokeThickness:3,backgroundColor:'#28543b',padding:{x:5,y:4}}).setOrigin(.5,1).setDepth(y+3);this.add.text(x,y+20,row[2],{fontSize:'14px'}).setOrigin(.5).setDepth(y+4);this.npcs.push(npc);});
    this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
+   this.mouseMarker=this.add.circle(0,0,8,0xf4d58b,0.85).setStrokeStyle(2,0x173927,1).setDepth(2000).setVisible(false);
+   this.input.on('pointerdown',(pointer:any)=>{if(pointer.leftButtonDown()){this.mouseMoveActive=true;this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y).setVisible(true);}});
+   this.input.on('pointermove',(pointer:any)=>{if(this.mouseMoveActive&&pointer.isDown){this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y);}});
+   const stopMouseMove=()=>{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);};this.input.on('pointerup',stopMouseMove);this.input.on('pointerupoutside',stopMouseMove);
    this.add.text(14,14,cfg.label,{fontSize:'12px',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:3,backgroundColor:'#204c3a',padding:{x:9,y:7}}).setScrollFactor(0).setDepth(999);
    this.add.text(400,480,'CỔNG VỀ VƯƠNG QUỐC  ·  ĐI ĐẾN ĐÂY VÀ NHẤN E',{fontSize:'10px',fontStyle:'bold',color:'#fff7df',stroke:'#173927',strokeThickness:3}).setOrigin(.5).setDepth(1000);
    (window as any).WordQuestTravel?.setCurrent(cfg.key);
