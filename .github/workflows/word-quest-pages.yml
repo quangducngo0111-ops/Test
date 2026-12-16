@@ -36,6 +36,13 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.WQ_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.WQ_SUPABASE_ANON_KEY }}
         run: npm run build
+      - name: Save the compiled Word Quest runtime for branch Pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-quest-runtime
+          path: Word-Quest/game.js
+          if-no-files-found: error
+          retention-days: 1
       - name: Prepare the complete portal for Pages
         run: |
           mkdir -p _site
