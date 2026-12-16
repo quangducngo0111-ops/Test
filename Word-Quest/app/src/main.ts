@@ -83,7 +83,7 @@ function tree(): HTMLCanvasElement {
   });
 }
 class Village extends P.Scene {
-  player:any; keys:any; wasd:any; action:any; npcs:any[]=[]; gates:any[]=[]; near:any=null; visited=new Set<number>();
+  player:any; keys:any; wasd:any; action:any; npcs:any[]=[]; gates:any[]=[]; near:any=null; visited=new Set<number>(); mouseMoveActive=false; mouseTarget:any={x:0,y:0}; mouseMarker:any=null;
   constructor(){ super({key:'Village'}); }
   preload():void {
     this.load.on('loaderror', (file:any) => loadingError('Không tải được dữ liệu bản đồ. Hãy thử tải lại game.'));
@@ -148,7 +148,7 @@ class Village extends P.Scene {
     setCrispZoom();
     this.scale.on('resize',setCrispZoom);
     camera.startFollow(this.player,true,.18,.18);
-    this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
+    this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);\n    this.mouseMarker=this.add.circle(0,0,8,0xf4d58b,0.8).setStrokeStyle(2,0x173927,1).setDepth(2000).setVisible(false);\n    this.input.on('pointerdown',(pointer:any)=>{if(pointer.leftButtonDown()){this.mouseMoveActive=true;this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y).setVisible(true);}});\n    this.input.on('pointermove',(pointer:any)=>{if(this.mouseMoveActive&&pointer.isDown){this.mouseTarget.x=pointer.worldX;this.mouseTarget.y=pointer.worldY;this.mouseMarker.setPosition(this.mouseTarget.x,this.mouseTarget.y);}});\n    const stopMouseMove=()=>{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);};this.input.on('pointerup',stopMouseMove);this.input.on('pointerupoutside',stopMouseMove);
     this.add.text(14,14,'LÀNG KHỞI ĐẦU',{fontSize:'12px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:3,backgroundColor:'#204c3a',padding:{x:9,y:7}}).setScrollFactor(0).setDepth(999);
     $('quest-toggle')?.addEventListener('click',()=>{const panel=$('hud-quest');const button=$('quest-toggle');const expanded=panel?.classList.toggle('expanded')||false;button?.setAttribute('aria-expanded',String(expanded));});
     $('loading-cover')?.classList.add('done');toast('Chào mừng đến Word Quest!');
