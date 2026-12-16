@@ -150,6 +150,7 @@ class Village extends P.Scene {
     camera.startFollow(this.player,true,.18,.18);
     this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
     this.add.text(14,14,'LÀNG KHỞI ĐẦU',{fontSize:'12px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:3,backgroundColor:'#204c3a',padding:{x:9,y:7}}).setScrollFactor(0).setDepth(999);
+    $('quest-toggle')?.addEventListener('click',()=>{const panel=$('hud-quest');const button=$('quest-toggle');const expanded=panel?.classList.toggle('expanded')||false;button?.setAttribute('aria-expanded',String(expanded));});
     $('loading-cover')?.classList.add('done');toast('Chào mừng đến Word Quest!');
   }
   update():void {
@@ -160,7 +161,7 @@ class Village extends P.Scene {
     const npcNear=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<74).sort((a,b)=>a.d-b.d)[0];const gateNear=this.gates.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<48).sort((a,b)=>a.d-b.d)[0];this.near=gateNear&&(!npcNear||gateNear.d<npcNear.d)?gateNear.v:(npcNear?.v||null);
     const h=$('interaction-hint');if(h){h.textContent=this.near?'E / CHẠM · '+this.near.name:'';h.hidden=!this.near;}
     if(P.Input.Keyboard.JustDown(this.action.E)||P.Input.Keyboard.JustDown(this.action.SPACE)||touch.action){
-      touch.action=false;if(this.near){if(this.near.zoneKey){this.scene.start('Zone_'+this.near.zoneKey);(window as any).WordQuestTravel?.setCurrent(this.near.zoneKey);return;}talk(this.near);this.visited.add(this.near.id);const s=document.querySelector('.hud-quest small'),b=document.querySelector('.quest-progress span') as HTMLElement|null;if(s)s.textContent='Đã gặp '+this.visited.size+'/5 NPC';if(b)b.style.width=Math.min(100,this.visited.size/4*100)+'%';}else toast('Hãy đến gần một NPC để trò chuyện.');
+      touch.action=false;if(this.near){if(this.near.zoneKey){this.scene.start('Zone_'+this.near.zoneKey);(window as any).WordQuestTravel?.setCurrent(this.near.zoneKey);return;}talk(this.near);this.visited.add(this.near.id);const s=document.querySelector('.hud-quest small'),b=document.querySelector('.quest-progress span') as HTMLElement|null;if(s)s.textContent='Đã gặp '+this.visited.size+'/5 NPC';const count=$('quest-toggle-count');if(count)count.textContent=this.visited.size+'/5';if(b)b.style.width=Math.min(100,this.visited.size/4*100)+'%';}else toast('Hãy đến gần một NPC để trò chuyện.');
     }
   }
 }
