@@ -68,4 +68,4 @@ Xem `CREDITS.md`. Hiện tại nhân vật, NPC, cây và tiles placeholder đư
 
 ## Pixel-art resolution (2x render)
 
-The source terrain tile is 64x64, but the game canvas is rendered at 2x its CSS viewport and displayed at 50% using Phaser Scale.NONE + scale.zoom=0.5. This keeps the village, character size, walking speed and interact radius at the same on-screen scale as the original 32px layout, while preserving the higher-resolution source pixels in the backing canvas. Canvas size is refreshed on resize/orientation changes.
+The source terrain tile is 64x64 and camera zoom is 0.5x. Phaser Scale.RESIZE keeps the canvas matched to its parent without a manually doubled backing canvas. A 64px world tile therefore appears as 32 CSS pixels; the character size, walking speed, interaction radius and overall village footprint remain equivalent to the previous 32px layout.

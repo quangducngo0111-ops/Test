@@ -3,6 +3,14 @@ const P: any = (window as any).Phaser;
 const $ = (id: string): HTMLElement | null => document.getElementById(id);
 const touch = { x: 0, y: 0, action: false };
 let game: any;
+let loadingWatchdog: number | undefined;
+function showLoadingError(message: string): void {
+  const cover = $('loading-cover');
+  const label = cover?.querySelector('small');
+  if (label) label.textContent = message;
+  const retry = $('loading-retry') as HTMLButtonElement | null;
+  if (retry) retry.hidden = false;
+}
 function toast(s: string): void { const e = $('toast'); if (e) { e.textContent = s; e.classList.add('show'); window.setTimeout(() => e.classList.remove('show'), 1900); } }
 function close(): void { $('dialog')?.setAttribute('hidden', ''); }
 function talk(n: any): void {
@@ -121,7 +129,12 @@ function tree(): HTMLCanvasElement {
 class Village extends P.Scene {
   player:any; keys:any; wasd:any; action:any; npcs:any[]=[]; near:any=null; visited=new Set<number>();
   constructor(){ super({key:'Village'}); }
-  preload():void { this.load.tilemapTiledJSON('map','./maps/village.json'); }
+  preload():void {
+    this.load.on('loaderror', (file:any) => {
+      showLoadingError('Không tải được bản đồ (' + (file?.key || 'map') + '). Hãy thử tải lại game.');
+    });
+    this.load.tilemapTiledJSON('map','./maps/village.json');
+  }
   create():void {
     this.textures.addCanvas('tiles',tiles()); this.textures.addCanvas('hero',person('#4c9d8a')); this.textures.addCanvas('tree',tree());
     ['#c17a43','#698bc1','#9b73b7','#74a66c','#c5a04e'].forEach((c,i)=>this.textures.addCanvas('npc'+i,person(c)));
@@ -164,12 +177,12 @@ class Village extends P.Scene {
     const camera=this.cameras.main;
     // 2x supersampling is handled by the game canvas display scale, not camera zoom.
     // This preserves the original world footprint and walking speed on screen.
-    camera.setZoom(1);
+    camera.setZoom(0.5);
     camera.setRoundPixels(true);
     camera.startFollow(this.player,true,.18,.18);
     this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
     this.add.text(28,28,'LÀNG KHỞI ĐẦU',{fontSize:'22px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:6,backgroundColor:'#204c3a',padding:{x:18,y:14}}).setScrollFactor(0).setDepth(999);
-    $('loading-cover')?.classList.add('done');toast('Chào mừng đến Word Quest!');
+    if (loadingWatchdog) window.clearTimeout(loadingWatchdog); $('loading-cover')?.classList.add('done');toast('Chào mừng đến Word Quest!');
   }
   update():void {
     if(!this.player||!this.keys)return;
@@ -191,51 +204,51 @@ function controls():void {
   btn?.addEventListener('pointerdown',e=>{e.preventDefault();touch.action=true;});
 }
 function start():void {
-  ['dialog-close','dialog-continue'].forEach(id=>$(id)?.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
-  if(!P){const s=$('loading-cover')?.querySelector('small');if(s)s.textContent='Không tải được Phaser 3. Hãy tải lại trang.';return;}
+  ['dialog-close','dialog-continue'].forEach(id=>$(id)?.addEventListener('click',close));
+  document.getElementById('loading-retry')?.addEventListener('click',()=>window.location.reload());
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 
-  // Supersample the game at 2x, then display the canvas at 50%.
-  // This keeps the town, sprites and walking distance the same CSS size,
-  // while rendering the 64px source art into twice as many canvas pixels.
-  const renderScale = 2;
-  const getRenderSize = () => ({
-    width: Math.max(1, Math.round(window.innerWidth * renderScale)),
-    height: Math.max(1, Math.round(window.innerHeight * renderScale))
-  });
-  const initialSize = getRenderSize();
+  if(!P){showLoadingError('Không tải được Phaser. Kiểm tra kết nối mạng rồi thử lại.');return;}
 
-  controls();
-  game = new P.Game({
-    type:P.AUTO,
-    parent:'game-root',
-    width:initialSize.width,
-    height:initialSize.height,
-    backgroundColor:'#79b96b',
-    scale:{
-      width:initialSize.width,
-      height:initialSize.height,
-      zoom:1/renderScale,
-      mode:P.Scale.NONE,
-      autoCenter:P.Scale.CENTER_BOTH
-    },
-    pixelArt:true,
-    antialias:false,
-    antialiasGL:false,
-    roundPixels:true,
-    physics:{default:'arcade',arcade:{debug:false}},
-    scene:[Village]
-  });
+  try {
+    controls();
+    game = new P.Game({
+      type:P.AUTO,
+      parent:'game-root',
+      width:Math.max(320,window.innerWidth),
+      height:Math.max(240,window.innerHeight),
+      backgroundColor:'#79b96b',
+      scale:{
+        mode:P.Scale.RESIZE,
+        autoCenter:P.Scale.CENTER_BOTH
+      },
+      pixelArt:true,
+      antialias:false,
+      antialiasGL:false,
+      roundPixels:true,
+      physics:{default:'arcade',arcade:{debug:false}},
+      scene:[Village]
+    });
 
-  // Keep the 2x backing canvas in sync with rotation and viewport changes.
-  const resizeCanvas = () => {
-    if (!game || game.isDestroyed) return;
-    const size = getRenderSize();
-    game.scale.resize(size.width, size.height);
-  };
-  window.addEventListener('resize', resizeCanvas, {passive:true});
-  window.addEventListener('pagehide', () => {
-    window.removeEventListener('resize', resizeCanvas);
-    game?.destroy(true);
-  }, {once:true});
+    loadingWatchdog = window.setTimeout(()=>{
+      const cover=$('loading-cover');
+      if(cover && !cover.classList.contains('done')) {
+        showLoadingError('Game khởi động quá lâu. Hãy thử tải lại; nếu vẫn lỗi, gửi ảnh màn hình cho giáo viên.');
+      }
+    },15000);
+
+    window.addEventListener('error', ()=>{
+      const cover=$('loading-cover');
+      if(cover && !cover.classList.contains('done')) showLoadingError('Game gặp lỗi khi khởi động. Hãy thử tải lại trang.');
+    });
+    window.addEventListener('unhandledrejection', ()=>{
+      const cover=$('loading-cover');
+      if(cover && !cover.classList.contains('done')) showLoadingError('Game gặp lỗi khi tải dữ liệu. Hãy thử tải lại trang.');
+    });
+    window.addEventListener('pagehide',()=>game?.destroy(true),{once:true});
+  } catch (error) {
+    showLoadingError('Không thể khởi động game. Hãy thử tải lại trang.');
+    console.error('Word Quest boot error:', error);
+  }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
