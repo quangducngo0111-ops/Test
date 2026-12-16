@@ -162,12 +162,13 @@ class Village extends P.Scene {
     });
     this.physics.add.collider(this.player,ground);
     const camera=this.cameras.main;
-    // All map and sprite artwork now uses native 64px tiles, so keep camera at 1:1.
+    // 2x supersampling is handled by the game canvas display scale, not camera zoom.
+    // This preserves the original world footprint and walking speed on screen.
     camera.setZoom(1);
     camera.setRoundPixels(true);
     camera.startFollow(this.player,true,.18,.18);
     this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
-    this.add.text(14,14,'LÀNG KHỞI ĐẦU',{fontSize:'22px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:6,backgroundColor:'#204c3a',padding:{x:18,y:14}}).setScrollFactor(0).setDepth(999);
+    this.add.text(28,28,'LÀNG KHỞI ĐẦU',{fontSize:'22px',fontFamily:'Arial, sans-serif',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:6,backgroundColor:'#204c3a',padding:{x:18,y:14}}).setScrollFactor(0).setDepth(999);
     $('loading-cover')?.classList.add('done');toast('Chào mừng đến Word Quest!');
   }
   update():void {
@@ -192,12 +193,49 @@ function controls():void {
 function start():void {
   ['dialog-close','dialog-continue'].forEach(id=>$(id)?.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   if(!P){const s=$('loading-cover')?.querySelector('small');if(s)s.textContent='Không tải được Phaser 3. Hãy tải lại trang.';return;}
-  controls();game=new P.Game({
-    type:P.AUTO,parent:'game-root',width:innerWidth,height:innerHeight,backgroundColor:'#79b96b',
-    scale:{mode:P.Scale.RESIZE,autoCenter:P.Scale.CENTER_BOTH},
-    pixelArt:true,antialias:false,antialiasGL:false,roundPixels:true,
-    physics:{default:'arcade',arcade:{debug:false}},scene:[Village]
+
+  // Supersample the game at 2x, then display the canvas at 50%.
+  // This keeps the town, sprites and walking distance the same CSS size,
+  // while rendering the 64px source art into twice as many canvas pixels.
+  const renderScale = 2;
+  const getRenderSize = () => ({
+    width: Math.max(1, Math.round(window.innerWidth * renderScale)),
+    height: Math.max(1, Math.round(window.innerHeight * renderScale))
   });
+  const initialSize = getRenderSize();
+
+  controls();
+  game = new P.Game({
+    type:P.AUTO,
+    parent:'game-root',
+    width:initialSize.width,
+    height:initialSize.height,
+    backgroundColor:'#79b96b',
+    scale:{
+      width:initialSize.width,
+      height:initialSize.height,
+      zoom:1/renderScale,
+      mode:P.Scale.NONE,
+      autoCenter:P.Scale.CENTER_BOTH
+    },
+    pixelArt:true,
+    antialias:false,
+    antialiasGL:false,
+    roundPixels:true,
+    physics:{default:'arcade',arcade:{debug:false}},
+    scene:[Village]
+  });
+
+  // Keep the 2x backing canvas in sync with rotation and viewport changes.
+  const resizeCanvas = () => {
+    if (!game || game.isDestroyed) return;
+    const size = getRenderSize();
+    game.scale.resize(size.width, size.height);
+  };
+  window.addEventListener('resize', resizeCanvas, {passive:true});
+  window.addEventListener('pagehide', () => {
+    window.removeEventListener('resize', resizeCanvas);
+    game?.destroy(true);
+  }, {once:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
-window.addEventListener('pagehide',()=>game?.destroy(true));

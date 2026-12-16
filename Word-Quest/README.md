@@ -64,3 +64,8 @@ Dashboard và công cụ quản lý lớp/recovery hàng loạt thuộc Mốc 5.
 
 ## Giấy phép đồ họa
 Xem `CREDITS.md`. Hiện tại nhân vật, NPC, cây và tiles placeholder được vẽ bằng Canvas code; chưa dùng asset pack pixel-art bên ngoài.
+
+
+## Pixel-art resolution (2x render)
+
+The source terrain tile is 64x64, but the game canvas is rendered at 2x its CSS viewport and displayed at 50% using Phaser Scale.NONE + scale.zoom=0.5. This keeps the village, character size, walking speed and interact radius at the same on-screen scale as the original 32px layout, while preserving the higher-resolution source pixels in the backing canvas. Canvas size is refreshed on resize/orientation changes.
