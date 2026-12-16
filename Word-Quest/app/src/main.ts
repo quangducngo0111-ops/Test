@@ -178,7 +178,7 @@ const WQ_ZONES:any[]=[
 ];
 function makeZoneScene(cfg:any):any {
  return class extends P.Scene {
-  player:any;keys:any;wasd:any;action:any;npcs:any[]=[];near:any=null;
+  player:any;keys:any;wasd:any;action:any;npcs:any[]=[];near:any=null;mouseMoveActive=false;mouseTarget:any={x:0,y:0};mouseMarker:any=null;
   constructor(){super({key:'Zone_'+cfg.key});}
   create():void {
    const bg=canvas(800,512,c=>{c.fillStyle=cfg.ground;c.fillRect(0,0,800,512);c.fillStyle=cfg.path;c.fillRect(0,226,800,60);c.fillRect(365,0,70,512);c.fillStyle='#ffffff18';for(let y=12;y<500;y+=40)for(let x=12;x<790;x+=42)c.fillRect(x+(y%3)*3,y,3,3);});
@@ -193,7 +193,7 @@ function makeZoneScene(cfg:any):any {
    (window as any).WordQuestTravel?.setCurrent(cfg.key);
   }
   update():void{
-   if(!this.player||!this.keys)return;let x=(this.keys.left.isDown||this.wasd.A.isDown?-1:0)+(this.keys.right.isDown||this.wasd.D.isDown?1:0),y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0);const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}this.player.setVelocity(x*140,y*140).setDepth(this.player.y+5);
+   if(!this.player||!this.keys)return;let x=(this.keys.left.isDown||this.wasd.A.isDown?-1:0)+(this.keys.right.isDown||this.wasd.D.isDown?1:0),y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0);if(this.mouseMoveActive&&x===0&&y===0){const dx=this.mouseTarget.x-this.player.x,dy=this.mouseTarget.y-this.player.y,d=Math.hypot(dx,dy);if(d>12){x=dx/d;y=dy/d;}else{this.mouseMoveActive=false;this.mouseMarker?.setVisible(false);}}const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}this.player.setVelocity(x*140,y*140).setDepth(this.player.y+5);
    this.near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<76).sort((a,b)=>a.d-b.d)[0]?.v||null;const h=$('interaction-hint');if(h){h.textContent=this.near?'E / CHẠM · '+this.near.name:'';h.hidden=!this.near;}
    if(this.player.y>445&&this.player.x>330&&this.player.x<470){this.scene.start('Village');(window as any).WordQuestTravel?.setCurrent('village');return;}
    if(P.Input.Keyboard.JustDown(this.action.E)||P.Input.Keyboard.JustDown(this.action.SPACE)||touch.action){touch.action=false;if(this.near)talk(this.near);else toast('Đến gần một nhân vật để trò chuyện.');}
