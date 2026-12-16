@@ -74,12 +74,12 @@ async function submitAnswer(){
  }catch(err){text('quiz-result-title','Không gửi được câu trả lời');text('quiz-feedback-text',err.message||String(err));text('quiz-reward','');show('quiz-feedback',true);show('quiz-next',true)}
 }
 async function nextQuestion(){if(qi<questions.length-1){qi++;renderQuestion()}else{show('quiz-dialog',false);toast('Hoàn thành thử thách!');if(currentNpcKey&&client&&ready){try{const {data,error}=await client.rpc('discover_npc',{p_npc_key:currentNpcKey});if(error)throw error;if(data?.is_new){toast(data.bonus_coins>0?'Khám phá NPC mới! +'+data.bonus_coins+' coins':'Đã khám phá NPC mới!');text('coin-balance',data.wallet_coins);window.dispatchEvent(new CustomEvent('wq-npc-discovered'))}}catch(e){console.warn('NPC discovery not recorded',e)}}refreshWallet()}}
-async function openNpcQuiz(topic,name,npcKey){
+async function openNpcQuiz(topic,name,npcKey,personality){
  if(!ready||!client){text('dialog-title',name||'NPC');text('dialog-text','Chế độ xem thử chưa lưu tiến trình. Cần cấu hình Supabase để làm quiz và nhận coin.');show('dialog',true);return}
  npcName=name||topic;currentNpcKey=npcKey||'';
  try{const {data,error}=await client.rpc('get_quiz',{p_npc_topic:topic});if(error)throw error;
   if(!data.questions?.length){text('dialog-title',topic==='REVIEW'?'Cú giáo viên':'Chưa có câu đến hạn');text('dialog-text',topic==='REVIEW'?'Hiện chưa có câu đến hạn ôn tập. Hãy quay lại sau nhé!':'Chủ đề này chưa có câu hỏi.');text('dialog-topic',name||topic);show('dialog',true);return}
-  sessionId=data.session_id;questions=data.questions;qi=0;text('quiz-title',topic==='REVIEW'?'Ôn tập cùng Cú giáo viên':'Thử thách từ vựng');text('quiz-topic',topic.toUpperCase());renderQuestion();show('quiz-dialog',true)
+  sessionId=data.session_id;questions=data.questions;qi=0;text('quiz-title',topic==='REVIEW'?'Ôn tập cùng Cú giáo viên':'Thử thách từ vựng');text('quiz-topic',topic.toUpperCase()+(personality?' · '+personality:''));renderQuestion();show('quiz-dialog',true)
  }catch(err){toast('Không mở được quiz: '+(err.message||String(err)))}
 }
 async function rotateCode(){if(!ready||!client)return;const b=$('profile-open');if(b)b.disabled=true;try{const {data,error}=await client.rpc('rotate_recovery_code');if(error)throw error;codeScreen(data,'Đây là mã mới. Mã cũ đã bị vô hiệu hóa. Hãy lưu mã này ở nơi an toàn.')}catch(e){toast('Không tạo được mã: '+e.message)}finally{if(b)b.disabled=false}}

@@ -14,7 +14,7 @@ function loadingError(message: string): void {
 }
 function talk(n: any): void {
   const backend = (window as any).WordQuestBackend;
-  if (backend?.isReady()) { backend.openNpcQuiz(String(n.topic), n.name, n.npcKey || ''); return; }
+  if (backend?.isReady()) { backend.openNpcQuiz(String(n.topic), n.name, n.npcKey || '', n.description || ''); return; }
   $('dialog-title')!.textContent = n.name;
   $('dialog-icon')!.textContent = n.emoji || '🧑‍🌾';
   $('dialog-topic')!.textContent = 'CHỦ ĐỀ · ' + n.topic.toUpperCase();
