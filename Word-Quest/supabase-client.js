@@ -1,14 +1,14 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),cfg=window.WORD_QUEST_CONFIG||{},sdk=window.supabase;
-let client=null,profile=null,ready=false,sessionId=null,questions=[],qi=0,selected='',npcName='';
+let client=null,profile=null,ready=false,sessionId=null,questions=[],qi=0,selected='',npcName='',currentNpcKey='';
 const show=(id,on)=>{const e=$(id);if(e)e.hidden=!on},text=(id,value)=>{const e=$(id);if(e)e.textContent=value};
 const norm=s=>String(s||'').trim().replace(/\s+/g,' ');
 const portal=()=>{try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch{return null}};
 const code=()=>{const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);return [...b].map(x=>chars[x%chars.length]).join('')};
 const first=()=>profile?.display_name?.trim().split(/\s+/).slice(-1)[0]||'Nhà thám hiểm';
 function toast(s){const e=$('toast');if(e){e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2100)}}
-function setHud(){text('player-name',first());$('player-status')?.classList.remove('status-muted');refreshWallet()}
+function setHud(){text('player-name',first());$('player-status')?.classList.remove('status-muted');refreshWallet();window.dispatchEvent(new CustomEvent('wq-backend-ready'))}
 async function refreshWallet(){if(!client||!profile)return;const w=await client.from('wallets').select('coins').eq('user_id',profile.id).maybeSingle();if(!w.error&&w.data)text('coin-balance',w.data.coins);const r=await client.from('review_queue').select('id',{count:'exact',head:true}).eq('user_id',profile.id);if(r.count!==null&&r.count!==undefined)text('review-count',r.count)}
 function codeScreen(value,note){text('recovery-code',value);text('recovery-note',note||'Hãy ghi lại hoặc chụp ảnh mã này. Máy chủ chỉ lưu mã dưới dạng hash.');show('code-screen',true)}
 function fillClasses(rows){const s=$('auth-class');if(!s)return;s.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Chọn lớp của bạn';s.append(blank);rows.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;s.append(o)});const p=portal();if(p?.className){const match=rows.find(r=>r.name.toUpperCase()===String(p.className).toUpperCase());if(match)s.value=match.id}if(p?.name)$('auth-name').value=norm(p.name)}
@@ -73,10 +73,10 @@ async function submitAnswer(){
  text('quiz-result-title',data.is_correct?'Chính xác!':'Chưa chính xác');text('quiz-feedback-text','Đáp án: '+data.correct_answer+'. '+data.explanation);text('quiz-reward',data.is_correct?(data.coins_awarded>0?'+'+data.coins_awarded+' coins': 'Bạn đã đạt giới hạn 300 coins hôm nay.'):'Câu này đã được thêm vào hàng đợi ôn tập.');text('coin-balance',data.wallet_coins);show('quiz-feedback',true);show('quiz-next',true);refreshWallet();
  }catch(err){text('quiz-result-title','Không gửi được câu trả lời');text('quiz-feedback-text',err.message||String(err));text('quiz-reward','');show('quiz-feedback',true);show('quiz-next',true)}
 }
-function nextQuestion(){if(qi<questions.length-1){qi++;renderQuestion()}else{show('quiz-dialog',false);toast('Hoàn thành thử thách!');refreshWallet()}}
-async function openNpcQuiz(topic,name){
+async function nextQuestion(){if(qi<questions.length-1){qi++;renderQuestion()}else{show('quiz-dialog',false);toast('Hoàn thành thử thách!');if(currentNpcKey&&client&&ready){try{const {data,error}=await client.rpc('discover_npc',{p_npc_key:currentNpcKey});if(error)throw error;if(data?.is_new){toast(data.bonus_coins>0?'Khám phá NPC mới! +'+data.bonus_coins+' coins':'Đã khám phá NPC mới!');text('coin-balance',data.wallet_coins);window.dispatchEvent(new CustomEvent('wq-npc-discovered'))}}catch(e){console.warn('NPC discovery not recorded',e)}}refreshWallet()}}
+async function openNpcQuiz(topic,name,npcKey){
  if(!ready||!client){text('dialog-title',name||'NPC');text('dialog-text','Chế độ xem thử chưa lưu tiến trình. Cần cấu hình Supabase để làm quiz và nhận coin.');show('dialog',true);return}
- npcName=name||topic;
+ npcName=name||topic;currentNpcKey=npcKey||'';
  try{const {data,error}=await client.rpc('get_quiz',{p_npc_topic:topic});if(error)throw error;
   if(!data.questions?.length){text('dialog-title',topic==='REVIEW'?'Cú giáo viên':'Chưa có câu đến hạn');text('dialog-text',topic==='REVIEW'?'Hiện chưa có câu đến hạn ôn tập. Hãy quay lại sau nhé!':'Chủ đề này chưa có câu hỏi.');text('dialog-topic',name||topic);show('dialog',true);return}
   sessionId=data.session_id;questions=data.questions;qi=0;text('quiz-title',topic==='REVIEW'?'Ôn tập cùng Cú giáo viên':'Thử thách từ vựng');text('quiz-topic',topic.toUpperCase());renderQuestion();show('quiz-dialog',true)
@@ -91,6 +91,6 @@ function setup(){
  $('quiz-submit')?.addEventListener('click',submitAnswer);$('quiz-next')?.addEventListener('click',nextQuestion);$('quiz-close')?.addEventListener('click',()=>show('quiz-dialog',false));
  $('dialog-close')?.addEventListener('click',()=>show('dialog',false));$('dialog-continue')?.addEventListener('click',()=>show('dialog',false));
 }
-setup();window.WordQuestBackend={init:initialize,isReady:()=>ready,openNpcQuiz,refreshWallet,getProfile:()=>profile};
+setup();window.WordQuestBackend={init:initialize,isReady:()=>ready,openNpcQuiz,refreshWallet,getProfile:()=>profile,getNpcCollection:async()=>{if(!client||!ready)throw new Error('Cần đăng nhập để xem bộ sưu tập.');const {data,error}=await client.rpc('get_npc_collection');if(error)throw error;return data;},recordZoneVisit:async(key)=>{if(!client||!ready)return false;const {data,error}=await client.rpc('record_zone_visit',{p_zone_key:key});if(error)throw error;return data;},getUnlockedZones:async()=>{if(!client||!ready)return ['market_town'];const {data,error}=await client.rpc('get_unlocked_zones');if(error)throw error;return data||[];}};
 window.WordQuestReady=initialize();
 })();

@@ -14,7 +14,7 @@ function loadingError(message: string): void {
 }
 function talk(n: any): void {
   const backend = (window as any).WordQuestBackend;
-  if (backend?.isReady()) { backend.openNpcQuiz(String(n.topic), n.name); return; }
+  if (backend?.isReady()) { backend.openNpcQuiz(String(n.topic), n.name, n.npcKey || ''); return; }
   $('dialog-title')!.textContent = n.name;
   $('dialog-icon')!.textContent = n.emoji || '🧑‍🌾';
   $('dialog-topic')!.textContent = 'CHỦ ĐỀ · ' + n.topic.toUpperCase();
@@ -83,7 +83,7 @@ function tree(): HTMLCanvasElement {
   });
 }
 class Village extends P.Scene {
-  player:any; keys:any; wasd:any; action:any; npcs:any[]=[]; near:any=null; visited=new Set<number>();
+  player:any; keys:any; wasd:any; action:any; npcs:any[]=[]; gates:any[]=[]; near:any=null; visited=new Set<number>();
   constructor(){ super({key:'Village'}); }
   preload():void {
     this.load.on('loaderror', (file:any) => loadingError('Không tải được dữ liệu bản đồ. Hãy thử tải lại game.'));
@@ -119,6 +119,8 @@ class Village extends P.Scene {
       const b=this.add.rectangle(x+w/2,y+h/2,w-12,h-20,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);
     });
     m.getObjectLayer('Decorations').objects.forEach((o:any)=>{this.add.image(o.x,o.y,'tree').setOrigin(.5,.8).setDepth(o.y);const b=this.add.rectangle(o.x,o.y+6,14,12,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);});
+    this.gates=WQ_ZONES.map((z:any,i:number)=>{const x=i<4?24:776,y=85+(i%4)*112;const g=this.add.graphics();g.fillStyle(0x2d6c70,0.9).fillCircle(x,y,17);g.lineStyle(3,0xf0d58b,1).strokeCircle(x,y,17);g.fillStyle(0x9fe0c8,1).fillCircle(x,y,7);this.add.text(x<100?48:752,y,z.label,{fontSize:'8px',fontStyle:'bold',color:'#fff6d8',stroke:'#173927',strokeThickness:3}).setOrigin(x<100?0:1,.5);return {zoneKey:z.key,name:'Cổng '+z.title,x,y};});
+    (window as any).WordQuestTravel?.setCurrent('village');
     this.npcs=m.getObjectLayer('NPCs').objects.map((o:any,i:number)=>{
       const p=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value]));
       this.add.image(o.x,o.y,'npc'+i).setDepth(o.y+2);
@@ -144,13 +146,50 @@ class Village extends P.Scene {
     let x=(this.keys.left.isDown||this.wasd.A.isDown?-1:0)+(this.keys.right.isDown||this.wasd.D.isDown?1:0)+touch.x;
     let y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0)+touch.y;
     const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}this.player.setVelocity(x*140,y*140).setDepth(this.player.y+5);
-    this.near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<74).sort((a,b)=>a.d-b.d)[0]?.v||null;
+    const npcNear=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<74).sort((a,b)=>a.d-b.d)[0];const gateNear=this.gates.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<48).sort((a,b)=>a.d-b.d)[0];this.near=gateNear&&(!npcNear||gateNear.d<npcNear.d)?gateNear.v:(npcNear?.v||null);
     const h=$('interaction-hint');if(h){h.textContent=this.near?'E / CHẠM · '+this.near.name:'';h.hidden=!this.near;}
     if(P.Input.Keyboard.JustDown(this.action.E)||P.Input.Keyboard.JustDown(this.action.SPACE)||touch.action){
-      touch.action=false;if(this.near){talk(this.near);this.visited.add(this.near.id);const s=document.querySelector('.hud-quest small'),b=document.querySelector('.quest-progress span') as HTMLElement|null;if(s)s.textContent='Đã gặp '+this.visited.size+'/5 NPC';if(b)b.style.width=Math.min(100,this.visited.size/4*100)+'%';}else toast('Hãy đến gần một NPC để trò chuyện.');
+      touch.action=false;if(this.near){if(this.near.zoneKey){this.scene.start('Zone_'+this.near.zoneKey);(window as any).WordQuestTravel?.setCurrent(this.near.zoneKey);return;}talk(this.near);this.visited.add(this.near.id);const s=document.querySelector('.hud-quest small'),b=document.querySelector('.quest-progress span') as HTMLElement|null;if(s)s.textContent='Đã gặp '+this.visited.size+'/5 NPC';if(b)b.style.width=Math.min(100,this.visited.size/4*100)+'%';}else toast('Hãy đến gần một NPC để trò chuyện.');
     }
   }
 }
+
+const WQ_ZONES:any[]=[
+ {key:'market_town',title:'Market Town',label:'PHỐ CHỢ',topic:'shopping',ground:'#83bd70',path:'#c9a46b',people:[['market_vendor','Cô Mai bán hàng','🛍️','Vui vẻ, luôn biết cách chọn món hàng đáng tiền.'],['market_tailor','Chú Bình thợ may','🧵','Tỉ mỉ và thích những món đồ bền đẹp.'],['market_buyer','Linh người mua sắm','🛒','Thích săn ưu đãi và so sánh giá.'],['market_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]},
+ {key:'supermarket_street',title:'Supermarket Street',label:'PHỐ SIÊU THỊ',topic:'food',ground:'#91c47b',path:'#d4b47b',people:[['food_chef','Đầu bếp Nam','👨‍🍳','Đam mê nguyên liệu tươi và món ăn lành mạnh.'],['food_farmer','Cô Hạnh nông trại','👩‍🌾','Quan tâm thực phẩm địa phương.'],['food_baker','Chú Phúc làm bánh','🥐','Luôn có bí quyết làm bánh.'],['food_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]},
+ {key:'hospital_quarter',title:'Hospital Quarter',label:'KHU BỆNH VIỆN',topic:'health',ground:'#83b99c',path:'#d4d4b7',people:[['health_doctor','Bác sĩ An','🩺','Điềm tĩnh, quan tâm sức khỏe.'],['health_nurse','Y tá Vy','👩‍⚕️','Thân thiện và tận tâm.'],['health_pharmacist','Dược sĩ Long','💊','Cẩn thận khi tư vấn.'],['health_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]},
+ {key:'school_district',title:'School District',label:'KHU TRƯỜNG HỌC',topic:'education',ground:'#8cbd76',path:'#c8ae78',people:[['school_teacher','Cô giáo Lan','👩‍🏫','Khuyến khích tư duy phản biện.'],['school_librarian','Thủ thư Minh','📚','Yêu sách và nghiên cứu.'],['school_student','Bạn Quân','🎒','Thích thảo luận và học nhóm.'],['school_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]},
+ {key:'harbour_airport',title:'Harbour & Airport',label:'CẢNG VÀ SÂN BAY',topic:'travel',ground:'#83b9b8',path:'#d5bd8a',people:[['travel_pilot','Phi công Huy','✈️','Yêu những hành trình mới.'],['travel_guide','Hướng dẫn viên My','🧭','Khám phá các nền văn hóa.'],['travel_sailor','Thủy thủ Hải','⛴️','Thông thạo cảng biển.'],['travel_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]},
+ {key:'green_valley',title:'Green Valley',label:'THUNG LŨNG XANH',topic:'environment',ground:'#78b66b',path:'#cbb47c',people:[['green_ranger','Kiểm lâm Sơn','🌳','Bảo vệ rừng và đa dạng sinh học.'],['green_scientist','Nhà khoa học Hà','🌱','Nghiên cứu khí hậu.'],['green_farmer','Nông dân Tâm','🚜','Thực hành nông nghiệp xanh.'],['green_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]},
+ {key:'tech_park',title:'Tech Park',label:'CÔNG VIÊN CÔNG NGHỆ',topic:'technology',ground:'#779f9e',path:'#b9b8a0',people:[['tech_engineer','Kỹ sư Khoa','🤖','Thích sáng tạo bằng công nghệ.'],['tech_designer','Nhà thiết kế An','💻','Quan tâm trải nghiệm người dùng.'],['tech_coder','Lập trình viên Duy','🧑‍💻','Luôn tò mò về phần mềm.'],['tech_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]},
+ {key:'office_row',title:'Office Row',label:'PHỐ VĂN PHÒNG',topic:'work',ground:'#9aaf9b',path:'#c9b68c',people:[['work_manager','Quản lý Thu','👩‍💼','Đề cao làm việc nhóm.'],['work_recruiter','Chuyên viên tuyển dụng Phong','📋','Tìm kiếm nhân tài.'],['work_intern','Thực tập sinh Trang','🧑‍💼','Năng động và ham học hỏi.'],['work_owl','Cú giáo viên','🦉','Ôn tập từ vựng đã học.','REVIEW']]}
+];
+function makeZoneScene(cfg:any):any {
+ return class extends P.Scene {
+  player:any;keys:any;wasd:any;action:any;npcs:any[]=[];near:any=null;
+  constructor(){super({key:'Zone_'+cfg.key});}
+  create():void {
+   const bg=canvas(800,512,c=>{c.fillStyle=cfg.ground;c.fillRect(0,0,800,512);c.fillStyle=cfg.path;c.fillRect(0,226,800,60);c.fillRect(365,0,70,512);c.fillStyle='#ffffff18';for(let y=12;y<500;y+=40)for(let x=12;x<790;x+=42)c.fillRect(x+(y%3)*3,y,3,3);});
+   const key='ground_'+cfg.key;if(!this.textures.exists(key))this.textures.addCanvas(key,bg);this.add.image(400,256,key);
+   for(let i=0;i<4;i++){const x=90+i*205,y=100+(i%2)*8,g=this.add.graphics();g.fillStyle(0x38513b).fillRect(x-8,y+55,116,12);g.fillStyle(0xead9b4).fillRect(x,y+8,100,60);g.fillStyle(0x6b4d39).fillRect(x-5,y,110,24);g.fillStyle(0x9b6d48).fillRect(x+40,y+38,20,30);this.add.text(x+50,y-9,i===3?'NHÀ HỌC TẬP':'CỬA HÀNG',{fontSize:'10px',fontStyle:'bold',color:'#fff7df',stroke:'#24422f',strokeThickness:3}).setOrigin(.5,1);}
+   if(!this.textures.exists('zonehero'))this.textures.addCanvas('zonehero',person('#4c9d8a'));
+   const p=this.physics.add.sprite(400,380,'zonehero').setCollideWorldBounds(true);this.player=p;this.physics.world.setBounds(0,0,800,512);this.cameras.main.setBounds(0,0,800,512).startFollow(p,true,.18,.18).setRoundPixels(true).setZoom(innerWidth>1100?1.5:1);
+   cfg.people.forEach((row:any,i:number)=>{const x=130+(i%2)*520,y=150+Math.floor(i/2)*105,npc:any={npcKey:row[0],name:row[1],emoji:row[2],description:row[3],topic:row[4]||cfg.topic,role:row[4]==='REVIEW'?'Người hướng dẫn ôn tập':'Cư dân · '+cfg.title,x,y};const color=['#c17a43','#698bc1','#9b73b7','#74a66c'][i],tex='zone_npc_'+i;if(!this.textures.exists(tex))this.textures.addCanvas(tex,person(color));this.add.image(x,y,tex).setDepth(y+1);this.add.text(x,y-25,row[1],{fontSize:'10px',fontStyle:'bold',color:'#fffdf0',stroke:'#183927',strokeThickness:3,backgroundColor:'#28543b',padding:{x:5,y:4}}).setOrigin(.5,1).setDepth(y+3);this.add.text(x,y+20,row[2],{fontSize:'14px'}).setOrigin(.5).setDepth(y+4);this.npcs.push(npc);});
+   this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
+   this.add.text(14,14,cfg.label,{fontSize:'12px',fontStyle:'bold',color:'#fff4ce',stroke:'#173927',strokeThickness:3,backgroundColor:'#204c3a',padding:{x:9,y:7}}).setScrollFactor(0).setDepth(999);
+   this.add.text(400,480,'CỔNG VỀ VƯƠNG QUỐC  ·  ĐI ĐẾN ĐÂY VÀ NHẤN E',{fontSize:'10px',fontStyle:'bold',color:'#fff7df',stroke:'#173927',strokeThickness:3}).setOrigin(.5).setDepth(1000);
+   (window as any).WordQuestTravel?.setCurrent(cfg.key);
+  }
+  update():void{
+   if(!this.player||!this.keys)return;let x=(this.keys.left.isDown||this.wasd.A.isDown?-1:0)+(this.keys.right.isDown||this.wasd.D.isDown?1:0),y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0);const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}this.player.setVelocity(x*140,y*140).setDepth(this.player.y+5);
+   this.near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<76).sort((a,b)=>a.d-b.d)[0]?.v||null;const h=$('interaction-hint');if(h){h.textContent=this.near?'E / CHẠM · '+this.near.name:'';h.hidden=!this.near;}
+   if(this.player.y>445&&this.player.x>330&&this.player.x<470){this.scene.start('Village');(window as any).WordQuestTravel?.setCurrent('village');return;}
+   if(P.Input.Keyboard.JustDown(this.action.E)||P.Input.Keyboard.JustDown(this.action.SPACE)||touch.action){touch.action=false;if(this.near)talk(this.near);else toast('Đến gần một nhân vật để trò chuyện.');}
+  }
+ };
+}
+const WQ_ZONE_SCENES=WQ_ZONES.map(makeZoneScene);
+
 function controls():void {
   const pad=$('joystick'),knob=$('joystick-knob') as HTMLElement|null,btn=$('interact-button');if(!pad||!knob)return;let id:number|null=null;
   const move=(e:PointerEvent)=>{const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=r.width*.29,k=Math.min(1,max/(Math.hypot(dx,dy)||1));touch.x=dx*k/max;touch.y=dy*k/max;knob.style.transform='translate(calc(-50% + '+dx*k+'px),calc(-50% + '+dy*k+'px))';};
@@ -165,8 +204,10 @@ function start():void {
     type:P.AUTO,parent:'game-root',width:innerWidth,height:innerHeight,backgroundColor:'#79b96b',
     scale:{mode:P.Scale.RESIZE,autoCenter:P.Scale.CENTER_BOTH},
     pixelArt:true,antialias:false,antialiasGL:false,roundPixels:true,
-    physics:{default:'arcade',arcade:{debug:false}},scene:[Village]
+    physics:{default:'arcade',arcade:{debug:false}},scene:[Village,...WQ_ZONE_SCENES]
   });
+  (window as any).WordQuestGame=game;
+  (window as any).WordQuestTravel={go:(key:string)=>{const cfg=WQ_ZONES.find(z=>z.key===key);if(cfg){game.scene.start('Zone_'+key);(window as any).WordQuestTravel.setCurrent(key);}},setCurrent:(key:string)=>{document.body.dataset.wqZone=key;window.dispatchEvent(new CustomEvent('wq-zone-change',{detail:{key}}));},zones:WQ_ZONES.map(z=>({key:z.key,title:z.title,label:z.label,topic:z.topic}))};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 window.addEventListener('pagehide',()=>game?.destroy(true));
