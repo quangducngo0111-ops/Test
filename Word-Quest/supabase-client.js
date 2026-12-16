@@ -77,7 +77,7 @@ async function nextQuestion(){if(qi<questions.length-1){qi++;renderQuestion()}el
 async function openNpcQuiz(topic,name,npcKey,personality){
  if(!ready||!client){text('dialog-title',name||'NPC');text('dialog-text','Chế độ xem thử chưa lưu tiến trình. Cần cấu hình Supabase để làm quiz và nhận coin.');show('dialog',true);return}
  npcName=name||topic;currentNpcKey=npcKey||'';
- try{const {data,error}=await client.rpc('get_quiz',{p_npc_topic:topic});if(error)throw error;
+ try{const result=npcKey?await client.rpc('get_npc_quiz',{p_npc_key:npcKey}):await client.rpc('get_quiz',{p_npc_topic:topic});const {data,error}=result;if(error)throw error;
   if(!data.questions?.length){text('dialog-title',topic==='REVIEW'?'Cú giáo viên':'Chưa có câu đến hạn');text('dialog-text',topic==='REVIEW'?'Hiện chưa có câu đến hạn ôn tập. Hãy quay lại sau nhé!':'Chủ đề này chưa có câu hỏi.');text('dialog-topic',name||topic);show('dialog',true);return}
   sessionId=data.session_id;questions=data.questions;qi=0;text('quiz-title',topic==='REVIEW'?'Ôn tập cùng Cú giáo viên':'Thử thách từ vựng');text('quiz-topic',topic.toUpperCase()+(personality?' · '+personality:''));renderQuestion();show('quiz-dialog',true)
  }catch(err){toast('Không mở được quiz: '+(err.message||String(err)))}

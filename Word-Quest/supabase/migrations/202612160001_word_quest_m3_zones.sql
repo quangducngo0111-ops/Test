@@ -79,6 +79,7 @@ begin
  if auth.uid() is null then raise exception 'WQ_AUTH_REQUIRED'; end if;
  if not exists(select 1 from public.profiles where id=auth.uid()) then raise exception 'WQ_PROFILE_REQUIRED'; end if;
  if not exists(select 1 from public.npcs where npc_key=p_npc_key and is_active) then raise exception 'WQ_NPC_INVALID'; end if;
+ if not exists(select 1 from public.quiz_sessions s where s.user_id=auth.uid() and s.npc_key=p_npc_key and cardinality(s.question_ids)>0 and s.question_ids <@ s.answered_ids) then raise exception 'WQ_NPC_QUIZ_INCOMPLETE'; end if;
  insert into public.npc_discoveries(user_id,npc_key) values(auth.uid(),p_npc_key) on conflict(user_id,npc_key) do nothing;
  v_new:=found;
  if v_new then
@@ -145,3 +146,32 @@ insert into public.questions(external_key,topic,kind,level,prompt,options,correc
 ('work-m3-04','work','fill_blank',2,'Complete: “Employees may receive additional training to improve their professional _____.”',null,'skills','Professional skills help people perform tasks effectively at work.','Kỹ năng nghề nghiệp.'),
 ('work-m3-05','work','multiple_choice',3,'Which practice is most likely to support a healthy work-life balance?','["Setting reasonable boundaries around working hours","Responding to every message at midnight","Avoiding all annual leave","Working through every break"]'::jsonb,'Setting reasonable boundaries around working hours','Reasonable boundaries help people manage work responsibilities and personal life.','Cân bằng công việc và cuộc sống.')
 on conflict(external_key) do update set topic=excluded.topic,kind=excluded.kind,level=excluded.level,prompt=excluded.prompt,options=excluded.options,correct_answer=excluded.correct_answer,explanation=excluded.explanation,hint_vi=excluded.hint_vi,is_active=true;
+
+-- Bind zone quiz sessions to the NPC so explorer rewards cannot be claimed by calling the RPC directly.
+alter table public.quiz_sessions add column if not exists npc_key text references public.npcs(npc_key);
+create or replace function public.get_npc_quiz(p_npc_key text)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare v_topic text; v_ids bigint[]; v_questions jsonb; v_session uuid;
+begin
+ if auth.uid() is null or not exists(select 1 from public.profiles where id=auth.uid()) then raise exception 'WQ_PROFILE_REQUIRED'; end if;
+ select topic into v_topic from public.npcs where npc_key=p_npc_key and is_active;
+ if not found then raise exception 'WQ_NPC_INVALID'; end if;
+ if v_topic='review' then
+  select coalesce(array_agg(x.id),'{}'::bigint[]),coalesce(jsonb_agg(x.question),'[]'::jsonb) into v_ids,v_questions from (
+   select q.id,jsonb_build_object('id',q.id,'topic',q.topic,'type',q.kind,'level',q.level,'prompt',q.prompt,'options',q.options,'hint_vi',q.hint_vi) as question
+   from public.review_queue r join public.questions q on q.id=r.question_id
+   where r.user_id=auth.uid() and r.next_review_at<=now() and q.is_active order by r.next_review_at asc limit 5
+  ) x;
+ else
+  select coalesce(array_agg(x.id),'{}'::bigint[]),coalesce(jsonb_agg(x.question),'[]'::jsonb) into v_ids,v_questions from (
+   select q.id,jsonb_build_object('id',q.id,'topic',q.topic,'type',q.kind,'level',q.level,'prompt',q.prompt,'options',q.options,'hint_vi',q.hint_vi) as question
+   from public.questions q where q.topic=v_topic and q.is_active order by random() limit 5
+  ) x;
+ end if;
+ if coalesce(array_length(v_ids,1),0)=0 then return jsonb_build_object('session_id',null,'topic',v_topic,'questions','[]'::jsonb); end if;
+ insert into public.quiz_sessions(user_id,topic,question_ids,npc_key) values(auth.uid(),v_topic,v_ids,p_npc_key) returning id into v_session;
+ update public.profiles set last_seen_at=now() where id=auth.uid();
+ return jsonb_build_object('session_id',v_session,'topic',v_topic,'questions',v_questions);
+end $$;
+revoke all on function public.get_npc_quiz(text) from public,anon;
+grant execute on function public.get_npc_quiz(text) to authenticated;
