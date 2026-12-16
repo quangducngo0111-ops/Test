@@ -9,7 +9,7 @@ Một khu vực ôn tập từ vựng ngắn theo ngày trong IELTS Practice Por
 - **Sổ tay từ vựng:** Flashcards có thể lấy thêm các mục đã lưu trong sổ tay của học sinh, nếu mục đó có nghĩa.
 
 ## Ngân hàng từ
-Có sẵn 38 mục từ vựng học thuật/IELTS (nghĩa tiếng Việt, phiên âm, từ loại và ví dụ). Mỗi ngày chọn 10 từ dựa trên ngày địa phương; hôm sau bộ từ sẽ đổi.
+Có sẵn 39 mục từ vựng học thuật/IELTS (nghĩa tiếng Việt, phiên âm, từ loại và ví dụ). Mỗi ngày chọn 10 từ dựa trên ngày địa phương; hôm sau bộ từ sẽ đổi.
 
 ## Lưu dữ liệu
 Lưu trên localStorage của trình duyệt hiện tại, tách theo hồ sơ học sinh đang đăng nhập tại portal. Không gửi điểm Daily Challenge lên Google Sheet hoặc Supabase và chưa tự đồng bộ giữa các thiết bị. Nếu xóa dữ liệu trình duyệt thì lịch sử thử thách trên thiết bị đó cũng bị xóa.
