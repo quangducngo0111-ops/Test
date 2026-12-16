@@ -1732,6 +1732,7 @@ body.sc-portal-redesign #homeSkills .portal-action{
  body.sc-portal-redesign #homeSkills .portal-category{width:min(100%,360px)!important;justify-self:center!important;aspect-ratio:3 / 4!important}
 }
 </style>
+<link rel="stylesheet" href="./assets/home-dashboard-daily-v2.css?v=20261216-01">
 </head>
 
 
@@ -1962,12 +1963,28 @@ body.sc-portal-redesign #homeSkills .portal-action{
       </h2>
 
       <p>
-        Chọn khu vực học tập hoặc thi thử.
+        Chọn khu vực học tập, theo dõi tiến bộ và thử thách bản thân mỗi ngày.
       </p>
 
     </div>
 
 
+    <div class="portal-dashboard-layout" id="portalDashboardLayout">
+  <aside class="premium-progress" id="portalProgressPanel" aria-labelledby="portalProgressTitle">
+      <div class="premium-progress-head">
+        <div><span class="premium-kicker">YOUR LEARNING JOURNEY</span><h2 id="portalProgressTitle">Tiến độ học tập</h2><p>Theo dõi sự thay đổi điểm Band qua những bài thi đã hoàn thành.</p></div>
+        <div class="premium-progress-stat"><span id="portalProgressSummary">— bài đã hoàn thành</span><strong id="portalBandNumber">—</strong><small>Band gần nhất đã xác thực</small></div>
+      </div>
+      <div class="premium-chart-wrap">
+        <div class="premium-chart-meta"><span>IELTS BAND SCORE</span><span id="portalChartCaption">Dữ liệu được lưu trên thiết bị này</span></div>
+        <svg id="portalBandChart" class="premium-line-chart" viewBox="0 0 900 250" role="img" aria-label="Biểu đồ tiến bộ điểm Band theo thời gian">
+          <text x="450" y="120" text-anchor="middle" class="chart-empty-label">Hoàn thành bài Test có điểm Band xác thực để xem tiến bộ.</text>
+        </svg>
+        <div class="premium-chart-legend"><span><i></i> Điểm Band đã xác thực</span><span>Thời gian nộp bài →</span></div>
+      </div>
+      <a class="premium-progress-cta" href="./Tests/">Làm bài Test đánh giá ngay →</a>
+    </aside>
+  <div class="portal-dashboard-main">
     <section class="portal-main-grid" id="homeSkills" aria-label="Các khu vực của IELTS Practice Portal">
       <button class="portal-category mock" type="button" id="mockTestsDoor">
         <span class="portal-card-head">
@@ -2010,20 +2027,19 @@ body.sc-portal-redesign #homeSkills .portal-action{
         <span class="portal-card-badges"><span>🧭 Khám phá bản đồ</span><span>📚 Học từ vựng</span><span>🏡 Xây dựng nhân vật</span></span>
         <span class="portal-action">Bước vào Word Quest →</span>
       </a>
+
+      <a class="portal-category daily" href="./Daily-Challenge/" aria-label="Mở Thử thách hàng ngày">
+        <span class="portal-card-head">
+          <span class="portal-icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.8 13h6.1L10 22l9.2-12h-6.4L13 2Z"/><path d="M17.5 3.5 19 5M20.5 8H22M3.5 16H2"/></svg></span>
+          <span class="portal-head-copy"><h3>Thử thách hàng ngày</h3><p>Daily Challenge · Ôn từ vựng mỗi ngày</p></span>
+        </span>
+        <span class="portal-card-badges"><span>🃏 Flashcards</span><span>📝 Daily Quiz</span><span>🔥 Chuỗi 5 ngày</span></span>
+        <span class="daily-challenge-summary" id="dailyChallengeSummary">Flashcards · Daily Quiz · Chuỗi 5 ngày</span>
+        <span class="portal-action" id="dailyChallengeAction">Làm thử thách →</span>
+      </a>
 </section>
-    <section class="premium-progress" id="portalProgressPanel" aria-labelledby="portalProgressTitle">
-      <div class="premium-progress-head">
-        <div><span class="premium-kicker">YOUR LEARNING JOURNEY</span><h2 id="portalProgressTitle">Tiến độ học tập</h2><p>Theo dõi sự thay đổi điểm Band qua những bài thi đã hoàn thành.</p></div>
-        <div class="premium-progress-stat"><span id="portalProgressSummary">— bài đã hoàn thành</span><strong id="portalBandNumber">—</strong><small>Band gần nhất đã xác thực</small></div>
-      </div>
-      <div class="premium-chart-wrap">
-        <div class="premium-chart-meta"><span>IELTS BAND SCORE</span><span id="portalChartCaption">Dữ liệu được lưu trên thiết bị này</span></div>
-        <svg id="portalBandChart" class="premium-line-chart" viewBox="0 0 900 250" role="img" aria-label="Biểu đồ tiến bộ điểm Band theo thời gian">
-          <text x="450" y="120" text-anchor="middle" class="chart-empty-label">Hoàn thành bài Test có điểm Band xác thực để xem tiến bộ.</text>
-        </svg>
-        <div class="premium-chart-legend"><span><i></i> Điểm Band đã xác thực</span><span>Thời gian nộp bài →</span></div>
-      </div>
-    </section>
+  </div>
+</div>
     </section>
 <section class="portal-mock-picker hidden" id="mockPicker" aria-label="Chọn kỹ năng thi thử">
  <div class="portal-mock-heading"><button type="button" id="closeMockPicker">← Trang chủ</button><h3>TEST · Chọn kỹ năng</h3></div>
@@ -3276,7 +3292,7 @@ function renderTests(){
 
 function showMockSelection(updateUrl=true){
  if(!currentStudent){showLogin(false);return}
- ['homeHero','homeHeading','homeSkills','testSection'].forEach(id=>$(id)?.classList.add('hidden'));
+ ['homeHero','homeHeading','portalDashboardLayout','testSection'].forEach(id=>$(id)?.classList.add('hidden'));
  $('mockPicker').classList.remove('hidden');
  document.body.classList.add('sc-test-route');
  if(updateUrl)history.pushState({tests:true},'',location.pathname+'?tests=1');
@@ -3287,14 +3303,14 @@ function showTestCatalog(skill,updateUrl=true){
   currentSkill=skill;
   document.body.classList.add('sc-test-route');
   renderTests();
-  ['homeHero','homeHeading','homeSkills','mockPicker'].forEach(id=>$(id)?.classList.add('hidden'));
+  ['homeHero','homeHeading','portalDashboardLayout','mockPicker'].forEach(id=>$(id)?.classList.add('hidden'));
   $('testSection').classList.remove('hidden');
   if(updateUrl)history.pushState({skill},'',location.pathname+'?skill='+encodeURIComponent(skill));
   window.scrollTo({top:0,behavior:'instant'});
 }
 function showPortalHome(updateUrl=true){
   document.body.classList.remove('sc-test-route');
-  ['homeHero','homeHeading','homeSkills'].forEach(id=>$(id)?.classList.remove('hidden'));
+  ['homeHero','homeHeading','portalDashboardLayout'].forEach(id=>$(id)?.classList.remove('hidden'));
   $('mockPicker').classList.add('hidden');
   $('testSection').classList.add('hidden');
   if(updateUrl)history.pushState({},'',location.pathname);
@@ -3629,5 +3645,6 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refreshPortalProgress);else refreshPortalProgress();
  window.addEventListener('sc:attempt-saved',refreshPortalProgress);
 })();
-</script></body>
+</script><script defer src="./assets/daily-challenge-home.js?v=20261216-01"></script>
+</body>
 </html>

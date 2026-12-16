@@ -23,6 +23,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate Daily Challenge JavaScript
+        run: |
+          node --check Daily-Challenge/app.js
+          node --check assets/daily-challenge-home.js
       - name: Install Word Quest dependencies
         working-directory: Word-Quest
         run: npm install --no-audit --no-fund
