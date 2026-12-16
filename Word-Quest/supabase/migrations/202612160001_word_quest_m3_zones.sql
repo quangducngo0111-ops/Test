@@ -3,7 +3,8 @@ insert into public.topics(slug,title,description) values
  ('travel','Travel','Transport, journeys, tourism and airports.'),
  ('environment','Environment','Climate, conservation, energy and sustainability.'),
  ('technology','Technology','Digital devices, innovation and online communication.'),
- ('work','Work','Employment, careers, workplaces and professional skills.')
+ ('work','Work','Employment, careers, workplaces and professional skills.'),
+ ('review','Review','Spaced repetition review quizzes based on previous mistakes.')
 on conflict(slug) do update set title=excluded.title,description=excluded.description;
 
 create table if not exists public.npcs(
