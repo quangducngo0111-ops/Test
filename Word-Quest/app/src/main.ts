@@ -119,7 +119,18 @@ class Village extends P.Scene {
       const b=this.add.rectangle(x+w/2,y+h/2,w-12,h-20,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);
     });
     m.getObjectLayer('Decorations').objects.forEach((o:any)=>{this.add.image(o.x,o.y,'tree').setOrigin(.5,.8).setDepth(o.y);const b=this.add.rectangle(o.x,o.y+6,14,12,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);});
-    this.gates=WQ_ZONES.map((z:any,i:number)=>{const x=i<4?24:776,y=85+(i%4)*112;const g=this.add.graphics();g.fillStyle(0x2d6c70,0.9).fillCircle(x,y,17);g.lineStyle(3,0xf0d58b,1).strokeCircle(x,y,17);g.fillStyle(0x9fe0c8,1).fillCircle(x,y,7);this.add.text(x<100?48:752,y,z.label,{fontSize:'8px',fontStyle:'bold',color:'#fff6d8',stroke:'#173927',strokeThickness:3}).setOrigin(x<100?0:1,.5);return {zoneKey:z.key,name:'Cổng '+z.title,x,y};});
+    this.gates=WQ_ZONES.map((z:any,i:number)=>{
+      // Put all portals along the open central avenue, not against the outer map walls.
+      const side=i<4?-1:1, row=i%4, x=side<0?292:508, y=112+row*112;
+      const g=this.add.graphics();
+      g.fillStyle(0x173c35,0.88).fillRoundedRect(x-19,y-23,38,48,15);
+      g.lineStyle(4,0xf4d58b,1).strokeRoundedRect(x-19,y-23,38,48,15);
+      g.fillStyle(0x4aa99a,0.85).fillCircle(x,y-2,12);
+      g.lineStyle(3,0xb8f1d4,1).strokeCircle(x,y-2,15);
+      g.fillStyle(0xe9d38d,1).fillCircle(x,y-2,4);
+      this.add.text(x,y+31,'CỔNG '+(i+1)+' · '+z.label,{fontSize:'8px',fontStyle:'bold',color:'#fff8df',stroke:'#173927',strokeThickness:4,backgroundColor:'#204c3a',padding:{x:5,y:4}}).setOrigin(.5,0);
+      return {zoneKey:z.key,name:'Cổng '+z.title,x,y};
+    });
     (window as any).WordQuestTravel?.setCurrent('village');
     this.npcs=m.getObjectLayer('NPCs').objects.map((o:any,i:number)=>{
       const p=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value]));
