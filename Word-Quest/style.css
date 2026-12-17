@@ -208,3 +208,18 @@
 @media(max-width:850px){
  #tutorial-panel{left:max(250px,calc(100vw - 564px))!important;top:8px!important;bottom:auto!important;transform:none!important;width:min(400px,calc(100vw - 412px))!important;padding:8px 10px!important}
 }
+
+/* Compact first-run tutorial on short landscape displays. */
+@media(max-width:850px){
+ .tutorial-panel{
+  left:50%!important;right:auto!important;bottom:8px!important;
+  transform:translateX(-50%)!important;
+  width:min(320px,calc(100vw - 210px))!important;
+  padding:6px 8px!important;
+ }
+ .tutorial-panel small{display:none!important}
+ .tutorial-panel h2{font-size:14px!important;line-height:1.15!important;margin:0 0 3px!important}
+ .tutorial-panel p{font-size:14px!important;line-height:1.15!important;margin:0 0 4px!important}
+ .tutorial-panel>div{gap:6px!important}
+ .tutorial-panel button{min-height:28px!important;padding:3px 8px!important;font-size:14px!important}
+}
