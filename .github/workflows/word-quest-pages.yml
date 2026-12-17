@@ -92,6 +92,18 @@ jobs:
           npm run preview -- --host 127.0.0.1 > /tmp/wq-preview.log 2>&1 &
           npx --yes wait-on --timeout 30000 http://127.0.0.1:4173/
           npm run test:layout
+      - name: Save screenshots in repository
+        if: success()
+        run: |
+          if [ -d Word-Quest/docs/screenshots ] && [ -n "$(find Word-Quest/docs/screenshots -type f -print -quit)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+users.noreply.github.com"
+            git add Word-Quest/docs/screenshots/
+            if ! git diff --cached --quiet; then
+              git commit -m "docs(word-quest): save verified overworld screenshots"
+              git push origin HEAD:main
+            fi
+          fi
       - name: Upload visual verification
         uses: actions/upload-artifact@v4
         with:
