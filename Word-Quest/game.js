@@ -516,6 +516,9 @@ class Village extends P.Scene {
     reservedHudRects() {
         const w = this.scale.width, h = this.scale.height;
         const rects = [
+            // Reserve the complete top band, not just the visible DOM pills.
+            // World labels scale with camera zoom and may be much wider than their source text.
+            { left: 0, top: 0, right: w, bottom: this.mobile ? 218 : 196 },
             { left: 0, top: 0, right: this.mobile ? 260 : 345, bottom: this.mobile ? 175 : 185 },
             { left: w - (this.mobile ? 150 : 225), top: 0, right: w, bottom: this.mobile ? 205 : 290 },
             { left: 0, top: h - 155, right: this.mobile ? 165 : 360, bottom: h },
