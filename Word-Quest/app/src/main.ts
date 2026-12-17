@@ -273,7 +273,7 @@ class Village extends P.Scene{
    const e=document.querySelector(sel) as HTMLElement|null;if(!e)continue;
    const s=getComputedStyle(e),r=e.getBoundingClientRect();
    if(s.display==='none'||s.visibility==='hidden'||r.width<1||r.height<1)continue;
-   rects.push({left:r.left-2,top:r.top-2,right:r.right+2,bottom:r.bottom+2});
+   rects.push({left:r.left-8,top:r.top-8,right:r.right+8,bottom:r.bottom+8});
   }
   return rects;
  }
@@ -286,10 +286,13 @@ class Village extends P.Scene{
   return this.worldLabels.filter(v=>v.object.visible).map(v=>({...this.labelScreenRect(v.object),text:v.text,kind:v.kind}));
  }
  updateWorldLabels():void{
-  const guards=this.reservedHudRects();
+  const guards=this.reservedHudRects(),zoom=this.cameras.main.zoom,screenScale=1/zoom;
   this.worldLabels.forEach(v=>{
-   const o=v.object,r=this.labelScreenRect(o);
-   const inside=r.right>=0&&r.bottom>=0&&r.left<=this.scale.width&&r.top<=this.scale.height;
+   const o=v.object;
+   // Keep text legible in screen pixels instead of magnifying it with the world camera.
+   if(Math.abs(o.scaleX-screenScale)>.001||Math.abs(o.scaleY-screenScale)>.001)o.setScale(screenScale);
+   const r=this.labelScreenRect(o);
+   const inside=r.left>=0&&r.top>=0&&r.right<=this.scale.width&&r.bottom<=this.scale.height;
    const covered=guards.some(g=>r.left<g.right&&r.right>g.left&&r.top<g.bottom&&r.bottom>g.top);
    const nearby=v.kind!=='npc'||P.Math.Distance.Between(this.player.x,this.player.y,o.x,o.y)<8*32;
    o.setVisible(inside&&!covered&&nearby);
