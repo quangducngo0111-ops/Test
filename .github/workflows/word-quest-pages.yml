@@ -46,7 +46,7 @@ jobs:
         working-directory: Word-Quest
         run: |
           npm run preview -- --host 127.0.0.1 > /tmp/wq-preview.log 2>&1 &
-          npx --yes wait-on http://127.0.0.1:4173/Word-Quest/
+          npx --yes wait-on http://127.0.0.1:4173/
           npm run test:layout
       - name: Upload visual verification
         uses: actions/upload-artifact@v4
