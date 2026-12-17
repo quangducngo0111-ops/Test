@@ -7,7 +7,11 @@ try{
  await page.waitForFunction(()=>window.WordQuestTest,{timeout:30000});
  const results=await page.evaluate(()=>window.WordQuestTest.simulateAutoWalk?.());
  if(!results)throw new Error('WordQuestTest.simulateAutoWalk is missing');
- const failures=results.filter(r=>r.seconds>(r.key==='harbour_airport'?20:20));
- console.log(JSON.stringify({travelTimes:results}));
- if(failures.length)throw new Error('Walking time exceeds 20 seconds: '+JSON.stringify(failures));
+ const ring=results.filter(r=>r.key!=='harbour_airport');
+ const nearest=Math.min(...ring.map(r=>r.seconds));
+ const farthest=Math.max(...results.map(r=>r.seconds));
+ const failures=results.filter(r=>!r.pathFound||r.seconds>20);
+ console.log(JSON.stringify({travelTimes:results,nearestSeconds:nearest,farthestSeconds:farthest,limits:{nearest:6,farthest:20}}));
+ if(nearest>6)throw new Error('Nearest district takes '+nearest+' seconds; limit is 6');
+ if(farthest>20||failures.length)throw new Error('A district exceeds the 20-second limit or has no road path: '+JSON.stringify(failures));
 }finally{await browser.close();}
