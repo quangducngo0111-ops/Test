@@ -38,6 +38,7 @@ jobs:
           grep -q 'walkSpeed' Word-Quest/dist/game.js
           grep -q '"width": 120' Word-Quest/maps/village.json
           grep -q '"height": 90' Word-Quest/maps/village.json
+          cmp Word-Quest/maps/village.json Word-Quest/public/maps/village.json
           grep -q '"name": "PortalStone"' Word-Quest/maps/village.json
       - name: Install Playwright Chromium
         working-directory: Word-Quest
