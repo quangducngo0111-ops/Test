@@ -1,0 +1,59 @@
+:root{--ink:#172a58;--blue:#2467c8;--blue2:#3986e8;--line:#dce6f5;--muted:#697b97;--paper:#fff;--bg:#f4f8ff;--soft:#edf4ff;--good:#167a52;--bad:#bd4057}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f5f8ff,#eef5ff);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#24324a}
+button,input{font:inherit}button{cursor:pointer}
+.ml-wrap{max-width:1050px;margin:0 auto;padding:18px 16px 52px}
+.ml-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 22px}
+.ml-link{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;text-decoration:none}
+.ml-brand{font-weight:950;letter-spacing:.04em;color:var(--ink);font-size:13px}
+.ml-hero{padding:26px;border:1px solid #fff;border-radius:23px;background:linear-gradient(115deg,#fff,#eef5ff,#edf2ff);box-shadow:0 14px 35px #203d7010;margin-bottom:18px}
+.ml-eyebrow{font-size:11px;font-weight:900;letter-spacing:.11em;color:var(--blue)}
+.ml-hero h1{font-size:clamp(24px,4vw,34px);margin:8px 0;color:var(--ink)}
+.ml-muted{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.ml-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 20px}
+.ml-step{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;color:#72809a;font-size:11px;font-weight:850;display:flex;gap:7px;align-items:center}
+.ml-step.active{background:#eaf2ff;border-color:#84b3f3;color:#1d5ab0}
+.ml-step.done{background:#effaf5;border-color:#bce8d3;color:#167a52}
+.ml-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 7px 24px #17315d08;margin:14px 0}
+.ml-card h2{margin:0 0 8px;color:var(--ink);font-size:19px}
+.ml-card h3{margin:0 0 12px;color:var(--ink);font-size:15px}
+.ml-table{width:100%;border-collapse:collapse;font-size:13px}
+.ml-table th,.ml-table td{padding:10px 12px;border:1px solid #dbe4f0;text-align:left}
+.ml-table th{background:#edf4ff;color:#1c376b;font-weight:900}
+.ml-table tr:nth-child(even) td{background:#fbfdff}
+.ml-audio{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px;min-height:38px;border:1px solid #a9c7f2;border-radius:11px;background:#f0f6ff;color:#1f65bd;font-weight:900}
+.ml-audio:hover{background:#e0edff}
+.ml-audio svg{width:18px;height:18px;fill:currentColor}
+.ml-heard{font-size:11px;font-weight:800;color:var(--good)}
+.ml-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.ml-choice{display:flex;align-items:start;gap:9px;background:#f8fbff;border:1px solid #e1eaf6;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+.ml-letter{display:inline-grid;place-items:center;flex:none;width:25px;height:25px;border-radius:8px;background:#e8f1ff;color:#205fb5;font-weight:950}
+.ml-question{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:13px;background:#fff;padding:13px;margin:10px 0}
+.ml-qnum{font-weight:950;color:var(--ink);min-width:24px}
+.ml-audio-prompt{display:flex;align-items:center;gap:10px;flex:1;min-width:150px}
+.ml-answer{width:66px;max-width:100%;height:42px;border:1.5px solid #c8d5e7;border-radius:10px;text-align:center;font-weight:950;text-transform:uppercase;color:var(--ink);background:#fff}
+.ml-answer:focus{outline:3px solid #d7e8ff;border-color:#6aa3ed}
+.ml-answer.correct{border-color:#4bb885;background:#f0fbf5;color:#126d46}
+.ml-answer.wrong{border-color:#e58b9a;background:#fff4f5;color:#a32840}
+.ml-optionrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;padding-left:35px}
+.ml-option{display:flex;gap:8px;align-items:start;border:1px solid #e7edf6;border-radius:9px;padding:8px 10px;font-size:12px;line-height:1.5;background:#fbfcff}
+.ml-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.ml-btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:11px;padding:12px 17px;font-weight:900}
+.ml-btn.secondary{border-color:var(--line);background:#fff;color:var(--ink)}
+.ml-btn:disabled{opacity:.42;cursor:not-allowed}
+.ml-feedback{font-size:12px;font-weight:800;line-height:1.6;margin-top:12px}
+.ml-feedback.good{color:var(--good)}.ml-feedback.bad{color:var(--bad)}
+.ml-map{display:block;width:100%;max-height:720px;object-fit:contain;background:#fff;border:1px solid #dfe7f2;border-radius:14px;margin:12px auto}
+.ml-mapnote{padding:12px 14px;border:1px dashed #e8c98a;background:#fffaf0;color:#87642a;border-radius:12px;font-size:12px;line-height:1.6;margin:14px 0}
+.ml-mapanswers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ml-mapq{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfdff}
+.ml-mapq strong{color:var(--ink);min-width:26px}
+.ml-mapq span{flex:1;font-size:13px}
+.ml-maprange{font-size:11px;color:var(--muted)}
+.ml-cardgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ml-lesson-card{border:1px solid var(--line);background:#fff;border-radius:19px;padding:20px;box-shadow:0 8px 24px #18335d09;display:flex;flex-direction:column;gap:10px;min-height:210px}
+.ml-lesson-card h3{margin:0;color:var(--ink);font-size:16px}
+.ml-lesson-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.ml-lesson-tag{font-size:10px;font-weight:950;letter-spacing:.1em;color:var(--blue)}
+.ml-lesson-card a{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;padding:11px 13px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:900;font-size:12px}
+.ml-lesson-card a.locked{background:#edf1f7;color:#8894a8;pointer-events:none}
+@media(max-width:720px){.ml-progress{grid-template-columns:repeat(2,1fr)}.ml-choices,.ml-optionrow,.ml-mapanswers,.ml-cardgrid{grid-template-columns:1fr}.ml-card{padding:15px}.ml-hero{padding:19px}.ml-question{gap:9px}.ml-optionrow{padding-left:0}.ml-answer{margin-left:auto}}
