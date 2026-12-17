@@ -653,7 +653,7 @@ class Village extends P.Scene {
             this.activeDistrict = key;
             window.WordQuestTravel.setCurrent(key);
             const banner = $('district-banner');
-            if (banner) {
+            if (banner && this.tutorialDone) {
                 banner.textContent = d?.name || 'Quảng trường Làng';
                 banner.classList.add('show');
                 setTimeout(() => banner.classList.remove('show'), 1800);
