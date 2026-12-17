@@ -344,7 +344,7 @@ class Village extends P.Scene{
   const d=this.districts.find(v=>this.player.x>=v.x&&this.player.x<=v.x+v.width&&this.player.y>=v.y&&this.player.y<=v.y+v.height);
   const key=d?.key||'village';
   if(key!==this.activeDistrict){this.activeDistrict=key;(window as any).WordQuestTravel.setCurrent(key);const banner=$('district-banner');if(banner){banner.textContent=d?.name||'Quảng trường Làng';banner.classList.add('show');setTimeout(()=>banner.classList.remove('show'),1800);}}
-  const hint=$('interaction-hint');if(hint){hint.textContent=this.near?'E / Chạm · '+(this.near.portal?'Đá Dịch Chuyển':this.near.name):'';hint.hidden=!this.near;}
+  const hint=$('interaction-hint');if(hint){hint.textContent=this.near?'E / Chạm · '+(this.near.portal?'Đá Dịch Chuyển':this.near.name):'';hint.hidden=!this.near||!this.tutorialDone;}
   if(P.Input.Keyboard.JustDown(this.action.E)||P.Input.Keyboard.JustDown(this.action.SPACE)||touch.action){touch.action=false;if(this.near)this.interact(this.near);}
   this.updateWorldLabels();this.updateObjectiveArrow();this.updateMinimap();
  }

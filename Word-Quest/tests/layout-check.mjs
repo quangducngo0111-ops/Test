@@ -51,7 +51,7 @@ for(const size of sizes){
    const s=mini?getComputedStyle(mini):null,r=mini?.getBoundingClientRect();
    const labels=window.WordQuestTest.getWorldLabelDiagnostics?.()||[];
    const visibleLabels=labels.filter(l=>l.visible);
-   const ui=['.back-link','#hud-quest','#player-status','#minimap-panel','.world-tools','#tutorial-panel'].map(sel=>{const e=document.querySelector(sel);if(!e||getComputedStyle(e).display==='none'||e.hidden)return null;const b=e.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom,selector:sel};}).filter(Boolean);
+   const ui=['.back-link','#hud-quest','#player-status','#minimap-panel','.world-tools','#tutorial-panel','#interaction-hint'].map(sel=>{const e=document.querySelector(sel);if(!e||getComputedStyle(e).display==='none'||e.hidden)return null;const b=e.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom,selector:sel};}).filter(Boolean);
    const overlaps=[];for(const l of visibleLabels)for(const u of ui)if(l.rect.left<u.right-1&&l.rect.right>u.left+1&&l.rect.top<u.bottom-1&&l.rect.bottom>u.top+1)overlaps.push({label:l.text,hud:u.selector,rect:l.rect});
    const tutorial=document.querySelector('#tutorial-panel'),tr=tutorial&&!tutorial.hidden?(()=>{const b=tutorial.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom};})():null;
    const player=window.WordQuestTest.getPlayerScreenRect?.()||null;
