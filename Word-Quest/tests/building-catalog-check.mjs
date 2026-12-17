@@ -59,6 +59,6 @@ try{
   if(a.contrast<7)errors.push(a.name+': sign contrast below 7:1 ('+a.contrast.toFixed(2)+')');
   if(a.signCoversDoor)errors.push(a.name+': sign plate covers the door tile');
  }
- console.log(JSON.stringify({catalog:{count:result.count,uniqueKeys:result.uniqueKeys,uniqueTypes:result.uniqueTypes,minHashDistance:result.minDistance,minHashPair:result.minPair,threshold:result.threshold,zooms:result.zooms},failures:errors},null,2));
+ console.log(JSON.stringify({catalog:{count:result.count,uniqueKeys:result.uniqueKeys,uniqueTypes:result.uniqueTypes,minHashDistance:result.minDistance,minHashPair:result.minPair,threshold:result.threshold,zooms:result.zooms},textIssues:result.textIssues,failures:errors},null,2));
  if(errors.length)throw new Error('BUILDING_CATALOG_CHECK_FAILED');
 }finally{await browser.close();}
