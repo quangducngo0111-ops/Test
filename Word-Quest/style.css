@@ -223,3 +223,10 @@
  .tutorial-panel>div{gap:6px!important}
  .tutorial-panel button{min-height:28px!important;padding:3px 8px!important;font-size:14px!important}
 }
+
+/* Desktop buttons keep their full Vietnamese labels; the mobile row remains icon-only. */
+@media(min-width:851px){
+ .world-tools{width:194px!important}
+ .world-tools button{overflow:visible!important;min-width:0!important;flex:1 1 0!important;gap:6px!important;padding:7px 9px!important}
+ .world-tools button span{display:inline!important;white-space:nowrap!important;overflow:visible!important;text-overflow:unset!important;font-size:14px!important}
+}

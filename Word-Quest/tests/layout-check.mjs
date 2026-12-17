@@ -106,7 +106,8 @@ for(const size of sizes){
    topbarBackground:style(document.querySelector('.hud-top'))?.backgroundImage||'',
    quest:{text:quest?.textContent||'',fontSize:quest?parseFloat(style(quest).fontSize):null,textOverflow:quest?style(quest).textOverflow:null,scrollWidth:quest?.scrollWidth||0,clientWidth:quest?.clientWidth||0},
    minimap:{exists:!!mini,visible:visible(mini),rect:mini&&visible(mini)?rect(mini):null,canvas:!!document.querySelector('#minimap-canvas')},
-   controls:{map:mapBtn&&visible(mapBtn)?rect(mapBtn):null,collection:collectionBtn&&visible(collectionBtn)?rect(collectionBtn):null,tools:tools&&visible(tools)?rect(tools):null},
+   controls:{map:mapBtn&&visible(mapBtn)?rect(mapBtn):null,collection:collectionBtn&&visible(collectionBtn)?rect(collectionBtn):null,tools:tools&&visible(tools)?rect(tools):null,
+    labelOverflow:[mapBtn,collectionBtn].map(e=>{const s=e?.querySelector('span');return !!s&&s.scrollWidth>s.clientWidth+1;})},
    worldLabels:labels
   };
  },visibleSelectors);
@@ -120,6 +121,7 @@ for(const size of sizes){
  if(audit.minimap.visible&&audit.rects['#player-status']&&audit.minimap.rect.top<audit.rects['#player-status'].bottom-1)fail.push('minimap overlaps player badge / not below it');
  if(audit.minimap.visible&&audit.controls.tools&&audit.controls.tools.top<audit.minimap.rect.bottom-1)fail.push('Map/Collection row overlaps minimap / not below it');
  if(audit.controls.map&&audit.controls.collection&&intersects(audit.controls.map,audit.controls.collection))fail.push('Map and Collection buttons overlap');
+ if(size.width>850&&audit.controls.labelOverflow?.some(Boolean))fail.push('desktop Map/Collection text label is clipped');
  if(audit.quest.textOverflow==='ellipsis'||audit.quest.scrollWidth>audit.quest.clientWidth+2)fail.push('quest text is truncated instead of wrapping/shortening');
  if(audit.quest.fontSize!==null&&audit.quest.fontSize<14)fail.push('quest text is below 14px');
  if(!Array.isArray(audit.worldLabels))fail.push('runtime does not expose world-label rectangles for HUD occlusion testing');
