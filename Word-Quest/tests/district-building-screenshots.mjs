@@ -60,6 +60,9 @@ try{
     const entries=all.filter(b=>b.district===district);
     const labels=window.WordQuestTest.getWorldLabelDiagnostics();
     const player=window.WordQuestTest.getPlayerScreenRect();
+    const depth=window.WordQuestTest.getCharacterDepthDiagnostics();
+    const playerInFrontOfBuilding=depth.buildings.filter(b=>depth.player.footY>b.baselineY).every(b=>depth.player.depth>b.baselineDepth);
+    const playerBehindNorthBuildings=depth.buildings.filter(b=>depth.player.footY<b.baselineY).every(b=>depth.player.depth<b.baselineDepth);
     const inside=r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;
     const intersects=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
     const visible=entries.filter(e=>e.visible);
@@ -68,11 +71,12 @@ try{
     const textOutsidePlate=visible.filter(e=>e.textRect.left<e.plateRect.left||e.textRect.right>e.plateRect.right||e.textRect.top<e.plateRect.top||e.textRect.bottom>e.plateRect.bottom).map(e=>e.name);
     const npcLabels=labels.filter(l=>l.kind==='npc'&&l.visible);
     const npcSignOverlaps=npcLabels.flatMap(n=>visible.filter(e=>intersects(e.plateRect,n.rect)).map(e=>({npc:n.text,building:e.name})));
-    return {visibleCount:visible.length,visibleSigns:visible.map(e=>e.name),signPlayerOverlaps,clipped,textOutsidePlate,npcLabels:npcLabels.map(n=>n.text),npcSignOverlaps,player,all:entries.map(e=>({name:e.name,visible:e.visible,textPixels:e.textPixels,signCoversDoor:e.signCoversDoor,plateWidthRatio:e.plateWidthRatio,plateHeightRatio:e.plateHeightRatio,plateRect:e.plateRect,textRect:e.textRect}))};
+    return {visibleCount:visible.length,visibleSigns:visible.map(e=>e.name),signPlayerOverlaps,clipped,textOutsidePlate,npcLabels:npcLabels.map(n=>n.text),npcSignOverlaps,player,depth,playerInFrontOfBuilding,playerBehindNorthBuildings,all:entries.map(e=>({name:e.name,visible:e.visible,textPixels:e.textPixels,signCoversDoor:e.signCoversDoor,plateWidthRatio:e.plateWidthRatio,plateHeightRatio:e.plateHeightRatio,plateRect:e.plateRect,textRect:e.textRect}))};
    },request.key);
    const visible= audit.visibleCount;
    if(visible!==4)failures.push(size.width+'x'+size.height+' '+request.key+': expected all four building signs visible at this district view, got '+visible+' ('+audit.visibleSigns.join(', ')+')');
    if(audit.signPlayerOverlaps.length)failures.push(size.width+'x'+size.height+' '+request.key+': sign covers player: '+audit.signPlayerOverlaps.join(','));
+   if(!audit.playerInFrontOfBuilding||!audit.playerBehindNorthBuildings)failures.push(size.width+'x'+size.height+' '+request.key+': player y-sort does not follow foot position relative to building baseline');
    if(audit.clipped.length)failures.push(size.width+'x'+size.height+' '+request.key+': sign/text clipped: '+audit.clipped.join(','));
    if(audit.textOutsidePlate.length)failures.push(size.width+'x'+size.height+' '+request.key+': text extends outside plate: '+audit.textOutsidePlate.join(','));
    if(audit.npcSignOverlaps.length)failures.push(size.width+'x'+size.height+' '+request.key+': NPC name tag intersects a building plate: '+JSON.stringify(audit.npcSignOverlaps));
