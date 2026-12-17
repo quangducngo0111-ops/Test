@@ -7,7 +7,7 @@ try{
  await page.waitForFunction(()=>window.WordQuestTest,{timeout:30000});
  const audit=await page.evaluate(()=>{
   const selectors=['.back-link','#player-status','.quest-toggle','#world-map-open','#npc-collection-open','.hud-bottom-left','.interaction-hint'];
-  const channels=value=>{const m=value.match(/[\\d.]+/g)?.map(Number)||[];return m.slice(0,3);};
+  const channels=value=>{const m=value.match(/[0-9.]+/g)?.map(Number)||[];return m.slice(0,3);};
   const alpha=value=>{const m=value.match(/rgba?\\(([^)]+)\\)/);if(!m)return 1;const parts=m[1].split(',').map(Number);return parts.length>3?parts[3]:1;};
   const luminance=value=>{const v=channels(value);if(v.length<3)return 0;const c=v.map(n=>{n/=255;return n<=.04045?n/12.92:Math.pow((n+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2];};
   const effectiveBackground=e=>{let n=e;while(n&&n!==document.documentElement){const bg=getComputedStyle(n).backgroundColor;if(alpha(bg)>.05&&channels(bg).length===3)return bg;n=n.parentElement;}return getComputedStyle(document.body).backgroundColor;};
