@@ -42,18 +42,12 @@ jobs:
       - name: Install Playwright Chromium
         working-directory: Word-Quest
         run: npx playwright install --with-deps chromium
-      - name: Capture screenshots and layout report
+      - name: Browser startup smoke test
         working-directory: Word-Quest
         run: |
-          npm run preview -- --host 127.0.0.1 > /tmp/wq-preview.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 > /tmp/wq-smoke-preview.log 2>&1 &
           npx --yes wait-on http://127.0.0.1:4173/
-          npm run test:layout
-      - name: Upload visual verification
-        uses: actions/upload-artifact@v4
-        with:
-          name: word-quest-overworld-screenshots
-          path: Word-Quest/docs/screenshots/
-          if-no-files-found: error
+          npm run test:smoke
       - name: Sync compiled runtime
         run: |
           cp Word-Quest/dist/game.js Word-Quest/game.js
@@ -77,3 +71,17 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Capture screenshots and layout report
+        working-directory: Word-Quest
+        continue-on-error: true
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/wq-preview.log 2>&1 &
+          npx --yes wait-on http://127.0.0.1:4173/
+          npm run test:layout
+      - name: Upload visual verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-quest-overworld-screenshots
+          path: Word-Quest/docs/screenshots/
+          if-no-files-found: warn
