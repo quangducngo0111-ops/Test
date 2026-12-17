@@ -48,7 +48,7 @@ canvas{display:block;max-width:100%;max-height:108px;width:auto;height:auto;imag
    const canvas=window.WQBuildingArt.draw(entry);canvas.dataset.spriteKey=entry.spriteKey;canvas.dataset.type=entry.type;
    art.appendChild(canvas);
    const name=document.createElement("div");name.className="name";name.textContent=entry.name;
-   const type=document.createElement("div");type.className="type";type.textContent=entry.design+" · "+entry.footprint.width+"×"+entry.footprint.height;
+   const type=document.createElement("div");type.className="type";type.textContent=entry.design+" · "+entry.parts.bodyWidth+"×"+entry.parts.bodyHeight;
    card.append(art,name,type);grid.appendChild(card);
   });
   document.getElementById("summary").textContent=catalog.types.length+" unique types · "+new Set(catalog.types.map(x=>x.spriteKey)).size+" sprite keys";

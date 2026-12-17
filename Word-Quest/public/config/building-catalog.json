@@ -4,7 +4,8 @@
     "worldLayout": "Visual-only catalog. Building positions, roads, districts, map layers, collision/navigation logic, database, economy and quiz data are unchanged.",
     "footprint": "Every visual sprite is 128px wide (4 tiles), with per-type facade heights from 108–136px. The original map anchors, districts, roads and object positions are unchanged. A 128px facade renders at least 231px on an 812px phone-landscape viewport. Wider 8x5 structures would overlap neighboring fixed map anchors spaced 112px apart, so the kit stays within about 4x4 tiles.",
     "sign": "Every sign is baked into the building sprite. Plate is 88x16 px within a 128px-wide sprite (68.75% width); max height is 16/108=14.81% of the shortest sprite. Text is one line, <=14 chars, 12 source px; actual glyph bounds and at least 14 screen px are verified at all game viewports. High contrast, no external label.",
-    "perceptualHash": "Each rendered sprite is compared with a 128-bit difference hash: 64 adjacent-pixel comparisons of luminance plus 64 of chroma at a normalized 9x8 sample. Minimum pairwise Hamming distance is 10/128 bits (7.8%), a low but useful threshold against near-duplicate rendered silhouettes while allowing palette variation to contribute."
+    "perceptualHash": "Each rendered sprite is compared with a 128-bit difference hash: 64 adjacent-pixel comparisons of luminance plus 64 of chroma at a normalized 9x8 sample. Minimum pairwise Hamming distance is 10/128 bits (7.8%), a low but useful threshold against near-duplicate rendered silhouettes while allowing palette variation to contribute.",
+    "architecture": "Hospital is rendered as three visible window rows; office towers have four visible floors. The renderer reserves the sign plate band below the window rows so the sign does not hide those floors."
   },
   "signContrastMinimum": 7,
   "perceptualHashMinDistance": 10,
@@ -308,7 +309,7 @@
       "icon": "briefcase",
       "footprint": {
         "width": 128,
-        "height": 120,
+        "height": 144,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -316,11 +317,11 @@
         "roof": "flat",
         "signature": "canopy-lobby",
         "bodyX": 10,
-        "bodyY": 44,
+        "bodyY": 40,
         "bodyWidth": 108,
-        "bodyHeight": 76,
+        "bodyHeight": 104,
         "roofHeight": 16,
-        "floors": 5,
+        "floors": 4,
         "windowColumns": 3,
         "windowRows": 2,
         "detailPattern": 4,
@@ -346,11 +347,11 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 86
+          "y": 110
         },
         "plate": {
           "x": 20,
-          "y": 78,
+          "y": 102,
           "width": 88,
           "height": 16
         },
@@ -363,7 +364,7 @@
       },
       "door": {
         "x": 57,
-        "y": 96,
+        "y": 120,
         "width": 14,
         "height": 24
       },
@@ -452,7 +453,7 @@
       "icon": "briefcase",
       "footprint": {
         "width": 128,
-        "height": 108,
+        "height": 144,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -460,11 +461,11 @@
         "roof": "stepped",
         "signature": "career-sign-banner",
         "bodyX": 16,
-        "bodyY": 36,
+        "bodyY": 40,
         "bodyWidth": 96,
-        "bodyHeight": 72,
+        "bodyHeight": 104,
         "roofHeight": 18,
-        "floors": 5,
+        "floors": 4,
         "windowColumns": 2,
         "windowRows": 1,
         "detailPattern": 6,
@@ -490,11 +491,11 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 74
+          "y": 110
         },
         "plate": {
           "x": 20,
-          "y": 66,
+          "y": 102,
           "width": 88,
           "height": 16
         },
@@ -507,7 +508,7 @@
       },
       "door": {
         "x": 57,
-        "y": 84,
+        "y": 120,
         "width": 14,
         "height": 24
       },
@@ -1460,7 +1461,7 @@
       "icon": "cross",
       "footprint": {
         "width": 128,
-        "height": 108,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -1468,9 +1469,9 @@
         "roof": "flat-parapet",
         "signature": "hospital-cross-ambulance",
         "bodyX": 18,
-        "bodyY": 44,
+        "bodyY": 40,
         "bodyWidth": 92,
-        "bodyHeight": 64,
+        "bodyHeight": 96,
         "roofHeight": 12,
         "floors": 3,
         "windowColumns": 4,
@@ -1498,11 +1499,11 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 74
+          "y": 102
         },
         "plate": {
           "x": 20,
-          "y": 66,
+          "y": 94,
           "width": 88,
           "height": 16
         },
@@ -1515,7 +1516,7 @@
       },
       "door": {
         "x": 57,
-        "y": 84,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -3192,7 +3193,7 @@
       "icon": "briefcase",
       "footprint": {
         "width": 128,
-        "height": 120,
+        "height": 144,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -3200,11 +3201,11 @@
         "roof": "flat",
         "signature": "canopy-lobby",
         "bodyX": 10,
-        "bodyY": 44,
+        "bodyY": 40,
         "bodyWidth": 108,
-        "bodyHeight": 76,
+        "bodyHeight": 104,
         "roofHeight": 16,
-        "floors": 5,
+        "floors": 4,
         "windowColumns": 3,
         "windowRows": 2,
         "detailPattern": 4,
@@ -3230,11 +3231,11 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 86
+          "y": 110
         },
         "plate": {
           "x": 20,
-          "y": 78,
+          "y": 102,
           "width": 88,
           "height": 16
         },
@@ -3247,7 +3248,7 @@
       },
       "door": {
         "x": 57,
-        "y": 96,
+        "y": 120,
         "width": 14,
         "height": 24
       },
@@ -3336,7 +3337,7 @@
       "icon": "briefcase",
       "footprint": {
         "width": 128,
-        "height": 108,
+        "height": 144,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -3344,11 +3345,11 @@
         "roof": "stepped",
         "signature": "career-sign-banner",
         "bodyX": 16,
-        "bodyY": 36,
+        "bodyY": 40,
         "bodyWidth": 96,
-        "bodyHeight": 72,
+        "bodyHeight": 104,
         "roofHeight": 18,
-        "floors": 5,
+        "floors": 4,
         "windowColumns": 2,
         "windowRows": 1,
         "detailPattern": 6,
@@ -3374,11 +3375,11 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 74
+          "y": 110
         },
         "plate": {
           "x": 20,
-          "y": 66,
+          "y": 102,
           "width": 88,
           "height": 16
         },
@@ -3391,7 +3392,7 @@
       },
       "door": {
         "x": 57,
-        "y": 84,
+        "y": 120,
         "width": 14,
         "height": 24
       },
@@ -4344,7 +4345,7 @@
       "icon": "cross",
       "footprint": {
         "width": 128,
-        "height": 108,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -4352,9 +4353,9 @@
         "roof": "flat-parapet",
         "signature": "hospital-cross-ambulance",
         "bodyX": 18,
-        "bodyY": 44,
+        "bodyY": 40,
         "bodyWidth": 92,
-        "bodyHeight": 64,
+        "bodyHeight": 96,
         "roofHeight": 12,
         "floors": 3,
         "windowColumns": 4,
@@ -4382,11 +4383,11 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 74
+          "y": 102
         },
         "plate": {
           "x": 20,
-          "y": 66,
+          "y": 94,
           "width": 88,
           "height": 16
         },
@@ -4399,7 +4400,7 @@
       },
       "door": {
         "x": 57,
-        "y": 84,
+        "y": 112,
         "width": 14,
         "height": 24
       },

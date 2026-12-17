@@ -188,12 +188,16 @@ function draw(entry){
  }
  drawRoof(c,entry,b);
  const floors=Math.max(1,Math.min(6,parts.floors));
- const rows=Math.min(floors,3),doorTop=entry.door.y;
+ const doorTop=entry.door.y;
  const hh=parts.silhouette==="stone"?13:9;
- const maxWindowY=doorTop-hh-3;
- const rowSpan=Math.max(0,maxWindowY-(b.y+8));
+ // Reserve a dedicated strip for the sign: window rows must end above the plate.
+ const maxWindowY=Math.min(doorTop-hh-3,entry.sign.plate.y-hh-3);
+ const firstWindowY=b.y+8;
+ const rowSpan=Math.max(0,maxWindowY-firstWindowY);
+ const rowCapacity=Math.max(1,Math.floor((rowSpan+hh+3)/(hh+3)));
+ const rows=Math.min(floors,5,rowCapacity);
  for(let row=0;row<rows;row++){
-  const yy=b.y+8+(rows<=1?0:row*rowSpan/Math.max(1,rows-1));
+  const yy=firstWindowY+(rows<=1?0:row*rowSpan/Math.max(1,rows-1));
   const cols=Math.max(2,Math.min(4,parts.windowColumns));
   for(let col=0;col<cols;col++){
    const rawX=b.x+9+col*((b.w-26)/(cols-1));
@@ -277,8 +281,14 @@ function audit(entry){
  const textHeight=(measure.actualBoundingBoxAscent||s.fontSize*.8)+(measure.actualBoundingBoxDescent||s.fontSize*.2);
  const textTop=p.y+(p.height-textHeight)/2,textBottom=textTop+textHeight;
  const overlap=!(p.x+p.width<=d.x||p.x>=d.x+d.width||p.y+p.height<=d.y||p.y>=d.y+d.height);
+ const windowHeight=entry.parts.silhouette==="stone"?13:9;
+ const firstWindowY=entry.parts.bodyY+8;
+ const maxWindowY=Math.min(d.y-windowHeight-3,p.y-windowHeight-3);
+ const rowSpan=Math.max(0,maxWindowY-firstWindowY);
+ const rowCapacity=Math.max(1,Math.floor((rowSpan+windowHeight+3)/(windowHeight+3)));
+ const windowRows=Math.min(entry.parts.floors,5,rowCapacity);
  return {
-  canvas,hash:perceptualHash(canvas),
+  canvas,hash:perceptualHash(canvas),windowRows,
   sprite:{width:canvas.width,height:canvas.height},
   plate:{...p,within:p.x>=0&&p.y>=0&&p.x+p.width<=canvas.width&&p.y+p.height<=canvas.height,
    widthRatio:p.width/canvas.width,heightRatio:p.height/canvas.height},

@@ -29,7 +29,7 @@ try{
     widthRatio:plate.widthRatio,heightRatio:plate.heightRatio,
     plateWithin:plate.within,textWithin:text.within,
     textChars:[...entry.sign.text].length,
-    textHeight:text.height,textWidth:text.width,
+    textHeight:text.height,windowRows:audit.windowRows,textWidth:text.width,
     screenTextHeight:{desktop:text.height*zooms.desktop,phone:text.height*zooms.phone,narrowPhone:text.height*zooms.narrowPhone},
     contrast:audit.contrast,signCoversDoor:audit.signCoversDoor,
     door:entry.door,plate
@@ -59,6 +59,8 @@ try{
   if(a.textChars>14)errors.push(a.name+': sign text exceeds 14 characters');
   if(a.screenTextHeight.desktop<14||a.screenTextHeight.phone<14||a.screenTextHeight.narrowPhone<14)errors.push(a.name+': glyph height below 14 screen px '+JSON.stringify(a.screenTextHeight));
   if(a.contrast<7)errors.push(a.name+': sign contrast below 7:1 ('+a.contrast.toFixed(2)+')');
+  if(a.name==='Bệnh viện'&&a.windowRows<3)errors.push('Bệnh viện: expected 3 visible floor rows, got '+a.windowRows);
+  if(['recruitment-office','career-centre'].includes(entries.find(e=>e.name===a.name)?.design)&&a.windowRows<4)errors.push(a.name+': expected at least 4 visible office floors, got '+a.windowRows);
   if(a.signCoversDoor)errors.push(a.name+': sign plate covers the door tile');
  }
  console.log(JSON.stringify({catalog:{count:result.count,uniqueKeys:result.uniqueKeys,uniqueTypes:result.uniqueTypes,mappingMismatches:result.mappingMismatches,minHashDistance:result.minDistance,minHashPair:result.minPair,threshold:result.threshold,zooms:result.zooms},textIssues:result.textIssues,failures:errors},null,2));
