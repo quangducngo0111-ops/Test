@@ -548,7 +548,9 @@ class Village extends P.Scene {
             if (Math.abs(o.scaleX - screenScale) > .001 || Math.abs(o.scaleY - screenScale) > .001)
                 o.setScale(screenScale);
             const r = this.labelScreenRect(o);
-            const inside = r.left >= 0 && r.top >= 0 && r.right <= this.scale.width && r.bottom <= this.scale.height;
+            const viewportW = Math.min(this.scale.width, window.innerWidth), viewportH = Math.min(this.scale.height, window.innerHeight);
+            const safe = 8;
+            const inside = r.left >= safe && r.top >= safe && r.right <= viewportW - safe && r.bottom <= viewportH - safe;
             const covered = guards.some(g => r.left < g.right && r.right > g.left && r.top < g.bottom && r.bottom > g.top);
             const nearby = v.kind !== 'npc' || P.Math.Distance.Between(this.player.x, this.player.y, o.x, o.y) < 8 * 32;
             o.setVisible(inside && !covered && nearby);
@@ -660,7 +662,7 @@ class Village extends P.Scene {
         const hint = $('interaction-hint');
         if (hint) {
             hint.textContent = this.near ? 'E / Chạm · ' + (this.near.portal ? 'Đá Dịch Chuyển' : this.near.name) : '';
-            hint.hidden = !this.near;
+            hint.hidden = !this.near || !this.tutorialDone;
         }
         if (P.Input.Keyboard.JustDown(this.action.E) || P.Input.Keyboard.JustDown(this.action.SPACE) || touch.action) {
             touch.action = false;
