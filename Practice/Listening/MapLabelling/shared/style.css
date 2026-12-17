@@ -57,3 +57,8 @@ button,input{font:inherit}button{cursor:pointer}
 .ml-lesson-card a{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;padding:11px 13px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:900;font-size:12px}
 .ml-lesson-card a.locked{background:#edf1f7;color:#8894a8;pointer-events:none}
 @media(max-width:720px){.ml-progress{grid-template-columns:repeat(2,1fr)}.ml-choices,.ml-optionrow,.ml-mapanswers,.ml-cardgrid{grid-template-columns:1fr}.ml-card{padding:15px}.ml-hero{padding:19px}.ml-question{gap:9px}.ml-optionrow{padding-left:0}.ml-answer{margin-left:auto}}
+
+.ml-audio.played{background:#eaf9f1;border-color:#9bd8b8;color:#167a52}
+.ml-map-audio{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1.1fr);gap:14px;align-items:center;padding:14px;border:1px solid #d7e6f7;background:#f5f9ff;border-radius:14px;margin:16px 0}
+.ml-map-audio audio{display:block;width:100%;min-width:0}
+@media(max-width:720px){.ml-map-audio{grid-template-columns:1fr}}
