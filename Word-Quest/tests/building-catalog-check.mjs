@@ -16,7 +16,7 @@ try{
  const result=await page.evaluate(()=>{
   const catalog=window.WQBuildingCatalog,art=window.WQBuildingArt;
   const entries=catalog.entries, audits=entries.map(entry=>({entry,audit:art.audit(entry)}));
-  let minDistance=64,minPair=null;
+  let minDistance=128,minPair=null;
   for(let i=0;i<audits.length;i++)for(let j=i+1;j<audits.length;j++){
    const d=art.hamming(audits[i].audit.hash,audits[j].audit.hash);
    if(d<minDistance){minDistance=d;minPair=[audits[i].entry.name,audits[j].entry.name];}
@@ -29,7 +29,7 @@ try{
     widthRatio:plate.widthRatio,heightRatio:plate.heightRatio,
     plateWithin:plate.within,textWithin:text.within,
     textChars:[...entry.sign.text].length,
-    textHeight:text.height,
+    textHeight:text.height,textWidth:text.width,
     screenTextHeight:{desktop:text.height*zooms.desktop,phone:text.height*zooms.phone,narrowPhone:text.height*zooms.narrowPhone},
     contrast:audit.contrast,signCoversDoor:audit.signCoversDoor,
     door:entry.door,plate
@@ -39,7 +39,7 @@ try{
    count:entries.length,uniqueTypes:new Set(entries.map(e=>e.type)).size,
    uniqueKeys:new Set(entries.map(e=>e.spriteKey)).size,
    minDistance,minPair,threshold:catalog.catalog.perceptualHashMinDistance,
-   zooms,findings
+   zooms,findings,textIssues:findings.filter(x=>!x.textWithin).map(x=>({name:x.name,textWidth:x.textWidth,textHeight:x.textHeight,screenTextHeight:x.screenTextHeight,textChars:x.textChars,hasIcon:entries.find(e=>e.name===x.name)?.sign.icon}))
   };
  });
  await page.setViewportSize({width:812,height:375});

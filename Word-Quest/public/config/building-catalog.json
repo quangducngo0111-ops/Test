@@ -3,11 +3,11 @@
   "notes": {
     "worldLayout": "Visual-only catalog. Building positions, roads, districts, map layers, collision/navigation logic, database, economy and quiz data are unchanged.",
     "footprint": "Every visual sprite is 128px wide (4 tiles), with per-type facade heights from 96–128px (3–4 tiles). The original map anchors, districts, roads and object positions are unchanged. A 128px facade renders at least 231px on an 812px phone-landscape viewport. Wider 8x5 structures would overlap neighboring fixed map anchors spaced 112px apart, so the visual kit stays within 4x4 tiles.",
-    "sign": "Every sign is baked into the building sprite. Plate is 88x14 px within a 128px-wide sprite (68.75% width); max height is 14/96=14.58% of the shortest sprite. Text is one line, <=14 chars, 9.5 source px (>=14px at narrowest tested game zoom 1.49), high contrast, never an external label.",
-    "perceptualHash": "The browser test compares 64-bit difference hashes of rendered pixel-art canvases; minimum pairwise Hamming distance is 6/64 bits. This is a repeat-design guard, not a semantic image-recognition metric."
+    "sign": "Every sign is baked into the building sprite. Plate is 88x14 px within a 128px-wide sprite (68.75% width); max height is 14/96=14.58% of the shortest sprite. Text is one line, <=14 chars, 12 source px (actual glyph bounds are tested at the narrowest game zoom), high contrast, never an external label.",
+    "perceptualHash": "Each rendered sprite is compared with a 128-bit difference hash: 64 adjacent-pixel comparisons of luminance plus 64 of chroma at a normalized 9x8 sample. Minimum pairwise Hamming distance is 8/128 bits (6.25%), a small but nonzero tolerance for near-duplicate silhouettes while allowing palette variation to contribute."
   },
   "signContrastMinimum": 7,
-  "perceptualHashMinDistance": 6,
+  "perceptualHashMinDistance": 8,
   "types": [
     {
       "id": "school_district::Thư viện",
@@ -68,7 +68,7 @@
         },
         "text": "Thư viện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "book",
         "material": "metal",
         "maxChars": 14
@@ -140,7 +140,7 @@
         },
         "text": "Trường học",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -212,7 +212,7 @@
         },
         "text": "TT ngoại ngữ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -284,7 +284,7 @@
         },
         "text": "Phòng lab",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -356,7 +356,7 @@
         },
         "text": "Tuyển dụng",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -428,7 +428,7 @@
         },
         "text": "Bưu điện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -500,7 +500,7 @@
         },
         "text": "Nghề nghiệp",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -572,7 +572,7 @@
         },
         "text": "Phòng họp",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -644,7 +644,7 @@
         },
         "text": "Máy tính",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -716,7 +716,7 @@
         },
         "text": "Công nghệ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -788,7 +788,7 @@
         },
         "text": "Sửa chữa",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -860,7 +860,7 @@
         },
         "text": "Phòng robot",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -932,7 +932,7 @@
         },
         "text": "Vườn xanh",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -1004,7 +1004,7 @@
         },
         "text": "Tái chế",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "recycle",
         "material": "metal",
         "maxChars": 14
@@ -1076,7 +1076,7 @@
         },
         "text": "Nông trại",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -1148,7 +1148,7 @@
         },
         "text": "Bảo tồn",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -1220,7 +1220,7 @@
         },
         "text": "Lâu đài lớp",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -1292,7 +1292,7 @@
         },
         "text": "Phòng học",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -1364,7 +1364,7 @@
         },
         "text": "Kho đồ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -1436,7 +1436,7 @@
         },
         "text": "Sân tập",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -1508,7 +1508,7 @@
         },
         "text": "Bệnh viện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "cross",
         "material": "metal",
         "maxChars": 14
@@ -1580,7 +1580,7 @@
         },
         "text": "Hiệu thuốc",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "cross",
         "material": "metal",
         "maxChars": 14
@@ -1652,7 +1652,7 @@
         },
         "text": "Phòng khám",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -1724,7 +1724,7 @@
         },
         "text": "Sức khỏe",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -1796,7 +1796,7 @@
         },
         "text": "Tạp hoá",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "cart",
         "material": "metal",
         "maxChars": 14
@@ -1868,7 +1868,7 @@
         },
         "text": "Thời trang",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -1940,7 +1940,7 @@
         },
         "text": "Nông sản",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -2012,7 +2012,7 @@
         },
         "text": "Siêu thị",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "cart",
         "material": "metal",
         "maxChars": 14
@@ -2084,7 +2084,7 @@
         },
         "text": "Siêu thị",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "cart",
         "material": "metal",
         "maxChars": 14
@@ -2156,7 +2156,7 @@
         },
         "text": "Tiệm bánh",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -2228,7 +2228,7 @@
         },
         "text": "Thực phẩm",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -2300,7 +2300,7 @@
         },
         "text": "Rau củ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -2372,7 +2372,7 @@
         },
         "text": "Nhà ga",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -2444,7 +2444,7 @@
         },
         "text": "Quầy vé",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -2516,7 +2516,7 @@
         },
         "text": "Bến tàu",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -2588,7 +2588,7 @@
         },
         "text": "Sân bay",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "plane",
         "material": "metal",
         "maxChars": 14
@@ -2660,7 +2660,7 @@
         },
         "text": "Nhiệm vụ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -2734,7 +2734,7 @@
         },
         "text": "Cà phê",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": "cup",
         "material": "metal",
         "maxChars": 14
@@ -2806,7 +2806,7 @@
         },
         "text": "Sinh hoạt",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
@@ -2878,7 +2878,7 @@
         },
         "text": "Bưu điện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 13.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14

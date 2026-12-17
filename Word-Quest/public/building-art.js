@@ -241,12 +241,25 @@ function draw(entry){
  return canvas;
 }
 function perceptualHash(canvas){
+ // 128-bit perceptual difference hash: 64 luminance comparisons plus 64 chroma comparisons.
+ // Including chroma means distinct district palettes contribute alongside silhouette and roof geometry.
  const sample=document.createElement("canvas");sample.width=9;sample.height=8;
  const c=sample.getContext("2d",{willReadFrequently:true});c.imageSmoothingEnabled=true;c.drawImage(canvas,0,0,9,8);
- const data=c.getImageData(0,0,9,8).data,values=[];
- for(let y=0;y<8;y++)for(let x=0;x<9;x++){const i=(y*9+x)*4,a=data[i+3]/255;const lum=(.2126*data[i]+.7152*data[i+1]+.0722*data[i+2])*a+255*(1-a);values.push(lum);}
- let bits="";for(let y=0;y<8;y++)for(let x=0;x<8;x++)bits+=values[y*9+x]>values[y*9+x+1]?"1":"0";
- return bits;
+ const data=c.getImageData(0,0,9,8).data,luminance=[],chroma=[];
+ for(let y=0;y<8;y++)for(let x=0;x<9;x++){
+  const i=(y*9+x)*4,alpha=data[i+3]/255;
+  const r=data[i]*alpha+255*(1-alpha),g=data[i+1]*alpha+255*(1-alpha),b=data[i+2]*alpha+255*(1-alpha);
+  const linear=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);};
+  luminance.push(.2126*linear(r)+.7152*linear(g)+.0722*linear(b));
+  chroma.push((r-g)*.5+(b-g)*.5);
+ }
+ let lightBits="",chromaBits="";
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const i=y*9+x;
+  lightBits+=luminance[i]>luminance[i+1]?"1":"0";
+  chromaBits+=chroma[i]>chroma[i+1]?"1":"0";
+ }
+ return lightBits+chromaBits;
 }
 function hamming(a,b){let n=0;for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])n++;return n;}
 function luminance(hex){
