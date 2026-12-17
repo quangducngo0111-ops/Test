@@ -9,7 +9,14 @@ const page=await browser.newPage();
 const errors=[];
 page.on('pageerror',e=>errors.push('pageerror: '+e.message));
 await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
+
 await page.waitForFunction(()=>window.WordQuestGame&&window.WordQuestTest,{timeout:30000});
+const demoButton=page.locator('#demo-mode');
+if(await demoButton.isVisible().catch(()=>false)){
+ await demoButton.click();
+ await page.waitForFunction(()=>document.getElementById('auth-screen')?.hidden===true,{timeout:5000});
+}
+
 const mapResponse=await page.request.get(new URL('maps/village.json',base).toString());
 if(!mapResponse.ok()) throw new Error('Could not load map JSON: '+mapResponse.status());
 const map=await mapResponse.json();
@@ -21,7 +28,7 @@ const pick=(key)=>districts.find(o=>(o.properties||[]).find(p=>p.name==='key')?.
 const market=pick('market_town')||districts[0],school=pick('school_district')||districts[1],castle=pick('castle_hill')||districts[2],tech=pick('tech_park')||districts[3];
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 const points=[
- {id:'spawn',...spawn},
+ {...spawn,id:'spawn'},
  {id:'market-road-halfway',...mid(spawn,center(market))},
  {id:'tech-entrance',...center(tech)},
  {id:'castle-entrance',...center(castle)},
@@ -69,6 +76,7 @@ for(const size of sizes){
    viewport:{width:innerWidth,height:innerHeight},
    rects,
    brandVisible:visible(document.querySelector('.brand-mark')),
+   authVisible:visible(document.querySelector('#auth-screen')),
    topbarBackground:style(document.querySelector('.hud-top'))?.backgroundImage||'',
    quest:{text:quest?.textContent||'',fontSize:quest?parseFloat(style(quest).fontSize):null,textOverflow:quest?style(quest).textOverflow:null,scrollWidth:quest?.scrollWidth||0,clientWidth:quest?.clientWidth||0},
    minimap:{exists:!!mini,visible:visible(mini),rect:mini&&visible(mini)?rect(mini):null,canvas:!!document.querySelector('#minimap-canvas')},
@@ -78,6 +86,7 @@ for(const size of sizes){
  },visibleSelectors);
  const fail=[];
  if(audit.brandVisible)fail.push('large WORD QUEST / THE FIRST VILLAGE brand must be removed from gameplay');
+ if(audit.authVisible)fail.push('auth/demo gate must be dismissed before gameplay screenshots are captured');
  if(audit.topbarBackground&&audit.topbarBackground!=='none')fail.push('top HUD still has a background gradient');
  for(const s of visibleSelectors){if(!audit.rects[s])fail.push('required HUD element missing/hidden: '+s);}
  if(audit.rects['.back-link']&&audit.rects['#hud-quest']&&intersects(audit.rects['.back-link'],audit.rects['#hud-quest']))fail.push('back button overlaps quest chip');

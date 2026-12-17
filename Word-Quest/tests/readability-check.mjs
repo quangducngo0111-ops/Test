@@ -4,7 +4,14 @@ const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:1366,height:768}});
  await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
- await page.waitForFunction(()=>window.WordQuestTest,{timeout:30000});
+ 
+await page.waitForFunction(()=>window.WordQuestGame&&window.WordQuestTest,{timeout:30000});
+const demoButton=page.locator('#demo-mode');
+if(await demoButton.isVisible().catch(()=>false)){
+ await demoButton.click();
+ await page.waitForFunction(()=>document.getElementById('auth-screen')?.hidden===true,{timeout:5000});
+}
+
  const audit=await page.evaluate(()=>{
   const selectors=['.back-link','#player-status','.quest-toggle','#world-map-open','#npc-collection-open','.hud-bottom-left','.interaction-hint'];
   const channels=value=>{const m=value.match(/[0-9.]+/g)?.map(Number)||[];return m.slice(0,3);};

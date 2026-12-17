@@ -4,7 +4,14 @@ const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage();
  await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
- await page.waitForFunction(()=>window.WordQuestTest,{timeout:30000});
+ 
+await page.waitForFunction(()=>window.WordQuestGame&&window.WordQuestTest,{timeout:30000});
+const demoButton=page.locator('#demo-mode');
+if(await demoButton.isVisible().catch(()=>false)){
+ await demoButton.click();
+ await page.waitForFunction(()=>document.getElementById('auth-screen')?.hidden===true,{timeout:5000});
+}
+
  const results=await page.evaluate(()=>window.WordQuestTest.simulateAutoWalk?.());
  if(!results)throw new Error('WordQuestTest.simulateAutoWalk is missing');
  const ring=results.filter(r=>r.key!=='harbour_airport');
