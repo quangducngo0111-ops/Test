@@ -204,7 +204,7 @@
 }
 
 /* Put the tutorial in reserved empty space, not over the player or controls. */
-#tutorial-panel{left:50%!important;top:16px!important;bottom:auto!important;transform:translateX(-50%)!important;width:min(410px,calc(100vw - 740px))!important}
+#tutorial-panel{left:50%!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;width:min(410px,calc(100vw - 740px))!important}
 @media(max-width:850px){
  #tutorial-panel{left:max(250px,calc(100vw - 564px))!important;top:8px!important;bottom:auto!important;transform:none!important;width:min(400px,calc(100vw - 412px))!important;padding:8px 10px!important}
 }
