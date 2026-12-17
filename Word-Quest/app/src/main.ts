@@ -74,7 +74,7 @@ class Village extends P.Scene{
   };
   (window as any).WordQuestTravel.setCurrent('village');
   (window as any).WordQuestTest={
-   moveTo:(x:number,y:number)=>{this.player.setPosition(x,y);this.autoWalk=null;this.refreshView();},
+   moveTo:(x:number,y:number)=>{this.player.setPosition(x,y);this.autoWalk=null;this.cameras.main.centerOn(x,y);this.refreshView();},
    openPortal:()=>this.openPortal(),
    autoWalkTo:(key:string)=>this.autoWalkDistrict(key),
    getFps:()=>this.game.loop.actualFps,
@@ -259,8 +259,21 @@ class Village extends P.Scene{
   return sx>=0&&sx<=this.scale.width&&sy>=0&&sy<=this.scale.height;
  }
  reservedHudRects():any[]{
-  const w=this.scale.width,h=this.scale.height,rightW=this.mobile?142:194,rightH=this.mobile?195:285,leftW=this.mobile?235:305,leftH=this.mobile?150:160;
-  return [{left:8,top:8,right:leftW,bottom:leftH},{left:w-rightW-8,top:8,right:w-8,bottom:rightH},{left:0,top:h-150,right:this.mobile?150:350,bottom:h},{left:w-150,top:h-160,right:w,bottom:h}];
+  const w=this.scale.width,h=this.scale.height;
+  const rects:any[]=[
+   {left:0,top:0,right:this.mobile?260:345,bottom:this.mobile?175:185},
+   {left:w-(this.mobile?150:225),top:0,right:w,bottom:this.mobile?205:290},
+   {left:0,top:h-155,right:this.mobile?165:360,bottom:h},
+   {left:w-160,top:h-165,right:w,bottom:h}
+  ];
+  const selectors=['.back-link','#hud-quest','#player-status','#minimap-panel','.world-tools','#tutorial-panel','#objective-arrow','#interaction-hint','.hud-bottom-left','#district-banner'];
+  for(const sel of selectors){
+   const e=document.querySelector(sel) as HTMLElement|null;if(!e)continue;
+   const s=getComputedStyle(e),r=e.getBoundingClientRect();
+   if(s.display==='none'||s.visibility==='hidden'||r.width<1||r.height<1)continue;
+   rects.push({left:r.left-2,top:r.top-2,right:r.right+2,bottom:r.bottom+2});
+  }
+  return rects;
  }
  visibleLabelRects():any[]{
   const c=this.cameras.main;
