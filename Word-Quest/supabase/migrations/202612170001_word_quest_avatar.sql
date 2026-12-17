@@ -8,7 +8,8 @@ grant select (avatar) on public.profiles to authenticated;
 create or replace function public.save_student_avatar(
   p_gender text,
   p_hair text,
-  p_glasses text
+  p_glasses text,
+  p_outfit text default 'starter'
 ) returns jsonb
 language plpgsql
 security definer
@@ -23,6 +24,7 @@ begin
   end if;
   if p_gender not in ('male','female') then raise exception 'WQ_AVATAR_GENDER_INVALID'; end if;
   if p_glasses not in ('none','round','square') then raise exception 'WQ_AVATAR_GLASSES_INVALID'; end if;
+  if p_outfit not in ('starter','scholar','inventor') then raise exception 'WQ_AVATAR_OUTFIT_INVALID'; end if;
   if p_gender='male' and p_hair not in ('short','spiky','side') then
     raise exception 'WQ_AVATAR_HAIR_INVALID';
   end if;
@@ -34,7 +36,7 @@ begin
     'gender',p_gender,
     'hair',p_hair,
     'glasses',p_glasses,
-    'outfit',case when p_gender='male' then 'starter_male' else 'starter_female' end,
+    'outfit',p_outfit,
     'starter_claimed',true
   );
   update public.profiles set avatar=v_avatar where id=auth.uid();
@@ -42,5 +44,5 @@ begin
 end;
 $$;
 
-revoke all on function public.save_student_avatar(text,text,text) from public, anon;
-grant execute on function public.save_student_avatar(text,text,text) to authenticated;
+revoke all on function public.save_student_avatar(text,text,text,text) from public, anon;
+grant execute on function public.save_student_avatar(text,text,text,text) to authenticated;
