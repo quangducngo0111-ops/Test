@@ -107,3 +107,75 @@
 .quest-toggle,.quest-toggle b,.quest-details p,.quest-details small,.hud-bottom-left,.interaction-hint,.world-tools button{font-size:max(14px,calc(14px * var(--wq-ui-scale)))!important}.dialog p{font-size:max(16px,calc(16px * var(--wq-ui-scale)))!important}.world-modal-card header p,.zone-card small,.npc-entry small{font-size:14px!important}.zone-card b,.npc-entry b{font-size:16px!important}
 @media(max-width:850px){.district-banner{top:78px;font-size:18px}.world-tools{top:8px;right:8px}.world-tools button{font-size:14px;padding:8px}.hud-bottom-left{font-size:14px}.interaction-hint{font-size:14px}}
 @media(max-width:650px){.hud-top{height:60px;padding:7px}.brand-mark small{display:none}.world-tools{top:auto;right:8px;bottom:145px;flex-direction:column}.world-tools button{font-size:14px}.mobile-controls{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
+
+/* Compact overworld HUD v2: two non-overlapping columns; no gameplay title bar. */
+.hud-top{position:absolute!important;z-index:30!important;inset:16px 16px auto!important;height:auto!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:16px!important;padding:0!important;background:transparent!important;pointer-events:none!important}
+.hud-top>*{pointer-events:auto}
+.brand-mark{display:none!important}
+.hud-left-column{display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:min(310px,calc(100vw - 220px))}
+.back-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border:1px solid #c7e0ca;border-radius:12px;background:#0b281fee;color:#fff8e8;text-decoration:none;font-size:16px;font-weight:800;box-shadow:0 4px 12px #091b1540}
+.hud-quest{position:relative!important;top:auto!important;left:auto!important;width:100%!important;max-width:310px!important;margin:0!important;padding:0!important;border:1px solid #c7e0ca!important;border-radius:12px!important;background:#0b281fee!important;box-shadow:0 4px 12px #091b1540!important;overflow:visible!important;pointer-events:auto!important}
+.quest-toggle{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-height:44px!important;padding:9px 12px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#fff8e8!important;text-align:left!important;font:700 15px/1.35 'Be Vietnam Pro',system-ui,sans-serif!important;white-space:normal!important}
+.quest-kicker{flex:0 0 auto;color:#ffdc89;font-size:13px!important;font-weight:900;letter-spacing:.06em}
+.quest-toggle b{flex:1 1 auto!important;min-width:0!important;display:block!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;font-size:15px!important;line-height:1.35!important}
+.quest-toggle span:not(.quest-kicker){flex:0 0 auto;font-size:13px!important;color:#d8edce!important;white-space:nowrap}
+.quest-details{display:none;padding:0 12px 10px!important}
+.hud-quest.expanded .quest-details{display:block!important}
+.quest-details p,.quest-details small{font-size:14px!important;line-height:1.45;color:#f1f7e9!important}
+.player-status{display:flex!important;align-items:center;justify-content:flex-end;gap:9px!important;min-height:42px!important;padding:8px 11px!important;border:1px solid #c7e0ca!important;border-radius:12px!important;background:#0b281fee!important;color:#fff8e8!important;font-size:15px!important;white-space:nowrap;box-shadow:0 4px 12px #091b1540}
+.player-status #player-name{font-size:15px!important;color:#fff8e8}
+.player-status .coin-chip{font-size:14px!important;color:#ffe39b}
+.player-status button{padding:6px 9px;border:1px solid #e8d59b;border-radius:8px;background:#365b40;color:#fff8e8;font-size:14px;font-weight:800}
+.hud-right-column{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:184px}
+.minimap-panel{display:block;width:160px;height:120px;overflow:hidden;border:2px solid #d8c58d;border-radius:12px;background:#143b2e;box-shadow:0 5px 16px #071b1845}
+#minimap-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation;cursor:crosshair}
+.world-tools{position:relative!important;inset:auto!important;z-index:auto!important;display:flex!important;flex-direction:row!important;justify-content:space-between;gap:8px!important;width:160px}
+.world-tools button{display:flex;flex:1 1 0;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 8px;border:1px solid #c7e0ca;border-radius:10px;background:#0b281fee;color:#fff8e8;font-size:14px!important;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px #091b1540}
+.world-tools button span{display:inline;font-size:14px!important}
+.hud-bottom-left{z-index:10!important;font-size:14px!important;background:#0b281fee!important}
+.interaction-hint{z-index:12!important;font-size:14px!important}
+.objective-arrow{position:absolute;z-index:22;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;color:#fff7da;text-shadow:0 2px 4px #10291d}
+.objective-arrow[hidden]{display:none!important}
+.objective-arrow-icon{font-size:34px;line-height:1;color:#ffe28a;-webkit-text-stroke:1px #594522}
+.objective-arrow b{padding:3px 7px;border-radius:8px;background:#0b281fee;border:1px solid #e3cf92;font-size:14px;white-space:nowrap}
+.tutorial-panel{position:absolute;z-index:25;left:50%;bottom:22px;transform:translateX(-50%);width:min(390px,calc(100vw - 32px));padding:13px 15px;border:1px solid #e2cd8d;border-radius:14px;background:#0b281ff5;color:#fff8e8;box-shadow:0 8px 24px #081c1845}
+.tutorial-panel[hidden]{display:none!important}
+.tutorial-panel small{font-size:13px;font-weight:900;letter-spacing:.08em;color:#ffdc89}
+.tutorial-panel h2{font-size:16px;line-height:1.3;margin:5px 0}
+.tutorial-panel p{font-size:14px;line-height:1.4;margin:0 0 9px;color:#f2f6e7}
+.tutorial-panel>div{display:flex;justify-content:flex-end;gap:8px}
+.tutorial-panel button{min-height:36px;padding:7px 12px;border:1px solid #d7c78f;border-radius:9px;background:#315941;color:#fff8e8;font-size:14px;font-weight:800}
+#district-banner{z-index:15!important}
+@media(max-width:850px){
+ .hud-top{inset:8px 8px auto!important;gap:8px!important}
+ .hud-left-column{width:min(235px,calc(100vw - 160px))}
+ .back-link{min-height:36px;padding:7px 10px;font-size:15px}
+ .hud-quest{max-width:235px!important}
+ .quest-toggle{min-height:42px!important;padding:7px 9px!important;gap:6px!important}
+ .quest-kicker{font-size:12px!important}
+ .quest-toggle b{font-size:14px!important}
+ .quest-toggle span:not(.quest-kicker){font-size:12px!important}
+ .hud-right-column{width:132px;gap:6px}
+ .player-status{min-height:36px;padding:5px 7px!important;gap:5px!important}
+ .player-status #player-name{max-width:56px;overflow:hidden;text-overflow:clip;font-size:13px!important}
+ .player-status button{display:none}
+ .player-status .coin-chip{font-size:12px!important}
+ .minimap-panel{width:120px;height:90px}
+ .world-tools{width:120px;gap:6px!important}
+ .world-tools button{flex:0 0 54px;min-width:54px;min-height:36px;padding:5px;font-size:20px!important}
+ .world-tools button span{display:none!important}
+ .hud-bottom-left{display:none!important}
+ .mobile-controls{display:flex!important}
+ .tutorial-panel{bottom:118px;width:min(360px,calc(100vw - 28px));padding:10px 12px}
+ .tutorial-panel h2{font-size:15px}
+ .tutorial-panel p{font-size:14px}
+}
+@media(max-width:700px){
+ .hud-left-column{width:min(220px,calc(100vw - 145px))}
+ .hud-right-column{width:124px}
+ .player-status #player-name{max-width:48px}
+ .minimap-panel{width:120px;height:90px}
+ .world-tools{width:120px}
+ .quest-toggle{font-size:14px!important}
+ .tutorial-panel{bottom:110px}
+}
