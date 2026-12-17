@@ -135,20 +135,48 @@ class Village extends P.Scene {
       const b=this.add.rectangle(x+w/2,y+h/2,w-12,h-20,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);
     });
     m.getObjectLayer('Decorations').objects.forEach((o:any)=>{this.add.image(o.x,o.y,'tree').setOrigin(.5,.8).setDepth(o.y);const b=this.add.rectangle(o.x,o.y+6,14,12,0,0);this.physics.add.existing(b,true);this.physics.add.collider(this.player,b);});
+    // Dedicated two-tier portal court on the expanded east side of the village.
+    // The central avenue remains open; portals sit in ordered 4-by-2 groups.
+    const portalCourt=this.add.graphics().setDepth(1);
+    const drawPortalDeck=(x:number,y:number,w:number,h:number)=>{
+      portalCourt.fillStyle(0x385b43,0.72).fillRoundedRect(x-5,y-5,w+10,h+10,14);
+      portalCourt.fillStyle(0xb39a69,1).fillRoundedRect(x,y,w,h,10);
+      portalCourt.fillStyle(0xd2bf91,1).fillRoundedRect(x+5,y+5,w-10,h-10,8);
+      portalCourt.lineStyle(2,0x9a845c,0.85);
+      for(let xx=x+32;xx<x+w-8;xx+=32)portalCourt.lineBetween(xx,y+7,xx,y+h-7);
+      for(let yy=y+32;yy<y+h-8;yy+=32)portalCourt.lineBetween(x+7,yy,x+w-7,yy);
+      portalCourt.fillStyle(0xeee0b5,0.55);
+      for(let xx=x+14;xx<x+w-12;xx+=64)for(let yy=y+14;yy<y+h-12;yy+=64)portalCourt.fillRect(xx,yy,4,3);
+    };
+    drawPortalDeck(818,76,514,142);
+    drawPortalDeck(818,294,514,150);
+    // Low stone connector from the village's central road to the portal court.
+    portalCourt.fillStyle(0xc9ad77,1).fillRect(800,232,22,48);
+    portalCourt.fillStyle(0xe2c995,1).fillRect(800,237,22,3);
+    this.add.text(1075,91,'CỔNG DỊCH CHUYỂN',{
+      fontSize:'14px',fontFamily:'Arial, sans-serif',fontStyle:'bold',
+      color:'#fff5cf',stroke:'#244b38',strokeThickness:4,align:'center'
+    }).setOrigin(.5,0).setDepth(5);
+    this.add.text(1075,109,'CHỌN KHU HỌC TẬP ĐỂ KHÁM PHÁ',{
+      fontSize:'8px',fontFamily:'Arial, sans-serif',fontStyle:'bold',
+      color:'#fff8e7',stroke:'#31533a',strokeThickness:3,align:'center'
+    }).setOrigin(.5,0).setDepth(5);
+    const portalX=[874,1000,1126,1252];
+    const portalNames=['PHỐ CHỢ','PHỐ SIÊU THỊ','KHU BỆNH VIỆN','KHU TRƯỜNG HỌC','CẢNG & SÂN BAY','THUNG LŨNG XANH','CÔNG VIÊN CÔNG NGHỆ','PHỐ VĂN PHÒNG'];
     this.gates=WQ_ZONES.map((z:any,i:number)=>{
-      // Eight large, individually coloured portals across the central paved road.
-      const x=58+i*98, y=268;
-      const portal=this.add.image(x,y+14,'learning-portal-'+i).setOrigin(.5,1).setDepth(y+45).setScale(1.12);
+      const x=portalX[i%4], y=i<4?210:390;
+      const portal=this.add.image(x,y+14,'learning-portal-'+i).setOrigin(.5,1).setDepth(y+45).setScale(1.08);
       portal.setInteractive({useHandCursor:true});
       portal.on('pointerdown',()=>{
         this.mouseMoveActive=false;
         this.scene.start('Zone_'+z.key);
         (window as any).WordQuestTravel?.setCurrent(z.key);
       });
-      const label=this.add.text(x,y-67,'CỔNG '+(i+1)+' · '+z.label,{
-        fontSize:'9px',fontFamily:'Arial, sans-serif',fontStyle:'bold',
+      const label=this.add.text(x,y-72,'CỔNG '+(i+1)+'\\n'+portalNames[i],{
+        fontSize:'8px',fontFamily:'Arial, sans-serif',fontStyle:'bold',
         color:'#fff9e7',stroke:'#143a30',strokeThickness:4,
-        backgroundColor:'#173f35',padding:{x:5,y:4},align:'center'
+        backgroundColor:'#173f35',padding:{x:5,y:4},align:'center',
+        wordWrap:{width:116},lineSpacing:-1
       }).setOrigin(.5,1).setDepth(y+60);
       return {zoneKey:z.key,name:'Cổng '+z.title,x,y,portal,label};
     });

@@ -94,3 +94,7 @@
 
 /* Make the portal row readable behind the upper HUD. */
 .portal-row-label{font-weight:900}
+
+/* Expanded village canvas and responsive world presentation */
+#game-shell,#game-root{width:100vw!important;height:100dvh!important;min-width:100%!important}
+#game-root canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
