@@ -84,3 +84,5 @@ button,input{font:inherit}button{cursor:pointer}
 .ml-draggable-small .ml-letter{width:22px;height:22px}
 @media(max-width:760px){.ml-match-layout{grid-template-columns:1fr}.ml-answer-bank-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.ml-task-row{grid-template-columns:23px 40px minmax(45px,1fr) 64px;gap:6px;padding:8px}.ml-prompt-label{display:none}.ml-answer{width:64px}.ml-option-pair{grid-template-columns:1fr}}
+
+.ml-draggable[hidden]{display:none!important}
