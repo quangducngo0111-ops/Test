@@ -77,7 +77,7 @@ class Village extends P.Scene{
   (window as any).WordQuestTravel.setCurrent('village');
   (window as any).WordQuestTest={
    moveTo:(x:number,y:number)=>{this.player.setPosition(x,y);this.autoWalk=null;this.cameras.main.centerOn(x,y);this.refreshView();},
-   moveAndCenter:(px:number,py:number,cx:number,cy:number)=>{this.player.setPosition(px,py);this.player.setDepth(this.player.y+this.player.displayHeight/2+20);this.npcs.forEach((v:any)=>{v.sprite.setDepth(v.sprite.y+v.sprite.displayHeight/2+20);v.label.setDepth(v.sprite.depth+7);});this.autoWalk=null;this.cameras.main.stopFollow();this.cameras.main.centerOn(cx,cy);this.refreshView();},
+   moveAndCenter:(px:number,py:number,cx:number,cy:number)=>{this.player.setPosition(px,py);this.player.setDepth(this.player.y+this.player.displayHeight/2+1.01);this.npcs.forEach((v:any)=>{v.sprite.setDepth(v.sprite.y+v.sprite.displayHeight/2+1.01);v.label.setDepth(v.sprite.depth+7);});this.autoWalk=null;this.cameras.main.stopFollow();this.cameras.main.centerOn(cx,cy);const view=this.cameras.main.worldView;this.player.setPosition(view.x+view.width*.90,view.y+view.height*.65);this.player.setDepth(this.player.y+this.player.displayHeight/2+1.01);this.refreshView();},
    openPortal:()=>this.openPortal(),
    autoWalkTo:(key:string)=>this.autoWalkDistrict(key),
    getFps:()=>this.game.loop.actualFps,
@@ -86,6 +86,7 @@ class Village extends P.Scene{
    getWorldLabelDiagnostics:()=>this.worldLabels.map(v=>({text:v.text,kind:v.kind,visible:v.object.visible,rect:this.labelScreenRect(v.object),world:{x:v.object.x,y:v.object.y,width:v.object.width,height:v.object.height},camera:{scrollX:this.cameras.main.scrollX,scrollY:this.cameras.main.scrollY,viewX:this.cameras.main.worldView.x,viewY:this.cameras.main.worldView.y,zoom:this.cameras.main.zoom}})),
    getPlayerScreenRect:()=>{const r=this.player.getBounds(),c=this.cameras.main,v=c.worldView,z=c.zoom;return {left:(r.x-v.x)*z,top:(r.y-v.y)*z,right:(r.right-v.x)*z,bottom:(r.bottom-v.y)*z};},
    getCharacterDepthDiagnostics:()=>({player:{y:this.player.y,footY:this.player.y+this.player.displayHeight/2,depth:this.player.depth},npcs:this.npcs.map((v:any)=>({name:v.name,y:v.sprite.y,footY:v.sprite.y+v.sprite.displayHeight/2,depth:v.sprite.depth})),buildings:this.buildingSprites.map((b:any)=>({name:b.entry.name,baselineY:b.sprite.y,baselineDepth:b.sprite.y+1}))}),
+   getDoorDepthChecks:()=>this.buildingSprites.map((b:any)=>{const old={x:this.player.x,y:this.player.y,depth:this.player.depth};const e=b.entry,d=e.door,foot=b.sprite.y+1;this.player.setPosition(b.sprite.x-e.footprint.width/2+d.x+d.width/2,foot-this.player.displayHeight/2);this.player.setDepth(this.player.y+this.player.displayHeight/2+1.01);const result={name:e.name,playerFootY:this.player.y+this.player.displayHeight/2,buildingBaselineY:b.sprite.y,playerDepth:this.player.depth,buildingDepth:b.sprite.y+1,visibleInFront:this.player.depth>b.sprite.depth};this.player.setPosition(old.x,old.y);this.player.setDepth(old.depth);return result;}),
    getCameraTileView:()=>({width:this.cameras.main.worldView.width/CONFIG.tileSize,height:this.cameras.main.worldView.height/CONFIG.tileSize}),
    getObjectiveDiagnostics:()=>{const c=this.cameras.main,v=c.worldView,t=this.objectiveTarget,e=$('objective-arrow'),d=$('objective-distance'),a=e?.querySelector('.objective-arrow-icon') as HTMLElement|null;return {targetOnScreen:!!t&&t.x>=v.x&&t.x<=v.right&&t.y>=v.y&&t.y<=v.bottom,arrowVisible:!!e&&!e.hidden,distanceTransform:d?getComputedStyle(d).transform:'none',iconTransform:a?getComputedStyle(a).transform:'none'};},
    getVisibleWorldFeatures:()=>this.visibleWorldFeatures(),
@@ -125,7 +126,7 @@ class Village extends P.Scene{
   const p=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value])),n={...o,...p};
   const sprite=this.add.image(o.x,o.y,n.npcKey==='teacher_owl'?'owl':'npc'+(i%8));
   if(n.npcKey==='teacher_owl')sprite.setScale(1.12);
-  sprite.setDepth(sprite.y+sprite.displayHeight/2+20);
+  sprite.setDepth(sprite.y+sprite.displayHeight/2+1.01);
   const label=this.add.text(o.x,o.y-27,o.name,{fontFamily:'Be Vietnam Pro, sans-serif',fontSize:'16px',fontStyle:'bold',color:'#fffdf0',stroke:'#173927',strokeThickness:5,backgroundColor:'#173927',padding:{x:7,y:5}}).setOrigin(.5,1).setDepth(o.y+7).setVisible(false);
   this.worldLabels.push({object:label,text:o.name,kind:'npc'});
   n.sprite=sprite;n.label=label;return n;
@@ -364,11 +365,11 @@ class Village extends P.Scene{
    else {const dx=p.x-this.player.x,dy=p.y-this.player.y,d=Math.hypot(dx,dy);if(d<13){this.autoWalk.index++;if(this.autoWalk.index>=this.autoWalk.points.length){this.autoWalk=null;this.player.setVelocity(0,0);this.mouseMarker?.setVisible(false);toast('Đã đến nơi!');}}else{x=dx/d;y=dy/d;}}
   }
   const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}
-  this.player.setVelocity(x*CONFIG.walkSpeed,y*CONFIG.walkSpeed).setDepth(this.player.y+this.player.displayHeight/2+20);
+  this.player.setVelocity(x*CONFIG.walkSpeed,y*CONFIG.walkSpeed).setDepth(this.player.y+this.player.displayHeight/2+1.01);
   const near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<4.8*32).sort((a,b)=>a.d-b.d)[0];
   const pd=this.portal?P.Math.Distance.Between(this.player.x,this.player.y,this.portal.x,this.portal.y):Infinity;
   this.near=pd<120&&(!near||pd<near.d)?{portal:true,name:'Đá Dịch Chuyển'}:near?.v||null;
-  this.npcs.forEach(v=>{const d=P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y);v.label.setVisible(d<3*32||this.near===v);v.sprite.setDepth(v.sprite.y+v.sprite.displayHeight/2+20);v.label.setDepth(v.sprite.depth+7);});
+  this.npcs.forEach(v=>{const d=P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y);v.label.setVisible(d<3*32||this.near===v);v.sprite.setDepth(v.sprite.y+v.sprite.displayHeight/2+1.01);v.label.setDepth(v.sprite.depth+7);});
   const d=this.districts.find(v=>this.player.x>=v.x&&this.player.x<=v.x+v.width&&this.player.y>=v.y&&this.player.y<=v.y+v.height);
   const key=d?.key||'village';
   if(key!==this.activeDistrict){this.activeDistrict=key;(window as any).WordQuestTravel.setCurrent(key);const banner=$('district-banner');if(banner&&this.tutorialDone){banner.textContent=d?.name||'Quảng trường Làng';banner.classList.add('show');setTimeout(()=>banner.classList.remove('show'),1800);}}

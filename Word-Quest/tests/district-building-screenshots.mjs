@@ -61,6 +61,8 @@ try{
     const labels=window.WordQuestTest.getWorldLabelDiagnostics();
     const player=window.WordQuestTest.getPlayerScreenRect();
     const depth=window.WordQuestTest.getCharacterDepthDiagnostics();
+    const doorDepthChecks=window.WordQuestTest.getDoorDepthChecks();
+    const characterDepthMismatches=[depth.player,...depth.npcs].flatMap(ch=>depth.buildings.filter(b=>ch.footY>=b.baselineY?ch.depth<=b.baselineDepth:ch.depth>=b.baselineDepth).map(b=>({character:ch.name||'player',building:b.name,footY:ch.footY,baselineY:b.baselineY,depth:ch.depth,buildingDepth:b.baselineDepth})));
     const playerInFrontOfBuilding=depth.buildings.filter(b=>depth.player.footY>b.baselineY).every(b=>depth.player.depth>b.baselineDepth);
     const playerBehindNorthBuildings=depth.buildings.filter(b=>depth.player.footY<b.baselineY).every(b=>depth.player.depth<b.baselineDepth);
     const inside=r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;
@@ -71,12 +73,16 @@ try{
     const textOutsidePlate=visible.filter(e=>e.textRect.left<e.plateRect.left||e.textRect.right>e.plateRect.right||e.textRect.top<e.plateRect.top||e.textRect.bottom>e.plateRect.bottom).map(e=>e.name);
     const npcLabels=labels.filter(l=>l.kind==='npc'&&l.visible);
     const npcSignOverlaps=npcLabels.flatMap(n=>visible.filter(e=>intersects(e.plateRect,n.rect)).map(e=>({npc:n.text,building:e.name})));
-    return {visibleCount:visible.length,visibleSigns:visible.map(e=>e.name),signPlayerOverlaps,clipped,textOutsidePlate,npcLabels:npcLabels.map(n=>n.text),npcSignOverlaps,player,depth,playerInFrontOfBuilding,playerBehindNorthBuildings,all:entries.map(e=>({name:e.name,visible:e.visible,textPixels:e.textPixels,signCoversDoor:e.signCoversDoor,plateWidthRatio:e.plateWidthRatio,plateHeightRatio:e.plateHeightRatio,plateRect:e.plateRect,textRect:e.textRect}))};
+    return {visibleCount:visible.length,visibleSigns:visible.map(e=>e.name),signPlayerOverlaps,clipped,textOutsidePlate,npcLabels:npcLabels.map(n=>n.text),npcSignOverlaps,player,depth,doorDepthChecks,characterDepthMismatches,playerInFrontOfBuilding,playerBehindNorthBuildings,all:entries.map(e=>({name:e.name,visible:e.visible,textPixels:e.textPixels,signCoversDoor:e.signCoversDoor,plateWidthRatio:e.plateWidthRatio,plateHeightRatio:e.plateHeightRatio,plateRect:e.plateRect,textRect:e.textRect}))};
    },request.key);
    const visible= audit.visibleCount;
    if(visible!==4)failures.push(size.width+'x'+size.height+' '+request.key+': expected all four building signs visible at this district view, got '+visible+' ('+audit.visibleSigns.join(', ')+')');
    if(audit.signPlayerOverlaps.length)failures.push(size.width+'x'+size.height+' '+request.key+': sign covers player: '+audit.signPlayerOverlaps.join(','));
    if(!audit.playerInFrontOfBuilding||!audit.playerBehindNorthBuildings)failures.push(size.width+'x'+size.height+' '+request.key+': player y-sort does not follow foot position relative to building baseline');
+   if(audit.characterDepthMismatches.length)failures.push(size.width+'x'+size.height+' '+request.key+': character y-sort mismatch '+JSON.stringify(audit.characterDepthMismatches));
+   const badDoorDepth=audit.doorDepthChecks.filter(d=>!d.visibleInFront);
+   if(badDoorDepth.length)failures.push(size.width+'x'+size.height+' '+request.key+': player would be hidden at door '+badDoorDepth.map(d=>d.name).join(','));
+   if(audit.player.left<0||audit.player.top<0||audit.player.right>size.width||audit.player.bottom>size.height)failures.push(size.width+'x'+size.height+' '+request.key+': player is clipped by viewport '+JSON.stringify(audit.player));
    if(audit.clipped.length)failures.push(size.width+'x'+size.height+' '+request.key+': sign/text clipped: '+audit.clipped.join(','));
    if(audit.textOutsidePlate.length)failures.push(size.width+'x'+size.height+' '+request.key+': text extends outside plate: '+audit.textOutsidePlate.join(','));
    if(audit.npcSignOverlaps.length)failures.push(size.width+'x'+size.height+' '+request.key+': NPC name tag intersects a building plate: '+JSON.stringify(audit.npcSignOverlaps));
