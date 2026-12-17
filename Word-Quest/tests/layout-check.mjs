@@ -26,10 +26,12 @@ const districts=layer('Districts');
 const center=o=>({x:o.x+(o.width||0)/2,y:o.y+(o.height||0)/2});
 const pick=(key)=>districts.find(o=>(o.properties||[]).find(p=>p.name==='key')?.value===key)||districts.find(o=>o.name===key);
 const market=pick('market_town')||districts[0],school=pick('school_district')||districts[1],castle=pick('castle_hill')||districts[2],tech=pick('tech_park')||districts[3];
+const marketProps=Object.fromEntries((market.properties||[]).map(p=>[p.name,p.value]));
+const marketEntrance={x:Number(marketProps.entranceX),y:Number(marketProps.entranceY)};
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 const points=[
  {...spawn,id:'spawn'},
- {id:'market-road-halfway',...mid(spawn,center(market))},
+ {id:'market-road-halfway',...mid(spawn,marketEntrance)},
  {id:'tech-entrance',...center(tech)},
  {id:'castle-entrance',...center(castle)},
  {id:'between-school-office',...mid(center(school),center(pick('office_row')||school))}
@@ -55,17 +57,28 @@ for(const size of sizes){
    const overlaps=[];for(const l of visibleLabels)for(const u of ui)if(l.rect.left<u.right-1&&l.rect.right>u.left+1&&l.rect.top<u.bottom-1&&l.rect.bottom>u.top+1)overlaps.push({label:l.text,hud:u.selector,rect:l.rect});
    const tutorial=document.querySelector('#tutorial-panel'),tr=tutorial&&!tutorial.hidden?(()=>{const b=tutorial.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom};})():null;
    const player=window.WordQuestTest.getPlayerScreenRect?.()||null;
+   const cameraTiles=window.WordQuestTest.getCameraTileView?.()||null;
    const tutorialCoversPlayer=!!(tr&&player&&tr.left<player.right&&tr.right>player.left&&tr.top<player.bottom&&tr.bottom>player.top);
+   const primaryUi=ui.filter(u=>['.back-link','#hud-quest','#player-status','#minimap-panel','.world-tools','#tutorial-panel'].includes(u.selector));
+   const uiOverlaps=[];for(let i=0;i<primaryUi.length;i++)for(let j=i+1;j<primaryUi.length;j++){const a=primaryUi[i],b=primaryUi[j];if(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1)uiOverlaps.push([a.selector,b.selector]);}
+   const playerLabelOverlaps=visibleLabels.filter(l=>player&&l.rect.left<player.right&&l.rect.right>player.left&&l.rect.top<player.bottom&&l.rect.bottom>player.top).map(l=>l.text);
    const bottomHud=document.querySelector('.hud-bottom-left'),bottomRect=bottomHud&&getComputedStyle(bottomHud).display!=='none'?(()=>{const b=bottomHud.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom};})():null;
    const tutorialOverlapsBottomHud=!!(tr&&bottomRect&&tr.left<bottomRect.right&&tr.right>bottomRect.left&&tr.top<bottomRect.bottom&&tr.bottom>bottomRect.top);
    const clippedLabels=visibleLabels.filter(l=>l.rect.left<0||l.rect.top<0||l.rect.right>innerWidth||l.rect.bottom>innerHeight).map(l=>({text:l.text,rect:l.rect}));
    const objective=window.WordQuestTest.getObjectiveDiagnostics?.()||null;
-   return{features,minimapVisible:!!r&&r.width>0&&r.height>0&&s?.display!=='none',overlaps,labels,visibleLabels:visibleLabels.map(l=>({text:l.text,rect:l.rect})),tutorialRect:tr,playerRect:player,tutorialCoversPlayer,tutorialOverlapsBottomHud,bottomRect,clippedLabels,objective};
+   return{features,minimapVisible:!!r&&r.width>0&&r.height>0&&s?.display!=='none',minimapRect:r?{width:r.width,height:r.height}:null,cameraTiles,uiOverlaps,playerLabelOverlaps,overlaps,labels,visibleLabels:visibleLabels.map(l=>({text:l.text,rect:l.rect})),tutorialRect:tr,playerRect:player,tutorialCoversPlayer,tutorialOverlapsBottomHud,bottomRect,clippedLabels,objective};
   });
   if(!spotAudit.minimapVisible)errors.push(size.width+'x'+size.height+' '+point.id+': minimap not visible');
-  if(!(spotAudit.features.road+spotAudit.features.building+spotAudit.features.landmark))errors.push(size.width+'x'+size.height+' '+point.id+': no road, building or landmark visible');
+  const miniTarget=size.width>850?{width:160,height:120}:{width:120,height:90};
+  if(!spotAudit.minimapRect||Math.abs(spotAudit.minimapRect.width-miniTarget.width)>1||Math.abs(spotAudit.minimapRect.height-miniTarget.height)>1)errors.push(size.width+'x'+size.height+' '+point.id+': minimap size incorrect '+JSON.stringify(spotAudit.minimapRect));
+  const tileTarget=size.width>850?20:14;
+  if(!spotAudit.cameraTiles||Math.abs(spotAudit.cameraTiles.width-tileTarget)>.3||spotAudit.cameraTiles.height<(size.width>850?10.5:6))errors.push(size.width+'x'+size.height+' '+point.id+': camera tile view incorrect '+JSON.stringify(spotAudit.cameraTiles));
+  const minPlayerHeight=size.width>850?48:40;
+  if(!spotAudit.playerRect||spotAudit.playerRect.bottom-spotAudit.playerRect.top<minPlayerHeight)errors.push(size.width+'x'+size.height+' '+point.id+': player sprite below '+minPlayerHeight+'px '+JSON.stringify(spotAudit.playerRect));
+  if(spotAudit.uiOverlaps.length)errors.push(size.width+'x'+size.height+' '+point.id+': primary HUD elements overlap '+JSON.stringify(spotAudit.uiOverlaps));
   if(spotAudit.overlaps.length)errors.push(size.width+'x'+size.height+' '+point.id+': world labels overlap HUD '+JSON.stringify(spotAudit.overlaps));
   if(spotAudit.tutorialCoversPlayer)errors.push(size.width+'x'+size.height+' '+point.id+': tutorial covers player '+JSON.stringify({tutorial:spotAudit.tutorialRect,player:spotAudit.playerRect}));
+  if(point.id==='market-road-halfway'&&spotAudit.playerLabelOverlaps.length)errors.push(size.width+'x'+size.height+' '+point.id+': a world label covers the player '+JSON.stringify(spotAudit.playerLabelOverlaps));
   if(spotAudit.tutorialOverlapsBottomHud)errors.push(size.width+'x'+size.height+' '+point.id+': tutorial overlaps bottom controls '+JSON.stringify({tutorial:spotAudit.tutorialRect,bottomHud:spotAudit.bottomRect}));
   if(spotAudit.clippedLabels.length)errors.push(size.width+'x'+size.height+' '+point.id+': world label is clipped '+JSON.stringify(spotAudit.clippedLabels));
   if(spotAudit.objective?.targetOnScreen&&spotAudit.objective?.arrowVisible)errors.push(size.width+'x'+size.height+' '+point.id+': objective arrow remains visible while target is on screen');

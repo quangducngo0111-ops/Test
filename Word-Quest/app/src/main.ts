@@ -81,6 +81,7 @@ class Village extends P.Scene{
    getVisibleWorldLabelRects:()=>this.visibleLabelRects(),
    getWorldLabelDiagnostics:()=>this.worldLabels.map(v=>({text:v.text,kind:v.kind,visible:v.object.visible,rect:this.labelScreenRect(v.object),world:{x:v.object.x,y:v.object.y,width:v.object.width,height:v.object.height},camera:{scrollX:this.cameras.main.scrollX,scrollY:this.cameras.main.scrollY,viewX:this.cameras.main.worldView.x,viewY:this.cameras.main.worldView.y,zoom:this.cameras.main.zoom}})),
    getPlayerScreenRect:()=>{const r=this.player.getBounds(),c=this.cameras.main,v=c.worldView,z=c.zoom;return {left:(r.x-v.x)*z,top:(r.y-v.y)*z,right:(r.right-v.x)*z,bottom:(r.bottom-v.y)*z};},
+   getCameraTileView:()=>({width:this.cameras.main.worldView.width/CONFIG.tileSize,height:this.cameras.main.worldView.height/CONFIG.tileSize}),
    getObjectiveDiagnostics:()=>{const c=this.cameras.main,v=c.worldView,t=this.objectiveTarget,e=$('objective-arrow'),d=$('objective-distance'),a=e?.querySelector('.objective-arrow-icon') as HTMLElement|null;return {targetOnScreen:!!t&&t.x>=v.x&&t.x<=v.right&&t.y>=v.y&&t.y<=v.bottom,arrowVisible:!!e&&!e.hidden,distanceTransform:d?getComputedStyle(d).transform:'none',iconTransform:a?getComputedStyle(a).transform:'none'};},
    getVisibleWorldFeatures:()=>this.visibleWorldFeatures(),
    simulateAutoWalk:()=>this.simulateTravelTimes()
