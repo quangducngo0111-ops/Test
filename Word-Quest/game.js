@@ -530,14 +530,18 @@ class Village extends P.Scene {
         }
         return rects;
     }
+    labelScreenRect(o) {
+        const c = this.cameras.main, b = o.getBounds(), z = c.zoom;
+        const left = (b.x - c.scrollX) * z, top = (b.y - c.scrollY) * z, w = b.width * z, h = b.height * z;
+        return { left, top, right: left + w, bottom: top + h };
+    }
     visibleLabelRects() {
-        const c = this.cameras.main;
-        return this.worldLabels.filter(v => v.object.visible).map(v => { const o = v.object, zoom = c.zoom, w = o.width * zoom, h = o.height * zoom, left = (o.x - c.scrollX) * zoom - w * o.originX, top = (o.y - c.scrollY) * zoom - h * o.originY; return { left, top, right: left + w, bottom: top + h, text: v.text, kind: v.kind }; });
+        return this.worldLabels.filter(v => v.object.visible).map(v => ({ ...this.labelScreenRect(v.object), text: v.text, kind: v.kind }));
     }
     updateWorldLabels() {
-        const c = this.cameras.main, guards = this.reservedHudRects();
+        const guards = this.reservedHudRects();
         this.worldLabels.forEach(v => {
-            const o = v.object, w = o.width * c.zoom, h = o.height * c.zoom, left = (o.x - c.scrollX) * c.zoom - w * o.originX, top = (o.y - c.scrollY) * c.zoom - h * o.originY, r = { left, top, right: left + w, bottom: top + h };
+            const o = v.object, r = this.labelScreenRect(o);
             const inside = r.right >= 0 && r.bottom >= 0 && r.left <= this.scale.width && r.top <= this.scale.height;
             const covered = guards.some(g => r.left < g.right && r.right > g.left && r.top < g.bottom && r.bottom > g.top);
             const nearby = v.kind !== 'npc' || P.Math.Distance.Between(this.player.x, this.player.y, o.x, o.y) < 8 * 32;
