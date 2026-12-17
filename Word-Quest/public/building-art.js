@@ -69,7 +69,7 @@ function drawIcon(c,icon,x,y,stroke){
 }
 function drawSignature(c,e,b){
  const p=e.palette,fp=e.footprint,mid=fp.width/2,y=fp.height;
- const roofTop=b.y-p.parts.roofHeight;
+ const roofTop=b.y-e.parts.roofHeight;
  const signature=e.parts.signature;
  if(signature.includes("awning-crates")||signature.includes("food-awning")||signature.includes("veg-crates")){
   const ax=b.x+4,ay=b.y+20,aw=b.w-8,ah=12;rect(c,ax,ay,aw,ah,p.accent,p.outline,2);
