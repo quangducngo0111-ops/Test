@@ -30,6 +30,7 @@ const points=[
 const out='docs/screenshots';
 await fs.mkdir(out,{recursive:true});
 const report=[];
+const spotReports=[];
 const visibleSelectors=['.back-link','#hud-quest','#player-status','#minimap-panel','#minimap-canvas','.world-tools','#world-map-open','#npc-collection-open'];
 function intersects(a,b){return a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;}
 for(const size of sizes){
@@ -49,7 +50,7 @@ for(const size of sizes){
   if(!spotAudit.minimapVisible)errors.push(size.width+'x'+size.height+' '+point.id+': minimap not visible');
   if(!(spotAudit.features.road+spotAudit.features.building+spotAudit.features.landmark))errors.push(size.width+'x'+size.height+' '+point.id+': no road, building or landmark visible');
   if(spotAudit.overlaps.length)errors.push(size.width+'x'+size.height+' '+point.id+': world labels overlap HUD '+JSON.stringify(spotAudit.overlaps));
-  report.push({viewport:size,spot:point.id,spotAudit});
+  spotReports.push({viewport:size,spot:point.id,spotAudit});
   await page.screenshot({path:path.join(out,point.id+'-'+size.width+'x'+size.height+'.png')});
  }
  const audit=await page.evaluate((selectors)=>{
@@ -91,7 +92,7 @@ for(const size of sizes){
  for(const [s,r] of Object.entries(audit.rects)){if(r&&(r.left<0||r.top<0||r.right>size.width+1||r.bottom>size.height+1))fail.push('HUD element clipped outside viewport: '+s);}
  report.push({viewport:size,fail,audit});
 }
-await fs.writeFile(path.join(out,'layout-report.json'),JSON.stringify({errors,report},null,2));
+await fs.writeFile(path.join(out,'layout-report.json'),JSON.stringify({errors,spotReports,report},null,2));
 await browser.close();
 for(const item of report)for(const message of item.fail)errors.push(item.viewport.width+'x'+item.viewport.height+': '+message);
 if(errors.length){console.error('HUD_LAYOUT_FAILURES');for(const e of errors)console.error(' - '+e);console.error('Report: '+path.join(out,'layout-report.json'));process.exit(1);}
