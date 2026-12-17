@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),cfg=window.WORD_QUEST_CONFIG||{},sdk=window.supabase;
-let client=null,profile=null,ready=false,sessionId=null,questions=[],qi=0,selected='',npcName='',currentNpcKey='';
+let client=null,profile=null,ready=false,sessionId=null,questions=[],qi=0,selected='',npcName='',currentNpcKey='',pendingRecoveryCode='',pendingRecoveryNote='';
 const show=(id,on)=>{const e=$(id);if(e)e.hidden=!on},text=(id,value)=>{const e=$(id);if(e)e.textContent=value};
 const norm=s=>String(s||'').trim().replace(/\s+/g,' ');
 const portal=()=>{try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch{return null}};
@@ -50,11 +50,11 @@ async function register(e){
   if(!$('auth-recovery-wrap').hidden){
    const {data,error}=await client.rpc('recover_student',{p_display_name:name,p_class_id:classId,p_recovery_code:String($('auth-recovery').value||'').trim().toUpperCase()});if(error)throw error;
    profile=data;ready=true;show('auth-screen',false);setHud();
-   const fresh=await client.rpc('rotate_recovery_code');if(!fresh.error&&fresh.data)codeScreen(fresh.data,'Đã khôi phục nhân vật. Đây là mã khôi phục mới; mã cũ không còn hiệu lực.');
+   const fresh=await client.rpc('rotate_recovery_code');if(!fresh.error&&fresh.data){pendingRecoveryCode=fresh.data;pendingRecoveryNote='Đã khôi phục nhân vật. Đây là mã khôi phục mới; mã cũ không còn hiệu lực.';}if(!profile.avatar)showAvatarSetup();else if(pendingRecoveryCode){const code=pendingRecoveryCode,note=pendingRecoveryNote;pendingRecoveryCode='';pendingRecoveryNote='';codeScreen(code,note);}
   }else{
    const recovery=code(),{data,error}=await client.rpc('create_student',{p_display_name:name,p_class_id:classId,p_play_style:style,p_recovery_code:recovery});
    if(error){if(String(error.message).includes('WQ_NAME_EXISTS')){show('auth-recovery-wrap',true);$('auth-recovery')?.focus();btn.textContent='Khôi phục nhân vật';text('auth-error','Tên này đã có trong lớp. Nhập mã khôi phục 6 ký tự để vào đúng nhân vật.');return}throw error}
-   profile=data;ready=true;show('auth-screen',false);setHud();codeScreen(recovery,'Nhân vật đã được tạo. Hãy lưu mã này trước khi vào làng; máy chủ chỉ lưu mã dạng hash.');
+   profile=data;ready=true;show('auth-screen',false);setHud();pendingRecoveryCode=recovery;pendingRecoveryNote='Nhân vật đã được tạo. Hãy lưu mã này trước khi vào làng; máy chủ chỉ lưu mã dạng hash.';showAvatarSetup();
   }
  }catch(err){const m=String(err.message||err);text('auth-error',m.includes('WQ_RECOVERY_RATE_LIMIT')?'Bạn đã thử quá nhiều lần. Hãy đợi 15 phút.':m.includes('WQ_RECOVERY_INVALID')?'Mã khôi phục chưa đúng. Hãy kiểm tra lại.':'Không thể lưu nhân vật: '+m)}
  finally{if(btn){btn.disabled=false;if($('auth-recovery-wrap').hidden)btn.textContent='Tạo nhân vật & vào làng';else btn.textContent='Khôi phục nhân vật'}}
@@ -84,14 +84,14 @@ async function openNpcQuiz(topic,name,npcKey,personality){
 }
 async function rotateCode(){if(!ready||!client)return;const b=$('profile-open');if(b)b.disabled=true;try{const {data,error}=await client.rpc('rotate_recovery_code');if(error)throw error;codeScreen(data,'Đây là mã mới. Mã cũ đã bị vô hiệu hóa. Hãy lưu mã này ở nơi an toàn.')}catch(e){toast('Không tạo được mã: '+e.message)}finally{if(b)b.disabled=false}}
 function fillAvatarHair(){const g=$('avatar-gender')?.value||'male',s=$('avatar-hair');if(!s)return;const a=g==='female'?[['ponytail','Tóc buộc cao'],['long','Tóc dài'],['bob','Tóc bob']]:[['short','Tóc ngắn'],['spiky','Tóc dựng'],['side','Tóc rẽ ngôi']];s.replaceChildren();a.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;s.append(o)});}
-function avatarChoice(){const gender=$('avatar-gender')?.value||'male';return {gender,hair:$('avatar-hair')?.value||(gender==='female'?'ponytail':'short'),glasses:$('avatar-glasses')?.value||'round',outfit:gender==='female'?'starter_female':'starter_male',starter_claimed:true};}
+function avatarChoice(){const gender=$('avatar-gender')?.value||'male';return {gender,hair:$('avatar-hair')?.value||(gender==='female'?'ponytail':'short'),glasses:$('avatar-glasses')?.value||'round',outfit:$('avatar-outfit')?.value||'starter',starter_claimed:true};}
 function previewAvatar(){const c=$('avatar-preview'),x=c?.getContext('2d');if(!c||!x||!window.WQAvatarRenderer)return;const s=window.WQAvatarRenderer.draw(avatarChoice());x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;x.fillStyle='#e8efdc';x.fillRect(0,0,c.width,c.height);x.drawImage(s,28,12,64,80);text('avatar-outfit-name',avatarChoice().gender==='female'?'Bộ thám hiểm nữ':'Bộ thám hiểm nam');}
-function showAvatarSetup(){fillAvatarHair();$('avatar-glasses').value='round';previewAvatar();show('avatar-screen',true);}
-async function saveAvatar(){const a=avatarChoice(),btn=$('avatar-save');text('avatar-error','');if(btn){btn.disabled=true;btn.textContent='Đang lưu...'}try{if(ready&&client){const {data,error}=await client.rpc('save_student_avatar',{p_gender:a.gender,p_hair:a.hair,p_glasses:a.glasses});if(error)throw error;profile.avatar=data;}else{try{localStorage.setItem('wq_demo_avatar',JSON.stringify(a))}catch{}}window.WordQuestAvatar=a;window.dispatchEvent(new CustomEvent('wq-avatar-updated',{detail:a}));show('avatar-screen',false);toast('Nhân vật đã sẵn sàng. Chúc em khám phá vui vẻ!')}catch(e){text('avatar-error','Không lưu được diện mạo: '+(e.message||String(e)));}finally{if(btn){btn.disabled=false;btn.textContent='Xác nhận nhân vật & vào game'}}}
+function showAvatarSetup(){fillAvatarHair();$('avatar-glasses').value='round';if($('avatar-outfit'))$('avatar-outfit').value='starter';previewAvatar();show('avatar-screen',true);}
+async function saveAvatar(){const a=avatarChoice(),btn=$('avatar-save');text('avatar-error','');if(btn){btn.disabled=true;btn.textContent='Đang lưu...'}try{if(ready&&client){const {data,error}=await client.rpc('save_student_avatar',{p_gender:a.gender,p_hair:a.hair,p_glasses:a.glasses,p_outfit:a.outfit});if(error)throw error;profile.avatar=data;}else{try{localStorage.setItem('wq_demo_avatar',JSON.stringify(a))}catch{}}window.WordQuestAvatar=a;window.dispatchEvent(new CustomEvent('wq-avatar-updated',{detail:a}));show('avatar-screen',false);if(pendingRecoveryCode){const code=pendingRecoveryCode,note=pendingRecoveryNote;pendingRecoveryCode='';pendingRecoveryNote='';codeScreen(code,note);}else toast('Nhân vật đã sẵn sàng. Chúc em khám phá vui vẻ!')}catch(e){text('avatar-error','Không lưu được diện mạo: '+(e.message||String(e)));}finally{if(btn){btn.disabled=false;btn.textContent='Xác nhận nhân vật & vào game'}}}
 function setup(){
  $('auth-form')?.addEventListener('submit',register);
  $('demo-mode')?.addEventListener('click',enterDemo);
- $('code-close')?.addEventListener('click',()=>{show('code-screen',false);if(ready&&!profile?.avatar)showAvatarSetup();});$('avatar-gender')?.addEventListener('change',()=>{fillAvatarHair();previewAvatar();});$('avatar-hair')?.addEventListener('change',previewAvatar);$('avatar-glasses')?.addEventListener('change',previewAvatar);$('avatar-save')?.addEventListener('click',saveAvatar);
+ $('code-close')?.addEventListener('click',()=>{show('code-screen',false);if(ready&&!profile?.avatar)showAvatarSetup();});$('avatar-gender')?.addEventListener('change',()=>{fillAvatarHair();previewAvatar();});$('avatar-outfit')?.addEventListener('change',previewAvatar);$('avatar-hair')?.addEventListener('change',previewAvatar);$('avatar-glasses')?.addEventListener('change',previewAvatar);$('avatar-save')?.addEventListener('click',saveAvatar);
  $('profile-open')?.addEventListener('click',rotateCode);
  $('quiz-submit')?.addEventListener('click',submitAnswer);$('quiz-next')?.addEventListener('click',nextQuestion);$('quiz-close')?.addEventListener('click',()=>show('quiz-dialog',false));
  $('dialog-close')?.addEventListener('click',()=>show('dialog',false));$('dialog-continue')?.addEventListener('click',()=>show('dialog',false));
