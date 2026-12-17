@@ -9,11 +9,7 @@ const progressKey='SC_MAP_LABELLING_V1_'+identity();
 const all=()=>{try{return JSON.parse(localStorage.getItem(progressKey)||'{}')}catch(e){return {}}};
 function saveLesson(s){const p=all();p[id]=s;localStorage.setItem(progressKey,JSON.stringify(p));}
 function fresh(){return {phase:1,vocabPlayed:[],answersA:{},answersB:{},mapAnswers:{},verifiedA:false,verifiedB:false,complete:false};}
-let states=all(),state=states[id]||fresh();
-const previous=id==='01'?null:String(Number(id)-1).padStart(2,'0');
-if(previous&&!states[previous]?.complete){
- $('app').innerHTML='<section class="ml-card"><h2>Bài này đang được khóa</h2><p class="ml-muted">Hoàn thành Bài '+previous+' trước khi chuyển sang bài tiếp theo nhé.</p><a class="ml-link" href="../">Quay lại danh sách bài</a></section>';return;
-}
+let states=all(),state=states[id]||fresh(),pendingPick=null;
 function persist(){saveLesson(state);}
 function speak(text){
  if(!('speechSynthesis' in window)){alert('Trình duyệt này chưa hỗ trợ phát audio. Hãy thử Chrome hoặc Edge.');return;}
@@ -35,13 +31,14 @@ function renderVocab(){
  base('Từ vựng','Giữ nguyên bảng từ vựng; bấm biểu tượng loa cạnh mỗi cụm từ để nghe cách đọc.','<section class="ml-card"><h2>Phase 1 · Vocabulary</h2><p class="ml-muted">'+played+'/'+lesson.vocabulary.length+' từ/cụm từ đã được nghe.</p><div style="overflow-x:auto;margin-top:14px"><table class="ml-table"><thead><tr><th>No.</th><th>Vocabulary</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+actions('Hoàn thành phase 1',!ready,false)+'<p class="ml-feedback '+(ready?'good':'')+'">'+(ready?'Đã nghe đủ toàn bộ từ vựng. Bạn có thể sang Bài tập A.':'Hãy nghe tất cả các mục từ vựng để mở phase tiếp theo.')+'</p></section>');
 }
 function renderA(){
- const choices=lesson.a.choices.map(c=>'<div class="ml-choice"><span class="ml-letter">'+esc(c[0])+'</span><span>'+esc(c[1])+'</span></div>').join('');
- const qs=lesson.a.items.map((it,i)=>'<div class="ml-question"><span class="ml-qnum">'+(i+1)+'.</span><div class="ml-audio-prompt">'+audioButton(it[0])+'<span class="ml-muted">Nghe cụm từ</span></div><label class="ml-muted">Đáp án <input class="ml-answer '+(state.verifiedA?(state.answersA[i]?.toUpperCase()===it[1]?'correct':'wrong'):'')+'" data-answer="A" data-index="'+i+'" maxlength="1" value="'+esc(state.answersA[i]||'')+'" placeholder="A–H" aria-label="Đáp án câu '+(i+1)+'"></label></div>').join('');
- base('Bài tập A',lesson.a.instruction,'<section class="ml-card"><h2>Phase 2 · Vocabulary Check A</h2><p class="ml-muted">'+esc(lesson.a.instruction)+'</p><h3 style="margin-top:17px">Các lựa chọn nghĩa</h3><div class="ml-choices">'+choices+'</div><h3>Nghe và nhập chữ cái tương ứng</h3>'+qs+'<div class="ml-actions"><button class="ml-btn secondary" data-check="A">Kiểm tra đáp án</button><span class="ml-muted">Đúng tất cả để mở phase tiếp theo.</span></div><div id="feedback" class="ml-feedback"></div>'+actions('Sang phase 3',!state.verifiedA,true)+'</section>');
+ const bank=lesson.a.choices.map(c=>'<button type="button" class="ml-draggable" draggable="true" data-drag-letter="'+esc(c[0])+'" data-drag-kind="A"><span class="ml-letter">'+esc(c[0])+'</span><span>'+esc(c[1])+'</span></button>').join('');
+ const qs=lesson.a.items.map((it,i)=>'<div class="ml-task-row"><span class="ml-qnum">'+(i+1)+'.</span>'+audioButton(it[0])+'<span class="ml-muted ml-prompt-label">Nghe cụm từ</span><input class="ml-answer '+(state.verifiedA?(state.answersA[i]?.toUpperCase()===it[1]?'correct':'wrong'):'')+'" data-answer="A" data-index="'+i+'" maxlength="1" value="'+esc(state.answersA[i]||'')+'" placeholder="Thả" aria-label="Thả đáp án câu '+(i+1)+'"></div>').join('');
+ base('Bài tập A',lesson.a.instruction,'<section class="ml-card"><h2>Phase 2 · Vocabulary Check A</h2><p class="ml-muted">'+esc(lesson.a.instruction)+' Kéo đáp án ở cột bên phải vào ô tương ứng bên trái.</p><div class="ml-match-layout"><section class="ml-match-left"><h3>Audio và ô đáp án</h3>'+qs+'</section><aside class="ml-match-right"><h3>Kéo đáp án vào ô</h3><div class="ml-answer-bank">'+bank+'</div></aside></div><div class="ml-actions"><button class="ml-btn secondary" data-check="A">Kiểm tra đáp án</button><span class="ml-muted">Cần đúng tất cả để mở phase tiếp theo.</span></div><div id="feedback" class="ml-feedback"></div>'+actions('Sang phase 3',!state.verifiedA,true)+'</section>');
 }
 function renderB(){
- const qs=lesson.b.items.map((it,i)=>'<div class="ml-question"><span class="ml-qnum">'+(i+1)+'.</span><div class="ml-audio-prompt">'+audioButton(it[0])+'<span class="ml-muted">Nghe tình huống</span></div><label class="ml-muted">Đáp án <input class="ml-answer '+(state.verifiedB?(state.answersB[i]?.toUpperCase()===it[2]?'correct':'wrong'):'')+'" data-answer="B" data-index="'+i+'" maxlength="1" value="'+esc(state.answersB[i]||'')+'" placeholder="A/B" aria-label="Đáp án câu '+(i+1)+'"></label><div class="ml-optionrow">'+it[1].map(o=>'<div class="ml-option"><span class="ml-letter">'+esc(o[0])+'</span>'+esc(o[1])+'</div>').join('')+'</div></div>').join('');
- base('Bài tập B',lesson.b.instruction,'<section class="ml-card"><h2>Phase 3 · Vocabulary Check B</h2><p class="ml-muted">'+esc(lesson.b.instruction)+'</p><p class="ml-muted">Mỗi câu chỉ phát audio tình huống; đọc hai lựa chọn A/B và nhập chữ cái vào ô bên cạnh loa.</p>'+qs+'<div class="ml-actions"><button class="ml-btn secondary" data-check="B">Kiểm tra đáp án</button><span class="ml-muted">Đúng tất cả để mở phần Map Labelling.</span></div><div id="feedback" class="ml-feedback"></div>'+actions('Sang phần Map Labelling',!state.verifiedB,true)+'</section>');
+ const qs=lesson.b.items.map((it,i)=>'<div class="ml-task-row"><span class="ml-qnum">'+(i+1)+'.</span>'+audioButton(it[0])+'<span class="ml-muted ml-prompt-label">Nghe tình huống</span><input class="ml-answer '+(state.verifiedB?(state.answersB[i]?.toUpperCase()===it[2]?'correct':'wrong'):'')+'" data-answer="B" data-index="'+i+'" maxlength="1" value="'+esc(state.answersB[i]||'')+'" placeholder="Thả" aria-label="Thả đáp án câu '+(i+1)+'"></div>').join('');
+ const bank=lesson.b.items.map((it,i)=>'<section class="ml-option-group"><b>Câu '+(i+1)+'</b><div class="ml-option-pair">'+it[1].map(o=>'<button type="button" class="ml-draggable ml-draggable-small" draggable="true" data-drag-letter="'+esc(o[0])+'" data-drag-kind="B" data-drag-question="'+i+'"><span class="ml-letter">'+esc(o[0])+'</span><span>'+esc(o[1])+'</span></button>').join('')+'</div></section>').join('');
+ base('Bài tập B',lesson.b.instruction,'<section class="ml-card"><h2>Phase 3 · Vocabulary Check B</h2><p class="ml-muted">'+esc(lesson.b.instruction)+' Kéo một trong hai lựa chọn của từng câu ở cột bên phải vào ô tương ứng bên trái.</p><div class="ml-match-layout"><section class="ml-match-left"><h3>Audio và ô đáp án</h3>'+qs+'</section><aside class="ml-match-right"><h3>Đáp án lựa chọn</h3><div class="ml-answer-bank ml-answer-bank-b">'+bank+'</div></aside></div><div class="ml-actions"><button class="ml-btn secondary" data-check="B">Kiểm tra đáp án</button><span class="ml-muted">Cần đúng tất cả để mở Map Labelling.</span></div><div id="feedback" class="ml-feedback"></div>'+actions('Sang phần Map Labelling',!state.verifiedB,true)+'</section>');
 }
 function renderMap(){
  const qs=lesson.mapTest.questions.map(q=>'<label class="ml-mapq"><strong>'+q[0]+'.</strong><span>'+esc(q[1])+'</span><input class="ml-answer" data-map-answer="'+q[0]+'" maxlength="1" value="'+esc(state.mapAnswers[q[0]]||'')+'" placeholder="'+lesson.mapTest.letters[0]+'–'+lesson.mapTest.letters.slice(-1)+'" aria-label="Đáp án câu '+q[0]+'"></label>').join('');
@@ -57,14 +54,71 @@ function grade(which){
  persist();render();
  const box=$('feedback');if(box){box.className='ml-feedback '+(ok?'good':'bad');box.textContent=ok?'Chính xác! '+count+'/'+items.length+' câu đúng.': 'Bạn đúng '+count+'/'+items.length+' câu. Hãy xem lại đáp án và thử lại nhé.';}
 }
+function placePick(input,pick){
+ if(!input||!pick)return;
+ const which=input.dataset.answer,index=Number(input.dataset.index);
+ if(which!==pick.kind)return;
+ if(which==='B'&&Number(pick.question)!==index){
+  const f=$('feedback');if(f){f.className='ml-feedback bad';f.textContent='Hãy kéo đáp án vào ô của đúng câu tương ứng.';}
+  return;
+ }
+ input.value=pick.letter;
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ input.classList.add('drop-filled');
+ pendingPick=null;
+ document.querySelectorAll('.ml-draggable.selected').forEach(x=>x.classList.remove('selected'));
+}
 $('app').addEventListener('click',ev=>{
+ const choice=ev.target.closest('[data-drag-letter]');
+ if(choice){
+  pendingPick={letter:choice.dataset.dragLetter,kind:choice.dataset.dragKind,question:choice.dataset.dragQuestion};
+  document.querySelectorAll('.ml-draggable.selected').forEach(x=>x.classList.remove('selected'));
+  choice.classList.add('selected');
+  const f=$('feedback');if(f){f.className='ml-feedback';f.textContent='Đã chọn đáp án '+pendingPick.letter+'. Bấm vào ô đáp án tương ứng để đặt vào.';}
+  return;
+ }
+ const target=ev.target.closest('[data-answer]');
+ if(target&&pendingPick){placePick(target,pendingPick);return;}
  const play=ev.target.closest('[data-audio]');
- if(play){speak(play.dataset.audio);if(play.dataset.vocab!==undefined){const n=Number(play.dataset.vocab);if(!state.vocabPlayed.includes(n))state.vocabPlayed.push(n);persist();const row=play.closest('tr');const status=row?.querySelector('.ml-heard')||row?.querySelector('td:last-child');if(row){const button=row.querySelector('[data-audio]');if(button){button.classList.add('played');button.title='Đã nghe · Bấm để nghe lại';}}const count=$('app').querySelector('.ml-card .ml-muted');if(count)count.textContent=state.vocabPlayed.length+'/'+lesson.vocabulary.length+' từ/cụm từ đã được nghe.';const next=$('app').querySelector('[data-next]');if(next&&state.vocabPlayed.length===lesson.vocabulary.length)next.disabled=false;}return;}
+ if(play){
+  speak(play.dataset.audio);
+  if(play.dataset.vocab!==undefined){
+   const n=Number(play.dataset.vocab);
+   if(!state.vocabPlayed.includes(n))state.vocabPlayed.push(n);
+   persist();
+   const row=play.closest('tr');
+   if(row){const button=row.querySelector('[data-audio]');if(button){button.classList.add('played');button.title='Đã nghe · Bấm để nghe lại';}}
+   const count=$('app').querySelector('.ml-card .ml-muted');
+   if(count)count.textContent=state.vocabPlayed.length+'/'+lesson.vocabulary.length+' từ/cụm từ đã được nghe.';
+   const next=$('app').querySelector('[data-next]');
+   if(next&&state.vocabPlayed.length===lesson.vocabulary.length)next.disabled=false;
+  }
+  return;
+ }
  if(ev.target.closest('[data-check="A"]')){grade('A');return;}
  if(ev.target.closest('[data-check="B"]')){grade('B');return;}
  if(ev.target.closest('[data-next]')){if(state.phase===1&&state.vocabPlayed.length===lesson.vocabulary.length)state.phase=2;else if(state.phase===2&&state.verifiedA)state.phase=3;else if(state.phase===3&&state.verifiedB)state.phase=4;render();return;}
  if(ev.target.closest('[data-back]')){state.phase=Math.max(1,state.phase-1);render();return;}
  if(ev.target.closest('[data-finish]')){if(!lesson.mapTest.questions.every(q=>String(state.mapAnswers[q[0]]||'').trim()))return;state.complete=true;persist();window.location.href='../';return;}
+});
+$('app').addEventListener('dragstart',ev=>{
+ const choice=ev.target.closest('[data-drag-letter]');
+ if(!choice||!ev.dataTransfer)return;
+ const pick={letter:choice.dataset.dragLetter,kind:choice.dataset.dragKind,question:choice.dataset.dragQuestion};
+ ev.dataTransfer.setData('text/plain',JSON.stringify(pick));
+ ev.dataTransfer.effectAllowed='copy';
+ pendingPick=pick;
+});
+$('app').addEventListener('dragover',ev=>{
+ if(ev.target.closest('[data-answer]')){ev.preventDefault();ev.dataTransfer.dropEffect='copy';}
+});
+$('app').addEventListener('drop',ev=>{
+ const target=ev.target.closest('[data-answer]');
+ if(!target)return;
+ ev.preventDefault();
+ let pick=pendingPick;
+ try{pick=JSON.parse(ev.dataTransfer.getData('text/plain'))||pick;}catch(e){}
+ placePick(target,pick);
 });
 $('app').addEventListener('input',ev=>{
  const el=ev.target;
