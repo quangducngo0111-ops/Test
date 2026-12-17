@@ -76,11 +76,14 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: word-quest-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
           include-hidden-files: true
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: word-quest-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Capture screenshots and layout report
         working-directory: Word-Quest
