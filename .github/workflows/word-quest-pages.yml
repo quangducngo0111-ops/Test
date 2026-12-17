@@ -49,6 +49,15 @@ jobs:
           npm run preview -- --host 127.0.0.1 > /tmp/wq-smoke-preview.log 2>&1 &
           npx --yes wait-on --timeout 30000 http://127.0.0.1:4173/
           npm run test:smoke
+      - name: World and HUD preflight tests
+        working-directory: Word-Quest
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/wq-preflight-preview.log 2>&1 &
+          npx --yes wait-on --timeout 30000 http://127.0.0.1:4173/
+          npm run test:layout
+          npm run test:readability
+          npm run test:density
+          npm run test:travel
       - name: Sync compiled runtime
         run: |
           cp Word-Quest/dist/game.js Word-Quest/game.js

@@ -1,1 +1,85 @@
-import {chromium} from 'playwright';import fs from 'node:fs/promises';import path from 'node:path';const base=process.env.WQ_BASE_URL||'http://127.0.0.1:4173/';const sizes=[{w:1920,h:1080},{w:1366,h:768},{w:812,h:375},{w:667,h:375}];const browser=await chromium.launch({headless:true});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base,{waitUntil:'networkidle',timeout:60000});await page.waitForFunction(()=>window.WordQuestGame&&window.WordQuestTest,{timeout:30000});const out='docs/screenshots';await fs.mkdir(out,{recursive:true});const spots=[['village-square',1920,1440],['market-town',704,576],['supermarket-street',1728,384],['hospital-quarter',2816,576],['school-district',512,1376],['harbour-airport',3168,2112],['green-valley',576,2240],['tech-park',2304,2240],['office-row',2912,1376],['castle-hill',1920,2656]];const report=[];for(const size of sizes){await page.setViewportSize(size);for(const spot of spots){await page.evaluate(([x,y])=>window.WordQuestTest.moveTo(x,y),spot.slice(1));await page.waitForTimeout(250);await page.screenshot({path:path.join(out,spot[0]+'-'+size.w+'x'+size.h+'.png')});}await page.evaluate(()=>window.WordQuestTest.openPortal());await page.waitForTimeout(100);await page.screenshot({path:path.join(out,'portal-menu-'+size.w+'x'+size.h+'.png')});await page.keyboard.press('Escape');const layout=await page.evaluate(()=>[...document.querySelectorAll('.hud-top,.hud-quest,.hud-bottom-left,.world-tools,.mobile-controls,.interaction-hint')].filter(e=>getComputedStyle(e).display!=='none'&&e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return{id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}));report.push({viewport:size,layout});}const fps=await page.evaluate(async()=>{const t=performance.now();let n=0;await new Promise(resolve=>{const f=()=>{n++;if(performance.now()-t>3000)resolve();else requestAnimationFrame(f)};requestAnimationFrame(f)});return Math.round(n/((performance.now()-t)/1000));});await fs.writeFile(path.join(out,'layout-report.json'),JSON.stringify({fps,errors,report},null,2));await browser.close();if(errors.length)throw Error(errors.join(';'));console.log(JSON.stringify({fps,errors:errors.length,screenshots:44}));
+import {chromium} from 'playwright';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const base=process.env.WQ_BASE_URL||'http://127.0.0.1:4173/';
+const sizes=[{width:1920,height:1080},{width:1366,height:768},{width:812,height:375},{width:667,height:375}];
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage();
+const errors=[];
+page.on('pageerror',e=>errors.push('pageerror: '+e.message));
+await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
+await page.waitForFunction(()=>window.WordQuestGame&&window.WordQuestTest,{timeout:30000});
+const mapResponse=await page.request.get(new URL('maps/village.json',base).toString());
+if(!mapResponse.ok()) throw new Error('Could not load map JSON: '+mapResponse.status());
+const map=await mapResponse.json();
+const layer=name=>map.layers.find(x=>x.name===name)?.objects||[];
+const spawn=layer('Spawn')[0];
+const districts=layer('Districts');
+const center=o=>({x:o.x+(o.width||0)/2,y:o.y+(o.height||0)/2});
+const pick=(key)=>districts.find(o=>(o.properties||[]).find(p=>p.name==='key')?.value===key)||districts.find(o=>o.name===key);
+const market=pick('market_town')||districts[0],school=pick('school_district')||districts[1],castle=pick('castle_hill')||districts[2],tech=pick('tech_park')||districts[3];
+const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+const points=[
+ {id:'spawn',...spawn},
+ {id:'market-road-halfway',...mid(spawn,center(market))},
+ {id:'tech-entrance',...center(tech)},
+ {id:'castle-entrance',...center(castle)},
+ {id:'between-school-office',...mid(center(school),center(pick('office_row')||school))}
+];
+const out='docs/screenshots';
+await fs.mkdir(out,{recursive:true});
+const report=[];
+const visibleSelectors=['.back-link','#hud-quest','#player-status','#minimap-panel','#minimap-canvas','.world-tools','#world-map-open','#npc-collection-open'];
+function intersects(a,b){return a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;}
+for(const size of sizes){
+ await page.setViewportSize({width:size.width,height:size.height});
+ for(const point of points){
+  await page.evaluate(p=>window.WordQuestTest.moveTo(p.x,p.y),point);
+  await page.waitForTimeout(180);
+  await page.screenshot({path:path.join(out,point.id+'-'+size.width+'x'+size.height+'.png')});
+ }
+ const audit=await page.evaluate((selectors)=>{
+  const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+  const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0;};
+  const elements=Object.fromEntries(selectors.map(s=>[s,document.querySelector(s)]));
+  const rects=Object.fromEntries(Object.entries(elements).map(([s,e])=>[s,e&&visible(e)?rect(e):null]));
+  const style=e=>e?getComputedStyle(e):null;
+  const quest=document.querySelector('.quest-toggle b');
+  const mini=document.querySelector('#minimap-panel');
+  const tools=document.querySelector('.world-tools');
+  const mapBtn=document.querySelector('#world-map-open');
+  const collectionBtn=document.querySelector('#npc-collection-open');
+  const labels=window.WordQuestTest?.getVisibleWorldLabelRects?.()??null;
+  return {
+   viewport:{width:innerWidth,height:innerHeight},
+   rects,
+   brandVisible:visible(document.querySelector('.brand-mark')),
+   topbarBackground:style(document.querySelector('.hud-top'))?.backgroundImage||'',
+   quest:{text:quest?.textContent||'',fontSize:quest?parseFloat(style(quest).fontSize):null,textOverflow:quest?style(quest).textOverflow:null,scrollWidth:quest?.scrollWidth||0,clientWidth:quest?.clientWidth||0},
+   minimap:{exists:!!mini,visible:visible(mini),rect:mini&&visible(mini)?rect(mini):null,canvas:!!document.querySelector('#minimap-canvas')},
+   controls:{map:mapBtn&&visible(mapBtn)?rect(mapBtn):null,collection:collectionBtn&&visible(collectionBtn)?rect(collectionBtn):null,tools:tools&&visible(tools)?rect(tools):null},
+   worldLabels:labels
+  };
+ },visibleSelectors);
+ const fail=[];
+ if(audit.brandVisible)fail.push('large WORD QUEST / THE FIRST VILLAGE brand must be removed from gameplay');
+ if(audit.topbarBackground&&audit.topbarBackground!=='none')fail.push('top HUD still has a background gradient');
+ for(const s of visibleSelectors){if(!audit.rects[s])fail.push('required HUD element missing/hidden: '+s);}
+ if(audit.rects['.back-link']&&audit.rects['#hud-quest']&&intersects(audit.rects['.back-link'],audit.rects['#hud-quest']))fail.push('back button overlaps quest chip');
+ if(audit.minimap.exists&&!audit.minimap.visible)fail.push('minimap is not visible');
+ if(audit.minimap.visible&&audit.rects['#player-status']&&audit.minimap.rect.top<audit.rects['#player-status'].bottom-1)fail.push('minimap overlaps player badge / not below it');
+ if(audit.minimap.visible&&audit.controls.tools&&audit.controls.tools.top<audit.minimap.rect.bottom-1)fail.push('Map/Collection row overlaps minimap / not below it');
+ if(audit.controls.map&&audit.controls.collection&&intersects(audit.controls.map,audit.controls.collection))fail.push('Map and Collection buttons overlap');
+ if(audit.quest.textOverflow==='ellipsis'||audit.quest.scrollWidth>audit.quest.clientWidth+2)fail.push('quest text is truncated instead of wrapping/shortening');
+ if(audit.quest.fontSize!==null&&audit.quest.fontSize<14)fail.push('quest text is below 14px');
+ if(!Array.isArray(audit.worldLabels))fail.push('runtime does not expose world-label rectangles for HUD occlusion testing');
+ else for(const label of audit.worldLabels){for(const key of ['.back-link','#hud-quest','#player-status','#minimap-panel','.world-tools']){const r=audit.rects[key];if(r&&intersects(label,r))fail.push('world label overlaps '+key+': '+label.text);}}
+ for(const [s,r] of Object.entries(audit.rects)){if(r&&(r.left<0||r.top<0||r.right>size.width+1||r.bottom>size.height+1))fail.push('HUD element clipped outside viewport: '+s);}
+ report.push({viewport:size,fail,audit});
+}
+await fs.writeFile(path.join(out,'layout-report.json'),JSON.stringify({errors,report},null,2));
+await browser.close();
+for(const item of report)for(const message of item.fail)errors.push(item.viewport.width+'x'+item.viewport.height+': '+message);
+if(errors.length){console.error('HUD_LAYOUT_FAILURES');for(const e of errors)console.error(' - '+e);console.error('Report: '+path.join(out,'layout-report.json'));process.exit(1);}
+console.log(JSON.stringify({status:'passed',viewports:sizes.length,screenshots:points.length*sizes.length,report:path.join(out,'layout-report.json')}));
