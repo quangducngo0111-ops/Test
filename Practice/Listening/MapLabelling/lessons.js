@@ -1,7 +1,7 @@
 window.MAP_LESSONS = {
   "01": {
     "title": "Melby Coal Mine",
-    "map": "../assets/map01-melby-coal-mine.webp",
+    "map": "https://suijm9clouobj.vcdn.cloud/PUBLIC/FROM_URL/1ZRKUyeq8Vd4UtgPncmAiQHXnHxSDi7Tw_2026-06-26081226.png",
     "vocabulary": [
       [
         "around ...",
@@ -254,11 +254,14 @@ window.MAP_LESSONS = {
         ]
       ],
       "letters": "ABCDEFGHI"
-    }
+    },
+    "audioUrl": "https://ikes.edu.vn/wp-content/uploads/2026/11/308-Melby-Coal-Mine-IELTS-Mock-Test-Vol-21-Test-2-Section-2.mp3",
+    "audioLabel": "Audio Cambridge IELTS 21 · Test 2 · Part 2",
+    "mapSource": "Sơ đồ theo tài liệu bài nghe"
   },
   "02": {
     "title": "Bidcaster Archaeological Dig",
-    "map": "../assets/map02-bidcaster-dig.webp",
+    "map": "https://ieltstrainingonline.com/wp-content/uploads/2025/07/Bidcaster-Archaeological-Dig-1024x919.jpg",
     "vocabulary": [
       [
         "keep to the paths",
@@ -519,11 +522,14 @@ window.MAP_LESSONS = {
         ]
       ],
       "letters": "ABCDEFG"
-    }
+    },
+    "audioUrl": "https://ieltstrainingonline.com/wp-content/uploads/2025/07/cam20-test3-part2.MP3",
+    "audioLabel": "Audio Cambridge IELTS 20 · Test 3 · Part 2",
+    "mapSource": "Sơ đồ theo tài liệu bài nghe"
   },
   "03": {
     "title": "Farley House",
-    "map": "../assets/map03-farley-house.webp",
+    "map": "https://www.izone.edu.vn/wp-content/uploads/2024/07/map-of-test-1-lis-sec-2.png",
     "vocabulary": [
       [
         "at the bottom of the map",
@@ -792,6 +798,9 @@ window.MAP_LESSONS = {
         ]
       ],
       "letters": "ABCDEFGH"
-    }
+    },
+    "audioUrl": "https://englisheducators.ca/wp-content/uploads/2025/08/T1-P2.mp3",
+    "audioLabel": "Audio Cambridge IELTS 19 · Test 1 · Part 2",
+    "mapSource": "Sơ đồ theo tài liệu bài nghe"
   }
 };
