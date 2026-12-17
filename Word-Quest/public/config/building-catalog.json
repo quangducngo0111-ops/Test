@@ -2903,16 +2903,16 @@
       "design": "library",
       "icon": "book",
       "footprint": {
-        "width": 124,
-        "height": 88,
+        "width": 128,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "stone",
         "roof": "arched-stone",
         "signature": "columns-steps-books",
-        "bodyX": 16,
-        "bodyY": 24,
+        "bodyX": 18,
+        "bodyY": 44,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
@@ -2941,25 +2941,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 47
+          "x": 64,
+          "y": 74
         },
         "plate": {
-          "x": 18,
-          "y": 40,
+          "x": 20,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Thư viện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "book",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 64,
+        "x": 57,
+        "y": 84,
         "width": 14,
         "height": 24
       },
@@ -2976,7 +2976,7 @@
       "icon": "school",
       "footprint": {
         "width": 128,
-        "height": 112,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -2984,7 +2984,7 @@
         "roof": "brick-gable",
         "signature": "clocktower-flag-playyard",
         "bodyX": 16,
-        "bodyY": 40,
+        "bodyY": 64,
         "bodyWidth": 96,
         "bodyHeight": 72,
         "roofHeight": 18,
@@ -3014,24 +3014,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 71
+          "y": 102
         },
         "plate": {
           "x": 20,
-          "y": 64,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Trường học",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 88,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -3047,16 +3047,16 @@
       "design": "language-academy",
       "icon": "book",
       "footprint": {
-        "width": 124,
-        "height": 96,
+        "width": 128,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "academy",
         "roof": "mansard",
         "signature": "bell-tower-banner",
-        "bodyX": 12,
-        "bodyY": 16,
+        "bodyX": 14,
+        "bodyY": 48,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
@@ -3085,25 +3085,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 55
+          "x": 64,
+          "y": 94
         },
         "plate": {
-          "x": 18,
-          "y": 48,
+          "x": 20,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
-        "text": "Trung tâm NN",
+        "text": "TT ngoại ngữ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 72,
+        "x": 57,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -3158,17 +3158,17 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 79
+          "y": 86
         },
         "plate": {
           "x": 20,
-          "y": 72,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Phòng lab",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -3191,20 +3191,20 @@
       "design": "recruitment-office",
       "icon": "briefcase",
       "footprint": {
-        "width": 124,
-        "height": 104,
+        "width": 128,
+        "height": 120,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "glass-office",
         "roof": "flat",
         "signature": "canopy-lobby",
-        "bodyX": 8,
-        "bodyY": 28,
+        "bodyX": 10,
+        "bodyY": 44,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
-        "floors": 1,
+        "floors": 5,
         "windowColumns": 3,
         "windowRows": 2,
         "detailPattern": 4,
@@ -3229,25 +3229,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 63
+          "x": 64,
+          "y": 86
         },
         "plate": {
-          "x": 18,
-          "y": 56,
+          "x": 20,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Tuyển dụng",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 80,
+        "x": 57,
+        "y": 96,
         "width": 14,
         "height": 24
       },
@@ -3264,7 +3264,7 @@
       "icon": "mail",
       "footprint": {
         "width": 128,
-        "height": 88,
+        "height": 112,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -3272,7 +3272,7 @@
         "roof": "hip",
         "signature": "mailbox-postmark",
         "bodyX": 18,
-        "bodyY": 24,
+        "bodyY": 48,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
@@ -3302,24 +3302,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 47
+          "y": 78
         },
         "plate": {
           "x": 20,
-          "y": 40,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Bưu điện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 64,
+        "y": 88,
         "width": 14,
         "height": 24
       },
@@ -3335,20 +3335,20 @@
       "design": "career-centre",
       "icon": "briefcase",
       "footprint": {
-        "width": 124,
-        "height": 112,
+        "width": 128,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "stepped-office",
         "roof": "stepped",
         "signature": "career-sign-banner",
-        "bodyX": 14,
-        "bodyY": 40,
+        "bodyX": 16,
+        "bodyY": 36,
         "bodyWidth": 96,
         "bodyHeight": 72,
         "roofHeight": 18,
-        "floors": 3,
+        "floors": 5,
         "windowColumns": 2,
         "windowRows": 1,
         "detailPattern": 6,
@@ -3373,25 +3373,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 71
+          "x": 64,
+          "y": 74
         },
         "plate": {
-          "x": 18,
-          "y": 64,
+          "x": 20,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Nghề nghiệp",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 88,
+        "x": 57,
+        "y": 84,
         "width": 14,
         "height": 24
       },
@@ -3408,7 +3408,7 @@
       "icon": "people",
       "footprint": {
         "width": 128,
-        "height": 96,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -3416,7 +3416,7 @@
         "roof": "canopy",
         "signature": "conference-windows",
         "bodyX": 14,
-        "bodyY": 16,
+        "bodyY": 56,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
@@ -3446,24 +3446,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 55
+          "y": 102
         },
         "plate": {
           "x": 20,
-          "y": 48,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Phòng họp",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 72,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -3479,16 +3479,16 @@
       "design": "computer-shop",
       "icon": "monitor",
       "footprint": {
-        "width": 124,
-        "height": 120,
+        "width": 128,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "retail-glass",
         "roof": "flat",
         "signature": "display-screens",
-        "bodyX": 10,
-        "bodyY": 52,
+        "bodyX": 12,
+        "bodyY": 68,
         "bodyWidth": 104,
         "bodyHeight": 68,
         "roofHeight": 20,
@@ -3517,25 +3517,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 79
+          "x": 64,
+          "y": 102
         },
         "plate": {
-          "x": 18,
-          "y": 72,
+          "x": 20,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Máy tính",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 96,
+        "x": 57,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -3552,7 +3552,7 @@
       "icon": "chip",
       "footprint": {
         "width": 128,
-        "height": 104,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -3560,7 +3560,7 @@
         "roof": "glass",
         "signature": "satellite-solar-neon",
         "bodyX": 10,
-        "bodyY": 28,
+        "bodyY": 52,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
@@ -3590,24 +3590,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 63
+          "y": 94
         },
         "plate": {
           "x": 20,
-          "y": 56,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Công nghệ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 80,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -3623,16 +3623,16 @@
       "design": "repair-workshop",
       "icon": "wrench",
       "footprint": {
-        "width": 124,
-        "height": 88,
+        "width": 128,
+        "height": 120,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "workshop",
         "roof": "shed",
         "signature": "tools-bay",
-        "bodyX": 16,
-        "bodyY": 24,
+        "bodyX": 18,
+        "bodyY": 56,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
@@ -3661,25 +3661,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 47
+          "x": 64,
+          "y": 86
         },
         "plate": {
-          "x": 18,
-          "y": 40,
+          "x": 20,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Sửa chữa",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 64,
+        "x": 57,
+        "y": 96,
         "width": 14,
         "height": 24
       },
@@ -3734,17 +3734,17 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 71
+          "y": 78
         },
         "plate": {
           "x": 20,
-          "y": 64,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Phòng robot",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -3767,16 +3767,16 @@
       "design": "eco-garden",
       "icon": "leaf",
       "footprint": {
-        "width": 124,
-        "height": 96,
+        "width": 128,
+        "height": 112,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "greenhouse",
         "roof": "greenhouse",
         "signature": "greenhouse-planters",
-        "bodyX": 12,
-        "bodyY": 16,
+        "bodyX": 14,
+        "bodyY": 32,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
@@ -3805,25 +3805,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 55
+          "x": 64,
+          "y": 78
         },
         "plate": {
-          "x": 18,
-          "y": 48,
+          "x": 20,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
-        "text": "Vườn sinh thái",
+        "text": "Vườn xanh",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 72,
+        "x": 57,
+        "y": 88,
         "width": 14,
         "height": 24
       },
@@ -3840,7 +3840,7 @@
       "icon": "recycle",
       "footprint": {
         "width": 128,
-        "height": 120,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -3848,7 +3848,7 @@
         "roof": "flat",
         "signature": "sorting-bins-recycle",
         "bodyX": 12,
-        "bodyY": 52,
+        "bodyY": 40,
         "bodyWidth": 104,
         "bodyHeight": 68,
         "roofHeight": 20,
@@ -3878,24 +3878,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 79
+          "y": 74
         },
         "plate": {
           "x": 20,
-          "y": 72,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Tái chế",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "recycle",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 96,
+        "y": 84,
         "width": 14,
         "height": 24
       },
@@ -3911,16 +3911,16 @@
       "design": "farmhouse",
       "icon": "leaf",
       "footprint": {
-        "width": 124,
-        "height": 104,
+        "width": 128,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "farmhouse",
         "roof": "red-hip",
         "signature": "farm-windmill-greenhouse-bins",
-        "bodyX": 8,
-        "bodyY": 28,
+        "bodyX": 10,
+        "bodyY": 60,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
@@ -3949,25 +3949,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 63
+          "x": 64,
+          "y": 102
         },
         "plate": {
-          "x": 18,
-          "y": 56,
+          "x": 20,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Nông trại",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 80,
+        "x": 57,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -3984,7 +3984,7 @@
       "icon": "tree",
       "footprint": {
         "width": 128,
-        "height": 88,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -3992,7 +3992,7 @@
         "roof": "timber-gable",
         "signature": "birdhouse-sign-plants",
         "bodyX": 18,
-        "bodyY": 24,
+        "bodyY": 64,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
@@ -4022,24 +4022,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 47
+          "y": 94
         },
         "plate": {
           "x": 20,
-          "y": 40,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Bảo tồn",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 64,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -4055,16 +4055,16 @@
       "design": "class-castle",
       "icon": "crown",
       "footprint": {
-        "width": 124,
-        "height": 112,
+        "width": 128,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "castle",
         "roof": "turrets",
         "signature": "castle-flags-battlements",
-        "bodyX": 14,
-        "bodyY": 40,
+        "bodyX": 16,
+        "bodyY": 56,
         "bodyWidth": 96,
         "bodyHeight": 72,
         "roofHeight": 18,
@@ -4093,25 +4093,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 71
+          "x": 64,
+          "y": 94
         },
         "plate": {
-          "x": 18,
-          "y": 64,
+          "x": 20,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Lâu đài lớp",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 88,
+        "x": 57,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -4128,7 +4128,7 @@
       "icon": "school",
       "footprint": {
         "width": 128,
-        "height": 96,
+        "height": 120,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -4136,11 +4136,11 @@
         "roof": "gable",
         "signature": "school-yard-banner",
         "bodyX": 14,
-        "bodyY": 16,
+        "bodyY": 40,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
-        "floors": 4,
+        "floors": 3,
         "windowColumns": 4,
         "windowRows": 3,
         "detailPattern": 1,
@@ -4166,24 +4166,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 55
+          "y": 86
         },
         "plate": {
           "x": 20,
-          "y": 48,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Phòng học",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 72,
+        "y": 96,
         "width": 14,
         "height": 24
       },
@@ -4199,16 +4199,16 @@
       "design": "item-depot",
       "icon": "box",
       "footprint": {
-        "width": 124,
-        "height": 120,
+        "width": 128,
+        "height": 112,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "warehouse",
         "roof": "sawtooth",
         "signature": "crate-stack-loading",
-        "bodyX": 10,
-        "bodyY": 52,
+        "bodyX": 12,
+        "bodyY": 44,
         "bodyWidth": 104,
         "bodyHeight": 68,
         "roofHeight": 20,
@@ -4237,25 +4237,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 79
+          "x": 64,
+          "y": 78
         },
         "plate": {
-          "x": 18,
-          "y": 72,
+          "x": 20,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Kho đồ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 96,
+        "x": 57,
+        "y": 88,
         "width": 14,
         "height": 24
       },
@@ -4272,7 +4272,7 @@
       "icon": "target",
       "footprint": {
         "width": 128,
-        "height": 104,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -4280,7 +4280,7 @@
         "roof": "open-canopy",
         "signature": "practice-target-banner",
         "bodyX": 10,
-        "bodyY": 28,
+        "bodyY": 32,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
@@ -4310,24 +4310,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 63
+          "y": 74
         },
         "plate": {
           "x": 20,
-          "y": 56,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Sân tập",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 80,
+        "y": 84,
         "width": 14,
         "height": 24
       },
@@ -4343,20 +4343,20 @@
       "design": "hospital",
       "icon": "cross",
       "footprint": {
-        "width": 124,
-        "height": 88,
+        "width": 128,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "medical-tower",
         "roof": "flat-parapet",
         "signature": "hospital-cross-ambulance",
-        "bodyX": 16,
-        "bodyY": 24,
+        "bodyX": 18,
+        "bodyY": 44,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
-        "floors": 2,
+        "floors": 3,
         "windowColumns": 4,
         "windowRows": 3,
         "detailPattern": 4,
@@ -4381,25 +4381,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 47
+          "x": 64,
+          "y": 74
         },
         "plate": {
-          "x": 18,
-          "y": 40,
+          "x": 20,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Bệnh viện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "cross",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 64,
+        "x": 57,
+        "y": 84,
         "width": 14,
         "height": 24
       },
@@ -4416,7 +4416,7 @@
       "icon": "cross",
       "footprint": {
         "width": 128,
-        "height": 112,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -4424,7 +4424,7 @@
         "roof": "mansard",
         "signature": "pharmacy-green-cross-mortar",
         "bodyX": 16,
-        "bodyY": 40,
+        "bodyY": 64,
         "bodyWidth": 96,
         "bodyHeight": 72,
         "roofHeight": 18,
@@ -4454,24 +4454,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 71
+          "y": 102
         },
         "plate": {
           "x": 20,
-          "y": 64,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Hiệu thuốc",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
-        "icon": "cross",
+        "fontSize": 12,
+        "icon": null,
         "material": "metal",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 88,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -4487,16 +4487,16 @@
       "design": "clinic",
       "icon": "cross",
       "footprint": {
-        "width": 124,
-        "height": 96,
+        "width": 128,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "clinic-house",
         "roof": "gable",
         "signature": "clinic-window-plus",
-        "bodyX": 12,
-        "bodyY": 16,
+        "bodyX": 14,
+        "bodyY": 48,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
@@ -4525,25 +4525,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 55
+          "x": 64,
+          "y": 94
         },
         "plate": {
-          "x": 18,
-          "y": 48,
+          "x": 20,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Phòng khám",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 72,
+        "x": 57,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -4598,17 +4598,17 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 79
+          "y": 86
         },
         "plate": {
           "x": 20,
-          "y": 72,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Sức khỏe",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -4631,16 +4631,16 @@
       "design": "grocery-shop",
       "icon": "cart",
       "footprint": {
-        "width": 124,
-        "height": 104,
+        "width": 128,
+        "height": 120,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "wooden-shop",
         "roof": "striped-awning",
         "signature": "awning-crates-produce",
-        "bodyX": 8,
-        "bodyY": 28,
+        "bodyX": 10,
+        "bodyY": 44,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
@@ -4669,25 +4669,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 63
+          "x": 64,
+          "y": 86
         },
         "plate": {
-          "x": 18,
-          "y": 56,
+          "x": 20,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Tạp hoá",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "cart",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 80,
+        "x": 57,
+        "y": 96,
         "width": 14,
         "height": 24
       },
@@ -4704,7 +4704,7 @@
       "icon": "shirt",
       "footprint": {
         "width": 128,
-        "height": 88,
+        "height": 112,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -4712,7 +4712,7 @@
         "roof": "canopy",
         "signature": "display-mannequins-lamp",
         "bodyX": 18,
-        "bodyY": 24,
+        "bodyY": 48,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
@@ -4742,24 +4742,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 47
+          "y": 78
         },
         "plate": {
           "x": 20,
-          "y": 40,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Thời trang",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 64,
+        "y": 88,
         "width": 14,
         "height": 24
       },
@@ -4775,16 +4775,16 @@
       "design": "produce-market",
       "icon": "leaf",
       "footprint": {
-        "width": 124,
-        "height": 112,
+        "width": 128,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "market-stall",
         "roof": "tiled",
         "signature": "open-produce-stalls",
-        "bodyX": 14,
-        "bodyY": 40,
+        "bodyX": 16,
+        "bodyY": 36,
         "bodyWidth": 96,
         "bodyHeight": 72,
         "roofHeight": 18,
@@ -4813,25 +4813,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 71
+          "x": 64,
+          "y": 74
         },
         "plate": {
-          "x": 18,
-          "y": 64,
+          "x": 20,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Nông sản",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 88,
+        "x": 57,
+        "y": 84,
         "width": 14,
         "height": 24
       },
@@ -4848,7 +4848,7 @@
       "icon": "cart",
       "footprint": {
         "width": 128,
-        "height": 96,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -4856,7 +4856,7 @@
         "roof": "flat-parapet",
         "signature": "glass-carts-parking",
         "bodyX": 14,
-        "bodyY": 16,
+        "bodyY": 56,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
@@ -4886,24 +4886,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 55
+          "y": 102
         },
         "plate": {
           "x": 20,
-          "y": 48,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Siêu thị",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "cart",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 72,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -4919,16 +4919,16 @@
       "design": "supermarket",
       "icon": "cart",
       "footprint": {
-        "width": 124,
-        "height": 120,
+        "width": 128,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "glass-superstore",
         "roof": "flat-parapet",
         "signature": "glass-carts-parking",
-        "bodyX": 10,
-        "bodyY": 52,
+        "bodyX": 12,
+        "bodyY": 68,
         "bodyWidth": 104,
         "bodyHeight": 68,
         "roofHeight": 20,
@@ -4957,25 +4957,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 79
+          "x": 64,
+          "y": 102
         },
         "plate": {
-          "x": 18,
-          "y": 72,
+          "x": 20,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Siêu thị",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "cart",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 96,
+        "x": 57,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -4992,7 +4992,7 @@
       "icon": "bread",
       "footprint": {
         "width": 128,
-        "height": 104,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -5000,7 +5000,7 @@
         "roof": "tiled-gable",
         "signature": "bakery-oven-bread",
         "bodyX": 10,
-        "bodyY": 28,
+        "bodyY": 52,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
@@ -5030,24 +5030,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 63
+          "y": 94
         },
         "plate": {
           "x": 20,
-          "y": 56,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Tiệm bánh",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 80,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -5063,16 +5063,16 @@
       "design": "food-store",
       "icon": "cart",
       "footprint": {
-        "width": 124,
-        "height": 88,
+        "width": 128,
+        "height": 120,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "food-hall",
         "roof": "hip",
         "signature": "food-awning-shelves",
-        "bodyX": 16,
-        "bodyY": 24,
+        "bodyX": 18,
+        "bodyY": 56,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
@@ -5101,25 +5101,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 47
+          "x": 64,
+          "y": 86
         },
         "plate": {
-          "x": 18,
-          "y": 40,
+          "x": 20,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Thực phẩm",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 64,
+        "x": 57,
+        "y": 96,
         "width": 14,
         "height": 24
       },
@@ -5174,17 +5174,17 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 71
+          "y": 78
         },
         "plate": {
           "x": 20,
-          "y": 64,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Rau củ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
@@ -5207,16 +5207,16 @@
       "design": "rail-terminal",
       "icon": "train",
       "footprint": {
-        "width": 124,
-        "height": 96,
+        "width": 128,
+        "height": 112,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "rail-terminal",
         "roof": "long-terminal",
         "signature": "rail-clock-platform",
-        "bodyX": 12,
-        "bodyY": 16,
+        "bodyX": 14,
+        "bodyY": 32,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
@@ -5245,25 +5245,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 55
+          "x": 64,
+          "y": 78
         },
         "plate": {
-          "x": 18,
-          "y": 48,
+          "x": 20,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Nhà ga",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 72,
+        "x": 57,
+        "y": 88,
         "width": 14,
         "height": 24
       },
@@ -5280,7 +5280,7 @@
       "icon": "ticket",
       "footprint": {
         "width": 128,
-        "height": 120,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -5288,7 +5288,7 @@
         "roof": "gable",
         "signature": "ticket-board-window",
         "bodyX": 12,
-        "bodyY": 52,
+        "bodyY": 40,
         "bodyWidth": 104,
         "bodyHeight": 68,
         "roofHeight": 20,
@@ -5318,24 +5318,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 79
+          "y": 74
         },
         "plate": {
           "x": 20,
-          "y": 72,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Quầy vé",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 96,
+        "y": 84,
         "width": 14,
         "height": 24
       },
@@ -5351,16 +5351,16 @@
       "design": "pier-house",
       "icon": "anchor",
       "footprint": {
-        "width": 124,
-        "height": 104,
+        "width": 128,
+        "height": 136,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "harbour-pavilion",
         "roof": "wooden-shed",
         "signature": "dock-crane-boats",
-        "bodyX": 8,
-        "bodyY": 28,
+        "bodyX": 10,
+        "bodyY": 60,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
@@ -5389,25 +5389,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 63
+          "x": 64,
+          "y": 102
         },
         "plate": {
-          "x": 18,
-          "y": 56,
+          "x": 20,
+          "y": 94,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Bến tàu",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 80,
+        "x": 57,
+        "y": 112,
         "width": 14,
         "height": 24
       },
@@ -5424,7 +5424,7 @@
       "icon": "plane",
       "footprint": {
         "width": 128,
-        "height": 88,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -5432,7 +5432,7 @@
         "roof": "long-flat",
         "signature": "airport-tower-runway-plane-windsock",
         "bodyX": 18,
-        "bodyY": 24,
+        "bodyY": 64,
         "bodyWidth": 92,
         "bodyHeight": 64,
         "roofHeight": 12,
@@ -5462,24 +5462,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 47
+          "y": 94
         },
         "plate": {
           "x": 20,
-          "y": 40,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Sân bay",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "plane",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 64,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -5495,16 +5495,16 @@
       "design": "quest-hall",
       "icon": "star",
       "footprint": {
-        "width": 124,
-        "height": 112,
+        "width": 128,
+        "height": 128,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "quest-tower",
         "roof": "ornate",
         "signature": "quest-emblem-noticeboard",
-        "bodyX": 14,
-        "bodyY": 40,
+        "bodyX": 16,
+        "bodyY": 56,
         "bodyWidth": 96,
         "bodyHeight": 72,
         "roofHeight": 18,
@@ -5533,25 +5533,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 71
+          "x": 64,
+          "y": 94
         },
         "plate": {
-          "x": 18,
-          "y": 64,
+          "x": 20,
+          "y": 86,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Nhiệm vụ",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 88,
+        "x": 57,
+        "y": 104,
         "width": 14,
         "height": 24
       },
@@ -5568,7 +5568,7 @@
       "icon": "cup",
       "footprint": {
         "width": 128,
-        "height": 96,
+        "height": 120,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -5576,7 +5576,7 @@
         "roof": "gable",
         "signature": "cafe-chimney-smoke-tables",
         "bodyX": 14,
-        "bodyY": 16,
+        "bodyY": 40,
         "bodyWidth": 100,
         "bodyHeight": 80,
         "roofHeight": 14,
@@ -5608,24 +5608,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 55
+          "y": 86
         },
         "plate": {
           "x": 20,
-          "y": 48,
+          "y": 78,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Cà phê",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": "cup",
         "material": "metal",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 72,
+        "y": 96,
         "width": 14,
         "height": 24
       },
@@ -5641,16 +5641,16 @@
       "design": "community-house",
       "icon": "people",
       "footprint": {
-        "width": 124,
-        "height": 120,
+        "width": 128,
+        "height": 112,
         "anchor": "bottom-center"
       },
       "parts": {
         "silhouette": "community-pavilion",
         "roof": "hip",
         "signature": "community-porch-bench",
-        "bodyX": 10,
-        "bodyY": 52,
+        "bodyX": 12,
+        "bodyY": 44,
         "bodyWidth": 104,
         "bodyHeight": 68,
         "roofHeight": 20,
@@ -5679,25 +5679,25 @@
       },
       "sign": {
         "anchor": {
-          "x": 62,
-          "y": 79
+          "x": 64,
+          "y": 78
         },
         "plate": {
-          "x": 18,
-          "y": 72,
+          "x": 20,
+          "y": 70,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Sinh hoạt",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "neon",
         "maxChars": 14
       },
       "door": {
-        "x": 55,
-        "y": 96,
+        "x": 57,
+        "y": 88,
         "width": 14,
         "height": 24
       },
@@ -5714,7 +5714,7 @@
       "icon": "mail",
       "footprint": {
         "width": 128,
-        "height": 104,
+        "height": 108,
         "anchor": "bottom-center"
       },
       "parts": {
@@ -5722,7 +5722,7 @@
         "roof": "timber-gable",
         "signature": "village-mailbox-flag",
         "bodyX": 10,
-        "bodyY": 28,
+        "bodyY": 32,
         "bodyWidth": 108,
         "bodyHeight": 76,
         "roofHeight": 16,
@@ -5752,24 +5752,24 @@
       "sign": {
         "anchor": {
           "x": 64,
-          "y": 63
+          "y": 74
         },
         "plate": {
           "x": 20,
-          "y": 56,
+          "y": 66,
           "width": 88,
-          "height": 14
+          "height": 16
         },
         "text": "Bưu điện",
         "fontFamily": "Be Vietnam Pro",
-        "fontSize": 9.5,
+        "fontSize": 12,
         "icon": null,
         "material": "wood",
         "maxChars": 14
       },
       "door": {
         "x": 57,
-        "y": 80,
+        "y": 84,
         "width": 14,
         "height": 24
       },

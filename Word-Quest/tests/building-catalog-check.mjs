@@ -37,6 +37,7 @@ try{
   });
   return {
    count:entries.length,uniqueTypes:new Set(entries.map(e=>e.type)).size,
+   mappingMismatches:entries.filter(e=>{const runtime=catalog.catalog.buildings[e.district+'::'+e.name];return !runtime||runtime.type!==e.type||runtime.footprint.width!==e.footprint.width||runtime.footprint.height!==e.footprint.height||runtime.sign.plate.width!==e.sign.plate.width||runtime.sign.plate.height!==e.sign.plate.height||runtime.door.y!==e.door.y;}).map(e=>e.name),
    uniqueKeys:new Set(entries.map(e=>e.spriteKey)).size,
    minDistance,minPair,threshold:catalog.catalog.perceptualHashMinDistance,
    zooms,findings,textIssues:findings.filter(x=>!x.textWithin).map(x=>({name:x.name,textWidth:x.textWidth,textHeight:x.textHeight,screenTextHeight:x.screenTextHeight,textChars:x.textChars,hasIcon:entries.find(e=>e.name===x.name)?.sign.icon}))
@@ -48,6 +49,7 @@ try{
  if(result.count!==40)errors.push('expected 40 building entries, got '+result.count);
  if(result.uniqueTypes!==result.count)errors.push('building types are not unique');
  if(result.uniqueKeys!==result.count)errors.push('two types share the same sprite key');
+ if(result.mappingMismatches.length)errors.push('runtime buildings dictionary is not synchronized with catalog types: '+result.mappingMismatches.join(', '));
  if(result.minDistance<result.threshold)errors.push('perceptual-hash distance '+result.minDistance+' below threshold '+result.threshold+' for '+JSON.stringify(result.minPair));
  for(const a of result.findings){
   if(!a.plateWithin)errors.push(a.name+': sign plate extends outside sprite bounds');
@@ -59,6 +61,6 @@ try{
   if(a.contrast<7)errors.push(a.name+': sign contrast below 7:1 ('+a.contrast.toFixed(2)+')');
   if(a.signCoversDoor)errors.push(a.name+': sign plate covers the door tile');
  }
- console.log(JSON.stringify({catalog:{count:result.count,uniqueKeys:result.uniqueKeys,uniqueTypes:result.uniqueTypes,minHashDistance:result.minDistance,minHashPair:result.minPair,threshold:result.threshold,zooms:result.zooms},textIssues:result.textIssues,failures:errors},null,2));
+ console.log(JSON.stringify({catalog:{count:result.count,uniqueKeys:result.uniqueKeys,uniqueTypes:result.uniqueTypes,mappingMismatches:result.mappingMismatches,minHashDistance:result.minDistance,minHashPair:result.minPair,threshold:result.threshold,zooms:result.zooms},textIssues:result.textIssues,failures:errors},null,2));
  if(errors.length)throw new Error('BUILDING_CATALOG_CHECK_FAILED');
 }finally{await browser.close();}
