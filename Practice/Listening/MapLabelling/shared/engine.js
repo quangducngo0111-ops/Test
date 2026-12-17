@@ -45,7 +45,7 @@ function renderMap(){
  const ready=lesson.mapTest.questions.every(q=>String(state.mapAnswers[q[0]]||'').trim());
  base('Map Labelling','Nghe audio phần thi và nhập chữ cái chỉ vị trí trên sơ đồ.','<section class="ml-card"><h2>Phase 4 · Map Labelling</h2><p class="ml-muted">'+esc(lesson.mapTest.instruction)+'</p><div class="ml-map-audio"><div><b>🎧 '+esc(lesson.audioLabel||'Audio bài nghe')+'</b><p class="ml-muted">Đây là audio đầy đủ của Part 2; phần Map Labelling nằm ở đoạn cuối.</p></div><audio controls preload="metadata" src="'+esc(lesson.audioUrl||'')+'">Trình duyệt không hỗ trợ audio.</audio></div><img class="ml-map" src="'+esc(lesson.map)+'" alt="Sơ đồ '+esc(lesson.mapTest.title)+'"><h3>Nhập đáp án theo sơ đồ</h3><div class="ml-mapanswers">'+qs+'</div><div class="ml-actions"><a class="ml-btn secondary" href="../">← Danh sách bài</a><button class="ml-btn" data-finish '+(!ready?'disabled':'')+'>'+(id==='03'?'Hoàn thành chuỗi bài':'Hoàn thành bài '+id)+'</button></div><p class="ml-feedback '+(ready?'good':'')+'">'+(ready?'Đã điền đủ '+lesson.mapTest.questions.length+' câu. Bấm Hoàn thành để lưu tiến độ.':'Điền đủ các ô đáp án để hoàn thành bài này.')+'</p><p class="ml-mapnote">Lưu ý: Phần map được dùng để luyện xác định vị trí; hệ thống ghi nhận việc hoàn thành khi đã điền đủ đáp án.</p></section>');
 }
-function render(){if(state.phase===1)renderVocab();else if(state.phase===2)renderA();else if(state.phase===3)renderB();else renderMap();persist();window.scrollTo({top:0,behavior:'smooth'});}
+function render(){if(state.phase===1)renderVocab();else if(state.phase===2)renderA();else if(state.phase===3)renderB();else renderMap();syncAnswerBank();persist();window.scrollTo({top:0,behavior:'smooth'});}
 function grade(which){
  const items=which==='A'?lesson.a.items:lesson.b.items,ans=which==='A'?state.answersA:state.answersB;
  let count=0;items.forEach((x,i)=>{if(String(ans[i]||'').trim().toUpperCase()===x[which==='A'?1:2])count++;});
@@ -53,6 +53,20 @@ function grade(which){
  if(which==='A')state.verifiedA=ok;else state.verifiedB=ok;
  persist();render();
  const box=$('feedback');if(box){box.className='ml-feedback '+(ok?'good':'bad');box.textContent=ok?'Chính xác! '+count+'/'+items.length+' câu đúng.': 'Bạn đúng '+count+'/'+items.length+' câu. Hãy xem lại đáp án và thử lại nhé.';}
+}
+function syncAnswerBank(){
+ document.querySelectorAll('[data-drag-letter]').forEach(choice=>{
+  const kind=choice.dataset.dragKind,letter=choice.dataset.dragLetter;
+  let used=false;
+  if(kind==='A'){
+   used=Object.values(state.answersA||{}).some(value=>String(value||'').toUpperCase()===letter);
+  }else if(kind==='B'){
+   const q=String(choice.dataset.dragQuestion);
+   used=String((state.answersB||{})[q]||'').toUpperCase()===letter;
+  }
+  choice.hidden=used;
+  choice.setAttribute('aria-hidden',used?'true':'false');
+ });
 }
 function placePick(input,pick){
  if(!input||!pick)return;
@@ -124,6 +138,7 @@ $('app').addEventListener('input',ev=>{
  const el=ev.target;
  if(el.matches('[data-answer]')){const which=el.dataset.answer,i=el.dataset.index;const bucket=which==='A'?state.answersA:state.answersB;bucket[i]=el.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);if(which==='A')state.verifiedA=false;else state.verifiedB=false;persist();}
  if(el.matches('[data-map-answer]')){state.mapAnswers[el.dataset.mapAnswer]=el.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);persist();const btn=$('[data-finish]');if(btn)btn.disabled=!lesson.mapTest.questions.every(q=>String(state.mapAnswers[q[0]]||'').trim());}
+ syncAnswerBank();
 });
 render();
 })();
