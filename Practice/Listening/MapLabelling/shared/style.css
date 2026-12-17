@@ -86,3 +86,23 @@ button,input{font:inherit}button{cursor:pointer}
 @media(max-width:520px){.ml-task-row{grid-template-columns:23px 40px minmax(45px,1fr) 64px;gap:6px;padding:8px}.ml-prompt-label{display:none}.ml-answer{width:64px}.ml-option-pair{grid-template-columns:1fr}}
 
 .ml-draggable[hidden]{display:none!important}
+
+/* Keep the answer bank beside the questions while the learner scrolls. */
+@media(min-width:761px){
+ .ml-match-right{
+  position:sticky;
+  top:88px;
+  align-self:start;
+  max-height:calc(100vh - 108px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b8cbe6 transparent;
+  padding:0 4px 8px 0;
+ }
+ .ml-match-right::-webkit-scrollbar{width:7px}
+ .ml-match-right::-webkit-scrollbar-thumb{background:#b8cbe6;border-radius:20px}
+}
+@media(max-width:760px){
+ .ml-match-right{position:static;top:auto;max-height:none;overflow:visible;padding:0}
+}
