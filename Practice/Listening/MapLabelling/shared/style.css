@@ -62,3 +62,25 @@ button,input{font:inherit}button{cursor:pointer}
 .ml-map-audio{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1.1fr);gap:14px;align-items:center;padding:14px;border:1px solid #d7e6f7;background:#f5f9ff;border-radius:14px;margin:16px 0}
 .ml-map-audio audio{display:block;width:100%;min-width:0}
 @media(max-width:720px){.ml-map-audio{grid-template-columns:1fr}}
+
+.ml-match-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:18px;margin:18px 0 8px;align-items:start}
+.ml-match-left,.ml-match-right{min-width:0}
+.ml-match-left h3,.ml-match-right h3{margin:0 0 11px;color:var(--ink);font-size:14px}
+.ml-task-row{display:grid;grid-template-columns:28px 42px minmax(70px,1fr) 72px;gap:9px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px;margin:8px 0}
+.ml-task-row .ml-audio{min-width:40px}
+.ml-task-row .ml-answer{width:72px;margin:0;border-style:dashed;background:#f8fbff}
+.ml-prompt-label{font-size:11px}
+.ml-answer.drop-filled{border-style:solid;border-color:#7aa9e7;background:#f4f8ff}
+.ml-answer-bank{display:grid;grid-template-columns:1fr;gap:8px;padding:12px;background:#f5f8fe;border:1px solid var(--line);border-radius:14px;min-height:140px}
+.ml-draggable{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #d9e5f4;border-radius:11px;padding:9px 11px;background:#fff;color:#263754;font-size:12px;line-height:1.45;cursor:grab;box-shadow:0 2px 7px #24466b08}
+.ml-draggable:active{cursor:grabbing}
+.ml-draggable.selected{border-color:#5e92d8;background:#eaf3ff;box-shadow:0 0 0 2px #cfe2fb}
+.ml-draggable .ml-letter{margin:0}
+.ml-answer-bank-b{gap:11px}
+.ml-option-group{border:1px solid #e1e8f3;border-radius:11px;padding:9px;background:#fff}
+.ml-option-group>b{display:block;color:#5f7190;font-size:10px;letter-spacing:.04em;margin-bottom:7px}
+.ml-option-pair{display:grid;grid-template-columns:1fr;gap:6px}
+.ml-draggable-small{font-size:11px;padding:7px 8px}
+.ml-draggable-small .ml-letter{width:22px;height:22px}
+@media(max-width:760px){.ml-match-layout{grid-template-columns:1fr}.ml-answer-bank-b{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ml-task-row{grid-template-columns:23px 40px minmax(45px,1fr) 64px;gap:6px;padding:8px}.ml-prompt-label{display:none}.ml-answer{width:64px}.ml-option-pair{grid-template-columns:1fr}}
