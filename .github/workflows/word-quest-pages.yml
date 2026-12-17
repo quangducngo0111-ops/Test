@@ -58,6 +58,7 @@ jobs:
           npm run test:readability
           npm run test:density
           npm run test:travel
+          npm run test:buildings
       - name: Sync compiled runtime
         run: |
           cp Word-Quest/dist/game.js Word-Quest/game.js

@@ -28,13 +28,15 @@ function owl():HTMLCanvasElement{return canvas(30,34,c=>{c.fillStyle='#0004';c.f
 function tree():HTMLCanvasElement{return canvas(52,58,c=>{c.fillStyle='#62452f';c.fillRect(22,31,9,25);c.fillStyle='#244d39';c.fillRect(5,20,42,28);c.fillRect(10,9,33,29);c.fillRect(17,3,20,19);c.fillStyle='#34764b';c.fillRect(3,22,19,19);c.fillRect(29,15,19,24);c.fillStyle='#65a95e';c.fillRect(9,18,10,7);c.fillRect(20,6,9,8);c.fillRect(33,22,10,8);});}
 function stone():HTMLCanvasElement{return canvas(64,76,c=>{c.fillStyle='#0005';c.fillRect(7,68,50,5);c.fillStyle='#4a5147';c.fillRect(8,28,48,40);c.fillStyle='#7c8b75';c.fillRect(12,24,40,42);c.fillStyle='#a8b69a';c.fillRect(18,18,28,48);c.fillStyle='#d7c58c';c.fillRect(22,13,20,9);c.fillStyle='#b5d7ca';c.fillRect(24,29,16,30);c.fillStyle='#e8fff0';c.fillRect(29,34,6,18);c.fillStyle='#e6d28b';c.fillRect(29,5,6,6);});}
 class Village extends P.Scene{
- player:any=null;keys:any=null;wasd:any=null;action:any=null;map:any;ground:any;grid:number[]=[];npcs:any[]=[];near:any=null;mouseMarker:any=null;districts:any[]=[];activeDistrict='village';portal:any=null;worldLabels:any[]=[];landmarkSprites:any[]=[];autoWalk:any=null;objectiveTarget:any=null;minimap:any=null;miniCtx:any=null;roadGids:Set<number>=new Set(CONFIG.roadGids);spawnPoint:any=null;tutorialStep=0;tutorialDone=false;mobile=false;buildingBodies:any[]=[];
+ player:any=null;keys:any=null;wasd:any=null;action:any=null;map:any;ground:any;grid:number[]=[];npcs:any[]=[];near:any=null;mouseMarker:any=null;districts:any[]=[];activeDistrict='village';portal:any=null;worldLabels:any[]=[];landmarkSprites:any[]=[];buildingCatalog:any=null;buildingSprites:any[]=[];autoWalk:any=null;objectiveTarget:any=null;minimap:any=null;miniCtx:any=null;roadGids:Set<number>=new Set(CONFIG.roadGids);spawnPoint:any=null;tutorialStep=0;tutorialDone=false;mobile=false;buildingBodies:any[]=[];
  constructor(){super({key:'Village'});}
- preload():void{this.load.on('loaderror',()=>loadingError('Không tải được bản đồ thế giới. Hãy tải lại game.'));this.load.tilemapTiledJSON('overworld','./maps/village.json?v=compact80');}
+ preload():void{this.load.on('loaderror',()=>loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.'));this.load.tilemapTiledJSON('overworld','./maps/village.json?v=compact80');this.load.json('building-catalog','./config/building-catalog.json?v=building-kit-1');}
  create():void{
   this.mobile=this.scale.width<=850;
   this.textures.addCanvas('tiles',tiles());this.textures.addCanvas('hero',person('#4c9d8a'));this.textures.addCanvas('owl',owl());this.textures.addCanvas('tree',tree());this.textures.addCanvas('portal-stone',stone());
   ['#bd7843','#698bc1','#9b73b7','#74a66c','#c5a04e','#cf7d68','#73a3a0','#aa8dcd'].forEach((v,i)=>this.textures.addCanvas('npc'+i,person(v)));
+  this.buildingCatalog=this.cache.json.get('building-catalog');if(!this.buildingCatalog?.buildings)throw new Error('Thiếu danh mục thiết kế công trình.');
+  if(!(window as any).WQBuildingArt)throw new Error('Thiếu bộ vẽ công trình.');
   const m=this.make.tilemap({key:'overworld'});this.map=m;
   const set=m.addTilesetImage('terrain','tiles',32,32,0,0);this.ground=m.createLayer('Ground',set,0,0);if(!this.ground)throw new Error('Không tạo được lớp nền Ground.');
   this.ground.setCullPadding(3,3);
@@ -75,10 +77,12 @@ class Village extends P.Scene{
   (window as any).WordQuestTravel.setCurrent('village');
   (window as any).WordQuestTest={
    moveTo:(x:number,y:number)=>{this.player.setPosition(x,y);this.autoWalk=null;this.cameras.main.centerOn(x,y);this.refreshView();},
+   moveAndCenter:(px:number,py:number,cx:number,cy:number)=>{this.player.setPosition(px,py);this.autoWalk=null;this.cameras.main.stopFollow();this.cameras.main.centerOn(cx,cy);this.refreshView();},
    openPortal:()=>this.openPortal(),
    autoWalkTo:(key:string)=>this.autoWalkDistrict(key),
    getFps:()=>this.game.loop.actualFps,
    getVisibleWorldLabelRects:()=>this.visibleLabelRects(),
+   getBuildingDiagnostics:()=>this.buildingSprites.map((b:any)=>{const e=b.entry,fp=e.footprint,s=e.sign,p=s.plate,d=e.door,a=(window as any).WQBuildingArt.audit(e),left=b.sprite.x-fp.width/2,top=b.sprite.y-fp.height,toScreen=(r:any)=>({left:(r.left-this.cameras.main.worldView.x)*this.cameras.main.zoom,top:(r.top-this.cameras.main.worldView.y)*this.cameras.main.zoom,right:(r.right-this.cameras.main.worldView.x)*this.cameras.main.zoom,bottom:(r.bottom-this.cameras.main.worldView.y)*this.cameras.main.zoom}),plate={left:left+p.x,top:top+p.y,right:left+p.x+p.width,bottom:top+p.y+p.height},text={left:left+a.text.left,top:top+a.text.top,right:left+a.text.right,bottom:top+a.text.bottom},doorRect={left:left+d.x,top:top+d.y,right:left+d.x+d.width,bottom:top+d.y+d.height},spriteRect={left:left,top:top,right:left+fp.width,bottom:top+fp.height};return {name:e.name,district:b.district,type:e.type,spriteKey:e.spriteKey,visible:!(spriteRect.right<this.cameras.main.worldView.x||spriteRect.left>this.cameras.main.worldView.right||spriteRect.bottom<this.cameras.main.worldView.y||spriteRect.top>this.cameras.main.worldView.bottom),spriteRect:toScreen(spriteRect),plateRect:toScreen(plate),textRect:toScreen(text),doorRect:toScreen(doorRect),textPixels:s.fontSize*this.cameras.main.zoom,plateWidthRatio:p.width/fp.width,plateHeightRatio:p.height/fp.height,signCoversDoor:!(plate.right<=doorRect.left||plate.left>=doorRect.right||plate.bottom<=doorRect.top||plate.top>=doorRect.bottom),fontSize:s.fontSize,text:a.text.value,contrast:a.contrast};}),
    getWorldLabelDiagnostics:()=>this.worldLabels.map(v=>({text:v.text,kind:v.kind,visible:v.object.visible,rect:this.labelScreenRect(v.object),world:{x:v.object.x,y:v.object.y,width:v.object.width,height:v.object.height},camera:{scrollX:this.cameras.main.scrollX,scrollY:this.cameras.main.scrollY,viewX:this.cameras.main.worldView.x,viewY:this.cameras.main.worldView.y,zoom:this.cameras.main.zoom}})),
    getPlayerScreenRect:()=>{const r=this.player.getBounds(),c=this.cameras.main,v=c.worldView,z=c.zoom;return {left:(r.x-v.x)*z,top:(r.y-v.y)*z,right:(r.right-v.x)*z,bottom:(r.bottom-v.y)*z};},
    getCameraTileView:()=>({width:this.cameras.main.worldView.width/CONFIG.tileSize,height:this.cameras.main.worldView.height/CONFIG.tileSize}),
@@ -89,24 +93,42 @@ class Village extends P.Scene{
   $('loading-cover')?.classList.add('done');toast('Chào mừng đến Quảng trường Làng!');
  }
  createBuildings(objects:any[]):void{
+  const art=(window as any).WQBuildingArt;
   objects.forEach((o:any)=>{
-   const x=o.x,y=o.y,w=o.width,h=o.height;
-   const v=Number((o.properties||[]).find((p:any)=>p.name==='variant')?.value||0);
-   const g=this.add.graphics().setDepth(y+h+1);
-   g.fillStyle(0x274735,.48).fillRect(x-7,y+12,w+14,h+18);
-   g.fillStyle(0xe7d8b8).fillRect(x,y+18,w,h+8);
-   g.fillStyle([0x4b8956,0x9d694a,0x536f9a][v%3]).fillRect(x-5,y,w+10,25);
-   g.fillStyle(0x3a6244).fillTriangle(x-7,y+2,x+w/2,y-18,x+w+7,y+2);
-   g.fillStyle(0x6b4933).fillRect(x+w/2-11,y+h-4,22,30);
-   g.fillStyle(0x8ec5c0).fillRect(x+8,y+27,18,14);g.fillRect(x+w-26,y+27,18,14);
-   const sign=this.add.text(x+w/2,y-7,o.name,{fontFamily:'Be Vietnam Pro, sans-serif',fontSize:'18px',fontStyle:'bold',color:'#fff9e7',stroke:'#173a2d',strokeThickness:6,backgroundColor:'#173a2d',padding:{x:8,y:5}}).setOrigin(.5,1).setDepth(y+h+3);
-   this.worldLabels.push({object:sign,text:o.name,kind:'building'});
-   const body=this.add.rectangle(x+w/2,y+h/2,w-8,h+8,0,0);this.physics.add.existing(body,true);this.physics.add.collider(this.player,body);
+   const props=Object.fromEntries((o.properties||[]).map((p:any)=>[p.name,p.value]));
+   const district=String(props.district||'village'),purpose=String(props.purpose||o.name);
+   const entry=this.buildingCatalog.buildings[district+'::'+purpose];
+   if(!entry)throw new Error('Thiếu thiết kế riêng cho công trình: '+district+' / '+purpose);
+   if(this.textures.exists(entry.spriteKey))throw new Error('Sprite key bị dùng trùng: '+entry.spriteKey);
+   const canvas=art.draw(entry);
+   this.textures.addCanvas(entry.spriteKey,canvas);
+   const baselineY=o.y+o.height,centerX=o.x+o.width/2;
+   const sprite=this.add.image(centerX,baselineY,entry.spriteKey).setOrigin(.5,1).setDepth(baselineY+1);
+   const record={object:o,entry,sprite,district,purpose};
+   this.buildingSprites.push(record);
+   // Preserve the map anchors, while leaving a clear passage through the central doorway.
+   const topHeight=Math.max(8,o.height-26);
+   const upper=this.add.rectangle(centerX,o.y+2+topHeight/2,o.width-8,topHeight,0,0);
+   this.physics.add.existing(upper,true);this.physics.add.collider(this.player,upper);this.buildingBodies.push(upper);
+   const sideWidth=Math.max(8,(o.width-24)/2);
+   const sideHeight=22,sideY=baselineY-11;
+   const left=this.add.rectangle(o.x+sideWidth/2,sideY,sideWidth,sideHeight,0,0);
+   const right=this.add.rectangle(o.x+o.width-sideWidth/2,sideY,sideWidth,sideHeight,0,0);
+   [left,right].forEach(body=>{this.physics.add.existing(body,true);this.physics.add.collider(this.player,body);this.buildingBodies.push(body);});
+   if((entry.parts.effects||[]).includes('smoke')){
+    const spriteLeft=centerX-entry.footprint.width/2,spriteTop=baselineY-entry.footprint.height;
+    const chimneyX=spriteLeft+entry.parts.bodyX+entry.parts.bodyWidth-16;
+    const chimneyY=spriteTop+Math.max(5,entry.parts.bodyY-entry.parts.roofHeight-3);
+    for(let i=0;i<2;i++){
+     const smoke=this.add.circle(chimneyX,chimneyY,2.5,0xe8eee5,.62).setDepth(baselineY+3);
+     this.tweens.add({targets:smoke,y:chimneyY-16,alpha:0,scale:1.7,duration:1450,ease:'Sine.easeOut',delay:i*680,repeat:-1,onRepeat:()=>{smoke.setPosition(chimneyX,chimneyY);smoke.setAlpha(.62);smoke.setScale(1);}});
+    }
+   }
   });
  }
  createNpc(o:any,i:number):any{
   const p=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value])),n={...o,...p};
-  const sprite=this.add.image(o.x,o.y,n.npcKey==='teacher_owl'?'owl':'npc'+(i%8)).setDepth(o.y+4);
+  const sprite=this.add.image(o.x,o.y,n.npcKey==='teacher_owl'?'owl':'npc'+(i%8)).setDepth(o.y+20);
   if(n.npcKey==='teacher_owl')sprite.setScale(1.12);
   const label=this.add.text(o.x,o.y-27,o.name,{fontFamily:'Be Vietnam Pro, sans-serif',fontSize:'16px',fontStyle:'bold',color:'#fffdf0',stroke:'#173927',strokeThickness:5,backgroundColor:'#173927',padding:{x:7,y:5}}).setOrigin(.5,1).setDepth(o.y+7).setVisible(false);
   this.worldLabels.push({object:label,text:o.name,kind:'npc'});
@@ -301,7 +323,7 @@ class Village extends P.Scene{
    const safe=8;
    const inside=r.left>=safe&&r.top>=safe&&r.right<=viewportW-safe&&r.bottom<=viewportH-safe;
    const covered=guards.some(g=>r.left<g.right&&r.right>g.left&&r.top<g.bottom&&r.bottom>g.top);
-   const nearby=v.kind!=='npc'||P.Math.Distance.Between(this.player.x,this.player.y,o.x,o.y)<8*32;
+   const nearby=v.kind!=='npc'||P.Math.Distance.Between(this.player.x,this.player.y,o.x,o.y)<3*32;
    o.setVisible(inside&&!covered&&nearby);
   });
  }
@@ -350,7 +372,7 @@ class Village extends P.Scene{
   const near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<4.8*32).sort((a,b)=>a.d-b.d)[0];
   const pd=this.portal?P.Math.Distance.Between(this.player.x,this.player.y,this.portal.x,this.portal.y):Infinity;
   this.near=pd<120&&(!near||pd<near.d)?{portal:true,name:'Đá Dịch Chuyển'}:near?.v||null;
-  this.npcs.forEach(v=>v.label.setVisible(P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)<CONFIG.labelRadius||this.near===v));
+  this.npcs.forEach(v=>{const d=P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y);v.label.setVisible(d<3*32||this.near===v);v.sprite.setDepth(v.sprite.y+20);});
   const d=this.districts.find(v=>this.player.x>=v.x&&this.player.x<=v.x+v.width&&this.player.y>=v.y&&this.player.y<=v.y+v.height);
   const key=d?.key||'village';
   if(key!==this.activeDistrict){this.activeDistrict=key;(window as any).WordQuestTravel.setCurrent(key);const banner=$('district-banner');if(banner&&this.tutorialDone){banner.textContent=d?.name||'Quảng trường Làng';banner.classList.add('show');setTimeout(()=>banner.classList.remove('show'),1800);}}
