@@ -221,17 +221,11 @@ class Village extends P.Scene {
             const sprite = this.add.image(centerX, baselineY, entry.spriteKey).setOrigin(.5, 1).setDepth(baselineY + 1);
             const record = { object: o, entry, sprite, district, purpose };
             this.buildingSprites.push(record);
-            // Preserve the map anchors, while leaving a clear passage through the central doorway.
-            const topHeight = Math.max(8, o.height - 26);
-            const upper = this.add.rectangle(centerX, o.y + 2 + topHeight / 2, o.width - 8, topHeight, 0, 0);
-            this.physics.add.existing(upper, true);
-            this.physics.add.collider(this.player, upper);
-            this.buildingBodies.push(upper);
-            const sideWidth = Math.max(8, (o.width - 24) / 2);
-            const sideHeight = 22, sideY = baselineY - 11;
-            const left = this.add.rectangle(o.x + sideWidth / 2, sideY, sideWidth, sideHeight, 0, 0);
-            const right = this.add.rectangle(o.x + o.width - sideWidth / 2, sideY, sideWidth, sideHeight, 0, 0);
-            [left, right].forEach(body => { this.physics.add.existing(body, true); this.physics.add.collider(this.player, body); this.buildingBodies.push(body); });
+            // Keep the original building blocker unchanged; this task only replaces artwork and labels.
+            const body = this.add.rectangle(centerX, o.y + o.height / 2, o.width - 8, o.height + 8, 0, 0);
+            this.physics.add.existing(body, true);
+            this.physics.add.collider(this.player, body);
+            this.buildingBodies.push(body);
             if ((entry.parts.effects || []).includes('smoke')) {
                 const spriteLeft = centerX - entry.footprint.width / 2, spriteTop = baselineY - entry.footprint.height;
                 const chimneyX = spriteLeft + entry.parts.bodyX + entry.parts.bodyWidth - 16;
