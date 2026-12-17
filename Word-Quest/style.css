@@ -193,3 +193,12 @@
  .back-link{font-size:16px!important}
 }
 @media(max-width:700px){.player-status #player-name{font-size:14px!important}}
+
+/* Keep the first-time guide clear of the player and mobile controls. */
+@media(max-width:850px){
+ .tutorial-panel{left:50%!important;bottom:12px!important;transform:translateX(-50%)!important;width:min(240px,calc(100vw - 250px))!important;padding:8px 10px!important}
+ .tutorial-panel small{font-size:13px!important}
+ .tutorial-panel h2{font-size:14px!important;line-height:1.25!important}
+ .tutorial-panel p{font-size:14px!important;line-height:1.3!important;margin-bottom:6px!important}
+ .tutorial-panel button{min-height:32px!important;padding:5px 8px!important;font-size:14px!important}
+}
