@@ -79,6 +79,8 @@ class Village extends P.Scene{
    autoWalkTo:(key:string)=>this.autoWalkDistrict(key),
    getFps:()=>this.game.loop.actualFps,
    getVisibleWorldLabelRects:()=>this.visibleLabelRects(),
+   getWorldLabelDiagnostics:()=>this.worldLabels.map(v=>({text:v.text,kind:v.kind,visible:v.object.visible,rect:this.labelScreenRect(v.object),world:{x:v.object.x,y:v.object.y,width:v.object.width,height:v.object.height},camera:{scrollX:this.cameras.main.scrollX,scrollY:this.cameras.main.scrollY,viewX:this.cameras.main.worldView.x,viewY:this.cameras.main.worldView.y,zoom:this.cameras.main.zoom}})),
+   getPlayerScreenRect:()=>{const r=this.player.getBounds(),c=this.cameras.main,v=c.worldView,z=c.zoom;return {left:(r.x-v.x)*z,top:(r.y-v.y)*z,right:(r.right-v.x)*z,bottom:(r.bottom-v.y)*z};},
    getVisibleWorldFeatures:()=>this.visibleWorldFeatures(),
    simulateAutoWalk:()=>this.simulateTravelTimes()
   };
@@ -276,8 +278,8 @@ class Village extends P.Scene{
   return rects;
  }
  labelScreenRect(o:any):any{
-  const c=this.cameras.main,b=o.getBounds(),z=c.zoom;
-  const left=(b.x-c.scrollX)*z,top=(b.y-c.scrollY)*z,w=b.width*z,h=b.height*z;
+  const c=this.cameras.main,b=o.getBounds(),z=c.zoom,v=c.worldView;
+  const left=(b.x-v.x)*z,top=(b.y-v.y)*z,w=b.width*z,h=b.height*z;
   return {left,top,right:left+w,bottom:top+h};
  }
  visibleLabelRects():any[]{

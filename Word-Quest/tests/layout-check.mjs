@@ -49,14 +49,19 @@ for(const size of sizes){
    const features=window.WordQuestTest.getVisibleWorldFeatures();
    const mini=document.querySelector('#minimap-panel');
    const s=mini?getComputedStyle(mini):null,r=mini?.getBoundingClientRect();
-   const labels=window.WordQuestTest.getVisibleWorldLabelRects?.()||[];
-   const ui=['.back-link','#hud-quest','#player-status','#minimap-panel','.world-tools'].map(sel=>{const e=document.querySelector(sel);if(!e)return null;const b=e.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom,selector:sel};}).filter(Boolean);
-   const overlaps=[];for(const l of labels)for(const u of ui)if(l.left<u.right-1&&l.right>u.left+1&&l.top<u.bottom-1&&l.bottom>u.top+1)overlaps.push({label:l.text,hud:u.selector});
-   return{features,minimapVisible:!!r&&r.width>0&&r.height>0&&s?.display!=='none',overlaps};
+   const labels=window.WordQuestTest.getWorldLabelDiagnostics?.()||[];
+   const visibleLabels=labels.filter(l=>l.visible);
+   const ui=['.back-link','#hud-quest','#player-status','#minimap-panel','.world-tools','#tutorial-panel'].map(sel=>{const e=document.querySelector(sel);if(!e||getComputedStyle(e).display==='none'||e.hidden)return null;const b=e.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom,selector:sel};}).filter(Boolean);
+   const overlaps=[];for(const l of visibleLabels)for(const u of ui)if(l.rect.left<u.right-1&&l.rect.right>u.left+1&&l.rect.top<u.bottom-1&&l.rect.bottom>u.top+1)overlaps.push({label:l.text,hud:u.selector,rect:l.rect});
+   const tutorial=document.querySelector('#tutorial-panel'),tr=tutorial&&!tutorial.hidden?(()=>{const b=tutorial.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom};})():null;
+   const player=window.WordQuestTest.getPlayerScreenRect?.()||null;
+   const tutorialCoversPlayer=!!(tr&&player&&tr.left<player.right&&tr.right>player.left&&tr.top<player.bottom&&tr.bottom>player.top);
+   return{features,minimapVisible:!!r&&r.width>0&&r.height>0&&s?.display!=='none',overlaps,labels,visibleLabels:visibleLabels.map(l=>({text:l.text,rect:l.rect})),tutorialRect:tr,playerRect:player,tutorialCoversPlayer};
   });
   if(!spotAudit.minimapVisible)errors.push(size.width+'x'+size.height+' '+point.id+': minimap not visible');
   if(!(spotAudit.features.road+spotAudit.features.building+spotAudit.features.landmark))errors.push(size.width+'x'+size.height+' '+point.id+': no road, building or landmark visible');
   if(spotAudit.overlaps.length)errors.push(size.width+'x'+size.height+' '+point.id+': world labels overlap HUD '+JSON.stringify(spotAudit.overlaps));
+  if(spotAudit.tutorialCoversPlayer)errors.push(size.width+'x'+size.height+' '+point.id+': tutorial covers player '+JSON.stringify({tutorial:spotAudit.tutorialRect,player:spotAudit.playerRect}));
   spotReports.push({viewport:size,spot:point.id,spotAudit});
   await page.screenshot({path:path.join(out,point.id+'-'+size.width+'x'+size.height+'.png')});
  }
