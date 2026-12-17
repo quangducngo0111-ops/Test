@@ -6,7 +6,7 @@ const palettes={
 function draw(avatar){
  const a=avatar||{gender:'male',hair:'short',glasses:'round'};
  const gender=a.gender==='female'?'female':'male',p=palettes[gender],hair=a.hair|| (gender==='female'?'ponytail':'short'),glasses=a.glasses||'round';
- const c=document.createElement('canvas');c.width=32;c.height=40;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+ const c=document.createElement('canvas');c.width=32;c.height=40;if(outfit==='scholar'){p.shirt=g==='female'?'#785e9e':'#496c9e';p.trim='#e8d18d';p.pants='#35465f'}else if(outfit==='inventor'){p.shirt=g==='female'?'#c47742':'#b36c36';p.trim='#f0d27d';p.pants='#465d55'}const x=c.getContext('2d');x.imageSmoothingEnabled=false;
  const r=(color,px,py,w,h)=>{x.fillStyle=color;x.fillRect(px,py,w,h)};
  r('#0004',7,37,18,2);
  // Shoes and legs
