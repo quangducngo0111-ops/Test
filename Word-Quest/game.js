@@ -114,7 +114,7 @@ class Village extends P.Scene {
         this.mobile = false;
         this.buildingBodies = [];
     }
-    preload() { this.load.on('loaderror', () => loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.')); this.load.tilemapTiledJSON('overworld', './maps/village.json?v=compact80'); this.load.json('building-catalog', './config/building-catalog.json?v=building-kit-1'); }
+    preload() { this.load.on('loaderror', () => loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.')); this.load.tilemapTiledJSON('overworld', './maps/village.json?v=compact80'); this.load.json('building-catalog', './public/config/building-catalog.json?v=building-kit-1'); }
     create() {
         this.mobile = this.scale.width <= 850;
         this.textures.addCanvas('tiles', tiles());
