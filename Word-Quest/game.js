@@ -189,7 +189,7 @@ class Village extends P.Scene {
         window.WordQuestTravel.setCurrent('village');
         window.WordQuestTest = {
             moveTo: (x, y) => { this.player.setPosition(x, y); this.autoWalk = null; this.cameras.main.centerOn(x, y); this.refreshView(); },
-            moveAndCenter: (px, py, cx, cy) => { this.player.setPosition(px, py); this.autoWalk = null; this.cameras.main.stopFollow(); this.cameras.main.centerOn(cx, cy); this.refreshView(); },
+            moveAndCenter: (px, py, cx, cy) => { this.player.setPosition(px, py); this.player.setDepth(this.player.y + this.player.displayHeight / 2 + 20); this.npcs.forEach((v) => { v.sprite.setDepth(v.sprite.y + v.sprite.displayHeight / 2 + 20); v.label.setDepth(v.sprite.depth + 7); }); this.autoWalk = null; this.cameras.main.stopFollow(); this.cameras.main.centerOn(cx, cy); this.refreshView(); },
             openPortal: () => this.openPortal(),
             autoWalkTo: (key) => this.autoWalkDistrict(key),
             getFps: () => this.game.loop.actualFps,
@@ -197,6 +197,7 @@ class Village extends P.Scene {
             getBuildingDiagnostics: () => this.buildingSprites.map((b) => { const e = b.entry, fp = e.footprint, s = e.sign, p = s.plate, d = e.door, a = window.WQBuildingArt.audit(e), left = b.sprite.x - fp.width / 2, top = b.sprite.y - fp.height, toScreen = (r) => ({ left: (r.left - this.cameras.main.worldView.x) * this.cameras.main.zoom, top: (r.top - this.cameras.main.worldView.y) * this.cameras.main.zoom, right: (r.right - this.cameras.main.worldView.x) * this.cameras.main.zoom, bottom: (r.bottom - this.cameras.main.worldView.y) * this.cameras.main.zoom }), plate = { left: left + p.x, top: top + p.y, right: left + p.x + p.width, bottom: top + p.y + p.height }, text = { left: left + a.text.left, top: top + a.text.top, right: left + a.text.right, bottom: top + a.text.bottom }, doorRect = { left: left + d.x, top: top + d.y, right: left + d.x + d.width, bottom: top + d.y + d.height }, spriteRect = { left: left, top: top, right: left + fp.width, bottom: top + fp.height }; return { name: e.name, district: b.district, type: e.type, spriteKey: e.spriteKey, visible: !(spriteRect.right < this.cameras.main.worldView.x || spriteRect.left > this.cameras.main.worldView.right || spriteRect.bottom < this.cameras.main.worldView.y || spriteRect.top > this.cameras.main.worldView.bottom), spriteRect: toScreen(spriteRect), plateRect: toScreen(plate), textRect: toScreen(text), doorRect: toScreen(doorRect), textPixels: s.fontSize * this.cameras.main.zoom, plateWidthRatio: p.width / fp.width, plateHeightRatio: p.height / fp.height, signCoversDoor: !(plate.right <= doorRect.left || plate.left >= doorRect.right || plate.bottom <= doorRect.top || plate.top >= doorRect.bottom), fontSize: s.fontSize, text: a.text.value, contrast: a.contrast }; }),
             getWorldLabelDiagnostics: () => this.worldLabels.map(v => ({ text: v.text, kind: v.kind, visible: v.object.visible, rect: this.labelScreenRect(v.object), world: { x: v.object.x, y: v.object.y, width: v.object.width, height: v.object.height }, camera: { scrollX: this.cameras.main.scrollX, scrollY: this.cameras.main.scrollY, viewX: this.cameras.main.worldView.x, viewY: this.cameras.main.worldView.y, zoom: this.cameras.main.zoom } })),
             getPlayerScreenRect: () => { const r = this.player.getBounds(), c = this.cameras.main, v = c.worldView, z = c.zoom; return { left: (r.x - v.x) * z, top: (r.y - v.y) * z, right: (r.right - v.x) * z, bottom: (r.bottom - v.y) * z }; },
+            getCharacterDepthDiagnostics: () => ({ player: { y: this.player.y, footY: this.player.y + this.player.displayHeight / 2, depth: this.player.depth }, npcs: this.npcs.map((v) => ({ name: v.name, y: v.sprite.y, footY: v.sprite.y + v.sprite.displayHeight / 2, depth: v.sprite.depth })), buildings: this.buildingSprites.map((b) => ({ name: b.entry.name, baselineY: b.sprite.y, baselineDepth: b.sprite.y + 1 })) }),
             getCameraTileView: () => ({ width: this.cameras.main.worldView.width / CONFIG.tileSize, height: this.cameras.main.worldView.height / CONFIG.tileSize }),
             getObjectiveDiagnostics: () => { const c = this.cameras.main, v = c.worldView, t = this.objectiveTarget, e = $('objective-arrow'), d = $('objective-distance'), a = e?.querySelector('.objective-arrow-icon'); return { targetOnScreen: !!t && t.x >= v.x && t.x <= v.right && t.y >= v.y && t.y <= v.bottom, arrowVisible: !!e && !e.hidden, distanceTransform: d ? getComputedStyle(d).transform : 'none', iconTransform: a ? getComputedStyle(a).transform : 'none' }; },
             getVisibleWorldFeatures: () => this.visibleWorldFeatures(),
@@ -239,9 +240,10 @@ class Village extends P.Scene {
     }
     createNpc(o, i) {
         const p = Object.fromEntries((o.properties || []).map((v) => [v.name, v.value])), n = { ...o, ...p };
-        const sprite = this.add.image(o.x, o.y, n.npcKey === 'teacher_owl' ? 'owl' : 'npc' + (i % 8)).setDepth(o.y + 20);
+        const sprite = this.add.image(o.x, o.y, n.npcKey === 'teacher_owl' ? 'owl' : 'npc' + (i % 8));
         if (n.npcKey === 'teacher_owl')
             sprite.setScale(1.12);
+        sprite.setDepth(sprite.y + sprite.displayHeight / 2 + 20);
         const label = this.add.text(o.x, o.y - 27, o.name, { fontFamily: 'Be Vietnam Pro, sans-serif', fontSize: '16px', fontStyle: 'bold', color: '#fffdf0', stroke: '#173927', strokeThickness: 5, backgroundColor: '#173927', padding: { x: 7, y: 5 } }).setOrigin(.5, 1).setDepth(o.y + 7).setVisible(false);
         this.worldLabels.push({ object: label, text: o.name, kind: 'npc' });
         n.sprite = sprite;
@@ -673,11 +675,11 @@ class Village extends P.Scene {
             x /= n;
             y /= n;
         }
-        this.player.setVelocity(x * CONFIG.walkSpeed, y * CONFIG.walkSpeed).setDepth(this.player.y + 20);
+        this.player.setVelocity(x * CONFIG.walkSpeed, y * CONFIG.walkSpeed).setDepth(this.player.y + this.player.displayHeight / 2 + 20);
         const near = this.npcs.map(v => ({ v, d: P.Math.Distance.Between(this.player.x, this.player.y, v.x, v.y) })).filter(v => v.d < 4.8 * 32).sort((a, b) => a.d - b.d)[0];
         const pd = this.portal ? P.Math.Distance.Between(this.player.x, this.player.y, this.portal.x, this.portal.y) : Infinity;
         this.near = pd < 120 && (!near || pd < near.d) ? { portal: true, name: 'Đá Dịch Chuyển' } : near?.v || null;
-        this.npcs.forEach(v => { const d = P.Math.Distance.Between(this.player.x, this.player.y, v.x, v.y); v.label.setVisible(d < 3 * 32 || this.near === v); v.sprite.setDepth(v.sprite.y + 20); });
+        this.npcs.forEach(v => { const d = P.Math.Distance.Between(this.player.x, this.player.y, v.x, v.y); v.label.setVisible(d < 3 * 32 || this.near === v); v.sprite.setDepth(v.sprite.y + v.sprite.displayHeight / 2 + 20); v.label.setDepth(v.sprite.depth + 7); });
         const d = this.districts.find(v => this.player.x >= v.x && this.player.x <= v.x + v.width && this.player.y >= v.y && this.player.y <= v.y + v.height);
         const key = d?.key || 'village';
         if (key !== this.activeDistrict) {
