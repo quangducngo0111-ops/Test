@@ -26,7 +26,7 @@ canvas{display:block;max-width:100%;max-height:108px;width:auto;height:auto;imag
  .name{font-size:7px;margin-top:1px}.type{font-size:6px;margin-top:1px}
 }
 </style>
-<script defer src="./building-art.js?v=building-kit-1"></script>
+<script defer src="./public/building-art.js?v=building-kit-1"></script>
 </head>
 <body>
 <header><div><h1>BUILDING CATALOG · WORD QUEST</h1><p>All unique building types · baked-in facade signs · default world scale</p></div><div id="summary">Loading…</div></header>
@@ -38,7 +38,7 @@ canvas{display:block;max-width:100%;max-height:108px;width:auto;height:auto;imag
  const error=document.getElementById("error"),grid=document.getElementById("catalog");
  try{
   await document.fonts.ready;
-  const response=await fetch("./config/building-catalog.json",{cache:"no-store"});
+  const response=await fetch("./public/config/building-catalog.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Cannot load building catalog: "+response.status);
   const catalog=await response.json();
   if(!window.WQBuildingArt)throw new Error("Building art renderer is missing");

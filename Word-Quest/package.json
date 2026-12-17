@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/write-config.mjs && vite --config vite.config.ts",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && tsc --target ES2020 --module none --lib ES2020,DOM --outFile game.js --skipLibCheck --noEmitOnError --strict app/src/main.ts && node scripts/write-config.mjs && vite build --config vite.config.ts && cp game.js supabase-config.js supabase-client.js zones-ui.js dist/ && mkdir -p dist/maps && cp maps/village.json dist/maps/village.json",
+    "build": "npm run typecheck && tsc --target ES2020 --module none --lib ES2020,DOM --outFile game.js --skipLibCheck --noEmitOnError --strict app/src/main.ts && node scripts/write-config.mjs && vite build --config vite.config.ts && cp game.js supabase-config.js supabase-client.js zones-ui.js dist/ && mkdir -p dist/maps && cp maps/village.json dist/maps/village.json && mkdir -p dist/public && cp -R public/. dist/public/",
     "test:layout": "node tests/layout-check.mjs",
     "test:smoke": "node tests/smoke.mjs",
     "preview": "vite preview --config vite.config.ts",

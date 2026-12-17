@@ -30,7 +30,7 @@ function stone():HTMLCanvasElement{return canvas(64,76,c=>{c.fillStyle='#0005';c
 class Village extends P.Scene{
  player:any=null;keys:any=null;wasd:any=null;action:any=null;map:any;ground:any;grid:number[]=[];npcs:any[]=[];near:any=null;mouseMarker:any=null;districts:any[]=[];activeDistrict='village';portal:any=null;worldLabels:any[]=[];landmarkSprites:any[]=[];buildingCatalog:any=null;buildingSprites:any[]=[];autoWalk:any=null;objectiveTarget:any=null;minimap:any=null;miniCtx:any=null;roadGids:Set<number>=new Set(CONFIG.roadGids);spawnPoint:any=null;tutorialStep=0;tutorialDone=false;mobile=false;buildingBodies:any[]=[];
  constructor(){super({key:'Village'});}
- preload():void{this.load.on('loaderror',()=>loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.'));this.load.tilemapTiledJSON('overworld','./maps/village.json?v=compact80');this.load.json('building-catalog','./config/building-catalog.json?v=building-kit-1');}
+ preload():void{this.load.on('loaderror',()=>loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.'));this.load.tilemapTiledJSON('overworld','./maps/village.json?v=compact80');this.load.json('building-catalog','./public/config/building-catalog.json?v=building-kit-1');}
  create():void{
   this.mobile=this.scale.width<=850;
   this.textures.addCanvas('tiles',tiles());this.textures.addCanvas('hero',person('#4c9d8a'));this.textures.addCanvas('owl',owl());this.textures.addCanvas('tree',tree());this.textures.addCanvas('portal-stone',stone());
