@@ -17,7 +17,9 @@ const districts=objects('Districts');
 const buildings=objects('Buildings'),npcs=objects('NPCs'),landmarks=objects('Landmarks');
 const errs=[];
 if(map.width!==80||map.height!==60)errs.push('world must be 80x60 tiles; found '+map.width+'x'+map.height);
-const blockedGids=new Set([11,12,13]);
+const blockedGids=new Set([10,11,12,13]);
+const borderTypes=new Set();for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++)if(x<6||x>=map.width-6||y<6||y>=map.height-6)borderTypes.add(data[y*w+x]);
+if(![10,11,12].every(gid=>borderTypes.has(gid)))errs.push('outer border must include dense forest (10), water (11), and cliffs (12); found '+JSON.stringify([...borderTypes]));
 let badEdge=0;for(let y=0;y<map.height;y++)for(let x=0;x<map.width;x++)if(x<6||x>=map.width-6||y<6||y>=map.height-6){if(!blockedGids.has(data[y*w+x]))badEdge++;}
 if(badEdge)errs.push('outer 6-tile border has '+badEdge+' walkable tiles; it must be forest/water/cliff scenery');
 if(config.worldWidth!==80||config.worldHeight!==60)errs.push('world-scale config must be 80x60');
