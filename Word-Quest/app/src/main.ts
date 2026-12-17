@@ -81,6 +81,7 @@ class Village extends P.Scene{
    getVisibleWorldLabelRects:()=>this.visibleLabelRects(),
    getWorldLabelDiagnostics:()=>this.worldLabels.map(v=>({text:v.text,kind:v.kind,visible:v.object.visible,rect:this.labelScreenRect(v.object),world:{x:v.object.x,y:v.object.y,width:v.object.width,height:v.object.height},camera:{scrollX:this.cameras.main.scrollX,scrollY:this.cameras.main.scrollY,viewX:this.cameras.main.worldView.x,viewY:this.cameras.main.worldView.y,zoom:this.cameras.main.zoom}})),
    getPlayerScreenRect:()=>{const r=this.player.getBounds(),c=this.cameras.main,v=c.worldView,z=c.zoom;return {left:(r.x-v.x)*z,top:(r.y-v.y)*z,right:(r.right-v.x)*z,bottom:(r.bottom-v.y)*z};},
+   getObjectiveDiagnostics:()=>{const c=this.cameras.main,v=c.worldView,t=this.objectiveTarget,e=$('objective-arrow'),d=$('objective-distance'),a=e?.querySelector('.objective-arrow-icon') as HTMLElement|null;return {targetOnScreen:!!t&&t.x>=v.x&&t.x<=v.right&&t.y>=v.y&&t.y<=v.bottom,arrowVisible:!!e&&!e.hidden,distanceTransform:d?getComputedStyle(d).transform:'none',iconTransform:a?getComputedStyle(a).transform:'none'};},
    getVisibleWorldFeatures:()=>this.visibleWorldFeatures(),
    simulateAutoWalk:()=>this.simulateTravelTimes()
   };
@@ -310,12 +311,15 @@ class Village extends P.Scene{
  }
  updateObjectiveArrow():void{
   const el=$('objective-arrow'),label=$('objective-distance');if(!el||!this.objectiveTarget||!this.player)return;
-  const c=this.cameras.main,tx=(this.objectiveTarget.x-c.scrollX)*c.zoom,ty=(this.objectiveTarget.y-c.scrollY)*c.zoom;
-  if(tx>=0&&tx<=this.scale.width&&ty>=0&&ty<=this.scale.height){el.setAttribute('hidden','');return;}
-  const dx=(this.objectiveTarget.x-this.player.x)*c.zoom,dy=(this.objectiveTarget.y-this.player.y)*c.zoom,margin=44,cx=this.scale.width/2,cy=this.scale.height/2;
+  const c=this.cameras.main,v=c.worldView,tx=this.objectiveTarget.x,ty=this.objectiveTarget.y;
+  const onScreen=tx>=v.x&&tx<=v.right&&ty>=v.y&&ty<=v.bottom;
+  if(onScreen){el.setAttribute('hidden','');return;}
+  const dx=(tx-this.player.x)*c.zoom,dy=(ty-this.player.y)*c.zoom,margin=44,cx=this.scale.width/2,cy=this.scale.height/2;
   const k=Math.min((this.scale.width/2-margin)/(Math.abs(dx)||1),(this.scale.height/2-margin)/(Math.abs(dy)||1));
   const px=Math.max(margin,Math.min(this.scale.width-margin,cx+dx*k)),py=Math.max(margin,Math.min(this.scale.height-margin,cy+dy*k));
-  el.removeAttribute('hidden');el.style.left=px+'px';el.style.top=py+'px';el.style.transform='translate(-50%,-50%) rotate('+Math.atan2(dy,dx)+'rad)';
+  el.removeAttribute('hidden');el.style.left=px+'px';el.style.top=py+'px';el.style.transform='translate(-50%,-50%)';
+  const arrow=el.querySelector('.objective-arrow-icon') as HTMLElement|null;
+  if(arrow)arrow.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
   if(label)label.textContent=Math.ceil(P.Math.Distance.Between(this.player.x,this.player.y,this.objectiveTarget.x,this.objectiveTarget.y)/CONFIG.walkSpeed)+' giây';
  }
  refreshView():void{this.updateWorldLabels();this.updateMinimap();this.updateObjectiveArrow();}

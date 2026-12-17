@@ -59,7 +59,8 @@ for(const size of sizes){
    const bottomHud=document.querySelector('.hud-bottom-left'),bottomRect=bottomHud&&getComputedStyle(bottomHud).display!=='none'?(()=>{const b=bottomHud.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom};})():null;
    const tutorialOverlapsBottomHud=!!(tr&&bottomRect&&tr.left<bottomRect.right&&tr.right>bottomRect.left&&tr.top<bottomRect.bottom&&tr.bottom>bottomRect.top);
    const clippedLabels=visibleLabels.filter(l=>l.rect.left<0||l.rect.top<0||l.rect.right>innerWidth||l.rect.bottom>innerHeight).map(l=>({text:l.text,rect:l.rect}));
-   return{features,minimapVisible:!!r&&r.width>0&&r.height>0&&s?.display!=='none',overlaps,labels,visibleLabels:visibleLabels.map(l=>({text:l.text,rect:l.rect})),tutorialRect:tr,playerRect:player,tutorialCoversPlayer,tutorialOverlapsBottomHud,bottomRect,clippedLabels};
+   const objective=window.WordQuestTest.getObjectiveDiagnostics?.()||null;
+   return{features,minimapVisible:!!r&&r.width>0&&r.height>0&&s?.display!=='none',overlaps,labels,visibleLabels:visibleLabels.map(l=>({text:l.text,rect:l.rect})),tutorialRect:tr,playerRect:player,tutorialCoversPlayer,tutorialOverlapsBottomHud,bottomRect,clippedLabels,objective};
   });
   if(!spotAudit.minimapVisible)errors.push(size.width+'x'+size.height+' '+point.id+': minimap not visible');
   if(!(spotAudit.features.road+spotAudit.features.building+spotAudit.features.landmark))errors.push(size.width+'x'+size.height+' '+point.id+': no road, building or landmark visible');
@@ -67,6 +68,8 @@ for(const size of sizes){
   if(spotAudit.tutorialCoversPlayer)errors.push(size.width+'x'+size.height+' '+point.id+': tutorial covers player '+JSON.stringify({tutorial:spotAudit.tutorialRect,player:spotAudit.playerRect}));
   if(spotAudit.tutorialOverlapsBottomHud)errors.push(size.width+'x'+size.height+' '+point.id+': tutorial overlaps bottom controls '+JSON.stringify({tutorial:spotAudit.tutorialRect,bottomHud:spotAudit.bottomRect}));
   if(spotAudit.clippedLabels.length)errors.push(size.width+'x'+size.height+' '+point.id+': world label is clipped '+JSON.stringify(spotAudit.clippedLabels));
+  if(spotAudit.objective?.targetOnScreen&&spotAudit.objective?.arrowVisible)errors.push(size.width+'x'+size.height+' '+point.id+': objective arrow remains visible while target is on screen');
+  if(spotAudit.objective&&spotAudit.objective.distanceTransform!=='none')errors.push(size.width+'x'+size.height+' '+point.id+': objective time label is rotated');
   spotReports.push({viewport:size,spot:point.id,spotAudit});
   await page.screenshot({path:path.join(out,point.id+'-'+size.width+'x'+size.height+'.png')});
  }
