@@ -44,6 +44,7 @@
   <small class="auth-privacy">Không có chat tự do. Game chỉ dùng tên hiển thị và lớp học.</small>
  </div>
 </section>
+<section class="avatar-screen" id="avatar-screen" hidden role="dialog" aria-modal="true" aria-labelledby="avatar-title"><div class="avatar-card"><div class="auth-eyebrow">WORD QUEST · NHÂN VẬT CỦA EM</div><h2 id="avatar-title">Chọn diện mạo khởi đầu</h2><p class="avatar-intro">Mỗi nhà thám hiểm có một bộ trang phục riêng. Bộ đồ đầu tiên hoàn toàn miễn phí.</p><div class="avatar-setup-grid"><div class="avatar-preview-wrap"><canvas id="avatar-preview" width="120" height="150"></canvas><strong id="avatar-outfit-name">Bộ thám hiểm</strong><small>Trang phục khởi đầu</small></div><div class="avatar-fields"><label for="avatar-gender">Nhân vật</label><select id="avatar-gender"><option value="male">Nam</option><option value="female">Nữ</option></select><label for="avatar-hair">Kiểu tóc</label><select id="avatar-hair"></select><label for="avatar-glasses">Kính</label><select id="avatar-glasses"><option value="round">Kính tròn</option><option value="square">Kính vuông</option><option value="none">Không đeo kính</option></select><div class="avatar-starter-note">🎒 Em nhận miễn phí 1 bộ trang phục, kiểu tóc và kính. Có thể mua thêm bằng coin kiếm được trong game.</div></div></div><p class="avatar-error" id="avatar-error" role="alert"></p><button id="avatar-save" type="button">Xác nhận nhân vật & vào game</button></div></section>
 <section class="code-screen" id="code-screen" hidden role="dialog" aria-modal="true" aria-labelledby="code-title">
  <div class="code-card"><span>🔐</span><div class="auth-eyebrow">MÃ KHÔI PHỤC NHÂN VẬT</div><h2 id="code-title">Lưu mã của em</h2><p id="recovery-note"></p><strong id="recovery-code" class="recovery-code">------</strong><button id="code-close" type="button">Em đã lưu mã · Tiếp tục</button></div>
 </section>
@@ -61,7 +62,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="./supabase-config.js"></script>
 <script defer src="./supabase-client.js"></script>
-<script defer src="./public/world-scale.js?v=compact80"></script><script defer src="./public/building-art.js?v=building-kit-1"></script><script defer src="./game.js?v=building-kit-1"></script><script>
+<script defer src="./public/world-scale.js?v=compact80"></script><script defer src="./public/building-art.js?v=building-kit-1"></script><script defer src="./public/avatar-render.js?v=avatar-onboarding-1"></script><script defer src="./game.js?v=avatar-onboarding-1"></script><script>
 (function(){
   function report(msg){
     var cover=document.getElementById('loading-cover');

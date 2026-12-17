@@ -8,7 +8,7 @@ const portal=()=>{try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STU
 const code=()=>{const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);return [...b].map(x=>chars[x%chars.length]).join('')};
 const first=()=>profile?.display_name?.trim().split(/\s+/).slice(-1)[0]||'Nhà thám hiểm';
 function toast(s){const e=$('toast');if(e){e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2100)}}
-function setHud(){text('player-name',first());$('player-status')?.classList.remove('status-muted');refreshWallet();window.dispatchEvent(new CustomEvent('wq-backend-ready'))}
+function setHud(){text('player-name',first());$('player-status')?.classList.remove('status-muted');refreshWallet();window.dispatchEvent(new CustomEvent('wq-backend-ready'));if(profile?.avatar){window.WordQuestAvatar=profile.avatar;window.dispatchEvent(new CustomEvent('wq-avatar-updated',{detail:profile.avatar}));}}
 async function refreshWallet(){if(!client||!profile)return;const w=await client.from('wallets').select('coins').eq('user_id',profile.id).maybeSingle();if(!w.error&&w.data)text('coin-balance',w.data.coins);const r=await client.from('review_queue').select('id',{count:'exact',head:true}).eq('user_id',profile.id);if(r.count!==null&&r.count!==undefined)text('review-count',r.count)}
 function codeScreen(value,note){text('recovery-code',value);text('recovery-note',note||'Hãy ghi lại hoặc chụp ảnh mã này. Máy chủ chỉ lưu mã dưới dạng hash.');show('code-screen',true)}
 function fillClasses(rows){const s=$('auth-class');if(!s)return;s.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='Chọn lớp của bạn';s.append(blank);rows.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;s.append(o)});const p=portal();if(p?.className){const match=rows.find(r=>r.name.toUpperCase()===String(p.className).toUpperCase());if(match)s.value=match.id}if(p?.name)$('auth-name').value=norm(p.name)}
@@ -25,7 +25,7 @@ function enterDemo(){
  show('profile-open',false);
  text('player-name','Khách tham quan');
  text('coin-balance','—');
- toast('Đã vào làng chơi thử. Tiến trình sẽ không được lưu.');
+ toast('Đã vào làng chơi thử. Tiến trình sẽ không được lưu.');showAvatarSetup();
 }
 async function initialize(){
  if(!sdk?.createClient){enableDemoGate('Không tải được thư viện Supabase. Em vẫn có thể vào làng để chơi thử; tiến trình sẽ không được lưu.');return}
@@ -34,8 +34,8 @@ async function initialize(){
   client=sdk.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   let {data:{session},error}=await client.auth.getSession();if(error)throw error;
   if(!session){const s=await client.auth.signInAnonymously();if(s.error)throw s.error;session=s.data.session}
-  const me=await client.from('profiles').select('id,display_name,class_id,play_style').eq('id',session.user.id).maybeSingle();if(me.error)throw me.error;
-  if(me.data){profile=me.data;ready=true;show('auth-screen',false);setHud();return}
+  const me=await client.from('profiles').select('id,display_name,class_id,play_style,avatar').eq('id',session.user.id).maybeSingle();if(me.error)throw me.error;
+  if(me.data){profile=me.data;ready=true;show('auth-screen',false);setHud();if(!profile.avatar)showAvatarSetup();return}
   const cl=await client.from('classes').select('id,name').eq('is_active',true).order('name');if(cl.error)throw cl.error;
   fillClasses(cl.data||[]);show('auth-screen',true);show('setup-note',false);show('auth-form',true);
   if(!cl.data?.length)text('auth-error','Chưa có lớp trong Supabase. Giáo viên cần thêm lớp trước khi đăng ký.');
@@ -83,10 +83,15 @@ async function openNpcQuiz(topic,name,npcKey,personality){
  }catch(err){toast('Không mở được quiz: '+(err.message||String(err)))}
 }
 async function rotateCode(){if(!ready||!client)return;const b=$('profile-open');if(b)b.disabled=true;try{const {data,error}=await client.rpc('rotate_recovery_code');if(error)throw error;codeScreen(data,'Đây là mã mới. Mã cũ đã bị vô hiệu hóa. Hãy lưu mã này ở nơi an toàn.')}catch(e){toast('Không tạo được mã: '+e.message)}finally{if(b)b.disabled=false}}
+function fillAvatarHair(){const g=$('avatar-gender')?.value||'male',s=$('avatar-hair');if(!s)return;const a=g==='female'?[['ponytail','Tóc buộc cao'],['long','Tóc dài'],['bob','Tóc bob']]:[['short','Tóc ngắn'],['spiky','Tóc dựng'],['side','Tóc rẽ ngôi']];s.replaceChildren();a.forEach(([v,n])=>{const o=document.createElement('option');o.value=v;o.textContent=n;s.append(o)});}
+function avatarChoice(){const gender=$('avatar-gender')?.value||'male';return {gender,hair:$('avatar-hair')?.value||(gender==='female'?'ponytail':'short'),glasses:$('avatar-glasses')?.value||'round',outfit:gender==='female'?'starter_female':'starter_male',starter_claimed:true};}
+function previewAvatar(){const c=$('avatar-preview'),x=c?.getContext('2d');if(!c||!x||!window.WQAvatarRenderer)return;const s=window.WQAvatarRenderer.draw(avatarChoice());x.clearRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;x.fillStyle='#e8efdc';x.fillRect(0,0,c.width,c.height);x.drawImage(s,28,12,64,80);text('avatar-outfit-name',avatarChoice().gender==='female'?'Bộ thám hiểm nữ':'Bộ thám hiểm nam');}
+function showAvatarSetup(){fillAvatarHair();$('avatar-glasses').value='round';previewAvatar();show('avatar-screen',true);}
+async function saveAvatar(){const a=avatarChoice(),btn=$('avatar-save');text('avatar-error','');if(btn){btn.disabled=true;btn.textContent='Đang lưu...'}try{if(ready&&client){const {data,error}=await client.rpc('save_student_avatar',{p_gender:a.gender,p_hair:a.hair,p_glasses:a.glasses});if(error)throw error;profile.avatar=data;}else{try{localStorage.setItem('wq_demo_avatar',JSON.stringify(a))}catch{}}window.WordQuestAvatar=a;window.dispatchEvent(new CustomEvent('wq-avatar-updated',{detail:a}));show('avatar-screen',false);toast('Nhân vật đã sẵn sàng. Chúc em khám phá vui vẻ!')}catch(e){text('avatar-error','Không lưu được diện mạo: '+(e.message||String(e)));}finally{if(btn){btn.disabled=false;btn.textContent='Xác nhận nhân vật & vào game'}}}
 function setup(){
  $('auth-form')?.addEventListener('submit',register);
  $('demo-mode')?.addEventListener('click',enterDemo);
- $('code-close')?.addEventListener('click',()=>show('code-screen',false));
+ $('code-close')?.addEventListener('click',()=>{show('code-screen',false);if(ready&&!profile?.avatar)showAvatarSetup();});$('avatar-gender')?.addEventListener('change',()=>{fillAvatarHair();previewAvatar();});$('avatar-hair')?.addEventListener('change',previewAvatar);$('avatar-glasses')?.addEventListener('change',previewAvatar);$('avatar-save')?.addEventListener('click',saveAvatar);
  $('profile-open')?.addEventListener('click',rotateCode);
  $('quiz-submit')?.addEventListener('click',submitAnswer);$('quiz-next')?.addEventListener('click',nextQuestion);$('quiz-close')?.addEventListener('click',()=>show('quiz-dialog',false));
  $('dialog-close')?.addEventListener('click',()=>show('dialog',false));$('dialog-continue')?.addEventListener('click',()=>show('dialog',false));
