@@ -187,6 +187,15 @@ class Village extends P.Scene{
    else if(kind==='flower')this.add.circle(o.x,o.y,5,0xf8e39a).setDepth(o.y+1);
    else if(kind==='crop'){/* Crop rows are rendered by the farmland autotile layer, not scattered line marks. */}
    else if(kind==='fence'){const g=this.add.graphics().setDepth(o.y);g.lineStyle(4,0x8c683e);g.lineBetween(o.x-15,o.y,o.x+15,o.y);g.lineBetween(o.x-13,o.y-9,o.x-13,o.y+8);g.lineBetween(o.x+13,o.y-9,o.x+13,o.y+8);}
+   else if(kind==='scarecrow'){
+    const g=this.add.graphics().setDepth(o.y+2);
+    g.lineStyle(3,0x62462d);g.lineBetween(o.x,o.y-13,o.x,o.y+13);g.lineBetween(o.x-13,o.y-6,o.x+13,o.y-6);
+    g.fillStyle(0xc89b54,1);g.fillCircle(o.x,o.y-17,6);
+    g.fillStyle(0x6e8b58,1);g.fillRoundedRect(o.x-7,o.y-10,14,13,2);
+    g.fillStyle(0x9f4636,1);g.fillRect(o.x-6,o.y-7,12,3);
+    g.fillStyle(0x5a422e,1);g.fillTriangle(o.x-10,o.y-22,o.x+10,o.y-22,o.x,o.y-29);
+    g.fillStyle(0x2a3e36,1);g.fillRect(o.x-5,o.y+3,4,10);g.fillRect(o.x+1,o.y+3,4,10);
+   }
   });
  }
  createLandmarks(objects:any[]):void{
