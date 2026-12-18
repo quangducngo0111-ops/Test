@@ -2,7 +2,7 @@
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102b2c"><meta name="description" content="Word Quest - Khám phá thế giới và học từ vựng tiếng Anh qua game.">
-<title>Word Quest · Làng khởi đầu</title><link rel="stylesheet" href="./style.css?v=avatar-onboarding-1">
+<title>Word Quest · Làng khởi đầu</title><link rel="stylesheet" href="./style.css?v=phase4-shop-1">
 <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js';"></script>
 </head><body><main id="game-shell">
 <div id="game-root" aria-label="Thế giới Word Quest"></div>
@@ -17,7 +17,7 @@
  <div class="hud-right-column">
   <div class="player-status" id="player-status"><span class="status-dot"></span><span id="player-name">Nhà thám hiểm</span><span class="coin-chip">🪙 <b id="coin-balance">0</b></span><button id="profile-open" type="button" title="Tạo mã khôi phục mới">Mã dự phòng</button></div>
   <div class="minimap-panel" id="minimap-panel" aria-label="Bản đồ nhỏ của vương quốc"><canvas id="minimap-canvas" width="320" height="240" aria-label="Chạm vào khu vực trên bản đồ để tự đi bộ"></canvas></div>
-  <div class="world-tools" aria-label="Công cụ thế giới"><button id="world-map-open" type="button">🗺️ <span>Bản đồ</span></button><button id="npc-collection-open" type="button">📖 <span>Cư dân</span></button></div>
+  <div class="world-tools" aria-label="Công cụ thế giới"><button id="world-map-open" type="button">🗺️ <span>Bản đồ</span></button><button id="npc-collection-open" type="button">📖 <span>Cư dân</span></button><button id="wardrobe-open" type="button">👕 <span>Cửa hàng & Tủ đồ</span></button></div>
  </div>
 </header>
 <div class="hud-bottom-left"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="mouse-hint">Giữ chuột trái để đi theo hướng trỏ</span><span class="keycap">E</span><span>Tương tác</span></div>
@@ -45,6 +45,7 @@
  </div>
 </section>
 <section class="avatar-screen" id="avatar-screen" hidden role="dialog" aria-modal="true" aria-labelledby="avatar-title"><div class="avatar-card"><div class="auth-eyebrow">WORD QUEST · NHÂN VẬT CỦA EM</div><h2 id="avatar-title">Chọn diện mạo khởi đầu</h2><p class="avatar-intro">Mỗi nhà thám hiểm có một bộ trang phục riêng. Bộ đồ đầu tiên hoàn toàn miễn phí.</p><div class="avatar-setup-grid"><div class="avatar-preview-wrap"><canvas id="avatar-preview" width="120" height="150"></canvas><strong id="avatar-outfit-name">Bộ thám hiểm</strong><small>Trang phục khởi đầu</small></div><div class="avatar-fields"><label for="avatar-gender">Nhân vật</label><select id="avatar-gender"><option value="male">Nam</option><option value="female">Nữ</option></select><label for="avatar-outfit">Trang phục khởi đầu</label><select id="avatar-outfit"><option value="starter">Bộ thám hiểm</option><option value="scholar">Bộ học giả</option><option value="inventor">Bộ nhà phát minh</option></select><label for="avatar-hair">Kiểu tóc</label><select id="avatar-hair"></select><label for="avatar-glasses">Kính</label><select id="avatar-glasses"><option value="round">Kính tròn</option><option value="square">Kính vuông</option><option value="none">Không đeo kính</option></select><div class="avatar-starter-note">🎒 Em nhận miễn phí 1 bộ trang phục, kiểu tóc và kính. Có thể mua thêm bằng coin kiếm được trong game.</div></div></div><p class="avatar-error" id="avatar-error" role="alert"></p><button id="avatar-save" type="button">Xác nhận nhân vật & vào game</button></div></section>
+<section class="wardrobe-screen" id="wardrobe-screen" hidden role="dialog" aria-modal="true" aria-labelledby="wardrobe-title"><div class="wardrobe-panel"><header class="wardrobe-head"><div><small>WORD QUEST · COSMETIC MARKET</small><h2 id="wardrobe-title">Cửa hàng & Tủ đồ</h2><p>Mua bằng coin em kiếm được từ các thử thách Quiz.</p></div><button id="wardrobe-close" type="button" aria-label="Đóng">×</button></header><div class="wardrobe-toolbar"><div class="wardrobe-tabs"><button type="button" data-wardrobe-tab="shop" class="active">Cửa hàng</button><button type="button" data-wardrobe-tab="owned">Tủ đồ của em</button></div><strong>🪙 <span id="wardrobe-coins">0</span> coins</strong></div><p class="wardrobe-message" id="wardrobe-message" role="status">Đang tải vật phẩm...</p><div class="wardrobe-grid" id="wardrobe-grid"></div></div></section>
 <section class="code-screen" id="code-screen" hidden role="dialog" aria-modal="true" aria-labelledby="code-title">
  <div class="code-card"><span>🔐</span><div class="auth-eyebrow">MÃ KHÔI PHỤC NHÂN VẬT</div><h2 id="code-title">Lưu mã của em</h2><p id="recovery-note"></p><strong id="recovery-code" class="recovery-code">------</strong><button id="code-close" type="button">Em đã lưu mã · Tiếp tục</button></div>
 </section>
@@ -61,7 +62,7 @@
 </section>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer src="./supabase-config.js"></script>
-<script defer src="./supabase-client.js"></script>
+<script defer src="./supabase-client.js"></script><script defer src="./wardrobe.js?v=phase4-shop-1"></script>
 <script defer src="./public/world-scale.js?v=compact80"></script><script defer src="./public/building-art.js?v=building-kit-1"></script><script defer src="./public/avatar-render.js?v=avatar-onboarding-1"></script><script defer src="./game.js?v=avatar-onboarding-1"></script><script>
 (function(){
   function report(msg){
