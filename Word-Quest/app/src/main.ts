@@ -106,7 +106,7 @@ class Village extends P.Scene{
   this.cameras.main.setRoundPixels(true).startFollow(this.player,true,.14,.14);
   this.cameras.main.setFollowOffset(0,30);
   this.applyCameraZoom();
-  this.scale.on('resize',()=>{this.mobile=this.scale.width<=850;this.applyCameraZoom();this.updateMinimap();});
+  this.scale.on('resize',()=>{this.mobile=this.scale.width<=850;const intro=$('controls-intro-hint');if(intro)intro.classList.toggle('touch-intro',this.mobile);this.applyCameraZoom();this.updateMinimap();});
   this.keys=this.input.keyboard.createCursorKeys();this.wasd=this.input.keyboard.addKeys('W,A,S,D');this.action=this.input.keyboard.addKeys('E,SPACE');
   this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
   this.mouseMarker=this.add.circle(0,0,10,0xf4d58b,.9).setStrokeStyle(3,0x173927).setDepth(5000).setVisible(false);
