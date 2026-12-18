@@ -523,7 +523,7 @@ window.MAP_LESSONS = {
       ],
       "letters": "ABCDEFG"
     },
-    "audioUrl": "https://ieltstrainingonline.com/wp-content/uploads/2025/07/cam20-test3-part2.MP3",
+    "audioUrl": "./bidcaster-archaeological-dig-part2.mp3",
     "audioLabel": "Audio Cambridge IELTS 20 · Test 3 · Part 2",
     "mapSource": "Sơ đồ theo tài liệu bài nghe"
   },
@@ -799,7 +799,7 @@ window.MAP_LESSONS = {
       ],
       "letters": "ABCDEFGH"
     },
-    "audioUrl": "https://englisheducators.ca/wp-content/uploads/2025/08/T1-P2.mp3",
+    "audioUrl": "./farley-house-part2.mp3",
     "audioLabel": "Audio Cambridge IELTS 19 · Test 1 · Part 2",
     "mapSource": "Sơ đồ theo tài liệu bài nghe"
   }
