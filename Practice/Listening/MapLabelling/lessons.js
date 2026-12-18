@@ -255,7 +255,7 @@ window.MAP_LESSONS = {
       ],
       "letters": "ABCDEFGHI"
     },
-    "audioUrl": "https://ikes.edu.vn/wp-content/uploads/2026/11/308-Melby-Coal-Mine-IELTS-Mock-Test-Vol-21-Test-2-Section-2.mp3",
+    "audioUrl": "./melby-coal-mine-part2.mp3",
     "audioLabel": "Audio Cambridge IELTS 21 · Test 2 · Part 2",
     "mapSource": "Sơ đồ theo tài liệu bài nghe"
   },
