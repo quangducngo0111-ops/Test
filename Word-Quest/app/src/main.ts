@@ -33,7 +33,7 @@ class Village extends P.Scene{
  preload():void{this.load.on('loaderror',()=>loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.'));this.load.tilemapTiledJSON('overworld','./maps/village.json?v=compact80');this.load.json('building-catalog','./public/config/building-catalog.json?v=building-kit-1');}
  create():void{
   this.mobile=this.scale.width<=850;
-  this.textures.addCanvas('tiles',tiles());this.textures.addCanvas('hero',person('#4c9d8a'));this.textures.addCanvas('owl',owl());this.textures.addCanvas('tree',tree());this.textures.addCanvas('portal-stone',stone());
+  this.textures.addCanvas('tiles',tiles());this.textures.addCanvas('hero',window.WQAvatarRenderer?.draw(window.WordQuestAvatar)||person('#4c9d8a'));this.textures.addCanvas('owl',owl());this.textures.addCanvas('tree',tree());this.textures.addCanvas('portal-stone',stone());
   ['#bd7843','#698bc1','#9b73b7','#74a66c','#c5a04e','#cf7d68','#73a3a0','#aa8dcd'].forEach((v,i)=>this.textures.addCanvas('npc'+i,person(v)));
   this.buildingCatalog=this.cache.json.get('building-catalog');if(!this.buildingCatalog?.buildings)throw new Error('Thiếu danh mục thiết kế công trình.');
   if(!(window as any).WQBuildingArt)throw new Error('Thiếu bộ vẽ công trình.');
@@ -48,6 +48,7 @@ class Village extends P.Scene{
   this.spawnPoint={x:spawn.x,y:spawn.y};
   this.player=this.physics.add.sprite(spawn.x,spawn.y,'hero').setCollideWorldBounds(true);
   this.player.body.setSize(16,18).setOffset(4,10);
+  window.addEventListener('wq-avatar-updated',(event:any)=>{const a=event.detail||window.WordQuestAvatar;if(a&&(window as any).WQAvatarRenderer){const c=(window as any).WQAvatarRenderer.draw(a);this.textures.remove('hero');this.textures.addCanvas('hero',c);this.player.setTexture('hero');}});
   objectLayerObjects(m,'Districts').forEach((o:any)=>{const props=Object.fromEntries((o.properties||[]).map((v:any)=>[v.name,v.value]));this.districts.push({...o,...props});});
   this.createBuildings(objectLayerObjects(m,'Buildings'));
   this.createProps(objectLayerObjects(m,'Props'));
