@@ -410,13 +410,13 @@ const logicPhases=rows=>IS_OUTWEIGH
  ?[0,1,2].map(phase=>rows.filter(row=>row[2]===phase).map(row=>row[0]))
  :[rows.slice(0,2).map(row=>row[0]),rows.slice(2,5).map(row=>row[0]),rows.slice(5).map(row=>row[0])];
 const LOGIC_PHASES={1:logicPhases(VOCAB_GROUPS.B.rows),2:logicPhases(VOCAB_GROUPS.C.rows)};
-function evaluateLogic(i){const nodes=chainText(i),messages=[];const norm=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").trim(),phases=LOGIC_PHASES[i],phaseOf=t=>phases.findIndex(group=>group.some(term=>norm(term)===norm(t)));const labels=nodes.map(phaseOf);
+function evaluateLogic(i){const nodes=chainText(i),messages=[];const norm=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").trim(),phases=LOGIC_PHASES[i],phaseOf=t=>phases.findIndex(group=>group.some(term=>norm(term)===norm(t)));const labels=nodes.map(phaseOf),checkOrder=C.n!==18;
  if(nodes.length<2)messages.push({type:'warn',text:'Cần ít nhất hai mắt xích trung gian để lập luận đủ rõ.'});
  if(new Set(nodes.map(norm)).size<nodes.length)messages.push({type:'warn',text:'Có mắt xích trùng nhau. Nên dùng các ý riêng biệt để giải thích.'});
- if(labels.length&&labels[0]===2)messages.push({type:'warn',text:'Kết quả xuất hiện ngay từ đầu; nên giải thích hành động hoặc cơ hội dẫn đến kết quả.'});
- for(let j=1;j<labels.length;j++)if(labels[j]>=0&&labels[j-1]>=0&&labels[j]<labels[j-1])messages.push({type:'warn',text:'Mắt xích '+j+' → '+(j+1)+' có thể đang bị đảo trình tự.'});
- if(nodes.length>=2&&!labels.includes(1)&&!flexNodes(i).some(n=>n.custom))messages.push({type:'warn',text:'Nên bổ sung một mắt xích trung gian, không chỉ nêu cơ hội rồi kết luận.'});
- if(nodes.some((x,j)=>labels[j]===-1))messages.push({type:'review',text:'Có mắt xích tự viết. Bộ kiểm tra offline không xác minh đầy đủ mạch nhân quả; giáo viên nên đọc và nhận xét.'});
+ if(checkOrder&&labels.length&&labels[0]===2)messages.push({type:'warn',text:'Kết quả xuất hiện ngay từ đầu; nên giải thích hành động hoặc cơ hội dẫn đến kết quả.'});
+ if(checkOrder)for(let j=1;j<labels.length;j++)if(labels[j]>=0&&labels[j-1]>=0&&labels[j]<labels[j-1])messages.push({type:'warn',text:'Mắt xích '+j+' → '+(j+1)+' có thể đang bị đảo trình tự.'});
+ if(checkOrder&&nodes.length>=2&&!labels.includes(1)&&!flexNodes(i).some(n=>n.custom))messages.push({type:'warn',text:'Nên bổ sung một mắt xích trung gian, không chỉ nêu cơ hội rồi kết luận.'});
+ if(checkOrder&&nodes.some((x,j)=>labels[j]===-1))messages.push({type:'review',text:'Có mắt xích tự viết. Bộ kiểm tra offline không xác minh đầy đủ mạch nhân quả; giáo viên nên đọc và nhận xét.'});
  if(!String(state.logic['b'+i+'example']||'').trim())messages.push({type:'warn',text:'Chưa thêm ví dụ minh họa.'});
  return {messages,good:!messages.some(m=>m.type==='warn')&&nodes.length>=2};
 }
