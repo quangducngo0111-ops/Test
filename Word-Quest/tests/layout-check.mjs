@@ -22,7 +22,7 @@ if(await demoButton.isVisible().catch(()=>false)){
 // Screenshot the playable world, not the one-time account/avatar overlays.
 await page.evaluate(()=>{
  for(const id of ['auth-screen','avatar-screen','code-screen','tutorial-panel']){
-  const el=document.getElementById(id);if(el)el.hidden=true;
+  const el=document.getElementById(id);if(el){el.hidden=true;el.style.display='none';}
  }
 });
 
