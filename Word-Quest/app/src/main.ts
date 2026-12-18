@@ -38,16 +38,32 @@ function tiles():HTMLCanvasElement{
    if(edge(4)){c.beginPath();c.moveTo(x+4,y+25);c.quadraticCurveTo(x+15,y+22,x+27,y+26);c.stroke();}
    if(edge(8)){c.beginPath();c.moveTo(x+6,y+4);c.quadraticCurveTo(x+9,y+16,x+5,y+27);c.stroke();}
   }
-  // 16 cliff-face autotiles (GID 33-48).
+  // 16 rugged cliff-face autotiles (GID 33-48), without a square stone-grid pattern.
   for(let mask=0;mask<16;mask++){
-   const x=(mask%16)*32,y=64;c.fillStyle='#68736e';c.fillRect(x,y,32,32);c.fillStyle='#89938b';c.fillRect(x+2,y+2,28,28);
-   c.fillStyle='#aeb5a7';c.fillRect(x+4,y+3,24,7);c.fillStyle='#59635f';
-   for(let k=0;k<4;k++){const px=x+4+(k*9)%23,py=y+13+(k*7)%14;c.fillRect(px,py,3,2);}
-   c.strokeStyle='#424e49';c.lineWidth=4;
-   if(mask&1){c.beginPath();c.moveTo(x+2,y+2);c.lineTo(x+30,y+2);c.stroke();}
-   if(mask&2){c.beginPath();c.moveTo(x+30,y+2);c.lineTo(x+30,y+30);c.stroke();}
-   if(mask&4){c.beginPath();c.moveTo(x+2,y+30);c.lineTo(x+30,y+30);c.stroke();}
-   if(mask&8){c.fillStyle='#303c39';c.fillRect(x+1,y+1,5,30);c.fillStyle='#aeb5a7';c.fillRect(x+6,y+2,3,28);}
+   const x=(mask%16)*32,y=64;
+   c.fillStyle='#596762';c.fillRect(x,y,32,32);
+   c.fillStyle='#718079';c.fillRect(x+1,y+1,30,30);
+   // Irregular rock slabs, lightly varied by mask so neighboring tiles do not repeat as identical bricks.
+   const rockTones=['#9aa49a','#858f87','#a9b0a4','#7d8983'];
+   for(let k=0;k<4;k++){
+    const px=x+3+((mask*5+k*11)%22),py=y+4+((mask*7+k*9)%21),rw=6+((mask+k*3)%8),rh=4+((mask*2+k)%6);
+    c.fillStyle=rockTones[(mask+k)%rockTones.length];c.beginPath();
+    c.moveTo(px,py+2);c.lineTo(px+2,py);c.lineTo(px+rw-2,py+1);c.lineTo(px+rw,py+rh-1);c.lineTo(px+rw-3,py+rh);c.lineTo(px+1,py+rh-2);c.closePath();c.fill();
+   }
+   c.strokeStyle='#414e49';c.lineWidth=1.5;c.lineCap='round';
+   c.beginPath();c.moveTo(x+7,y+5);c.lineTo(x+11,y+9);c.lineTo(x+9,y+13);c.lineTo(x+14,y+17);c.stroke();
+   c.beginPath();c.moveTo(x+22,y+18);c.lineTo(x+18,y+22);c.lineTo(x+21,y+27);c.stroke();
+   c.strokeStyle='#bac2b2';c.lineWidth=1;
+   c.beginPath();c.moveTo(x+4,y+15);c.quadraticCurveTo(x+13,y+12,x+25,y+15);c.stroke();
+   // Inner land-facing edge: a visible drop with a broken highlight, aligned to the six-tile collision band.
+   if(mask&8){
+    c.fillStyle='#293a37';c.beginPath();c.moveTo(x,y);c.lineTo(x+7,y+2);c.lineTo(x+5,y+10);c.lineTo(x+8,y+18);c.lineTo(x+5,y+25);c.lineTo(x+7,y+32);c.lineTo(x,y+32);c.closePath();c.fill();
+    c.strokeStyle='#c1c5ae';c.lineWidth=2;c.beginPath();c.moveTo(x+8,y+1);c.lineTo(x+6,y+9);c.lineTo(x+9,y+17);c.lineTo(x+6,y+24);c.lineTo(x+8,y+31);c.stroke();
+    c.fillStyle='#3d4d48';c.fillRect(x+1,y+2,3,28);
+   }
+   if(mask&1){c.strokeStyle='#b7c0b0';c.lineWidth=2;c.beginPath();c.moveTo(x+2,y+3);c.lineTo(x+9,y+1);c.lineTo(x+18,y+4);c.lineTo(x+29,y+2);c.stroke();}
+   if(mask&2){c.strokeStyle='#303f3b';c.lineWidth=3;c.beginPath();c.moveTo(x+29,y+2);c.lineTo(x+27,y+11);c.lineTo(x+30,y+21);c.lineTo(x+28,y+30);c.stroke();}
+   if(mask&4){c.strokeStyle='#3b4944';c.lineWidth=3;c.beginPath();c.moveTo(x+1,y+29);c.lineTo(x+11,y+27);c.lineTo(x+21,y+30);c.lineTo(x+31,y+28);c.stroke();}
   }
   // 16 farmland blob autotiles (GID 49-64): soil, furrows, crops.
   for(let mask=0;mask<16;mask++){
