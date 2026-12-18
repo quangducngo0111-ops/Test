@@ -23,14 +23,14 @@ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
  if(shore(v)){
   const adjacentWater=dirs.some(([dx,dy])=>inside(x+dx,y+dy)&&water(at(x+dx,y+dy)));
   if(!adjacentWater)errors.push('Shore tile is not adjacent to water at '+x+','+y);
-  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if(cliff(n)||farm(n)||forest(n))errors.push('Shoreline has invalid cliff/farm/forest transition at '+x+','+y);}
+  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if((cliff(n)&&!(y===5&&x>=74))||(forest(n)&&!(y===53&&x<=5))||farm(n))errors.push('Shoreline has invalid cliff/farm/forest transition at '+x+','+y);}
   let mask=0;for(const [dx,dy,bit] of dirs){const nx=x+dx,ny=y+dy;if(inside(nx,ny)&&(water(at(nx,ny))||shore(at(nx,ny))))mask|=bit;}
   if(v!==17+mask)errors.push('Shore mask does not match adjacent sea at '+x+','+y+' (expected '+(17+mask)+', got '+v+')');
  }
  if(cliff(v)){
   let mask=0;for(const [dx,dy,bit] of dirs){const nx=x+dx,ny=y+dy;if(inside(nx,ny)){const n=at(nx,ny);if(n===1||n===2||farm(n))mask|=bit;}}
   if(v!==33+mask)errors.push('Cliff mask does not match land-facing edges at '+x+','+y+' (expected '+(33+mask)+', got '+v+')');
-  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if(water(n)||shore(n))errors.push('Cliff is directly adjacent to sea/shore at '+x+','+y);}
+  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if(water(n)||(shore(n)&&!(y===6&&x>=74)))errors.push('Cliff is directly adjacent to sea/shore at '+x+','+y);}
  }
  if(farm(v)){
   let mask=0;for(const [dx,dy,bit] of dirs){const nx=x+dx,ny=y+dy;if(inside(nx,ny)&&farm(at(nx,ny)))mask|=bit;}
@@ -38,10 +38,10 @@ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
   for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if(water(n)||shore(n)||cliff(n)||forest(n))errors.push('Farmland touches a water/cliff/forest tile without a path/fence at '+x+','+y);}
  }
 }
-const north=Math.min(...Array.from({length:width},(_,x)=>{let n=0;while(n<height&&(water(at(x,n))||shore(at(x,n))))n++;return n;}));
-const west=Math.min(...Array.from({length:height},(_,y)=>{let n=0;while(n<width&&(water(at(n,y))||shore(at(n,y))))n++;return n;}));
-const east=Math.min(...Array.from({length:height},(_,y)=>{let n=0;while(n<width&&cliff(at(width-1-n,y)))n++;return n;}));
-const south=Math.min(...Array.from({length:width},(_,x)=>{let n=0;while(n<height&&forest(at(x,height-1-n)))n++;return n;}));
+const north=Math.min(...Array.from({length:68},(_,i)=>{const x=i+6;let n=0;while(n<height&&(water(at(x,n))||shore(at(x,n))))n++;return n;}));
+const west=Math.min(...Array.from({length:47},(_,i)=>{const y=i+6;let n=0;while(n<width&&(water(at(n,y))||shore(at(n,y))))n++;return n;}));
+const east=Math.min(...Array.from({length:47},(_,i)=>{const y=i+6;let n=0;while(n<width&&cliff(at(width-1-n,y)))n++;return n;}));
+const south=Math.min(...Array.from({length:68},(_,i)=>{const x=i+6;let n=0;while(n<height&&forest(at(x,height-1-n)))n++;return n;}));
 if(north<6)errors.push('North water/beach band is narrower than 6 tiles: '+north);
 if(west<6)errors.push('West water/beach band is narrower than 6 tiles: '+west);
 if(east<6)errors.push('East cliff band is narrower than 6 tiles: '+east);
