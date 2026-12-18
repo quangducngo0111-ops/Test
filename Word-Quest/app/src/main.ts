@@ -295,13 +295,46 @@ class Village extends P.Scene{
  updateMinimap():void{
   if(!this.minimap||!this.miniCtx||!this.player||!this.grid.length)return;
   const c=this.miniCtx,w=this.minimap.width,h=this.minimap.height,sx=w/CONFIG.worldWidth,sy=h/CONFIG.worldHeight;
-  c.clearRect(0,0,w,h);c.fillStyle='#173b30';c.fillRect(0,0,w,h);
+  const terrainColor=(gid:number):string=>{
+   if(gid===12)return '#1d526a';
+   if(gid>=17&&gid<=32)return '#cbb98f';
+   if(gid>=33&&gid<=48)return '#626b69';
+   if(gid>=49&&gid<=64)return '#765235';
+   if(gid===11)return '#204a34';
+   if(this.roadGids.has(gid)){const ix=gid===2?0:gid-3;return gid===2?'#b4a177':'#'+ROAD_COLORS[Math.max(0,Math.min(7,ix))].toString(16).padStart(6,'0');}
+   return '#315e43';
+  };
+  c.clearRect(0,0,w,h);c.fillStyle='#102f2e';c.fillRect(0,0,w,h);
   for(let y=0;y<CONFIG.worldHeight;y++)for(let x=0;x<CONFIG.worldWidth;x++){
-   const gid=this.grid[y*CONFIG.worldWidth+x];if(this.roadGids.has(gid)){const ix=gid===2?0:gid-3;c.fillStyle=gid===2?'#d8c69a':'#'+ROAD_COLORS[Math.max(0,Math.min(7,ix))].toString(16).padStart(6,'0');c.fillRect(x*sx,y*sy,Math.ceil(sx),Math.ceil(sy));}
+   const gid=this.grid[y*CONFIG.worldWidth+x];c.fillStyle=terrainColor(gid);c.fillRect(x*sx,y*sy,Math.ceil(sx),Math.ceil(sy));
   }
-  this.districts.forEach(d=>{const x=(d.x+d.width/2)/32,y=(d.y+d.height/2)/32;c.fillStyle='#f4db8c';c.beginPath();c.arc(x*sx,y*sy,4,0,Math.PI*2);c.fill();c.fillStyle='#f8f3de';c.font='bold 11px sans-serif';c.fillText(String(d.shortName||d.name).slice(0,8),x*sx+4,y*sy-4);});
-  if(this.objectiveTarget){const ox=this.objectiveTarget.x/32*sx,oy=this.objectiveTarget.y/32*sy;c.fillStyle='#ffdf68';c.font='bold 18px sans-serif';c.fillText('★',ox-5,oy+6);}
-  const px=this.player.x/32*sx,py=this.player.y/32*sy;c.save();c.translate(px,py);c.rotate(Math.atan2(this.player.body.velocity.y,this.player.body.velocity.x)||0);c.fillStyle='#ffffff';c.beginPath();c.moveTo(6,0);c.lineTo(-4,-4);c.lineTo(-4,4);c.closePath();c.fill();c.restore();
+  // Road centerlines remain at least 2 physical pixels wide even on the compact minimap.
+  c.strokeStyle='#d5c49c';c.lineWidth=8;c.lineCap='round';c.lineJoin='round';
+  for(let y=0;y<CONFIG.worldHeight;y++)for(let x=0;x<CONFIG.worldWidth;x++){
+   if(!this.roadGids.has(this.grid[y*CONFIG.worldWidth+x]))continue;
+   const px=(x+.5)*sx,py=(y+.5)*sy;
+   for(const [dx,dy] of [[1,0],[0,1]]){
+    const nx=x+dx,ny=y+dy;
+    if(nx<CONFIG.worldWidth&&ny<CONFIG.worldHeight&&this.roadGids.has(this.grid[ny*CONFIG.worldWidth+nx])){
+     c.beginPath();c.moveTo(px,py);c.lineTo((nx+.5)*sx,(ny+.5)*sy);c.stroke();
+    }
+   }
+  }
+  const icon:any={market_town:'🛍️',supermarket_street:'🥬',hospital_quarter:'✚',school_district:'🎓',harbour_airport:'⚓',green_valley:'🌳',tech_park:'⚙',office_row:'▦',castle_hill:'♜'};
+  const color:any={market_town:'#f0b85d',supermarket_street:'#e58d63',hospital_quarter:'#6bd1ad',school_district:'#76a9ed',harbour_airport:'#54c9d2',green_valley:'#8fc66e',tech_park:'#ae96f3',office_row:'#d98cac',castle_hill:'#e5c16d'};
+  this.districts.forEach(d=>{
+   const x=(d.x+d.width/2)/32*sx,y=(d.y+d.height/2)/32*sy;
+   c.fillStyle=color[d.key]||'#e6d38c';c.beginPath();c.arc(x,y,15,0,Math.PI*2);c.fill();
+   c.strokeStyle='#102b2c';c.lineWidth=3;c.stroke();
+   c.font='32px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#102b2c';c.fillText(icon[d.key]||'●',x,y+1);
+  });
+  if(this.objectiveTarget){
+   const ox=this.objectiveTarget.x/32*sx,oy=this.objectiveTarget.y/32*sy;
+   c.font='bold 42px sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=2;c.strokeStyle='#102b2c';c.strokeText('★',ox,oy);c.fillStyle='#ffe06a';c.fillText('★',ox,oy);
+  }
+  const px=this.player.x/32*sx,py=this.player.y/32*sy;
+  c.save();c.translate(px,py);c.rotate(Math.atan2(this.player.body.velocity.y,this.player.body.velocity.x)||0);
+  c.fillStyle='#ffffff';c.strokeStyle='#142b2b';c.lineWidth=4;c.beginPath();c.moveTo(0,-19);c.lineTo(15,17);c.lineTo(0,10);c.lineTo(-15,17);c.closePath();c.fill();c.stroke();c.restore();
  }
  setQuest(text:string,targetKey?:string):void{
   const el=$('quest-title');if(el)el.textContent=text;
