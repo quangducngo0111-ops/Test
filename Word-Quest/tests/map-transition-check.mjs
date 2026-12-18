@@ -10,13 +10,20 @@ const shore=v=>v>=17&&v<=32;
 const cliff=v=>v>=33&&v<=48;
 const farm=v=>v>=49&&v<=64;
 const forest=v=>v===11;
+const road=v=>v>=65&&v<=80;
+const legacyRoad=v=>v>=2&&v<=10;
 const errors=[];
 const dirs=[[-1,0,8],[0,-1,1],[1,0,2],[0,1,4]];
 const inside=(x,y)=>x>=0&&x<width&&y>=0&&y<height;
 if(width!==80||height!==60||data.length!==width*height)errors.push('Map dimensions changed unexpectedly');
-if(map.tilesets?.[0]?.tilecount!==64||map.tilesets?.[0]?.imageheight!==128)errors.push('Autotile atlas metadata does not describe the 64-tile 4-row sheet');
+if(map.tilesets?.[0]?.tilecount!==80||map.tilesets?.[0]?.imageheight!==160)errors.push('Autotile atlas metadata does not describe the 80-tile 5-row sheet');
 for(let y=0;y<height;y++)for(let x=0;x<width;x++){
  const v=at(x,y);
+ if(legacyRoad(v))errors.push('Legacy non-autotiled road tile remains at '+x+','+y+' (GID '+v+')');
+ if(road(v)){
+  let mask=0;for(const [dx,dy,bit] of dirs){const nx=x+dx,ny=y+dy;if(inside(nx,ny)&&road(at(nx,ny)))mask|=bit;}
+  if(v!==65+mask)errors.push('Dirt-road mask does not match neighboring road connections at '+x+','+y+' (expected '+(65+mask)+', got '+v+')');
+ }
  if(water(v)){
   for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(inside(nx,ny)&&!water(at(nx,ny))&&!shore(at(nx,ny)))errors.push('Water touches a non-shore land/cliff tile at '+x+','+y+' -> '+nx+','+ny);}
  }
@@ -48,4 +55,4 @@ if(east<6)errors.push('East cliff band is narrower than 6 tiles: '+east);
 if(south<6)errors.push('South forest band is narrower than 6 tiles: '+south);
 if(!data.some(farm))errors.push('No farmland autotile patches found');
 if(errors.length){console.error('MAP_TRANSITION_FAILURES\n - '+errors.join('\n - '));process.exit(1);}
-console.log(JSON.stringify({ok:true,width,height,northBand:north,westBand:west,eastCliffBand:east,southForestBand:south,counts:{water:data.filter(water).length,shore:data.filter(shore).length,cliff:data.filter(cliff).length,farmland:data.filter(farm).length,forest:data.filter(forest).length}} ,null,2));
+console.log(JSON.stringify({ok:true,width,height,northBand:north,westBand:west,eastCliffBand:east,southForestBand:south,counts:{water:data.filter(water).length,shore:data.filter(shore).length,cliff:data.filter(cliff).length,farmland:data.filter(farm).length,forest:data.filter(forest).length,dirtRoad:data.filter(road).length}} ,null,2));
