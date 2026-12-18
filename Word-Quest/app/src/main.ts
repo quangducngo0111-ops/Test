@@ -3,7 +3,7 @@ const P:any=(window as any).Phaser;
 const $=(id:string):HTMLElement|null=>document.getElementById(id);
 const touch={x:0,y:0,action:false};
 let game:any;
-const CONFIG:any=Object.assign({title:'Word Quest',tileSize:32,walkSpeed:150,worldWidth:80,worldHeight:60,desktopTilesWide:20,mobileTilesWide:14,roadGids:[2,3,4,5,6,7,8,9,10],nearestDistrictMaxSeconds:6,farthestDistrictMaxSeconds:20},(window as any).WQ_WORLD_CONFIG||{});
+const CONFIG:any=Object.assign({title:'Word Quest',tileSize:32,walkSpeed:150,worldWidth:80,worldHeight:60,desktopTilesWide:20,mobileTilesWide:14,roadGids:[2,3,4,5,6,7,8,9,10,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],nearestDistrictMaxSeconds:6,farthestDistrictMaxSeconds:20},(window as any).WQ_WORLD_CONFIG||{});
 const ROAD_COLORS=[0xc9a45d,0xc46f4d,0x4d9aab,0x8a9f4e,0x7868ad,0xb77998,0x6595bf,0xb28a4f];
 function toast(s:string):void{const e=$('toast');if(e){e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200);}}
 function objectLayerObjects(map:any,name:string):any[]{const layer=map.getObjectLayer(name);if(!layer||!Array.isArray(layer.objects))throw new Error('Bản đồ thiếu object layer "'+name+'".');return layer.objects;}
@@ -11,7 +11,7 @@ function loadingError(s:string):void{const e=$('loading-cover'),l=e?.querySelect
 function talk(n:any):void{const b=(window as any).WordQuestBackend;if(b?.isReady()){b.openNpcQuiz(String(n.topic),n.name,n.npcKey||'',n.description||'');return;}const set=(id:string,v:string)=>{const e=$(id);if(e)e.textContent=v;};set('dialog-title',n.name);set('dialog-icon',n.emoji||'🧑‍🎓');set('dialog-topic','Chủ đề · '+String(n.topic).toUpperCase());set('dialog-text',(n.role||'Cư dân')+' · '+(n.description||'')+' Hãy cấu hình Supabase để mở quiz và lưu coin.');$('dialog')?.removeAttribute('hidden');}
 function canvas(w:number,h:number,draw:(c:CanvasRenderingContext2D)=>void):HTMLCanvasElement{const a=document.createElement('canvas');a.width=w;a.height=h;const c=a.getContext('2d');if(!c)throw Error('Canvas unavailable');c.imageSmoothingEnabled=false;draw(c);return a;}
 function tiles():HTMLCanvasElement{
- return canvas(512,128,c=>{
+ return canvas(512,160,c=>{
   const bases=['#79b96b','#c4b185','#d9a75d','#c77b58','#579aaa','#92a957','#8270b4','#bd7e9a','#719dc5','#b89554','#315e3e','#2d7183','#68715f','#a98b5d','#8bb86a','#c5c0a4'];
   bases.forEach((v,i)=>{
    const x=(i%16)*32,y=Math.floor(i/16)*32;
@@ -78,6 +78,26 @@ function tiles():HTMLCanvasElement{
    if(!(mask&2)){c.beginPath();c.moveTo(x+29,y+2);c.lineTo(x+29,y+30);c.stroke();for(let py=y+5;py<y+31;py+=10)c.fillRect(x+26,py,6,2);}
    if(!(mask&4)){c.beginPath();c.moveTo(x+2,y+29);c.lineTo(x+30,y+29);c.stroke();for(let px=x+5;px<x+31;px+=10)c.fillRect(px,y+26,2,6);}
    if(!(mask&8)){c.beginPath();c.moveTo(x+3,y+2);c.lineTo(x+3,y+30);c.stroke();for(let py=y+5;py<y+31;py+=10)c.fillRect(x,py,6,2);}
+  }
+  // 16 dirt-road autotiles (GID 65-80), cardinal mask order N/E/S/W.
+  // Soft verge and irregular road shoulders prevent rectangular grass-to-dirt cuts.
+  for(let mask=0;mask<16;mask++){
+   const x=(mask%16)*32,y=128;
+   c.fillStyle='#6f995b';c.fillRect(x,y,32,32);
+   c.fillStyle='#83a96a';c.fillRect(x+1,y+1,30,30);
+   c.fillStyle='#b79561';c.beginPath();c.arc(x+16,y+16,8,0,Math.PI*2);c.fill();
+   c.fillStyle='#c8a878';c.beginPath();c.arc(x+16,y+16,6.3,0,Math.PI*2);c.fill();
+   c.fillStyle='#a37d4d';
+   for(let k=0;k<4;k++){const px=x+8+(k*7+mask*3)%17,py=y+7+(k*9+mask*5)%18;c.fillRect(px,py,2,1.5);}
+   c.strokeStyle='#b79561';c.lineWidth=13;c.lineCap='round';c.lineJoin='round';
+   c.beginPath();c.moveTo(x+16,y+16);
+   if(mask&1){c.lineTo(x+16,y+1);}else{c.lineTo(x+16,y+16);}
+   c.stroke();
+   if(mask&2){c.beginPath();c.moveTo(x+16,y+16);c.lineTo(x+31,y+16);c.stroke();}
+   if(mask&4){c.beginPath();c.moveTo(x+16,y+16);c.lineTo(x+16,y+31);c.stroke();}
+   if(mask&8){c.beginPath();c.moveTo(x+16,y+16);c.lineTo(x+1,y+16);c.stroke();}
+   c.fillStyle='#c8a878';c.beginPath();c.arc(x+16,y+16,6.5,0,Math.PI*2);c.fill();
+   c.fillStyle='#9f784d';for(let k=0;k<5;k++){const px=x+5+(k*9+mask*2)%23,py=y+4+(k*7+mask*3)%24;c.fillRect(px,py,1.5,1.5);}
   }
  });
 }
