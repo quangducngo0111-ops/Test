@@ -11,7 +11,7 @@ function loadingError(s:string):void{const e=$('loading-cover'),l=e?.querySelect
 function talk(n:any):void{const b=(window as any).WordQuestBackend;if(b?.isReady()){b.openNpcQuiz(String(n.topic),n.name,n.npcKey||'',n.description||'');return;}const set=(id:string,v:string)=>{const e=$(id);if(e)e.textContent=v;};set('dialog-title',n.name);set('dialog-icon',n.emoji||'🧑‍🎓');set('dialog-topic','Chủ đề · '+String(n.topic).toUpperCase());set('dialog-text',(n.role||'Cư dân')+' · '+(n.description||'')+' Hãy cấu hình Supabase để mở quiz và lưu coin.');$('dialog')?.removeAttribute('hidden');}
 function canvas(w:number,h:number,draw:(c:CanvasRenderingContext2D)=>void):HTMLCanvasElement{const a=document.createElement('canvas');a.width=w;a.height=h;const c=a.getContext('2d');if(!c)throw Error('Canvas unavailable');c.imageSmoothingEnabled=false;draw(c);return a;}
 function tiles():HTMLCanvasElement{
- return canvas(512,160,c=>{
+ return canvas(512,192,c=>{
   const bases=['#79b96b','#c4b185','#d9a75d','#c77b58','#579aaa','#92a957','#8270b4','#bd7e9a','#719dc5','#b89554','#315e3e','#2d7183','#68715f','#a98b5d','#8bb86a','#c5c0a4'];
   bases.forEach((v,i)=>{
    const x=(i%16)*32,y=Math.floor(i/16)*32;
@@ -42,7 +42,7 @@ function tiles():HTMLCanvasElement{
   for(let mask=0;mask<16;mask++){
    const x=(mask%16)*32,y=64;
    c.fillStyle='#596762';c.fillRect(x,y,32,32);
-   c.fillStyle='#718079';c.fillRect(x+1,y+1,30,30);
+   c.fillStyle='#718079';c.fillRect(x,y,32,32);
    // Irregular rock slabs, lightly varied by mask so neighboring tiles do not repeat as identical bricks.
    const rockTones=['#9aa49a','#858f87','#a9b0a4','#7d8983'];
    for(let k=0;k<4;k++){
@@ -98,6 +98,24 @@ function tiles():HTMLCanvasElement{
    if(mask&8){c.beginPath();c.moveTo(x+16,y+16);c.lineTo(x+1,y+16);c.stroke();}
    c.fillStyle='#c8a878';c.beginPath();c.arc(x+16,y+16,6.5,0,Math.PI*2);c.fill();
    c.fillStyle='#9f784d';for(let k=0;k<5;k++){const px=x+5+(k*9+mask*2)%23,py=y+4+(k*7+mask*3)%24;c.fillRect(px,py,1.5,1.5);}
+  }
+  // Second cliff-face variation set (GID 81-96) prevents large border stretches from repeating the same rock pattern.
+  for(let mask=0;mask<16;mask++){
+   const x=(mask%16)*32,y=160;c.fillStyle='#697771';c.fillRect(x,y,32,32);
+   const tones=['#a7b0a3','#87938a','#727f78','#c0c5b3'];
+   for(let k=0;k<7;k++){
+    const px=x+2+((mask*9+k*7)%25),py=y+2+((mask*5+k*11)%26),rw=4+((mask+k*2)%11),rh=3+((mask*3+k)%8);
+    c.fillStyle=tones[(mask+k*2)%tones.length];c.beginPath();c.moveTo(px,py+2);c.lineTo(px+2,py);c.lineTo(px+rw-1,py+1);c.lineTo(px+rw,py+rh-2);c.lineTo(px+rw-2,py+rh);c.lineTo(px+1,py+rh-1);c.closePath();c.fill();
+   }
+   c.strokeStyle='#4a5751';c.lineWidth=1.5;c.beginPath();c.moveTo(x+4,y+6);c.lineTo(x+8,y+12);c.lineTo(x+5,y+18);c.lineTo(x+11,y+23);c.stroke();
+   c.strokeStyle='#c6cabb';c.lineWidth=1;c.beginPath();c.moveTo(x+17,y+5);c.quadraticCurveTo(x+21,y+11,x+27,y+7);c.stroke();
+   if(mask&8){
+    c.fillStyle='#283a35';c.beginPath();c.moveTo(x,y);c.lineTo(x+6,y+4);c.lineTo(x+4,y+11);c.lineTo(x+8,y+18);c.lineTo(x+5,y+25);c.lineTo(x+7,y+32);c.lineTo(x,y+32);c.closePath();c.fill();
+    c.strokeStyle='#d0d2bf';c.lineWidth=2;c.beginPath();c.moveTo(x+7,y+2);c.lineTo(x+5,y+10);c.lineTo(x+9,y+17);c.lineTo(x+6,y+24);c.lineTo(x+8,y+30);c.stroke();
+   }
+   if(mask&1){c.strokeStyle='#c6cabb';c.lineWidth=2;c.beginPath();c.moveTo(x+1,y+3);c.lineTo(x+9,y+2);c.lineTo(x+16,y+5);c.lineTo(x+29,y+2);c.stroke();}
+   if(mask&2){c.strokeStyle='#3b4944';c.lineWidth=2;c.beginPath();c.moveTo(x+29,y+1);c.lineTo(x+26,y+12);c.lineTo(x+30,y+22);c.lineTo(x+27,y+31);c.stroke();}
+   if(mask&4){c.strokeStyle='#3b4944';c.lineWidth=2;c.beginPath();c.moveTo(x+2,y+30);c.lineTo(x+10,y+27);c.lineTo(x+20,y+30);c.lineTo(x+30,y+28);c.stroke();}
   }
  });
 }
@@ -345,7 +363,7 @@ class Village extends P.Scene{
   const terrainColor=(gid:number):string=>{
    if(gid===12)return '#1d526a';
    if(gid>=17&&gid<=32)return '#cbb98f';
-   if(gid>=33&&gid<=48)return '#626b69';
+   if((gid>=33&&gid<=48)||(gid>=81&&gid<=96))return '#626b69';
    if(gid>=49&&gid<=64)return '#765235';
    if(gid===11)return '#204a34';
    if(this.roadGids.has(gid)){const ix=gid===2?0:gid-3;return gid===2?'#b4a177':'#'+ROAD_COLORS[Math.max(0,Math.min(7,ix))].toString(16).padStart(6,'0');}
