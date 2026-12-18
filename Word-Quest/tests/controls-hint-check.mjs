@@ -25,11 +25,21 @@ const beforeWalk=await first.evaluate(()=>{
 });
 const chosenRoute=await first.evaluate(()=>{
  const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
- const candidates=(scene?.simulateTravelTimes?.()||[]).filter(r=>r.pathFound&&r.seconds>2.5).sort((a,b)=>b.seconds-a.seconds);
- const target=candidates[0];if(target)window.WordQuestTest?.autoWalkTo?.(target.key);
+ if(!scene?.player||!scene?.grid||!scene?.findRoadPath)return null;
+ const start={x:scene.player.x,y:scene.player.y},candidates=[];
+ // Pick the farthest connected road cell, so the test measures two seconds of real player motion.
+ for(let y=7;y<53;y+=2)for(let x=7;x<73;x+=2){
+  const gid=scene.grid[y*80+x];if(!scene.roadGids?.has(gid))continue;
+  const path=scene.findRoadPath(start.x,start.y,(x+.5)*32,(y+.5)*32);
+  if(path?.length<2)continue;
+  const distance=path.reduce((sum,p,i)=>sum+(i?Math.hypot(p.x-path[i-1].x,p.y-path[i-1].y):0),0);
+  if(distance>420)candidates.push({x:(x+.5)*32,y:(y+.5)*32,distance,points:path.length});
+ }
+ candidates.sort((a,b)=>b.distance-a.distance);
+ const target=candidates[0];if(target)scene.startAutoWalkTo(target.x,target.y);
  return target||null;
 });
-if(!chosenRoute)throw new Error('No reachable district route longer than 2.5 seconds is available for the movement-hint test');
+if(!chosenRoute)throw new Error('No connected road route longer than 420px is available for the movement-hint test');
 await first.waitForFunction(()=>{
  const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
  return !!scene?.autoWalk;
@@ -62,4 +72,4 @@ if(!touchHint.visible||touchHint.touchDisplay==='none'||touchHint.keyboardDispla
 if(errors.length)throw new Error('Browser page errors: '+errors.join('; '));
 await touchContext.close();
 await browser.close();
-console.log(JSON.stringify({status:'passed',firstVisit:'hint shown',movement:'hidden after 2s of measured player movement',secondVisit:'hidden with shared browser storage',touch:'joystick hint shown without keyboard icons'},null,2));
+console.log(JSON.stringify({status:'passed',firstVisit:'hint shown',movement:'hidden after 2s of measured player movement along a reachable road path',secondVisit:'hidden with shared browser storage',touch:'joystick hint shown without keyboard icons'},null,2));
