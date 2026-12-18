@@ -108,11 +108,9 @@ button,input{font:inherit}button{cursor:pointer}
 }
 
 
-/* Bài tập B: đồng thời đánh dấu câu đã ghép và phương án A/B đã chọn. */
-.ml-task-row.ml-b-task-row.is-answered{background:#effaf3;border-color:#79c99b;box-shadow:inset 0 0 0 1px #d5f0df}
-.ml-task-row.ml-b-task-row.is-answered .ml-qnum{color:#167a52}
-.ml-option-group.is-answered{border-color:#79c99b;background:#f7fcf8}
-.ml-option-group.is-answered>b{color:#167a52}
-.ml-selected-answer{display:flex;align-items:flex-start;gap:8px;border:1px solid #9bd9b4;border-radius:9px;padding:8px 10px;background:#e8f8ee;color:#167a52;font-size:11px;line-height:1.45;font-weight:800;margin-top:7px}
+/* Bài tập B: nhãn đã chọn trung tính, chỉ hiển thị trong cột đáp án. */
+.ml-selected-answer{display:flex;flex-direction:column;gap:6px;border:1px dashed #9aa9ba;border-radius:9px;padding:8px 10px;background:#f3f6f9;color:#46576a;font-size:11px;line-height:1.45;margin-top:7px}
 .ml-selected-answer[hidden]{display:none!important}
-.ml-selected-answer .ml-letter{background:#ccefd9;color:#126d46}
+.ml-selected-label{font-size:10px;font-weight:900;letter-spacing:.03em;color:#536477}
+.ml-selected-option{display:flex;align-items:flex-start;gap:8px;font-weight:750}
+.ml-selected-option .ml-letter{background:#e1e7ee;color:#435468}
