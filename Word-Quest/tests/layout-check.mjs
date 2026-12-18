@@ -97,6 +97,13 @@ for(const size of sizes){
  }
  const hudLoadedShot=path.join(out,'after-hud-loaded-'+size.width+'x'+size.height+'.png');
  await page.screenshot({path:hudLoadedShot});
+ // Tapping the minimap must open the full Vietnamese district view at readable text sizes.
+ await page.locator('#minimap-canvas').click({position:{x:20,y:20}});
+ await page.waitForFunction(()=>document.getElementById('world-map')?.hidden===false,{timeout:3000});
+ const mapTextAudit=await page.locator('#zone-grid .zone-card b').evaluateAll(nodes=>nodes.map(el=>({text:el.textContent,size:parseFloat(getComputedStyle(el).fontSize)})));
+ if(!mapTextAudit.length||mapTextAudit.some(x=>x.size<16))fail.push('full map district names are missing or below 16px: '+JSON.stringify(mapTextAudit));
+ await page.locator('#world-map [data-world-close="world-map"]').click();
+
  const audit=await page.evaluate((selectors)=>{
   const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
   const visible=e=>{if(!e)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0;};
