@@ -11,7 +11,7 @@ page.on('pageerror',e=>errors.push('pageerror: '+e.message));
 await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
 
 await page.waitForFunction(()=>window.WordQuestGame&&window.WordQuestTest,{timeout:30000});
-await page.waitForFunction(()=>['#world-map-open','#npc-collection-open','#wardrobe-open'].every(sel=>{const e=document.querySelector(sel),r=e?.getBoundingClientRect();return !!e&&!!r&&r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden';}),{timeout:15000});
+await page.waitForFunction(()=>['#world-map-open','#npc-collection-open','#wardrobe-open'].every(sel=>{const e=document.querySelector(sel),r=e?.getBoundingClientRect();return !!e&&!!r&&r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden';}),null,{timeout:15000});
 await page.evaluate(()=>document.fonts?.ready);
 await page.waitForTimeout(250);
 const demoButton=page.locator('#demo-mode');
