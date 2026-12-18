@@ -9352,6 +9352,60 @@
               "value": "flower"
             }
           ]
+        },
+        {
+          "id": 214,
+          "name": "Scarecrow",
+          "x": 1064,
+          "y": 284,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "scarecrow"
+            }
+          ]
+        },
+        {
+          "id": 215,
+          "name": "Scarecrow",
+          "x": 2216,
+          "y": 284,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "scarecrow"
+            }
+          ]
+        },
+        {
+          "id": 216,
+          "name": "Scarecrow",
+          "x": 1064,
+          "y": 1436,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "scarecrow"
+            }
+          ]
         }
       ]
     },
