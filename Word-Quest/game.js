@@ -117,8 +117,7 @@ class Village extends P.Scene {
     preload() { this.load.on('loaderror', () => loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.')); this.load.tilemapTiledJSON('overworld', './maps/village.json?v=compact80'); this.load.json('building-catalog', './public/config/building-catalog.json?v=building-kit-1'); }
     create() {
         this.mobile = this.scale.width <= 850;
-        this.textures.addCanvas('tiles', tiles());
-        this.textures.addCanvas('hero', person('#4c9d8a'));
+        this.textures.addCanvas('tiles',tiles());this.textures.addCanvas('hero',window.WQAvatarRenderer?.draw(window.WordQuestAvatar)||person('#4c9d8a'));
         this.textures.addCanvas('owl', owl());
         this.textures.addCanvas('tree', tree());
         this.textures.addCanvas('portal-stone', stone());
@@ -146,6 +145,7 @@ class Village extends P.Scene {
         this.spawnPoint = { x: spawn.x, y: spawn.y };
         this.player = this.physics.add.sprite(spawn.x, spawn.y, 'hero').setCollideWorldBounds(true);
         this.player.body.setSize(16, 18).setOffset(4, 10);
+window.addEventListener('wq-avatar-updated',(event)=>{const a=event.detail||window.WordQuestAvatar;if(a&&window.WQAvatarRenderer){const c=window.WQAvatarRenderer.draw(a);this.textures.remove('hero');this.textures.addCanvas('hero',c);this.player.setTexture('hero');}});
         objectLayerObjects(m, 'Districts').forEach((o) => { const props = Object.fromEntries((o.properties || []).map((v) => [v.name, v.value])); this.districts.push({ ...o, ...props }); });
         this.createBuildings(objectLayerObjects(m, 'Buildings'));
         this.createProps(objectLayerObjects(m, 'Props'));
@@ -189,7 +189,7 @@ class Village extends P.Scene {
         window.WordQuestTravel.setCurrent('village');
         window.WordQuestTest = {
             moveTo: (x, y) => { this.player.setPosition(x, y); this.autoWalk = null; this.cameras.main.centerOn(x, y); this.refreshView(); },
-            moveAndCenter: (px, py, cx, cy) => { this.player.setPosition(px, py); this.player.setDepth(this.player.y + this.player.displayHeight / 2 + 20); this.npcs.forEach((v) => { v.sprite.setDepth(v.sprite.y + v.sprite.displayHeight / 2 + 20); v.label.setDepth(v.sprite.depth + 7); }); this.autoWalk = null; this.cameras.main.stopFollow(); this.cameras.main.centerOn(cx, cy); this.refreshView(); },
+            moveAndCenter: (px, py, cx, cy) => { this.player.setPosition(px, py); this.player.setDepth(this.player.y + this.player.displayHeight / 2 + 1.01); this.npcs.forEach((v) => { v.sprite.setDepth(v.sprite.y + v.sprite.displayHeight / 2 + 1.01); v.label.setDepth(v.sprite.depth + 7); }); this.autoWalk = null; this.cameras.main.stopFollow(); this.cameras.main.centerOn(cx, cy); this.refreshView(); },
             openPortal: () => this.openPortal(),
             autoWalkTo: (key) => this.autoWalkDistrict(key),
             getFps: () => this.game.loop.actualFps,
