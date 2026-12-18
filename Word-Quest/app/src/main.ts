@@ -388,6 +388,8 @@ class Village extends P.Scene{
  }
  setupHud():void{
   $('quest-toggle')?.addEventListener('click',()=>{const p=$('hud-quest'),b=$('quest-toggle');const x=p?.classList.toggle('expanded')||false;b?.setAttribute('aria-expanded',String(x));});
+  $('controls-help-open')?.addEventListener('click',()=>{const menu=$('profile-menu');if(menu)menu.hidden=true;this.openControlsGuide();});
+  $('controls-guide-close')?.addEventListener('click',()=>{const guide=$('controls-guide-screen');if(guide)guide.hidden=true;});
   $('portal-close')?.addEventListener('click',()=>this.closePortal());
   $('portal-stone-menu')?.querySelectorAll('[data-portal-choice]').forEach((b:any)=>b.addEventListener('click',()=>{if(b.dataset.portalChoice==='close')this.closePortal();else if(b.dataset.portalChoice==='adventure')toast('Khu săn quái sẽ được kết nối khi triển khai Mốc phiêu lưu.');else toast('Visitor castle cần RPC chỉ đọc và dữ liệu lâu đài từ Supabase.');}));
   $('tutorial-next')?.addEventListener('click',()=>{if(this.tutorialStep<3){this.tutorialStep++;this.renderTutorial();}else this.finishTutorial();});
