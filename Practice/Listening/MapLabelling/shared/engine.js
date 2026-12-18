@@ -36,8 +36,8 @@ function renderA(){
  base('Bài tập A',lesson.a.instruction,'<section class="ml-card"><h2>Phase 2 · Vocabulary Check A</h2><p class="ml-muted">'+esc(lesson.a.instruction)+' Kéo đáp án ở cột bên phải vào ô tương ứng bên trái.</p><div class="ml-match-layout"><section class="ml-match-left"><h3>Audio và ô đáp án</h3>'+qs+'</section><aside class="ml-match-right"><h3>Kéo đáp án vào ô</h3><div class="ml-answer-bank">'+bank+'</div></aside></div><div class="ml-actions"><button class="ml-btn secondary" data-check="A">Kiểm tra đáp án</button><span class="ml-muted">Cần đúng tất cả để mở phase tiếp theo.</span></div><div id="feedback" class="ml-feedback"></div>'+actions('Sang phase 3',!state.verifiedA,true)+'</section>');
 }
 function renderB(){
- const qs=lesson.b.items.map((it,i)=>'<div class="ml-task-row"><span class="ml-qnum">'+(i+1)+'.</span>'+audioButton(it[0])+'<span class="ml-muted ml-prompt-label">Nghe tình huống</span><input class="ml-answer '+(state.verifiedB?(state.answersB[i]?.toUpperCase()===it[2]?'correct':'wrong'):(state.answersB[i]?'b-selected':''))+'" data-answer="B" data-index="'+i+'" maxlength="1" value="'+esc(state.answersB[i]||'')+'" placeholder="Thả" aria-label="Thả đáp án câu '+(i+1)+'"></div>').join('');
- const bank=lesson.b.items.map((it,i)=>'<section class="ml-option-group"><b>Câu '+(i+1)+'</b><div class="ml-option-pair">'+it[1].map(o=>'<button type="button" class="ml-draggable ml-draggable-small" draggable="true" data-drag-letter="'+esc(o[0])+'" data-drag-kind="B" data-drag-question="'+i+'"><span class="ml-letter">'+esc(o[0])+'</span><span>'+esc(o[1])+'</span></button>').join('')+'</div></section>').join('');
+ const qs=lesson.b.items.map((it,i)=>'<div class="ml-task-row ml-b-task-row" data-b-question="'+i+'"><span class="ml-qnum">'+(i+1)+'.</span>'+audioButton(it[0])+'<span class="ml-muted ml-prompt-label">Nghe tình huống</span><input class="ml-answer '+(state.verifiedB?(state.answersB[i]?.toUpperCase()===it[2]?'correct':'wrong'):'')+'" data-answer="B" data-index="'+i+'" maxlength="1" value="'+esc(state.answersB[i]||'')+'" placeholder="Thả" aria-label="Thả đáp án câu '+(i+1)+'"></div>').join('');
+ const bank=lesson.b.items.map((it,i)=>'<section class="ml-option-group" data-b-option-group="'+i+'"><b>Câu '+(i+1)+'</b><div class="ml-option-pair">'+it[1].map(o=>'<button type="button" class="ml-draggable ml-draggable-small" draggable="true" data-drag-letter="'+esc(o[0])+'" data-drag-kind="B" data-drag-question="'+i+'"><span class="ml-letter">'+esc(o[0])+'</span><span>'+esc(o[1])+'</span></button>').join('')+'</div><div class="ml-selected-answer" hidden></div></section>').join('');
  base('Bài tập B',lesson.b.instruction,'<section class="ml-card"><h2>Phase 3 · Vocabulary Check B</h2><p class="ml-muted">'+esc(lesson.b.instruction)+' Kéo một trong hai lựa chọn của từng câu ở cột bên phải vào ô tương ứng bên trái.</p><div class="ml-match-layout"><section class="ml-match-left"><h3>Audio và ô đáp án</h3>'+qs+'</section><aside class="ml-match-right"><h3>Đáp án lựa chọn</h3><div class="ml-answer-bank ml-answer-bank-b">'+bank+'</div></aside></div><div class="ml-actions"><button class="ml-btn secondary" data-check="B">Kiểm tra đáp án</button><span class="ml-muted">Cần đúng tất cả để mở Map Labelling.</span></div><div id="feedback" class="ml-feedback"></div>'+actions('Sang phần Map Labelling',!state.verifiedB,true)+'</section>');
 }
 function renderMap(){
@@ -66,6 +66,23 @@ function syncAnswerBank(){
   }
   choice.hidden=used;
   choice.setAttribute('aria-hidden',used?'true':'false');
+ });
+ syncBSelection();
+}
+function syncBSelection(){
+ document.querySelectorAll('[data-b-question]').forEach(row=>{
+  const q=Number(row.dataset.bQuestion),selected=String(state.answersB?.[q]||'').trim().toUpperCase();
+  row.classList.toggle('is-answered',!!selected);
+ });
+ document.querySelectorAll('[data-b-option-group]').forEach(group=>{
+  const q=Number(group.dataset.bOptionGroup),selected=String(state.answersB?.[q]||'').trim().toUpperCase();
+  const option=lesson.b.items[q]?.[1]?.find(o=>String(o[0]).toUpperCase()===selected);
+  const marker=group.querySelector('.ml-selected-answer');
+  group.classList.toggle('is-answered',!!option);
+  if(marker){
+   marker.hidden=!option;
+   marker.innerHTML=option?'<span class="ml-letter">'+esc(option[0])+'</span><span>'+esc(option[1])+'</span>':'';
+  }
  });
 }
 function placePick(input,pick){
