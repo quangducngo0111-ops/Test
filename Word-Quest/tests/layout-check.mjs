@@ -109,6 +109,15 @@ for(const size of sizes){
  const mapTextAudit=await page.locator('#zone-grid .zone-card b').evaluateAll(nodes=>nodes.map(el=>({text:el.textContent,size:parseFloat(getComputedStyle(el).fontSize)})));
  if(!mapTextAudit.length||mapTextAudit.some(x=>x.size<16))fail.push('full map district names are missing or below 16px: '+JSON.stringify(mapTextAudit));
  await page.locator('#world-map [data-world-close="world-map"]').click();
+ // Help is available to demo and signed-in players through the profile menu.
+ await page.locator('#profile-open').click();
+ await page.waitForFunction(()=>document.getElementById('profile-menu')?.hidden===false,{timeout:3000});
+ await page.locator('#controls-help-open').click();
+ await page.waitForFunction(()=>document.getElementById('controls-guide-screen')?.hidden===false,{timeout:3000});
+ const guideFont=await page.locator('#controls-guide-screen .controls-guide-body p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+ if(guideFont<14)fail.push('controls guide text is below 14px');
+ await page.locator('#controls-guide-close').click();
+
 
  const audit=await page.evaluate((selectors)=>{
   const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
