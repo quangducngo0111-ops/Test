@@ -19,12 +19,26 @@ await waitForGame(first);
 await first.waitForFunction(()=>{const e=document.getElementById('controls-intro-hint');return !!e&&!e.hidden&&getComputedStyle(e).display!=='none';},{timeout:10000});
 const initial=await first.evaluate(()=>({visible:!document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen')}));
 if(!initial.visible||initial.seen==='1')throw new Error('First-use controls hint was not shown on a clean browser profile');
-await first.keyboard.down('d');
-await first.waitForTimeout(2250);
-await first.keyboard.up('d');
-await first.waitForTimeout(650);
-const afterWalk=await first.evaluate(()=>({hidden:document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen')}));
-if(!afterWalk.hidden||afterWalk.seen!=='1')throw new Error('Controls hint did not hide after about 2 seconds of movement: '+JSON.stringify(afterWalk));
+const beforeWalk=await first.evaluate(()=>{
+ const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
+ return scene?.player?{x:scene.player.x,y:scene.player.y}:null;
+});
+await first.evaluate(()=>window.WordQuestTest?.autoWalkTo?.('market_town'));
+await first.waitForFunction(()=>{
+ const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
+ return !!scene?.autoWalk;
+},null,{timeout:5000});
+await first.waitForFunction(()=>{
+ const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
+ return !!scene?.controlsHintDismissed&&Number(scene.controlsHintMovingMs)>=2000;
+},null,{timeout:10000});
+await first.waitForTimeout(550);
+const afterWalk=await first.evaluate(()=>{
+ const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
+ return{hidden:document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen'),movementMs:scene?.controlsHintMovingMs,position:scene?.player?{x:scene.player.x,y:scene.player.y}:null};
+});
+const walked=beforeWalk&&afterWalk.position&&Math.hypot(afterWalk.position.x-beforeWalk.x,afterWalk.position.y-beforeWalk.y)>20;
+if(!walked||!afterWalk.hidden||afterWalk.seen!=='1'||afterWalk.movementMs<2000)throw new Error('Controls hint did not dismiss after 2 seconds of actual auto-walk movement: '+JSON.stringify({beforeWalk,afterWalk,walked}));
 const second=await context.newPage();
 await waitForGame(second);
 const secondVisit=await second.evaluate(()=>({hidden:document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen')}));
