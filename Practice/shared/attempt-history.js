@@ -4,7 +4,7 @@
  * unless the endpoint explicitly supports a readable acknowledgement.
  */
 (()=>{'use strict';
-if(window.SmartcomHistory?.version>=7)return;
+if(window.SmartcomHistory?.version>=8)return;
 const STORAGE='SC_ATTEMPT_HISTORY_V1';
 // V4: an opaque response is NOT proof that Apps Script saved the row.
 // Retain the original body for recovery but never silently resend it (duplicate risk).
@@ -51,9 +51,11 @@ function save(payload){
 function submit(payload){return save({...payload,status:'completed',submittedAt:payload.submittedAt||new Date().toISOString()})}
 function draft(payload){return save({...payload,status:'draft'})}
 function formBody(record){
- const detail={title:record.title||document.title,source:record.path||location.pathname,
+ const detail={...(record.details&&typeof record.details==='object'?record.details:{}),
+  title:record.title||document.title,source:record.path||location.pathname,
   answers:record.answers||null,attemptId:record.attemptId,
-  ...(record.details&&typeof record.details==='object'?record.details:{})};
+  kind:record.kind,skill:record.skill,exerciseId:record.exerciseId||record.path||location.pathname,
+  band:record.band??null};
  return new URLSearchParams({
   mode:record.kind==='Test'?'TEST':'PRACTICE',
   name:record.name,className:record.className,skill:record.skill,
@@ -154,6 +156,74 @@ function keepUnverified(item){
  }
  updateStatus(item.attemptId,item.owner,{syncStatus:'sent-unverified',lastSentAt:new Date().toISOString()});
 }
+function jsonpData(url,timeoutMs=12000){
+ return new Promise((resolve,reject)=>{
+  const callback='scHistory_'+Math.random().toString(36).slice(2,13);
+  const target=new URL(url,location.href),script=document.createElement('script');
+  target.searchParams.set('callback',callback);
+  let done=false;
+  const cleanup=()=>{delete window[callback];script.remove();clearTimeout(timer)};
+  const finish=(fn,value)=>{if(done)return;done=true;cleanup();fn(value)};
+  const timer=setTimeout(()=>finish(reject,new Error('Máy chủ đồng bộ lịch sử không phản hồi.')),timeoutMs);
+  window[callback]=data=>finish(resolve,data);
+  script.onerror=()=>finish(reject,new Error('Không tải được dữ liệu lịch sử từ máy chủ.'));
+  script.src=target.href;
+  document.head.append(script);
+ });
+}
+let historySyncRunning=false,lastHistorySync=0;
+async function syncFromServer(force=false){
+ const p=profile();
+ if(!p?.name||!p?.className||historySyncRunning||!navigator.onLine)return {synced:0};
+ if(!force&&Date.now()-lastHistorySync<120000)return {synced:0};
+ historySyncRunning=true;
+ try{
+  const url=new URL(ENDPOINT);
+  url.searchParams.set('mode','attemptHistory');
+  url.searchParams.set('name',p.name);
+  url.searchParams.set('className',p.className);
+  const data=await jsonpData(url.href);
+  if(data?.ok!==true||data.schema!=='sc-attempt-history-v1'||!Array.isArray(data.history))
+   throw new Error(data?.error||'Máy chủ chưa bật chức năng đồng bộ lịch sử.');
+  const owner=identity(p),rows=all(),now=new Date().toISOString();
+  let added=0,updated=0;
+  for(const item of data.history){
+   if(!item?.attemptId)continue;
+   const record={
+    attemptId:String(item.attemptId),owner,name:p.name,className:p.className,
+    skill:item.skill||'Unknown',kind:item.kind==='Test'?'Test':'Practice',
+    title:item.title||item.testId||'Bài luyện',exerciseId:item.exerciseId||item.testId||item.path||'',
+    path:item.path||'',score:item.score===''||item.score==null?null:Number(item.score),
+    total:item.total===''||item.total==null?null:Number(item.total),
+    percent:item.percent===''||item.percent==null?null:Number(item.percent),
+    band:item.band===''||item.band==null?null:Number(item.band),
+    durationSeconds:Number(item.durationSeconds)||0,
+    submittedAt:item.submittedAt||item.timestamp||now,
+    savedAt:item.timestamp||item.submittedAt||now,
+    status:'completed',syncStatus:'acknowledged',source:'server',
+    serverConfirmedAt:now
+   };
+   const index=rows.findIndex(x=>x.owner===owner&&x.attemptId===record.attemptId);
+   if(index>=0){
+    rows[index]={...record,...rows[index],syncStatus:'acknowledged',serverConfirmedAt:now};
+    updated++;
+   }else{
+    rows.push(record);added++;
+   }
+   if(outbox().some(x=>x.owner===owner&&x.attemptId===record.attemptId))
+    acknowledge({owner,attemptId:record.attemptId});
+  }
+  if(!write(STORAGE,rows.slice(-3000)))throw new Error('Không thể lưu lịch sử đã đồng bộ vào trình duyệt.');
+  lastHistorySync=Date.now();
+  window.dispatchEvent(new CustomEvent('sc:attempt-sync',{detail:{added,updated,total:data.history.length}}));
+  return {synced:data.history.length,added,updated};
+ }catch(error){
+  window.dispatchEvent(new CustomEvent('sc:attempt-sync-error',{detail:{message:error.message||String(error)}}));
+  console.warn('History sync unavailable:',error);
+  return {synced:0,error:error.message||String(error)};
+ }finally{historySyncRunning=false}
+}
+
 async function checkOnly(item){
  if((await receiptStatus(item.endpoint,item.attemptId))===true){acknowledge(item);return true}
  // A missing or unknown receipt is NOT authorization to resend old data.
@@ -212,7 +282,13 @@ function recordLegacyPost(rawBody,endpoint){
  // One stable ID must accompany the FIRST network request and every retry.
  // The server uses this ID for deduplication and for its status endpoint.
  const attemptId=p.get('attemptId')||details.attemptId||newId();
+ details={...details,attemptId,kind:mode==='TEST'?'Test':'Practice',
+  skill:p.get('skill')||details.skill||'Unknown',
+  title:details.title||p.get('practiceType')||p.get('testId')||document.title,
+  source:details.source||location.pathname,
+  exerciseId:p.get('practiceId')||p.get('testId')||location.pathname};
  p.set('attemptId',attemptId);
+ p.set('details',JSON.stringify(details));
  const record=submit({
   attemptId,kind:mode==='TEST'?'Test':'Practice',
   skill:p.get('skill'),title:details.title||p.get('practiceType')||p.get('testId')||document.title,
@@ -311,17 +387,19 @@ function showReceipt(record){
  box.textContent=(record.score!=null?'Kết quả: '+record.score+'/'+(record.total??'?')+'. ':'')+
   message+' Mã lượt làm: '+record.attemptId;
 }
-window.SmartcomHistory={version:7,save,submit,draft,list,all,profile,report,flush,outbox,receiptStatus};
+window.SmartcomHistory={version:8,save,submit,draft,list,all,profile,report,flush,outbox,receiptStatus,syncFromServer};
 window.addEventListener('sc:attempt-completed',event=>{if(event.detail)report(event.detail)});
 window.addEventListener('sc:attempt-saved',event=>showReceipt(event.detail));
 window.addEventListener('sc:result-status',event=>showReceipt(event.detail));
-window.addEventListener('online',flush);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
+window.addEventListener('online',()=>{flush();syncFromServer(true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){flush();syncFromServer(true)}});
 window.addEventListener('load',()=>{
  // Background sync remains active, but the receipt is no longer reopened
  // solely because the learner visited another page.
  flush();
+ syncFromServer(true);
 },{once:true});
-// A modest retry cadence when the page stays open; older records survive reloads.
+// Keep cloud history fresh across devices while retaining local-first operation.
 setInterval(flush,60000);
+setInterval(()=>syncFromServer(),180000);
 })();
