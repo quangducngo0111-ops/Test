@@ -101,7 +101,7 @@ function tiles():HTMLCanvasElement{
   }
   // Second cliff-face variation set (GID 81-96) prevents large border stretches from repeating the same rock pattern.
   for(let mask=0;mask<16;mask++){
-   const x=(mask%16)*32,y=160;c.fillStyle='#697771';c.fillRect(x,y,32,32);
+   const x=(mask%16)*32,y=160;c.fillStyle='#718079';c.fillRect(x,y,32,32);
    const tones=['#a7b0a3','#87938a','#727f78','#c0c5b3'];
    for(let k=0;k<7;k++){
     const px=x+2+((mask*9+k*7)%25),py=y+2+((mask*5+k*11)%26),rw=4+((mask+k*2)%11),rh=3+((mask*3+k)%8);
