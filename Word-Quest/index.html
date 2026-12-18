@@ -14,16 +14,32 @@
    <div class="quest-details"><p>Gặp cư dân, khám phá các khu vực và hoàn thành thử thách từ vựng.</p><div class="quest-progress"><span></span></div><small>Mục tiêu hiện tại</small></div>
   </section>
  </div>
- <div class="hud-right-column">
-  <div class="player-status" id="player-status"><span class="status-dot"></span><span id="player-name">Nhà thám hiểm</span><span class="coin-chip">🪙 <b id="coin-balance">0</b></span><button id="profile-open" type="button" title="Tạo mã khôi phục mới">Mã dự phòng</button></div>
+ <div class="hud-right-column" id="hud-right-column">
+  <div class="player-status" id="player-status"><span class="status-dot"></span><span id="player-name">Nhà thám hiểm</span><span class="coin-chip">🪙 <b id="coin-balance">0</b></span><button id="profile-open" type="button" aria-label="Hồ sơ và trợ giúp" title="Hồ sơ và trợ giúp">👤</button></div>
+  <div class="profile-menu" id="profile-menu" hidden>
+   <button id="controls-help-open" type="button" aria-label="Hướng dẫn điều khiển"><span>?</span> Hướng dẫn điều khiển</button>
+   <button id="recovery-code-open" type="button">Mã khôi phục</button>
+  </div>
   <div class="minimap-panel" id="minimap-panel" aria-label="Bản đồ nhỏ của vương quốc"><canvas id="minimap-canvas" width="320" height="240" aria-label="Chạm vào khu vực trên bản đồ để tự đi bộ"></canvas></div>
-  <div class="world-tools" aria-label="Công cụ thế giới"><button id="world-map-open" type="button">🗺️ <span>Bản đồ</span></button><button id="npc-collection-open" type="button">📖 <span>Cư dân</span></button><button id="wardrobe-open" type="button">👕 <span>Cửa hàng & Tủ đồ</span></button></div>
+  <div class="world-tools" id="world-tools" aria-label="Công cụ thế giới">
+   <button id="world-map-open" type="button" aria-label="Bản đồ" title="Bản đồ"><span aria-hidden="true">🗺️</span></button>
+   <button id="npc-collection-open" type="button" aria-label="Bộ sưu tập" title="Bộ sưu tập"><span aria-hidden="true">📖</span></button>
+   <button id="wardrobe-open" type="button" aria-label="Cửa hàng và tủ đồ" title="Cửa hàng & Tủ đồ"><span aria-hidden="true">👕</span></button>
+  </div>
  </div>
 </header>
-<div class="hud-bottom-left"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="mouse-hint">Giữ chuột trái để đi theo hướng trỏ</span><span class="keycap">E</span><span>Tương tác</span></div>
+<div class="hud-bottom-left" id="controls-intro-hint" hidden role="note" aria-label="Hướng dẫn di chuyển lần đầu">
+ <div class="keyboard-hint"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="mouse-hint">Giữ chuột trái để đi theo hướng trỏ</span><span class="keycap">E</span><span>Tương tác</span></div>
+ <div class="touch-hint">↙️ Dùng joystick để di chuyển · Chạm nút để tương tác</div>
+ <button id="controls-hint-close" type="button" aria-label="Đóng hướng dẫn">×</button>
+</div>
 <div class="interaction-hint" id="interaction-hint" hidden></div>
 <div class="objective-arrow" id="objective-arrow" hidden><span class="objective-arrow-icon">➤</span><b id="objective-distance">0 giây</b></div>
-<section class="tutorial-panel" id="tutorial-panel" hidden><small>HƯỚNG DẪN NHANH</small><h2 id="tutorial-title">Bước 1/4 · Di chuyển</h2><p id="tutorial-copy"></p><div><button id="tutorial-skip" type="button">Bỏ qua</button><button id="tutorial-next" type="button">Tiếp theo</button></div></section><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section class="tutorial-panel" id="tutorial-panel" hidden><small>HƯỚNG DẪN NHANH</small><h2 id="tutorial-title">Bước 1/4 · Di chuyển</h2><p id="tutorial-copy"></p><div><button id="tutorial-skip" type="button">Bỏ qua</button><button id="tutorial-next" type="button">Tiếp theo</button></div></section><section class="controls-guide-screen" id="controls-guide-screen" hidden role="dialog" aria-modal="true" aria-labelledby="controls-guide-title">
+ <div class="controls-guide-card"><header><div><small>WORD QUEST · TRỢ GIÚP</small><h2 id="controls-guide-title">Hướng dẫn điều khiển</h2></div><button id="controls-guide-close" type="button" aria-label="Đóng hướng dẫn">×</button></header>
+  <div class="controls-guide-body"><p><b>Di chuyển:</b> WASD hoặc phím mũi tên để điều khiển nhân vật.</p><p><b>Tương tác:</b> Đến gần cư dân hoặc Đá Portal rồi nhấn E hoặc Space.</p><p><b>Điện thoại / máy tính bảng:</b> Dùng joystick ở góc dưới trái và nút tương tác.</p><p><b>Bản đồ:</b> Chạm vào minimap để chọn điểm đến; biểu tượng sao đánh dấu mục tiêu.</p></div>
+ </div>
+</section><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <section class="dialog" id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-top"><span class="dialog-icon" id="dialog-icon">🏡</span><span class="dialog-tag">CƯ DÂN · WORD QUEST</span><button class="dialog-close" id="dialog-close" type="button" aria-label="Đóng">×</button></div><h2 id="dialog-title">Chào mừng!</h2><p id="dialog-text"></p><div class="dialog-footer"><span id="dialog-topic"></span><button id="dialog-continue" type="button">Tiếp tục khám phá</button></div></section>
 <div class="mobile-controls"><div class="joystick" id="joystick" aria-label="Joystick di chuyển"><div class="joystick-ring"></div><div class="joystick-knob" id="joystick-knob"></div></div><button class="interact-button" id="interact-button" type="button"><span>✦</span><b>TƯƠNG TÁC</b></button></div>
 <div class="portrait-hint"><span>↻</span><b>Hãy xoay ngang điện thoại</b><small>Word Quest được thiết kế để chơi ở chế độ màn hình ngang.</small></div>
