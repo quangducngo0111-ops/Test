@@ -23,7 +23,13 @@ const beforeWalk=await first.evaluate(()=>{
  const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
  return scene?.player?{x:scene.player.x,y:scene.player.y}:null;
 });
-await first.evaluate(()=>window.WordQuestTest?.autoWalkTo?.('market_town'));
+const chosenRoute=await first.evaluate(()=>{
+ const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
+ const candidates=(scene?.simulateTravelTimes?.()||[]).filter(r=>r.pathFound&&r.seconds>2.5).sort((a,b)=>b.seconds-a.seconds);
+ const target=candidates[0];if(target)window.WordQuestTest?.autoWalkTo?.(target.key);
+ return target||null;
+});
+if(!chosenRoute)throw new Error('No reachable district route longer than 2.5 seconds is available for the movement-hint test');
 await first.waitForFunction(()=>{
  const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
  return !!scene?.autoWalk;
@@ -35,7 +41,7 @@ await first.waitForFunction(()=>{
 await first.waitForTimeout(550);
 const afterWalk=await first.evaluate(()=>{
  const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
- return{hidden:document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen'),movementMs:scene?.controlsHintMovingMs,position:scene?.player?{x:scene.player.x,y:scene.player.y}:null};
+ return{hidden:document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen'),movementMs:scene?.controlsHintMovingMs,position:scene?.player?{x:scene.player.x,y:scene.player.y}:null,target:chosenRoute};
 });
 const walked=beforeWalk&&afterWalk.position&&Math.hypot(afterWalk.position.x-beforeWalk.x,afterWalk.position.y-beforeWalk.y)>20;
 if(!walked||!afterWalk.hidden||afterWalk.seen!=='1'||afterWalk.movementMs<2000)throw new Error('Controls hint did not dismiss after 2 seconds of actual auto-walk movement: '+JSON.stringify({beforeWalk,afterWalk,walked}));
