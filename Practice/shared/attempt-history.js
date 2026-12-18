@@ -393,12 +393,12 @@ window.addEventListener('sc:attempt-saved',event=>showReceipt(event.detail));
 window.addEventListener('sc:result-status',event=>showReceipt(event.detail));
 window.addEventListener('online',()=>{flush();syncFromServer(true)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){flush();syncFromServer(true)}});
-window.addEventListener('load',()=>{
- // Background sync remains active, but the receipt is no longer reopened
- // solely because the learner visited another page.
+function startupSync(){
  flush();
  syncFromServer(true);
-},{once:true});
+}
+if(document.readyState==='complete')startupSync();
+else window.addEventListener('load',startupSync,{once:true});
 // Keep cloud history fresh across devices while retaining local-first operation.
 setInterval(flush,60000);
 setInterval(()=>syncFromServer(),180000);
