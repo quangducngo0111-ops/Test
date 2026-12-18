@@ -184,7 +184,7 @@ class Village extends P.Scene{
    const kind=(o.properties||[]).find((v:any)=>v.name==='kind')?.value;
    if(kind==='tree')this.add.image(o.x,o.y,'tree').setOrigin(.5,.85).setDepth(o.y);
    else if(kind==='flower')this.add.circle(o.x,o.y,5,0xf8e39a).setDepth(o.y+1);
-   else if(kind==='crop'){const g=this.add.graphics().setDepth(o.y);g.lineStyle(3,0x6c8f46);for(let i=-1;i<=1;i++)g.lineBetween(o.x+i*8,o.y-5,o.x+i*8+3,o.y+5);}
+   else if(kind==='crop'){/* Crop rows are rendered by the farmland autotile layer, not scattered line marks. */}
    else if(kind==='fence'){const g=this.add.graphics().setDepth(o.y);g.lineStyle(4,0x8c683e);g.lineBetween(o.x-15,o.y,o.x+15,o.y);g.lineBetween(o.x-13,o.y-9,o.x-13,o.y+8);g.lineBetween(o.x+13,o.y-9,o.x+13,o.y+8);}
   });
  }
