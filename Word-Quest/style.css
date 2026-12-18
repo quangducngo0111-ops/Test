@@ -283,7 +283,7 @@
 .zone-card b{font-size:16px!important;line-height:1.35!important}
 .zone-card small{font-size:13px!important}
 @media(max-width:850px){
- .hud-top{padding:12px!important;gap:10px!important}
+ .hud-top{padding:16px!important;gap:10px!important}
  .hud-left-column{width:min(235px,calc(100vw - 190px))!important;gap:9px!important}
  .hud-right-column{flex-basis:148px!important;width:148px!important;gap:10px!important}
  .player-status{gap:5px!important;padding:5px 6px!important;min-height:40px!important}
@@ -298,7 +298,7 @@
  .mouse-hint{display:none}
 }
 @media(max-width:700px){
- .hud-top{padding:10px!important}
+ .hud-top{padding:16px!important}
  .hud-left-column{width:min(205px,calc(100vw - 180px))!important}
  .hud-right-column{flex-basis:148px!important;width:148px!important}
  .player-status #player-name{max-width:40px!important}
