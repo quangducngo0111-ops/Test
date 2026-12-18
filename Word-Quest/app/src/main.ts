@@ -11,7 +11,7 @@ function loadingError(s:string):void{const e=$('loading-cover'),l=e?.querySelect
 function talk(n:any):void{const b=(window as any).WordQuestBackend;if(b?.isReady()){b.openNpcQuiz(String(n.topic),n.name,n.npcKey||'',n.description||'');return;}const set=(id:string,v:string)=>{const e=$(id);if(e)e.textContent=v;};set('dialog-title',n.name);set('dialog-icon',n.emoji||'🧑‍🎓');set('dialog-topic','Chủ đề · '+String(n.topic).toUpperCase());set('dialog-text',(n.role||'Cư dân')+' · '+(n.description||'')+' Hãy cấu hình Supabase để mở quiz và lưu coin.');$('dialog')?.removeAttribute('hidden');}
 function canvas(w:number,h:number,draw:(c:CanvasRenderingContext2D)=>void):HTMLCanvasElement{const a=document.createElement('canvas');a.width=w;a.height=h;const c=a.getContext('2d');if(!c)throw Error('Canvas unavailable');c.imageSmoothingEnabled=false;draw(c);return a;}
 function tiles():HTMLCanvasElement{
- return canvas(512,192,c=>{
+ return canvas(512,224,c=>{
   const bases=['#79b96b','#c4b185','#d9a75d','#c77b58','#579aaa','#92a957','#8270b4','#bd7e9a','#719dc5','#b89554','#315e3e','#2d7183','#68715f','#a98b5d','#8bb86a','#c5c0a4'];
   bases.forEach((v,i)=>{
    const x=(i%16)*32,y=Math.floor(i/16)*32;
@@ -117,6 +117,8 @@ function tiles():HTMLCanvasElement{
    if(mask&2){c.strokeStyle='#3b4944';c.lineWidth=2;c.beginPath();c.moveTo(x+29,y+1);c.lineTo(x+26,y+12);c.lineTo(x+30,y+22);c.lineTo(x+27,y+31);c.stroke();}
    if(mask&4){c.strokeStyle='#3b4944';c.lineWidth=2;c.beginPath();c.moveTo(x+2,y+30);c.lineTo(x+10,y+27);c.lineTo(x+20,y+30);c.lineTo(x+30,y+28);c.stroke();}
   }
+  // Four sea-tile phase variants (GID 97-100) keep the animated wave field from repeating in lockstep.
+  for(let variant=0;variant<4;variant++)drawWaterTile(c,variant*32,192,variant*3);
  });
 }
 function drawWaterTile(c:CanvasRenderingContext2D,x:number,y:number,frame:number):void{
@@ -343,6 +345,7 @@ class Village extends P.Scene{
   this.time.addEvent({delay:500,loop:true,callback:()=>{
    this.waterFrame=(this.waterFrame+1)%4;
    drawWaterTile(ctx,11*32,0,this.waterFrame);
+   for(let variant=0;variant<4;variant++)drawWaterTile(ctx,variant*32,192,this.waterFrame+variant*3);
    texture.refresh();
   }});
  }
@@ -361,7 +364,7 @@ class Village extends P.Scene{
   if(!this.minimap||!this.miniCtx||!this.player||!this.grid.length)return;
   const c=this.miniCtx,w=this.minimap.width,h=this.minimap.height,sx=w/CONFIG.worldWidth,sy=h/CONFIG.worldHeight;
   const terrainColor=(gid:number):string=>{
-   if(gid===12)return '#1d526a';
+   if(gid===12||(gid>=97&&gid<=100))return '#1d526a';
    if(gid>=17&&gid<=32)return '#cbb98f';
    if((gid>=33&&gid<=48)||(gid>=81&&gid<=96))return '#626b69';
    if(gid>=49&&gid<=64)return '#765235';
