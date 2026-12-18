@@ -3604,7 +3604,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   window.addEventListener('appinstalled',()=>button.classList.add('hidden'));
 })();
 </script>
-<script src="Practice/shared/smartcom-ui.js?v=20261211-notebook01"></script>
+<script src="Practice/shared/smartcom-ui.js?v=20261218-cloudhistory01"></script>
 <script>
 /* Render only completed local TEST records and verified IELTS band scores. */
 (function(){
@@ -3644,6 +3644,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refreshPortalProgress);else refreshPortalProgress();
  window.addEventListener('sc:attempt-saved',refreshPortalProgress);
+ window.addEventListener('sc:attempt-sync',refreshPortalProgress);
 })();
 </script><script defer src="./assets/daily-challenge-home.js?v=20261216-01"></script>
 </body>
