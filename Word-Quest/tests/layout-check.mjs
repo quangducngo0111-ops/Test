@@ -113,7 +113,7 @@ for(const size of sizes){
   const rightChildren=[...(rightColumn?.children||[])].filter(visible);
   const textMetrics=actionButtons.map(btn=>{const b=rect(btn),labels=[...btn.querySelectorAll('span,b,small,strong')].filter(visible).map(el=>{const r=rect(el),cs=style(el);return{text:(el.textContent||'').trim(),rect:r,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,whiteSpace:cs.whiteSpace,outsideButton:r.left<b.left-1||r.right>b.right+1||r.top<b.top-1||r.bottom>b.bottom+1};});return{id:btn.id,text:(btn.textContent||'').trim(),rect:b,scrollWidth:btn.scrollWidth,clientWidth:btn.clientWidth,labels};});
   const stackRects=rightChildren.map(el=>({id:el.id||el.className,rect:rect(el)}));
-  const hudRoots=['.hud-top','.hud-left-column','.hud-right-column','#player-status','#minimap-panel','.world-tools','.hud-bottom-left','#interaction-hint','#objective-arrow'];
+  const hudRoots=['.hud-top','.hud-left-column','.hud-right-column','#player-status','#profile-menu','#minimap-panel','.world-tools','.hud-bottom-left','#interaction-hint','#objective-arrow','#district-banner','#tutorial-panel','.mobile-controls'];
   const allHudElements=[...new Set(hudRoots.flatMap(sel=>{const root=document.querySelector(sel);return root?[root,...root.querySelectorAll('*')]:[];}))].filter(visible);
   const allHudRects=allHudElements.map(el=>({selector:el.id?'#'+el.id:el.className||el.tagName,rect:rect(el),text:(el.textContent||'').trim().slice(0,80),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,isTextLeaf:el.children.length===0&&(el.textContent||'').trim().length>0}));
   const allTextOverflow=allHudRects.filter(x=>x.isTextLeaf&&x.scrollWidth>x.clientWidth+1);
