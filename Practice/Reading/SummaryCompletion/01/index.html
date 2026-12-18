@@ -1024,19 +1024,19 @@ mark.user-highlight{
   <div class="nav">
 
     <button id="nav1" onclick="goQ(1)">
-      1
+      14
     </button>
 
     <button id="nav2" onclick="goQ(2)">
-      2
+      15
     </button>
 
     <button id="nav3" onclick="goQ(3)">
-      3
+      16
     </button>
 
     <button id="nav4" onclick="goQ(4)">
-      4
+      17
     </button>
 
     </div>
@@ -1158,6 +1158,8 @@ const KEYS={
   3:['water'],
   4:['agriculture']
 };
+
+const DISPLAY_NUM={1:14,2:15,3:16,4:17};
 
 const DISPLAY_KEY={
   1:'minerals',
@@ -1855,7 +1857,7 @@ function renderReview(
       <div class="inline-review">
 
         <div class="review-title">
-          Câu ${number}
+          Câu ${DISPLAY_NUM[number]}
         </div>
 
 
