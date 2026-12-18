@@ -7,7 +7,7 @@ const width=map.width,height=map.height,data=ground.data;
 const at=(x,y)=>data[y*width+x];
 const water=v=>v===12;
 const shore=v=>v>=17&&v<=32;
-const cliff=v=>v>=33&&v<=48;
+const cliff=v=>(v>=33&&v<=48)||(v>=81&&v<=96);
 const farm=v=>v>=49&&v<=64;
 const forest=v=>v===11;
 const road=v=>v>=65&&v<=80;
@@ -16,7 +16,7 @@ const errors=[];
 const dirs=[[-1,0,8],[0,-1,1],[1,0,2],[0,1,4]];
 const inside=(x,y)=>x>=0&&x<width&&y>=0&&y<height;
 if(width!==80||height!==60||data.length!==width*height)errors.push('Map dimensions changed unexpectedly');
-if(map.tilesets?.[0]?.tilecount!==80||map.tilesets?.[0]?.imageheight!==160)errors.push('Autotile atlas metadata does not describe the 80-tile 5-row sheet');
+if(map.tilesets?.[0]?.tilecount!==96||map.tilesets?.[0]?.imageheight!==192)errors.push('Autotile atlas metadata does not describe the 96-tile 6-row sheet');
 for(let y=0;y<height;y++)for(let x=0;x<width;x++){
  const v=at(x,y);
  if(legacyRoad(v))errors.push('Legacy non-autotiled road tile remains at '+x+','+y+' (GID '+v+')');
@@ -36,7 +36,7 @@ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
  }
  if(cliff(v)){
   let mask=0;for(const [dx,dy,bit] of dirs){const nx=x+dx,ny=y+dy;if(inside(nx,ny)){const n=at(nx,ny);if(n===1||n===2||farm(n))mask|=bit;}}
-  if(v!==33+mask)errors.push('Cliff mask does not match land-facing edges at '+x+','+y+' (expected '+(33+mask)+', got '+v+')');
+  const expectedCliff=(v>=81?81:33)+mask;if(v!==expectedCliff)errors.push('Cliff mask does not match land-facing edges at '+x+','+y+' (expected '+expectedCliff+', got '+v+')');
   for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if(water(n)||(shore(n)&&!(y===6&&x>=74)))errors.push('Cliff is directly adjacent to sea/shore at '+x+','+y);}
  }
  if(farm(v)){
