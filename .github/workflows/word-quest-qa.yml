@@ -28,6 +28,11 @@ jobs:
       - name: Install Playwright Chromium
         working-directory: Word-Quest
         run: npx playwright install --with-deps chromium
+      - name: Start preview server
+        working-directory: Word-Quest
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/wq-regression-preview.log 2>&1 &
+          npx --yes wait-on --timeout 30000 http://127.0.0.1:4173/
       - name: Run HUD and world-boundary regression tests
         working-directory: Word-Quest
         run: npm run test:layout
