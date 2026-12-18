@@ -1431,7 +1431,7 @@ function getAnswer(number){
 
 function restoreAnswers(){
 
-  [1,2,3,4]
+  [1,2,3,4,5,6,7,8]
   .forEach(
 
     number => {
@@ -1486,7 +1486,7 @@ function navState(number){
 function updateProgress(){
 
   const answered=
-  [1,2,3,4]
+  [1,2,3,4,5,6,7,8]
   .filter(
 
     number =>
@@ -1499,14 +1499,14 @@ function updateProgress(){
 
 
   progressText.textContent=
-  `${answered}/4 câu đã trả lời`;
+  `${answered}/8 câu đã trả lời`;
 
 
   progressBar.style.width=
   (
     answered
     /
-    4
+    8
     *
     100
   )
@@ -1576,7 +1576,7 @@ async function submitPractice(){
   '';
 
 
-  [1,2,3,4]
+  [1,2,3,4,5,6,7,8]
   .forEach(
 
     number => {
