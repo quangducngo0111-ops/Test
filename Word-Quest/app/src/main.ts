@@ -54,13 +54,14 @@ function tiles():HTMLCanvasElement{
    const x=(mask%16)*32,y=96;c.fillStyle='#987044';c.fillRect(x,y,32,32);c.fillStyle='#805b36';c.fillRect(x+1,y+1,30,30);
    c.strokeStyle='#d4ae72';c.lineWidth=2;
    for(let k=0;k<3;k++){const xx=x+6+k*10;c.beginPath();c.moveTo(xx,y+2);c.quadraticCurveTo(xx-2,y+16,xx+1,y+30);c.stroke();}
-   const colors=['#83a956','#d4b34e','#6b984c','#c58b45'];c.fillStyle=colors[mask%colors.length];
+   const colors=['#83a956','#d4b34e','#6b984c','#c58b45'];c.fillStyle=colors[(mask+Math.floor(x/32))%colors.length];
    for(let k=0;k<7;k++){const xx=x+5+(k*7)%22,yy=y+5+(k*11)%21;c.fillRect(xx,yy,2,4);c.fillRect(xx-1,yy+1,4,2);}
-   c.strokeStyle='#5b402b';c.lineWidth=2;
-   if(!(mask&1)){c.beginPath();c.moveTo(x,y);c.lineTo(x+32,y);c.stroke();}
-   if(!(mask&2)){c.beginPath();c.moveTo(x+32,y);c.lineTo(x+32,y+32);c.stroke();}
-   if(!(mask&4)){c.beginPath();c.moveTo(x,y+32);c.lineTo(x+32,y+32);c.stroke();}
-   if(!(mask&8)){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+32);c.stroke();}
+   // Exposed field edges get a tiny wooden rail and fence posts; joined plots keep furrow continuity.
+   c.strokeStyle='#8c683e';c.lineWidth=2;c.fillStyle='#d0a56a';
+   if(!(mask&1)){c.beginPath();c.moveTo(x+2,y+3);c.lineTo(x+30,y+3);c.stroke();for(let px=x+5;px<x+31;px+=10)c.fillRect(px,y,2,6);}
+   if(!(mask&2)){c.beginPath();c.moveTo(x+29,y+2);c.lineTo(x+29,y+30);c.stroke();for(let py=y+5;py<y+31;py+=10)c.fillRect(x+26,py,6,2);}
+   if(!(mask&4)){c.beginPath();c.moveTo(x+2,y+29);c.lineTo(x+30,y+29);c.stroke();for(let px=x+5;px<x+31;px+=10)c.fillRect(px,y+26,2,6);}
+   if(!(mask&8)){c.beginPath();c.moveTo(x+3,y+2);c.lineTo(x+3,y+30);c.stroke();for(let py=y+5;py<y+31;py+=10)c.fillRect(x,py,6,2);}
   }
  });
 }
