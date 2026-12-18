@@ -22,7 +22,7 @@ function enableDemoGate(message){
 }
 function enterDemo(){
  show('auth-screen',false);
- show('profile-open',false);
+ show('profile-open',true);
  text('player-name','Khách tham quan');
  text('coin-balance','—');
  toast('Đã vào làng chơi thử. Tiến trình sẽ không được lưu.');showAvatarSetup();
