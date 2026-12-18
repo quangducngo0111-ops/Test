@@ -6,3 +6,27 @@
 [hidden]{display:none!important}
 
 .field select{background-color:#fff;color:#263247;cursor:pointer;min-height:44px}
+
+/* Guided lesson flow aligned with International Conferences */
+.subhead{font-size:15px;color:#281260;margin:20px 0 8px}
+.word-table{width:100%;border-collapse:collapse;font-size:12px}
+.word-table th,.word-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.word-table th{background:#f5f2ff;color:#302064}
+.table-wrap{width:100%;overflow-x:auto}
+.quiz-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;min-width:0}
+.quiz-item legend{font-weight:800;padding:0 5px}
+.choice{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin:7px 0;font-size:12px;cursor:pointer}
+.choice:has(input:checked){background:#f1edff;border-color:#8e72e7}
+.choice input{accent-color:#6544d5;margin-top:3px}
+.inline-feedback{font-size:12px;padding:9px 10px;margin-top:8px;background:#f6f8fd;border-radius:8px}
+.success{color:#13754c;font-weight:800}.error{color:#ba3349;font-weight:800}
+.note-card{padding:13px;border:1px solid #d8cef9;border-radius:12px;background:#f9f7ff;position:sticky;top:86px;max-height:calc(100vh - 105px);overflow:auto}
+.note-card h3{font-size:14px;margin:0 0 8px;color:#49309a}
+.note-line{font-size:12px;line-height:1.6;border-top:1px solid #e7e0fa;padding:8px 0}
+.note-line strong{display:block;color:#352273;margin-bottom:2px}
+.writing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,34%);gap:12px;align-items:start}
+.writing-area{min-width:0}
+.footer-controls{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.footer-controls .btn:disabled{opacity:.45;cursor:not-allowed}
+.feedback[hidden]{display:none}
+@media(max-width:870px){.writing-layout{grid-template-columns:1fr}.note-card{position:static;max-height:280px}}
