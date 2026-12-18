@@ -253,7 +253,51 @@ window.MAP_LESSONS = {
           "Education centre"
         ]
       ],
-      "letters": "ABCDEFGHI"
+      "letters": "ABCDEFGHI",
+      "evidence": {
+        "15": {
+          "answer": "F",
+          "start": 30.017,
+          "end": 47,
+          "quote": "To see that, you go from the carpark via a covered walkway to the main visitor centre. Go through the ticket office to an area where there are lockers ... Beyond that room is the exhibition.",
+          "why": "Exhibition nằm sau khu locker. Lần theo tuyến từ car park qua covered walkway và ticket office, đi qua khu gửi đồ là tới exhibition; vị trí đó là F."
+        },
+        "16": {
+          "answer": "B",
+          "start": 47.072,
+          "end": 63.943,
+          "quote": "There is a small bath house ... You can see that in the building directly to the north of the engine house.",
+          "why": "Từ khóa xác định vị trí là directly to the north of the engine house (ngay phía bắc engine house). Trên bản đồ, đó là B."
+        },
+        "17": {
+          "answer": "D",
+          "start": 69.058,
+          "end": 82,
+          "quote": "There's a display of early mining tools ... in a small, L-shaped building in the middle of the northern boundary of the site.",
+          "why": "Tìm tòa nhà hình chữ L nằm chính giữa ranh giới phía bắc (middle of the northern boundary). Vị trí này là D."
+        },
+        "18": {
+          "answer": "A",
+          "start": 87,
+          "end": 99,
+          "quote": "The vehicle shed ... is in the southwest corner of the site and can be accessed via a covered walkway.",
+          "why": "Vehicle shed nằm ở góc tây nam (southwest corner), có lối đi có mái che dẫn tới. Đáp án là A."
+        },
+        "19": {
+          "answer": "H",
+          "start": 99.072,
+          "end": 109.197,
+          "quote": "There is a field with ponies ... on the northeastern boundary of the site, not approached via a covered walkway.",
+          "why": "Khu nuôi ngựa nằm sát ranh giới đông bắc (northeastern boundary) và không đi vào bằng covered walkway. Vị trí đó là H."
+        },
+        "20": {
+          "answer": "E",
+          "start": 113.413,
+          "end": 132,
+          "quote": "The centre is connected to the ticket office via a short section of Covered Walkway.",
+          "why": "Education Centre được nối với ticket office bằng một đoạn covered walkway ngắn. Theo điểm nối này trên sơ đồ, đáp án là E."
+        }
+      }
     },
     "audioUrl": "./melby-coal-mine-part2.mp3",
     "audioLabel": "Audio Cambridge IELTS 21 · Test 2 · Part 2",
@@ -521,7 +565,37 @@ window.MAP_LESSONS = {
           "Fish pond"
         ]
       ],
-      "letters": "ABCDEFG"
+      "letters": "ABCDEFG",
+      "evidence": {
+        "17": {
+          "answer": "B",
+          "start": 31.436,
+          "end": 58.36,
+          "quote": "To reach the bridge, take the main path ahead of you, go straight on, and keep going till the path bends to the left. You'll see a smaller track leading off to the right. Follow that to take you to the river.",
+          "why": "Bắt đầu từ vị trí hiện tại ở phía dưới bản đồ, đi thẳng theo lối chính đến chỗ đường cong sang trái, sau đó rẽ vào lối nhỏ bên phải và đi tới bờ sông. Điểm cuối cạnh sông là B."
+        },
+        "18": {
+          "answer": "A",
+          "start": 61.816,
+          "end": 81.08,
+          "quote": "This is very near the castle walls in the northwest corner of the site.",
+          "why": "Northwest corner là góc tây bắc (phía trên bên trái khi bản đồ có hướng bắc ở trên). Rubbish pit nằm sát castle walls tại vị trí A."
+        },
+        "19": {
+          "answer": "G",
+          "start": 86.716,
+          "end": 103.36,
+          "quote": "It's the largest structure in the central area of the site, next to the current excavation area.",
+          "why": "Meeting hall được xác định là công trình lớn nhất ở khu vực trung tâm, nằm cạnh khu đang khai quật. Vị trí đó là G."
+        },
+        "20": {
+          "answer": "E",
+          "start": 107,
+          "end": 135.996,
+          "quote": "You turn right at the first information board you come to, and follow the path into the trees. Before you come out of the trees, you'll see it on your right. If you reach the river, you've gone too far.",
+          "why": "Từ điểm hiện tại, rẽ phải ở bảng thông tin đầu tiên, đi vào khu cây và tìm bên phải trước khi ra khỏi rừng. Nếu tới tận sông là đã đi quá xa. Vị trí fish pond là E."
+        }
+      }
     },
     "audioUrl": "./bidcaster-archaeological-dig-part2.mp3",
     "audioLabel": "Audio Cambridge IELTS 20 · Test 3 · Part 2",
@@ -797,7 +871,44 @@ window.MAP_LESSONS = {
           "The Temple of the Four Winds"
         ]
       ],
-      "letters": "ABCDEFGH"
+      "letters": "ABCDEFGH",
+      "evidence": {
+        "16": {
+          "answer": "G",
+          "start": 22,
+          "end": 44.339,
+          "quote": "It's in the old stables, which is the first building you come to. They're built round a courtyard, and the shop's in the far corner on the left.",
+          "why": "Farm shop nằm trong old stables, ở góc xa bên trái của courtyard. Phân biệt với café ở bên phải khi đi vào; vị trí shop là G."
+        },
+        "17": {
+          "answer": "C",
+          "start": 50.68,
+          "end": 63.2,
+          "quote": "The main entrance to the house has a lot of steps, so you might want to use the disabled entry. This is on the far side of the house from the car park.",
+          "why": "Disabled entry nằm ở phía xa của house so với car park (far side), tức phía đối diện bãi đỗ xe. Trên sơ đồ, đó là C."
+        },
+        "18": {
+          "answer": "B",
+          "start": 67.68,
+          "end": 77.847,
+          "quote": "That's at the northern end of the larger lake, in a bend on the path that leads to the lake.",
+          "why": "Xác định hồ lớn hơn trước, sau đó tìm đầu phía bắc của hồ và đoạn đường cong dẫn tới hồ. Vị trí playground là B."
+        },
+        "19": {
+          "answer": "D",
+          "start": 82.244,
+          "end": 97.8,
+          "quote": "The kitchen gardens are rectangular and surrounded by a wall. They're to the north-east of the house, quite near the smaller lake.",
+          "why": "Kitchen gardens có dạng hình chữ nhật, được bao quanh bởi tường và nằm về phía đông bắc của house, gần hồ nhỏ hơn. Đó là vị trí D."
+        },
+        "20": {
+          "answer": "A",
+          "start": 104,
+          "end": 122.76,
+          "quote": "Go past the western sides of the stables and the house. Then when the path forks, take the right-hand path. Go up there, with the woods on your left, and the temple is right at the end.",
+          "why": "Đi từ car park, men theo phía tây của stables và house; tại chỗ đường chia nhánh, chọn nhánh bên phải. Đi lên với khu rừng ở bên trái tới cuối đường sẽ tới temple, vị trí A."
+        }
+      }
     },
     "audioUrl": "./farley-house-part2.mp3",
     "audioLabel": "Audio Cambridge IELTS 19 · Test 1 · Part 2",
