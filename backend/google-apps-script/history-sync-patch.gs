@@ -15,6 +15,16 @@
  * This is not strong authentication. To reduce exposure, only score/history
  * metadata is returned; answer payloads and detailed response content are omitted.
  */
+const SC_HISTORY_ALLOWED_CLASSES_ = Object.freeze([
+  'XD25A02.1', 'XD25A02.2', 'XD26A03.1', 'SS26.1',
+  'SS25A01.1', 'SS25IE2', 'OP.AD.07', 'OP.ESS.11', 'TEST'
+]);
+
+function scHistoryCanonicalClass_(value) {
+  const normalized = String(value || '').trim().toUpperCase();
+  return SC_HISTORY_ALLOWED_CLASSES_.find(x => x.toUpperCase() === normalized) || '';
+}
+
 function handleHistorySyncGet_(e) {
   const p = e && e.parameter ? e.parameter : {};
   const action = String(p.action || '').trim().toLowerCase();
@@ -44,7 +54,7 @@ function scHistoryStatusResponse_(p) {
     ok: false, attemptId: attemptId, recorded: false, error: 'SPREADSHEET_UNAVAILABLE'
   });
   let recorded = false;
-  for (const className of ALLOWED_CLASSES) {
+  for (const className of SC_HISTORY_ALLOWED_CLASSES_) {
     const sheet = book.getSheetByName(className);
     if (!sheet || sheet.getLastRow() < 2) continue;
     const ids = sheet.getRange(2, 17, sheet.getLastRow() - 1, 1).getDisplayValues().flat();
@@ -80,7 +90,7 @@ function scHistoryInferKind_(details, source) {
 }
 
 function scStudentHistoryResponse_(p) {
-  const className = canonicalClass_(p.className);
+  const className = scHistoryCanonicalClass_(p.className);
   const wantedName = String(p.name || '').trim().replace(/\s+/g, ' ').toLowerCase();
   if (!className || !wantedName) return scHistoryJsonp_(p.callback, {
     ok: false, schema: 'sc-attempt-history-v1', history: [],
