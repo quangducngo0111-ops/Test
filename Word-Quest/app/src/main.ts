@@ -75,12 +75,12 @@ function owl():HTMLCanvasElement{return canvas(30,34,c=>{c.fillStyle='#0004';c.f
 function tree():HTMLCanvasElement{return canvas(52,58,c=>{c.fillStyle='#62452f';c.fillRect(22,31,9,25);c.fillStyle='#244d39';c.fillRect(5,20,42,28);c.fillRect(10,9,33,29);c.fillRect(17,3,20,19);c.fillStyle='#34764b';c.fillRect(3,22,19,19);c.fillRect(29,15,19,24);c.fillStyle='#65a95e';c.fillRect(9,18,10,7);c.fillRect(20,6,9,8);c.fillRect(33,22,10,8);});}
 function stone():HTMLCanvasElement{return canvas(64,76,c=>{c.fillStyle='#0005';c.fillRect(7,68,50,5);c.fillStyle='#4a5147';c.fillRect(8,28,48,40);c.fillStyle='#7c8b75';c.fillRect(12,24,40,42);c.fillStyle='#a8b69a';c.fillRect(18,18,28,48);c.fillStyle='#d7c58c';c.fillRect(22,13,20,9);c.fillStyle='#b5d7ca';c.fillRect(24,29,16,30);c.fillStyle='#e8fff0';c.fillRect(29,34,6,18);c.fillStyle='#e6d28b';c.fillRect(29,5,6,6);});}
 class Village extends P.Scene{
- player:any=null;keys:any=null;wasd:any=null;action:any=null;map:any;ground:any;grid:number[]=[];npcs:any[]=[];near:any=null;mouseMarker:any=null;districts:any[]=[];activeDistrict='village';portal:any=null;worldLabels:any[]=[];landmarkSprites:any[]=[];buildingCatalog:any=null;buildingSprites:any[]=[];autoWalk:any=null;objectiveTarget:any=null;minimap:any=null;miniCtx:any=null;roadGids:Set<number>=new Set(CONFIG.roadGids);spawnPoint:any=null;tutorialStep=0;tutorialDone=false;mobile=false;buildingBodies:any[]=[];
+ player:any=null;keys:any=null;wasd:any=null;action:any=null;map:any;ground:any;grid:number[]=[];npcs:any[]=[];near:any=null;mouseMarker:any=null;districts:any[]=[];activeDistrict='village';portal:any=null;worldLabels:any[]=[];landmarkSprites:any[]=[];buildingCatalog:any=null;buildingSprites:any[]=[];autoWalk:any=null;objectiveTarget:any=null;minimap:any=null;miniCtx:any=null;roadGids:Set<number>=new Set(CONFIG.roadGids);spawnPoint:any=null;tutorialStep=0;tutorialDone=false;mobile=false;buildingBodies:any[]=[];controlsHintMovingMs=0;controlsHintTimer:any=null;controlsHintDismissed=false;waterFrame=0;
  constructor(){super({key:'Village'});}
  preload():void{this.load.on('loaderror',()=>loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.'));this.load.tilemapTiledJSON('overworld','./maps/village.json?v=compact80');this.load.json('building-catalog','./public/config/building-catalog.json?v=building-kit-1');}
  create():void{
   this.mobile=this.scale.width<=850;
-  this.textures.addCanvas('tiles',tiles());this.textures.addCanvas('hero',(window as any).WQAvatarRenderer?.draw((window as any).WordQuestAvatar)||person('#4c9d8a'));this.textures.addCanvas('owl',owl());this.textures.addCanvas('tree',tree());this.textures.addCanvas('portal-stone',stone());
+  this.textures.addCanvas('tiles',tiles());this.setupWaterAnimation();this.textures.addCanvas('hero',(window as any).WQAvatarRenderer?.draw((window as any).WordQuestAvatar)||person('#4c9d8a'));this.textures.addCanvas('owl',owl());this.textures.addCanvas('tree',tree());this.textures.addCanvas('portal-stone',stone());
   ['#bd7843','#698bc1','#9b73b7','#74a66c','#c5a04e','#cf7d68','#73a3a0','#aa8dcd'].forEach((v,i)=>this.textures.addCanvas('npc'+i,person(v)));
   this.buildingCatalog=this.cache.json.get('building-catalog');if(!this.buildingCatalog?.buildings)throw new Error('Thiếu danh mục thiết kế công trình.');
   if(!(window as any).WQBuildingArt)throw new Error('Thiếu bộ vẽ công trình.');
@@ -111,7 +111,7 @@ class Village extends P.Scene{
   this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
   this.mouseMarker=this.add.circle(0,0,10,0xf4d58b,.9).setStrokeStyle(3,0x173927).setDepth(5000).setVisible(false);
   this.input.on('pointerdown',(p:any)=>{if(p.leftButtonDown()&&!this.isUi(p)){this.startAutoWalkTo(p.worldX,p.worldY);}});
-  this.setupMinimap();this.setupHud();
+  this.setupMinimap();this.setupHud();this.setupControlsIntroHint();
   const tutorialSeen=localStorage.getItem('wq-tutorial-done')==='1';
   this.tutorialDone=tutorialSeen;
   this.objectiveTarget=this.teacherNpc()||{x:this.spawnPoint.x,y:this.spawnPoint.y};
@@ -273,6 +273,15 @@ class Village extends P.Scene{
    return {key:d.key,name:d.name,tiles:Number.isFinite(length)?Number((length/32).toFixed(1)):null,seconds:Number.isFinite(length)?Number((length/CONFIG.walkSpeed).toFixed(2)):999,pathFound:path.length>0};
   });
  }
+ setupWaterAnimation():void{
+  const texture:any=this.textures.get('tiles'),source:any=texture?.getSourceImage?.(),ctx=source?.getContext?.('2d');
+  if(!ctx||!texture?.refresh)return;
+  this.time.addEvent({delay:500,loop:true,callback:()=>{
+   this.waterFrame=(this.waterFrame+1)%4;
+   drawWaterTile(ctx,11*32,0,this.waterFrame);
+   texture.refresh();
+  }});
+ }
  setupMinimap():void{
   this.minimap=$('minimap-canvas') as HTMLCanvasElement|null;
   this.miniCtx=this.minimap?.getContext('2d')||null;
@@ -298,6 +307,34 @@ class Village extends P.Scene{
   const el=$('quest-title');if(el)el.textContent=text;
   if(targetKey){const d=this.districts.find(v=>v.key===targetKey);if(d)this.objectiveTarget={x:Number(d.entranceX),y:Number(d.entranceY)};}
   this.updateMinimap();
+ }
+ setupControlsIntroHint():void{
+  const hint=$('controls-intro-hint');if(!hint)return;
+  let seen=false;try{seen=localStorage.getItem('controlsHintSeen')==='1';}catch{}
+  if(seen){hint.hidden=true;this.controlsHintDismissed=true;return;}
+  const profile=(window as any).WordQuestBackend?.getProfile?.();
+  if(profile?.controls_hint_seen){hint.hidden=true;this.controlsHintDismissed=true;try{localStorage.setItem('controlsHintSeen','1');}catch{}return;}
+  hint.hidden=false;hint.classList.remove('is-dismissing');hint.classList.add('intro-visible');
+  hint.classList.toggle('touch-intro',this.mobile);
+  $('controls-hint-close')?.addEventListener('click',()=>this.dismissControlsHint(true),{once:true});
+  this.controlsHintTimer=this.time.delayedCall(10000,()=>this.dismissControlsHint(true));
+  window.addEventListener('wq-backend-ready',()=>{
+   const p=(window as any).WordQuestBackend?.getProfile?.();
+   if(p?.controls_hint_seen){this.dismissControlsHint(false);return;}
+   let local=false;try{local=localStorage.getItem('controlsHintSeen')==='1';}catch{}
+   if(local)(window as any).WordQuestBackend?.markControlsHintSeen?.();
+  });
+ }
+ dismissControlsHint(syncRemote:boolean):void{
+  if(this.controlsHintDismissed)return;
+  this.controlsHintDismissed=true;
+  const hint=$('controls-intro-hint');
+  if(hint){hint.classList.add('is-dismissing');hint.setAttribute('aria-hidden','true');this.time.delayedCall(480,()=>{hint.hidden=true;hint.classList.remove('intro-visible');});}
+  try{localStorage.setItem('controlsHintSeen','1');}catch{}
+  if(syncRemote)(window as any).WordQuestBackend?.markControlsHintSeen?.();
+ }
+ openControlsGuide():void{
+  const guide=$('controls-guide-screen');if(guide)guide.hidden=false;
  }
  showTutorial():void{
   this.tutorialStep=0;$('tutorial-panel')?.removeAttribute('hidden');this.renderTutorial();
@@ -401,7 +438,7 @@ class Village extends P.Scene{
   talk(target);
   if(target.npcKey==='teacher_owl'){this.objectiveTarget=this.districts.find(d=>d.key==='market_town')?{x:Number(this.districts.find(d=>d.key==='market_town').entranceX),y:Number(this.districts.find(d=>d.key==='market_town').entranceY)}:this.objectiveTarget;this.setQuest('Đi theo đường đến Phố chợ','market_town');}
  }
- update():void{
+ update(_time:number,delta:number):void{
   if(!this.player||!this.keys)return;
   let x=(this.keys.left.isDown||this.wasd.A.isDown?-1:0)+(this.keys.right.isDown||this.wasd.D.isDown?1:0)+touch.x;
   let y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0)+touch.y;
@@ -412,7 +449,7 @@ class Village extends P.Scene{
    if(!p){this.autoWalk=null;this.player.setVelocity(0,0);this.mouseMarker?.setVisible(false);}
    else {const dx=p.x-this.player.x,dy=p.y-this.player.y,d=Math.hypot(dx,dy);if(d<13){this.autoWalk.index++;if(this.autoWalk.index>=this.autoWalk.points.length){this.autoWalk=null;this.player.setVelocity(0,0);this.mouseMarker?.setVisible(false);toast('Đã đến nơi!');}}else{x=dx/d;y=dy/d;}}
   }
-  const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}
+  const n=Math.hypot(x,y);if(!this.controlsHintDismissed&&n>0.12){this.controlsHintMovingMs+=Math.min(100,Math.max(0,delta||16));if(this.controlsHintMovingMs>=2000)this.dismissControlsHint(true);}if(n>1){x/=n;y/=n;}
   this.player.setVelocity(x*CONFIG.walkSpeed,y*CONFIG.walkSpeed).setDepth(this.player.y+this.player.displayHeight/2+1.01);
   const near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<4.8*32).sort((a,b)=>a.d-b.d)[0];
   const pd=this.portal?P.Math.Distance.Between(this.player.x,this.player.y,this.portal.x,this.portal.y):Infinity;
