@@ -288,8 +288,9 @@ class Village extends P.Scene{
   this.miniCtx=this.minimap?.getContext('2d')||null;
   if(!this.minimap||!this.miniCtx)return;
   this.minimap.addEventListener('pointerdown',(e:PointerEvent)=>{
-   const r=this.minimap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*CONFIG.worldWidth,y=(e.clientY-r.top)/r.height*CONFIG.worldHeight;
-   this.startAutoWalkTo(x*32,y*32);
+   // Tapping the minimap opens the readable full-map view; zone cards retain the walking navigation action.
+   e.preventDefault();
+   ($('world-map-open') as HTMLButtonElement|null)?.click();
   });
   this.updateMinimap();
  }
