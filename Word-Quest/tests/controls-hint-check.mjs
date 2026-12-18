@@ -1,5 +1,14 @@
+import fs from 'node:fs/promises';
 import {chromium} from 'playwright';
 
+const migration=await fs.readFile(new URL('../supabase/migrations/202612180002_word_quest_controls_hint_seen.sql',import.meta.url),'utf8');
+const backend=await fs.readFile(new URL('../supabase-client.js',import.meta.url),'utf8');
+for(const [label,ok] of [
+ ['profile controls_hint_seen boolean column',/add column if not exists controls_hint_seen boolean not null default false/i.test(migration)],
+ ['authenticated mark_controls_hint_seen RPC',/create or replace function public\\.mark_controls_hint_seen\\(\\)/i.test(migration)&&/grant execute on function public\\.mark_controls_hint_seen\\(\\) to authenticated/i.test(migration)],
+ ['profile flag read from Supabase',/select\\('controls_hint_seen'\\)/.test(backend)],
+ ['profile flag written through RPC',/rpc\\('mark_controls_hint_seen'\\)/.test(backend)]
+])if(!ok)throw new Error('Cross-device controls hint wiring missing: '+label);
 const base=process.env.WQ_BASE_URL||'http://127.0.0.1:4173/';
 const browser=await chromium.launch({headless:true});
 const errors=[];
