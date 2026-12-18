@@ -28,6 +28,10 @@ begin
  end if;
  select coins into v_coins from public.wallets where user_id=auth.uid() for update;
  if not found then raise exception 'WQ_WALLET_REQUIRED'; end if;
+ -- Re-check after taking the wallet lock so two simultaneous clicks cannot charge twice.
+ if exists(select 1 from public.inventory where user_id=auth.uid() and item_id=p_item_id) then
+   return jsonb_build_object('ok',true,'already_owned',true,'wallet_coins',v_coins,'item_id',p_item_id);
+ end if;
  if v_coins < v_item.price then raise exception 'WQ_INSUFFICIENT_COINS'; end if;
  update public.wallets set coins=coins-v_item.price,updated_at=now()
    where user_id=auth.uid() returning coins into v_after;
