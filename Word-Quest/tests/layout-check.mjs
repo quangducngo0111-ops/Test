@@ -43,6 +43,7 @@ const out='docs/screenshots';
 await fs.mkdir(out,{recursive:true});
 const report=[];
 const spotReports=[];
+// Regression target: wait for every dynamically loaded HUD action and inspect button + label geometry, not just the first two static controls.
 const visibleSelectors=['.back-link','#hud-quest','#player-status','#minimap-panel','#minimap-canvas','.world-tools','#world-map-open','#npc-collection-open','#wardrobe-open'];
 function intersects(a,b){return a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;}
 for(const size of sizes){
