@@ -39,10 +39,10 @@ await first.waitForFunction(()=>{
  return !!scene?.controlsHintDismissed&&Number(scene.controlsHintMovingMs)>=2000;
 },null,{timeout:10000});
 await first.waitForTimeout(550);
-const afterWalk=await first.evaluate(()=>{
+const afterWalk=await first.evaluate((target)=>{
  const scene=window.WordQuestGame?.scene?.getScenes?.(true)?.[0];
- return{hidden:document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen'),movementMs:scene?.controlsHintMovingMs,position:scene?.player?{x:scene.player.x,y:scene.player.y}:null,target:chosenRoute};
-});
+ return{hidden:document.getElementById('controls-intro-hint').hidden,seen:localStorage.getItem('controlsHintSeen'),movementMs:scene?.controlsHintMovingMs,position:scene?.player?{x:scene.player.x,y:scene.player.y}:null,target};
+},chosenRoute);
 const walked=beforeWalk&&afterWalk.position&&Math.hypot(afterWalk.position.x-beforeWalk.x,afterWalk.position.y-beforeWalk.y)>20;
 if(!walked||!afterWalk.hidden||afterWalk.seen!=='1'||afterWalk.movementMs<2000)throw new Error('Controls hint did not dismiss after 2 seconds of actual auto-walk movement: '+JSON.stringify({beforeWalk,afterWalk,walked}));
 const second=await context.newPage();
@@ -62,4 +62,4 @@ if(!touchHint.visible||touchHint.touchDisplay==='none'||touchHint.keyboardDispla
 if(errors.length)throw new Error('Browser page errors: '+errors.join('; '));
 await touchContext.close();
 await browser.close();
-console.log(JSON.stringify({status:'passed',firstVisit:'hint shown',movement:'hidden after 2.25s keyboard movement',secondVisit:'hidden with shared browser storage',touch:'joystick hint shown without keyboard icons'},null,2));
+console.log(JSON.stringify({status:'passed',firstVisit:'hint shown',movement:'hidden after 2s of measured player movement',secondVisit:'hidden with shared browser storage',touch:'joystick hint shown without keyboard icons'},null,2));
