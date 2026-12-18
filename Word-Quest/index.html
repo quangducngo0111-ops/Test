@@ -13,6 +13,11 @@
    <button class="quest-toggle" id="quest-toggle" type="button" aria-expanded="false"><span class="quest-kicker">NHIỆM VỤ</span><b id="quest-title">Khám phá khu vực</b><span id="quest-toggle-count">0/3</span></button>
    <div class="quest-details"><p>Gặp cư dân, khám phá các khu vực và hoàn thành thử thách từ vựng.</p><div class="quest-progress"><span></span></div><small>Mục tiêu hiện tại</small></div>
   </section>
+  <div class="hud-bottom-left" id="controls-intro-hint" hidden role="note" aria-label="Hướng dẫn di chuyển lần đầu">
+ <div class="keyboard-hint"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="mouse-hint">Giữ chuột trái để đi theo hướng trỏ</span><span class="keycap">E</span><span>Tương tác</span></div>
+ <div class="touch-hint">↙️ Dùng joystick để di chuyển · Chạm nút để tương tác</div>
+ <button id="controls-hint-close" type="button" aria-label="Đóng hướng dẫn">×</button>
+</div>
  </div>
  <div class="hud-right-column" id="hud-right-column">
   <div class="player-status" id="player-status" aria-label="Hồ sơ nhà thám hiểm và số coin hiện có"><span class="status-dot"></span><span id="player-name">Nhà thám hiểm</span><span class="coin-chip">🪙 <b id="coin-balance">0</b></span><button id="profile-open" type="button" aria-label="Hồ sơ và trợ giúp" title="Hồ sơ và trợ giúp">👤</button></div>
@@ -28,11 +33,7 @@
   </div>
  </div>
 </header>
-<div class="hud-bottom-left" id="controls-intro-hint" hidden role="note" aria-label="Hướng dẫn di chuyển lần đầu">
- <div class="keyboard-hint"><span class="keycap">W A S D</span> / <span class="keycap">↑ ↓ ← →</span><span>Di chuyển</span><span class="mouse-hint">Giữ chuột trái để đi theo hướng trỏ</span><span class="keycap">E</span><span>Tương tác</span></div>
- <div class="touch-hint">↙️ Dùng joystick để di chuyển · Chạm nút để tương tác</div>
- <button id="controls-hint-close" type="button" aria-label="Đóng hướng dẫn">×</button>
-</div>
+
 <div class="interaction-hint" id="interaction-hint" hidden></div>
 <div class="objective-arrow" id="objective-arrow" hidden><span class="objective-arrow-icon">➤</span><b id="objective-distance">0 giây</b></div>
 <section class="tutorial-panel" id="tutorial-panel" hidden><small>HƯỚNG DẪN NHANH</small><h2 id="tutorial-title">Bước 1/4 · Di chuyển</h2><p id="tutorial-copy"></p><div><button id="tutorial-skip" type="button">Bỏ qua</button><button id="tutorial-next" type="button">Tiếp theo</button></div></section><section class="controls-guide-screen" id="controls-guide-screen" hidden role="dialog" aria-modal="true" aria-labelledby="controls-guide-title">
