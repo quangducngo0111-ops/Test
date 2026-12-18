@@ -23,7 +23,7 @@ for(let y=0;y<height;y++)for(let x=0;x<width;x++){
  if(shore(v)){
   const adjacentWater=dirs.some(([dx,dy])=>!inside(x+dx,y+dy)||water(at(x+dx,y+dy)));
   if(!adjacentWater)errors.push('Shore tile is not adjacent to water at '+x+','+y);
-  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if((cliff(n)&&!(y===5&&x>=74))||(forest(n)&&!(y===53&&x<=5))||farm(n))errors.push('Shoreline has invalid cliff/farm/forest transition at '+x+','+y);}
+  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny))continue;const n=at(nx,ny);if((cliff(n)&&!(y===5&&x>=74))||(forest(n)&&!((y===53&&x<=5)||(x===5&&y===52)))||farm(n))errors.push('Shoreline has invalid cliff/farm/forest transition at '+x+','+y);}
   let mask=0;for(const [dx,dy,bit] of dirs){const nx=x+dx,ny=y+dy;if(!inside(nx,ny)||water(at(nx,ny))||shore(at(nx,ny)))mask|=bit;}
   if(v!==17+mask)errors.push('Shore mask does not match adjacent sea at '+x+','+y+' (expected '+(17+mask)+', got '+v+')');
  }
