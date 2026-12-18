@@ -128,9 +128,11 @@ for(const size of sizes){
   const stackRects=rightChildren.map(el=>({id:el.id||el.className,rect:rect(el)}));
   const hudRoots=['.hud-left-column','.hud-right-column','#player-status','#profile-menu','#minimap-panel','.world-tools','.hud-bottom-left','#interaction-hint','#objective-arrow','#district-banner','#tutorial-panel','.mobile-controls'];
   const allHudElements=[...new Set(hudRoots.flatMap(sel=>{const root=document.querySelector(sel);return root?[root,...root.querySelectorAll('*')]:[];}))].filter(visible);
-  const allHudRects=allHudElements.map(el=>({selector:el.id?'#'+el.id:el.className||el.tagName,rect:rect(el),text:(el.textContent||'').trim().slice(0,80),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,isTextLeaf:el.children.length===0&&(el.textContent||'').trim().length>0}));
-  const allTextOverflow=allHudRects.filter(x=>x.isTextLeaf&&x.scrollWidth>x.clientWidth+1);
+  const allHudRects=allHudElements.map(el=>({selector:el.id?'#'+el.id:el.className||el.tagName,rect:rect(el),text:(el.textContent||'').trim().slice(0,80),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,hasText:(el.textContent||'').trim().length>0,position:style(el).position}));
+  const allTextOverflow=allHudRects.filter(x=>x.hasText&&x.scrollWidth>x.clientWidth+1);
   const allOutsideViewport=allHudRects.filter(x=>x.rect.left<0||x.rect.top<0||x.rect.right>innerWidth+1||x.rect.bottom>innerHeight+1);
+  const flowSelectors=['.hud-left-column','.hud-right-column','.back-link','#hud-quest','#player-status','#profile-menu','#minimap-panel','.world-tools','.world-tools button','.hud-bottom-left'];
+  const absoluteHud=flowSelectors.map(sel=>{const el=document.querySelector(sel);return el&&visible(el)?{selector:sel,position:style(el).position}:null;}).filter(x=>x&&['absolute','fixed'].includes(x.position));
   const overlapPairs=[];for(let i=0;i<allHudElements.length;i++)for(let j=i+1;j<allHudElements.length;j++){const a=allHudElements[i],b=allHudElements[j];if(a.contains(b)||b.contains(a))continue;const ac=String(a.className||''),bc=String(b.className||'');if(ac.includes('mobile-controls')||bc.includes('mobile-controls'))continue;if((ac.includes('joystick-ring')&&bc.includes('joystick-knob'))||(ac.includes('joystick-knob')&&bc.includes('joystick-ring')))continue;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();if(ra.left<rb.right-1&&ra.right>rb.left+1&&ra.top<rb.bottom-1&&ra.bottom>rb.top+1)overlapPairs.push({a:a.id||a.className||a.tagName,b:b.id||b.className||b.tagName,rectA:rect(a),rectB:rect(b)});}
   const labels=window.WordQuestTest?.getVisibleWorldLabelRects?.()??null;
   return {
@@ -141,7 +143,7 @@ for(const size of sizes){
    topbarBackground:style(document.querySelector('.hud-top'))?.backgroundImage||'',
    quest:{text:quest?.textContent||'',fontSize:quest?parseFloat(style(quest).fontSize):null,textOverflow:quest?style(quest).textOverflow:null,scrollWidth:quest?.scrollWidth||0,clientWidth:quest?.clientWidth||0},
    minimap:{exists:!!mini,visible:visible(mini),rect:mini&&visible(mini)?rect(mini):null,canvas:!!document.querySelector('#minimap-canvas')},
-   controls:{map:mapBtn&&visible(mapBtn)?rect(mapBtn):null,collection:collectionBtn&&visible(collectionBtn)?rect(collectionBtn):null,tools:tools&&visible(tools)?rect(tools):null,actionButtons:textMetrics,stackRects,allHudRects,allTextOverflow,allOutsideViewport,overlapPairs,
+   controls:{map:mapBtn&&visible(mapBtn)?rect(mapBtn):null,collection:collectionBtn&&visible(collectionBtn)?rect(collectionBtn):null,tools:tools&&visible(tools)?rect(tools):null,actionButtons:textMetrics,stackRects,allHudRects,allTextOverflow,allOutsideViewport,overlapPairs,absoluteHud,
     labelOverflow:textMetrics.some(b=>b.scrollWidth>b.clientWidth+1||b.labels.some(l=>l.scrollWidth>l.clientWidth+1||l.outsideButton))},
    worldLabels:labels
   };
@@ -165,6 +167,7 @@ for(const size of sizes){
  if(audit.controls.labelOverflow)fail.push('action button label/text descendant overflows its button');
  if(audit.controls.allTextOverflow?.length)fail.push('HUD text descendants overflow: '+JSON.stringify(audit.controls.allTextOverflow));
  if(audit.controls.overlapPairs?.length)fail.push('HUD sibling elements overlap: '+JSON.stringify(audit.controls.overlapPairs));
+ if(audit.controls.absoluteHud?.length)fail.push('HUD layout child still uses absolute/fixed positioning: '+JSON.stringify(audit.controls.absoluteHud));
  if(audit.controls.allOutsideViewport?.length)fail.push('HUD elements/text descendants outside viewport: '+JSON.stringify(audit.controls.allOutsideViewport));
  if(audit.quest.textOverflow==='ellipsis'||audit.quest.scrollWidth>audit.quest.clientWidth+2)fail.push('quest text is truncated instead of wrapping/shortening');
  if(audit.quest.fontSize!==null&&audit.quest.fontSize<14)fail.push('quest text is below 14px');
