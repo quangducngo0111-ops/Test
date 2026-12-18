@@ -3,7 +3,7 @@ const node=document.getElementById('lesson-data');
 if(!node)return;
 try{
 const config=JSON.parse(node.textContent);
-const response=await fetch('../../shared/full-template.html?v=20261218-celebrities-v3',{cache:'no-store'});
+const response=await fetch('../../shared/full-template.html?v=20261218-celebrities-v4',{cache:'no-store'});
 if(!response.ok)throw new Error('Không tải được giao diện gốc: '+response.status);
 const markup=(await response.text()).replace('__WT2_DATA__',JSON.stringify(config).replace(/</g,'\\u003c'));
 if(!markup.includes('const C='+JSON.stringify(config).slice(0,20)))throw new Error('Lỗi ghép dữ liệu đề bài');
