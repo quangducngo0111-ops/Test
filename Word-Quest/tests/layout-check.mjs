@@ -19,6 +19,12 @@ if(await demoButton.isVisible().catch(()=>false)){
  await demoButton.click();
  await page.waitForFunction(()=>document.getElementById('auth-screen')?.hidden===true,{timeout:5000});
 }
+// Screenshot the playable world, not the one-time account/avatar overlays.
+await page.evaluate(()=>{
+ for(const id of ['auth-screen','avatar-screen','code-screen','tutorial-panel']){
+  const el=document.getElementById(id);if(el)el.hidden=true;
+ }
+});
 
 const mapResponse=await page.request.get(new URL('maps/village.json',base).toString());
 if(!mapResponse.ok()) throw new Error('Could not load map JSON: '+mapResponse.status());
