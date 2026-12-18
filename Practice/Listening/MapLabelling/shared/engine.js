@@ -131,7 +131,9 @@ $('app').addEventListener('click',ev=>{
  if(ev.target.closest('[data-check="B"]')){grade('B');return;}
  if(ev.target.closest('[data-next]')){if(state.phase===1&&state.vocabPlayed.length===lesson.vocabulary.length)state.phase=2;else if(state.phase===2&&state.verifiedA)state.phase=3;else if(state.phase===3&&state.verifiedB)state.phase=4;render();return;}
  if(ev.target.closest('[data-back]')){state.phase=Math.max(1,state.phase-1);render();return;}
- if(ev.target.closest('[data-finish]')){if(!lesson.mapTest.questions.every(q=>String(state.mapAnswers[q[0]]||'').trim()))return;state.complete=true;persist();render();return;}\n if(ev.target.closest('[data-return-list]')){window.location.href='../';return;}\n const seekButton=ev.target.closest('[data-seek-map]');if(seekButton){const evd=lesson.mapTest.evidence?.[seekButton.dataset.seekMap],player=document.querySelector('.ml-map-audio audio');if(evd&&player){player.currentTime=Math.max(0,evd.start-1.2);player.play().catch(()=>{});const stopAt=evd.end+1.5;const stop=()=>{if(player.currentTime>=stopAt){player.pause();player.removeEventListener('timeupdate',stop);}};player.addEventListener('timeupdate',stop);}return;}
+ if(ev.target.closest('[data-finish]')){if(!lesson.mapTest.questions.every(q=>String(state.mapAnswers[q[0]]||'').trim()))return;state.complete=true;persist();render();return;}
+ if(ev.target.closest('[data-return-list]')){window.location.href='../';return;}
+ const seekButton=ev.target.closest('[data-seek-map]');if(seekButton){const evd=lesson.mapTest.evidence?.[seekButton.dataset.seekMap],player=document.querySelector('.ml-map-audio audio');if(evd&&player){player.currentTime=Math.max(0,evd.start-1.2);player.play().catch(()=>{});const stopAt=evd.end+1.5;const stop=()=>{if(player.currentTime>=stopAt){player.pause();player.removeEventListener('timeupdate',stop);}};player.addEventListener('timeupdate',stop);}return;}
 });
 $('app').addEventListener('dragstart',ev=>{
  const choice=ev.target.closest('[data-drag-letter]');
