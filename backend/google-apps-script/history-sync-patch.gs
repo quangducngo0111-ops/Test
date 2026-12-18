@@ -74,7 +74,8 @@ function scHistoryInferSkill_(details, source) {
 function scHistoryInferKind_(details, source) {
   if (details && (details.kind === 'Test' || details.kind === 'Practice')) return details.kind;
   const path = String(source || '');
-  return /\/(?:Tests?|Lis\d+|Read?\d+|Wri\d+|Spe\d+)(?:\/|$)/i.test(path)
+  if (/\/Practice\//i.test(path)) return 'Practice';
+  return /\/(?:Tests|Lis\d+|Read?\d+|Wri\d+|Spe\d+)(?:\/|$)/i.test(path)
     ? 'Test' : 'Practice';
 }
 
