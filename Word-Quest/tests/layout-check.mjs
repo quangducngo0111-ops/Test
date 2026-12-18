@@ -16,6 +16,11 @@ if(await demoButton.isVisible().catch(()=>false)){
  await demoButton.click();
  await page.waitForFunction(()=>document.getElementById('auth-screen')?.hidden===true,{timeout:5000});
 }
+await page.evaluate(()=>{
+ for(const id of ['auth-screen','avatar-screen','code-screen','tutorial-panel']){
+  const el=document.getElementById(id);if(el){el.hidden=true;el.style.display='none';}
+ }
+});
 
 const mapResponse=await page.request.get(new URL('maps/village.json',base).toString());
 if(!mapResponse.ok()) throw new Error('Could not load map JSON: '+mapResponse.status());
@@ -30,6 +35,7 @@ const marketProps=Object.fromEntries((market.properties||[]).map(p=>[p.name,p.va
 const marketEntrance={x:Number(marketProps.entranceX),y:Number(marketProps.entranceY)};
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 const points=[
+ {id:'north-coast',x:40.5*32,y:6.5*32},
  {...spawn,id:'spawn'},
  {id:'market-road-halfway',...mid(spawn,marketEntrance)},
  {id:'tech-entrance',...center(tech)},
