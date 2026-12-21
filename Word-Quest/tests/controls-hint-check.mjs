@@ -23,7 +23,7 @@ const first=await context.newPage();
 await enterDemo(first);
 const hint=first.locator('#hud-bottom-left');
 await first.waitForFunction(()=>{const e=document.getElementById('hud-bottom-left');return e&&!e.hidden;},{timeout:5000});
-assert.equal(await first.evaluate(()=>localStorage.getItem('controlsHintSeen')),'null','hint should begin unseen on a fresh device');
+assert.equal(await first.evaluate(()=>localStorage.getItem('controlsHintSeen')),null,'hint should begin unseen on a fresh device');
 await first.keyboard.down('ArrowRight');
 await first.waitForTimeout(2350);
 await first.keyboard.up('ArrowRight');
