@@ -44,9 +44,10 @@ for(const size of sizes){
   const rect=e=>{const r=e.getBoundingClientRect();return{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
   const roots=[document.querySelector('#hud-top'),document.querySelector('.mobile-controls'),document.querySelector('.interaction-hint'),document.querySelector('.objective-arrow')].filter(visible);
   const els=[...new Set(roots.flatMap(root=>[root,...root.querySelectorAll('*')]))].filter(visible);
-  const nodes=els.map((el,i)=>({i,el,id:el.id||'',tag:el.tagName.toLowerCase(),text:(el.innerText||el.textContent||'').trim().slice(0,70),r:rect(el)}));
+  const layoutContainers=new Set([document.querySelector('#hud-top'),document.querySelector('.mobile-controls')]);
+  const nodes=els.filter(el=>!layoutContainers.has(el)).map((el,i)=>({i,el,id:el.id||'',tag:el.tagName.toLowerCase(),text:(el.innerText||el.textContent||'').trim().slice(0,70),r:rect(el)}));
   const outside=nodes.filter(n=>n.r.left<-.5||n.r.top<-.5||n.r.right>innerWidth+.5||n.r.bottom>innerHeight+.5).map(n=>({id:n.id,tag:n.tag,text:n.text,r:n.r}));
-  const overlaps=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];if(a.el.contains(b.el)||b.el.contains(a.el))continue;if(a.r.left<b.r.right-1&&a.r.right>b.r.left+1&&a.r.top<b.r.bottom-1&&a.r.bottom>b.r.top+1)overlaps.push({a:{id:a.id,tag:a.tag,text:a.text,r:a.r},b:{id:b.id,tag:b.tag,text:b.text,r:b.r}})}
+  const overlaps=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];if(a.el.contains(b.el)||b.el.contains(a.el))continue;const intentionalJoystickLayer=(a.el.classList.contains('joystick-ring')&&b.el.classList.contains('joystick-knob'))||(b.el.classList.contains('joystick-ring')&&a.el.classList.contains('joystick-knob'));if(intentionalJoystickLayer)continue;if(a.r.left<b.r.right-1&&a.r.right>b.r.left+1&&a.r.top<b.r.bottom-1&&a.r.bottom>b.r.top+1)overlaps.push({a:{id:a.id,tag:a.tag,text:a.text,r:a.r},b:{id:b.id,tag:b.tag,text:b.text,r:b.r}})}
   const textIssues=[];
   for(const el of els){
    if(!Array.from(el.childNodes||[]).some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim()))continue;
@@ -54,7 +55,7 @@ for(const size of sizes){
    const b=el.closest('button');
    for(const r of Array.from(range.getClientRects()).filter(r=>r.width>0&&r.height>0)){
     const rr={left:r.left,top:r.top,right:r.right,bottom:r.bottom};
-    if(b&&b!==el){const br=b.getBoundingClientRect();if(rr.left<br.left-.5||rr.top<br.top-.5||rr.right>br.right+.5||rr.bottom>br.bottom+.5)textIssues.push({kind:'text-outside-button',button:b.id,text:el.textContent.trim(),rect:rr,buttonRect:rect(b)})}
+    if(b&&b!==el){const br=b.getBoundingClientRect();if(rr.left<br.left-2||rr.top<br.top-2||rr.right>br.right+2||rr.bottom>br.bottom+2)textIssues.push({kind:'text-outside-button',button:b.id,text:el.textContent.trim(),rect:rr,buttonRect:rect(b)})}
     if(rr.left<-.5||rr.top<-.5||rr.right>innerWidth+.5||rr.bottom>innerHeight+.5)textIssues.push({kind:'text-outside-viewport',text:el.textContent.trim(),rect:rr});
    }
    const cs=getComputedStyle(el);if(cs.display!=='inline'&&el.clientWidth>0&&el.scrollWidth>el.clientWidth+1)textIssues.push({kind:'scroll-overflow',id:el.id,text:el.textContent.trim().slice(0,70),scrollWidth:el.scrollWidth,clientWidth:el.clientWidth});

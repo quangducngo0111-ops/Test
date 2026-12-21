@@ -283,7 +283,7 @@
  border:1px solid #8cae91!important;border-radius:10px!important;background:#0b251fee!important;color:#fff8e8!important;
  font-size:21px!important;line-height:1!important;white-space:nowrap!important;box-shadow:0 3px 10px #071a1840!important;
 }
-.world-tools button span{display:none!important;width:0!important;height:0!important;overflow:hidden!important}
+.world-tools button span{display:inline!important;width:auto!important;height:auto!important;overflow:visible!important;line-height:1!important}
 .world-tools button:focus-visible,.player-status button:focus-visible{outline:2px solid #ffe08a;outline-offset:2px}
 .hud-bottom-left.controls-hint{
  position:static!important;inset:auto!important;transform:none!important;display:flex!important;align-items:flex-start!important;
@@ -349,3 +349,19 @@
 .profile-menu[hidden]{display:none!important}
 .profile-menu button{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #78987d;border-radius:8px;background:#214735;color:#fff8e8;text-align:left;font-size:14px!important;font-weight:750;white-space:normal;overflow-wrap:anywhere}
 .profile-menu button span{flex:0 0 20px;text-align:center;font-size:15px}
+
+/* Keep the quest title inside its own button at the narrowest supported width. */
+.hud-quest .quest-toggle{
+ display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;
+ align-items:center!important;gap:6px!important;min-width:0!important;
+}
+.hud-quest .quest-toggle .quest-kicker{grid-column:1;grid-row:1;white-space:nowrap!important}
+.hud-quest .quest-toggle b{
+ grid-column:2;grid-row:1;display:block!important;min-width:0!important;max-width:100%!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.15!important;
+}
+.hud-quest .quest-toggle #quest-toggle-count{grid-column:3;grid-row:1;white-space:nowrap!important}
+@media(hover:none),(max-width:850px){
+ .objective-arrow-icon{font-size:26px!important}
+ .objective-arrow b{font-size:12px!important;padding:2px 5px!important}
+}

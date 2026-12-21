@@ -343,14 +343,20 @@ class Village extends P.Scene{
   }
   c.stroke();
   const palette=['#f0b64e','#62c6b3','#ab87e3','#e17d69','#74a8e1','#9fca62','#dc9ac3','#d4bd76','#71c4d5'];
-  this.districts.forEach((d,i)=>{const x=(d.x+d.width/2)/32,y=(d.y+d.height/2)/32;c.fillStyle=palette[i%palette.length];c.strokeStyle='#f5f2de';c.lineWidth=2;c.beginPath();c.arc(x*sx,y*sy,5,0,Math.PI*2);c.fill();c.stroke();});
+  const districtIcons:Record<string,string>={school_district:'🎓',office_row:'💼',tech_park:'💻',green_valley:'🌿',castle_hill:'🏰',hospital_quarter:'✚',market_town:'🛍️',supermarket_street:'🍎',harbour_airport:'✈️'};
+  this.districts.forEach((d,i)=>{
+   const x=(d.x+d.width/2)/32,y=(d.y+d.height/2)/32,px=x*sx,py=y*sy;
+   c.fillStyle=palette[i%palette.length];c.strokeStyle='#f7f3df';c.lineWidth=2;c.beginPath();c.arc(px,py,12,0,Math.PI*2);c.fill();c.stroke();
+   c.font='20px "Segoe UI Emoji",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#10252a';
+   c.fillText(districtIcons[String(d.key||'')]||'●',px,py+1);
+  });
   if(this.objectiveTarget){
-   const ox=this.objectiveTarget.x/32*sx,oy=this.objectiveTarget.y/32*sy;c.fillStyle='#ffe16a';c.strokeStyle='#56421a';c.lineWidth=1.6;c.beginPath();
-   for(let i=0;i<10;i++){const angle=-Math.PI/2+i*Math.PI/5,r=i%2?3.2:7,px=ox+Math.cos(angle)*r,py=oy+Math.sin(angle)*r;if(i===0)c.moveTo(px,py);else c.lineTo(px,py);}
+   const ox=this.objectiveTarget.x/32*sx,oy=this.objectiveTarget.y/32*sy;c.fillStyle='#ffe16a';c.strokeStyle='#56421a';c.lineWidth=1.8;c.beginPath();
+   for(let i=0;i<10;i++){const angle=-Math.PI/2+i*Math.PI/5,r=i%2?4.6:10.5,px=ox+Math.cos(angle)*r,py=oy+Math.sin(angle)*r;if(i===0)c.moveTo(px,py);else c.lineTo(px,py);}
    c.closePath();c.fill();c.stroke();
   }
   const px=this.player.x/32*sx,py=this.player.y/32*sy;c.save();c.translate(px,py);c.rotate(Math.atan2(this.player.body.velocity.y,this.player.body.velocity.x)||0);
-  c.fillStyle='#fff';c.strokeStyle='#102027';c.lineWidth=2;c.beginPath();c.moveTo(7,0);c.lineTo(-5,-4.5);c.lineTo(-5,4.5);c.closePath();c.fill();c.stroke();c.restore();
+  c.fillStyle='#fff';c.strokeStyle='#102027';c.lineWidth=2;c.beginPath();c.moveTo(10,0);c.lineTo(-7,-5.5);c.lineTo(-7,5.5);c.closePath();c.fill();c.stroke();c.restore();
  }
  setQuest(text:string,targetKey?:string):void{
   const el=$('quest-title');if(el)el.textContent=text;
@@ -388,15 +394,24 @@ class Village extends P.Scene{
  }
  setupControlsHint():void{
   const el=$('hud-bottom-left');if(!el)return;el.setAttribute('hidden','');
-  let localSeen=false;try{localSeen=localStorage.getItem('controlsHintSeen')==='1'||localStorage.getItem('wq-tutorial-done')==='1';}catch{}
   const markSeen=()=>{try{localStorage.setItem('controlsHintSeen','1');}catch{}};
-  if(localSeen){markSeen();return;}
-  const backend=(window as any).WordQuestBackend;
-  if(backend?.isReady?.()){if(backend.hasSeenControlsHint?.()){markSeen();return;}this.showControlsHint();}
+  const persistServerSeen=()=>{
+   const backend=(window as any).WordQuestBackend;
+   if(backend?.isReady?.()&&backend.markControlsHintSeen)Promise.resolve(backend.markControlsHintSeen()).catch((e:any)=>console.warn('Could not persist controls hint state',e));
+  };
+  let localSeen=false;try{localSeen=localStorage.getItem('controlsHintSeen')==='1'||localStorage.getItem('wq-tutorial-done')==='1';}catch{}
   window.addEventListener('wq-controls-hint-status',(event:any)=>{
-   if(event.detail?.seen){markSeen();this.dismissControlsHint(false);}
-   else this.showControlsHint();
+   if(event.detail?.seen){markSeen();this.dismissControlsHint(false);return;}
+   let alreadySeen=false;try{alreadySeen=localStorage.getItem('controlsHintSeen')==='1';}catch{}
+   if(alreadySeen){persistServerSeen();return;}
+   this.showControlsHint();
   });
+  const backend=(window as any).WordQuestBackend;
+  if(localSeen){markSeen();persistServerSeen();return;}
+  if(backend?.isReady?.()){
+   if(backend.hasSeenControlsHint?.()){markSeen();return;}
+   this.showControlsHint();
+  }
  }
  showControlsHint():void{
   if(this.controlsHintVisible)return;
@@ -474,8 +489,22 @@ class Village extends P.Scene{
   if(onScreen){el.setAttribute('hidden','');return;}
   const dx=(tx-this.player.x)*c.zoom,dy=(ty-this.player.y)*c.zoom,margin=44,cx=this.scale.width/2,cy=this.scale.height/2;
   const k=Math.min((this.scale.width/2-margin)/(Math.abs(dx)||1),(this.scale.height/2-margin)/(Math.abs(dy)||1));
-  const px=Math.max(margin,Math.min(this.scale.width-margin,cx+dx*k)),py=Math.max(margin,Math.min(this.scale.height-margin,cy+dy*k));
-  el.removeAttribute('hidden');el.style.left=px+'px';el.style.top=py+'px';el.style.transform='translate(-50%,-50%)';
+  let px=Math.max(margin,Math.min(this.scale.width-margin,cx+dx*k)),py=Math.max(margin,Math.min(this.scale.height-margin,cy+dy*k));
+  el.removeAttribute('hidden');el.style.transform='translate(-50%,-50%)';
+  const avoidSelectors=['.hud-left-column','.hud-right-column','.joystick','#interact-button','.interaction-hint','#tutorial-panel','.hud-bottom-left'];
+  const avoid=avoidSelectors.map(sel=>document.querySelector(sel) as HTMLElement|null).filter((e:any)=>e&&!e.hidden).map((e:any)=>{
+   const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display==='none'||s.visibility==='hidden'||r.width<1||r.height<1?null:{left:r.left-4,top:r.top-4,right:r.right+4,bottom:r.bottom+4};
+  }).filter(Boolean) as any[];
+  const candidates=[{x:px,y:py},{x:cx,y:this.mobile?this.scale.height*.59:cy},{x:cx,y:cy},{x:cx,y:cy-64}];
+  let placed=false;
+  for(const point of candidates){
+   el.style.left=point.x+'px';el.style.top=point.y+'px';
+   const r=el.getBoundingClientRect(),box={left:r.left,top:r.top,right:r.right,bottom:r.bottom};
+   const inside=box.left>=8&&box.top>=8&&box.right<=this.scale.width-8&&box.bottom<=this.scale.height-8;
+   const covered=avoid.some(a=>box.left<a.right&&box.right>a.left&&box.top<a.bottom&&box.bottom>a.top);
+   if(inside&&!covered){px=point.x;py=point.y;placed=true;break;}
+  }
+  if(!placed){el.setAttribute('hidden','');return;}
   const arrow=el.querySelector('.objective-arrow-icon') as HTMLElement|null;
   if(arrow)arrow.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
   if(label)label.textContent=Math.ceil(P.Math.Distance.Between(this.player.x,this.player.y,this.objectiveTarget.x,this.objectiveTarget.y)/CONFIG.walkSpeed)+' giây';
