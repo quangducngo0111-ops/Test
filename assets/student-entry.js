@@ -4,7 +4,7 @@
 /* Capture and queue submissions even on standalone Reading/Listening URLs. */
 (()=>{const current=document.currentScript;if(!current||window.SmartcomHistory||document.querySelector('script[data-sc-result-ledger]'))return;
  const tag=document.createElement('script');tag.dataset.scResultLedger='1';
- tag.src=new URL('../Practice/shared/attempt-history.js?v=20261218-cloudhistory01',current.src).href;
+ tag.src=new URL('../Practice/shared/attempt-history.js?v=20261221-roster02',current.src).href;
  (document.head||document.documentElement).append(tag);
 })();
 /* Shared portal student identity gate for standalone Reading pages.
