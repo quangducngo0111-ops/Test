@@ -235,3 +235,117 @@
 /* Phase 4 · server-backed cosmetic shop and wardrobe */
 .wardrobe-screen{position:absolute;z-index:35;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;background:#071c19e8;overflow:auto}.wardrobe-screen[hidden]{display:none}.wardrobe-panel{width:min(920px,100%);max-height:94dvh;display:flex;flex-direction:column;overflow:hidden;border:2px solid #e4cf98;border-radius:22px;background:linear-gradient(150deg,#fff9e9,#e6eedb);color:#294434;box-shadow:0 18px 60px #0008}.wardrobe-head{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;background:#edf0d9}.wardrobe-head small{font-size:9px;font-weight:900;color:#a1793d;letter-spacing:.12em}.wardrobe-head h2{margin:5px 0;color:#244b37;font-size:22px}.wardrobe-head p{margin:0;color:#65745a;font-size:12px}.wardrobe-head>button{width:38px;height:38px;border:0;border-radius:10px;background:#dce5d0;color:#294434;font-size:25px}.wardrobe-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #d7dfc7}.wardrobe-toolbar>strong{color:#946321;white-space:nowrap}.wardrobe-tabs{display:flex;gap:7px}.wardrobe-tabs button{border:1px solid #d6dfc8;border-radius:9px;background:#fffef6;color:#456147;padding:9px 13px;font-weight:850}.wardrobe-tabs button.active{background:#386c4a;color:white}.wardrobe-message{margin:10px 18px;color:#64765c;font-size:12px;min-height:18px}.wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:4px 18px 18px;overflow:auto}.wardrobe-card{display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #d9dfc9;border-radius:13px;background:#fffef7}.wardrobe-card .wardrobe-icon{display:grid;place-items:center;height:78px;border-radius:10px;background:linear-gradient(135deg,#e9f0df,#d9e8d2);font-size:36px}.wardrobe-card h3{margin:0;color:#31563d;font-size:14px}.wardrobe-card p{margin:0;color:#78816c;font-size:11px;line-height:1.45;min-height:30px}.wardrobe-card button{margin-top:auto;width:100%;border:0;border-radius:9px;background:#3e744d;color:#fff9e4;padding:10px;font-size:11px;font-weight:900}.wardrobe-card button:disabled{background:#aab39b;color:#fff}.wardrobe-empty{grid-column:1/-1;padding:25px;text-align:center;border-radius:12px;background:#edf3df;color:#607453;font-size:13px}
 @media(max-width:620px){.wardrobe-screen{padding:7px}.wardrobe-panel{max-height:96dvh;border-radius:15px}.wardrobe-head{padding:13px}.wardrobe-head h2{font-size:18px}.wardrobe-toolbar{align-items:flex-start;flex-direction:column}.wardrobe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 10px 12px}.wardrobe-card{padding:9px}.wardrobe-card .wardrobe-icon{height:58px}}
+
+
+/* Word Quest: consolidated, flow-based HUD and readable mini-map. */
+.hud-top{
+ position:fixed!important;inset:16px 16px auto!important;height:auto!important;
+ display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+ gap:16px!important;padding:0!important;background:transparent!important;pointer-events:none!important;z-index:30!important;
+}
+.hud-top>*{pointer-events:auto}
+.hud-left-column{position:static!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;width:min(300px,calc(100vw - 248px));min-width:0}
+.back-link{position:static!important;display:inline-flex;align-items:center;min-height:40px;padding:8px 12px!important;font-size:14px!important;border-radius:10px!important;background:#102a25ed!important}
+.hud-quest{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:280px;padding:10px 12px!important;border:1px solid #8cae91!important;border-radius:12px!important;background:#0b251fe8!important;box-shadow:0 4px 14px #071a1840!important;pointer-events:auto!important}
+.hud-quest .quest-toggle{display:flex!important;align-items:center;flex-wrap:wrap;gap:7px!important;width:100%;padding:0!important;background:transparent!important;border:0!important;color:#fff8e8!important;text-align:left}
+.hud-quest .quest-toggle b{font-size:14px!important;line-height:1.25}
+.hud-quest .quest-kicker{font-size:12px!important}
+.hud-quest .quest-details{margin-top:7px}
+.hud-quest .quest-details p{font-size:12px!important;line-height:1.4;margin:4px 0}
+.hud-quest .quest-details small{font-size:12px!important}
+.hud-right-column{
+ position:static!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:12px!important;width:min(200px,calc(100vw - 32px))!important;min-width:0!important;margin-left:auto!important;
+}
+.player-status{
+ position:static!important;width:100%!important;min-width:0;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:7px!important;min-height:40px!important;padding:6px 8px!important;border:1px solid #8cae91!important;border-radius:11px!important;
+ background:#0b251fee!important;color:#fff8e8!important;font-size:13px!important;box-shadow:0 3px 12px #071a1840!important;
+}
+.player-status #player-name{min-width:0;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px!important}
+.player-status .coin-chip{font-size:13px!important;white-space:nowrap}
+.player-status button{display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;min-height:30px!important;padding:0!important;border-radius:8px!important;font-size:15px!important}
+.minimap-panel{
+ position:static!important;align-self:flex-end!important;flex:0 0 auto!important;width:160px!important;height:120px!important;
+ padding:0!important;overflow:hidden!important;border:2px solid #759482!important;border-radius:12px!important;background:#081f27!important;
+ box-shadow:0 4px 12px #071a1840!important;
+}
+#minimap-canvas{display:block!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;image-rendering:pixelated;touch-action:manipulation}
+.world-tools{
+ position:static!important;inset:auto!important;transform:none!important;align-self:flex-end!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-content:flex-start!important;
+ gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;z-index:auto!important;
+}
+.world-tools button{
+ box-sizing:border-box!important;position:static!important;display:grid!important;place-items:center!important;
+ flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;
+ min-height:44px!important;max-height:44px!important;margin:0!important;padding:0!important;overflow:hidden!important;
+ border:1px solid #8cae91!important;border-radius:10px!important;background:#0b251fee!important;color:#fff8e8!important;
+ font-size:21px!important;line-height:1!important;white-space:nowrap!important;box-shadow:0 3px 10px #071a1840!important;
+}
+.world-tools button span{display:none!important;width:0!important;height:0!important;overflow:hidden!important}
+.world-tools button:focus-visible,.player-status button:focus-visible{outline:2px solid #ffe08a;outline-offset:2px}
+.hud-bottom-left.controls-hint{
+ position:static!important;inset:auto!important;transform:none!important;display:flex!important;align-items:flex-start!important;
+ gap:9px!important;width:100%;max-width:min(340px,calc(100vw - 32px));padding:9px 10px!important;
+ border:1px solid #8cae91!important;border-radius:11px!important;background:#0b251fee!important;color:#f4f7e8!important;
+ font-size:12px!important;line-height:1.4!important;box-shadow:0 4px 14px #071a1840!important;
+ opacity:1;transition:opacity .32s ease,transform .32s ease;pointer-events:auto!important;
+}
+.controls-hint-copy{min-width:0;flex:1 1 auto}
+.controls-hint-desktop,.controls-hint-touch{display:block}
+.controls-hint-touch{display:none}
+.controls-hint .keycap{display:inline-block;padding:2px 5px;font-size:11px!important;vertical-align:baseline}
+.controls-hint-close{flex:0 0 26px;width:26px;height:26px;min-height:26px;padding:0!important;border:1px solid #a6bda4;border-radius:7px;background:#244b38;color:#fff8e8;font-size:18px;line-height:1}
+.hud-bottom-left.controls-hint.fade-out{opacity:0;transform:translateY(-4px);pointer-events:none}
+.hud-bottom-left.controls-hint[hidden]{display:none!important}
+.controls-guide{position:fixed;z-index:50;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#071b19dd;overflow:auto}
+.controls-guide[hidden]{display:none!important}
+.controls-guide-panel{width:min(660px,100%);border:1px solid #9ab79b;border-radius:16px;background:#f4f2df;color:#294434;box-shadow:0 18px 48px #0008;overflow:hidden}
+.controls-guide-panel>header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;background:#e3ebd6;border-bottom:1px solid #ced9c4}
+.controls-guide-panel header small{font-size:12px;font-weight:900;letter-spacing:.08em;color:#8a6938}
+.controls-guide-panel header h2{margin:4px 0 0;font-size:20px}
+.controls-guide-panel header button{width:36px;height:36px;border:0;border-radius:9px;background:#d0dec8;color:#294434;font-size:23px}
+.controls-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.controls-guide-grid article{padding:13px;border:1px solid #d1dcc7;border-radius:12px;background:#fffdf3}
+.controls-guide-grid article>b{display:block;margin-bottom:7px;font-size:16px}
+.controls-guide-grid p{font-size:14px;line-height:1.5;margin:6px 0}
+#zone-grid .zone-card b{font-size:16px!important;line-height:1.35}
+#zone-grid .zone-card small{font-size:14px!important}
+@media(hover:none),(max-width:850px){
+ .hud-top{inset:16px 16px auto!important;gap:10px!important}
+ .hud-left-column{width:min(230px,calc(100vw - 248px))!important;gap:8px!important}
+ .back-link{min-height:34px;padding:6px 9px!important;font-size:13px!important}
+ .hud-quest{max-width:230px;padding:8px 9px!important}
+ .hud-right-column{width:min(200px,calc(100vw - 32px))!important;gap:12px!important}
+ .player-status{min-height:36px;padding:5px 7px!important;gap:5px!important}
+ .player-status #player-name{max-width:78px;font-size:12px!important}
+ .player-status .coin-chip{font-size:12px!important}
+ .minimap-panel{width:120px!important;height:90px!important}
+ .world-tools{gap:8px!important}
+ .hud-bottom-left.controls-hint{max-width:230px;padding:7px 8px!important;font-size:12px!important}
+ .controls-hint-desktop{display:none!important}
+ .controls-hint-touch{display:block!important}
+ .controls-guide-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .hud-left-column{width:min(205px,calc(100vw - 248px))!important}
+ .hud-right-column{width:min(200px,calc(100vw - 32px))!important}
+ .player-status #player-name{max-width:62px}
+ .controls-guide-panel header h2{font-size:18px}
+}
+
+/* Keep text inside the compact player badge at narrow viewports. */
+.player-status #player-name{
+ flex:1 1 auto!important;min-width:0!important;max-width:none!important;width:auto!important;
+ white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;text-overflow:clip!important;
+ line-height:1.1!important;
+}
+.hud-quest .quest-toggle b{min-width:0;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.2!important}
+@media(max-width:700px){.player-status #player-name{max-width:none!important}}
+
+/* Profile flyout is a normal flow item: it pushes the minimap down instead of overlapping it. */
+.profile-menu{display:flex;flex-direction:column;gap:6px;width:100%;padding:7px;border:1px solid #8cae91;border-radius:10px;background:#0b251fee;box-shadow:0 4px 12px #071a1840}
+.profile-menu[hidden]{display:none!important}
+.profile-menu button{display:flex;align-items:center;gap:8px;width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #78987d;border-radius:8px;background:#214735;color:#fff8e8;text-align:left;font-size:14px!important;font-weight:750;white-space:normal;overflow-wrap:anywhere}
+.profile-menu button span{flex:0 0 20px;text-align:center;font-size:15px}

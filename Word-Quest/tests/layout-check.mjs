@@ -40,10 +40,10 @@ async function shotOnce(name){const file=path.join(out,name);try{await fs.access
 for(const size of sizes){
  await page.setViewportSize(size);await page.waitForTimeout(120);
  const audit=await page.evaluate(ids=>{
-  const root=document.querySelector('#hud-top');
   const visible=e=>{if(!e||e.hidden)return false;const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)!==0&&r.width>0&&r.height>0};
   const rect=e=>{const r=e.getBoundingClientRect();return{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}};
-  const els=root?[root,...root.querySelectorAll('*')].filter(visible):[];
+  const roots=[document.querySelector('#hud-top'),document.querySelector('.mobile-controls'),document.querySelector('.interaction-hint'),document.querySelector('.objective-arrow')].filter(visible);
+  const els=[...new Set(roots.flatMap(root=>[root,...root.querySelectorAll('*')]))].filter(visible);
   const nodes=els.map((el,i)=>({i,el,id:el.id||'',tag:el.tagName.toLowerCase(),text:(el.innerText||el.textContent||'').trim().slice(0,70),r:rect(el)}));
   const outside=nodes.filter(n=>n.r.left<-.5||n.r.top<-.5||n.r.right>innerWidth+.5||n.r.bottom>innerHeight+.5).map(n=>({id:n.id,tag:n.tag,text:n.text,r:n.r}));
   const overlaps=[];for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];if(a.el.contains(b.el)||b.el.contains(a.el))continue;if(a.r.left<b.r.right-1&&a.r.right>b.r.left+1&&a.r.top<b.r.bottom-1&&a.r.bottom>b.r.top+1)overlaps.push({a:{id:a.id,tag:a.tag,text:a.text,r:a.r},b:{id:b.id,tag:b.tag,text:b.text,r:b.r}})}
@@ -61,12 +61,14 @@ for(const size of sizes){
   }
   const box=e=>e&&visible(e)?rect(e):null,rr=e=>e?getComputedStyle(e):null;
   const column=document.querySelector('.hud-right-column'),mini=document.querySelector('#minimap-panel'),status=document.querySelector('#player-status'),tools=document.querySelector('.world-tools');
+  const topLayout=document.querySelector('#hud-top');
+  const absoluteElements=topLayout?[...topLayout.querySelectorAll('*')].filter(el=>visible(el)&&['absolute','fixed'].includes(getComputedStyle(el).position)).map(el=>({id:el.id||'',className:typeof el.className==='string'?el.className:'',position:getComputedStyle(el).position,rect:rect(el)})):[];
   return{
    column:box(column)?{rect:box(column),display:rr(column).display,direction:rr(column).flexDirection,gap:rr(column).rowGap,align:rr(column).alignItems}:null,
    status:box(status),minimap:box(mini),
    tools:box(tools)?{rect:box(tools),display:rr(tools).display,wrap:rr(tools).flexWrap,gap:rr(tools).columnGap}:null,
    buttons:ids.map(id=>document.getElementById(id)).filter(visible).map(b=>({id:b.id,rect:rect(b),title:b.title,aria:b.getAttribute('aria-label')})),
-   outside,overlaps,textIssues,missing:ids.filter(id=>!document.getElementById(id))
+   absoluteElements,outside,overlaps,textIssues,missing:ids.filter(id=>!document.getElementById(id))
   };
  },actionIds);
  const local=[];
@@ -79,11 +81,31 @@ for(const size of sizes){
  if(!audit.tools||audit.tools.display!=='flex'||audit.tools.wrap!=='wrap')local.push('Action buttons must use a wrapping flex row');
  if(audit.tools&&Math.abs(parseFloat(audit.tools.gap)-8)>1)local.push('Action row gap must be 8px');
  for(const b of audit.buttons){if(Math.abs(b.rect.width-44)>1||Math.abs(b.rect.height-44)>1)local.push(b.id+' is not 44x44px');if(!b.title||!b.aria)local.push(b.id+' is missing its tooltip or accessible label')}
+ for(const n of audit.absoluteElements)local.push('HUD child uses absolute/fixed positioning: '+n.id+' '+n.className);
  for(const n of audit.outside)local.push('HUD element outside viewport: '+n.id+' '+JSON.stringify(n.r));
  for(const n of audit.overlaps)local.push('HUD overlap: '+n.a.id+'/'+n.a.text+' overlaps '+n.b.id+'/'+n.b.text);
  for(const n of audit.textIssues)local.push(n.kind+': '+(n.button||n.id||n.text));
  reports.push({viewport:size,audit,failures:local});failures.push(...local.map(s=>size.width+'x'+size.height+': '+s));
  await shotOnce(prefix+'-hud-loaded-'+size.width+'x'+size.height+'.png');
+ // Exercise the profile menu at every viewport. Demo mode normally hides the
+ // profile control, so reveal only that trigger for this focused layout check.
+ await page.evaluate(()=>{const b=document.getElementById('profile-open');if(b)b.hidden=false;});
+ await page.locator('#profile-open').click();
+ await page.waitForFunction(()=>document.getElementById('profile-menu')?.hidden===false,{timeout:3000});
+ const profileAudit=await page.evaluate(()=>{
+  const m=document.getElementById('profile-menu'),g=document.getElementById('controls-guide'),mini=document.getElementById('minimap-panel'),trigger=document.getElementById('profile-open');
+  const rect=e=>{const b=e.getBoundingClientRect();return{left:b.left,top:b.top,right:b.right,bottom:b.bottom,width:b.width,height:b.height};};
+  const buttons=Array.from(m.querySelectorAll('button')).map(b=>({id:b.id,rect:rect(b),scrollWidth:b.scrollWidth,clientWidth:b.clientWidth,text:b.innerText}));
+  return{menu:rect(m),minimap:rect(mini),trigger:rect(trigger),viewport:{width:innerWidth,height:innerHeight},buttons,guideHidden:g?.hidden};
+ });
+ if(profileAudit.menu.left<0||profileAudit.menu.right>size.width||profileAudit.menu.bottom>size.height)failures.push(size.width+'x'+size.height+': profile menu outside viewport '+JSON.stringify(profileAudit.menu));
+ if(profileAudit.minimap.top<profileAudit.menu.bottom+11)failures.push(size.width+'x'+size.height+': profile menu does not reflow the minimap '+JSON.stringify({menu:profileAudit.menu,minimap:profileAudit.minimap}));
+ if(profileAudit.trigger.left<0||profileAudit.trigger.right>size.width)failures.push(size.width+'x'+size.height+': profile menu trigger outside viewport');
+ for(const b of profileAudit.buttons)if(b.rect.left<0||b.rect.right>size.width||b.scrollWidth>b.clientWidth+1)failures.push(size.width+'x'+size.height+': profile menu text overflow '+b.id);
+ await page.locator('#controls-help-open').click();
+ await page.waitForFunction(()=>document.getElementById('controls-guide')?.hidden===false,{timeout:3000});
+ await page.keyboard.press('Escape');
+ await page.waitForFunction(()=>document.getElementById('controls-guide')?.hidden===true&&document.getElementById('profile-menu')?.hidden===true,{timeout:3000});
  for(const p of points){await page.evaluate(p=>window.WordQuestTest.moveTo(p.x,p.y),p);await page.waitForTimeout(260);await shotOnce(prefix+'-'+p.id+'-'+size.width+'x'+size.height+'.png')}
 }
 await fs.writeFile(path.join(out,'layout-regression-'+prefix+'.json'),JSON.stringify({prefix,reports,failures},null,2));

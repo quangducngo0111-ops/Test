@@ -38,8 +38,8 @@ jobs:
       - name: Capture baseline screenshots and run HUD regression
         working-directory: Word-Quest
         env:
-          WQ_SCREENSHOT_PREFIX: before-clean
-        run: npm run test:layout
+          WQ_SCREENSHOT_PREFIX: after
+        run: npm run test:layout && npm run test:tilemap && npm run test:controls
       - name: Upload screenshot evidence
         if: always()
         uses: actions/upload-artifact@v4

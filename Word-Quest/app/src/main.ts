@@ -11,7 +11,7 @@ function loadingError(s:string):void{const e=$('loading-cover'),l=e?.querySelect
 function talk(n:any):void{const b=(window as any).WordQuestBackend;if(b?.isReady()){b.openNpcQuiz(String(n.topic),n.name,n.npcKey||'',n.description||'');return;}const set=(id:string,v:string)=>{const e=$(id);if(e)e.textContent=v;};set('dialog-title',n.name);set('dialog-icon',n.emoji||'🧑‍🎓');set('dialog-topic','Chủ đề · '+String(n.topic).toUpperCase());set('dialog-text',(n.role||'Cư dân')+' · '+(n.description||'')+' Hãy cấu hình Supabase để mở quiz và lưu coin.');$('dialog')?.removeAttribute('hidden');}
 function canvas(w:number,h:number,draw:(c:CanvasRenderingContext2D)=>void):HTMLCanvasElement{const a=document.createElement('canvas');a.width=w;a.height=h;const c=a.getContext('2d');if(!c)throw Error('Canvas unavailable');c.imageSmoothingEnabled=false;draw(c);return a;}
 function tiles():HTMLCanvasElement{
- return canvas(512,32,c=>{
+ return canvas(512,288,c=>{
   const bases=['#79b96b','#c4b185','#d9a75d','#c77b58','#579aaa','#92a957','#8270b4','#bd7e9a','#719dc5','#b89554','#315e3e','#2d7183','#68715f','#a98b5d','#8bb86a','#c5c0a4'];
   bases.forEach((v,i)=>{const x=i*32;c.fillStyle=v;c.fillRect(x,0,32,32);
    if(i===0||i===14){c.fillStyle='#ffffff18';for(let k=0;k<7;k++)c.fillRect(x+(k*13)%29,(k*7)%29,2,2);}
@@ -21,6 +21,87 @@ function tiles():HTMLCanvasElement{
    if(i===11){c.fillStyle='#8ab8b7';c.fillRect(x+2,6,28,2);c.fillRect(x+7,17,20,2);c.fillStyle='#244f68';c.fillRect(x,25,32,7);}
    if(i===12){c.fillStyle='#879080';c.fillRect(x+3,14,26,16);c.fillStyle='#a7b09a';c.fillRect(x+8,5,18,12);}
   });
+  const cell=(gid:number,draw:(x:number,y:number)=>void)=>{const i=gid-1;draw((i%16)*32,Math.floor(i/16)*32);};
+  const edge=(x:number,y:number,mask:number,color:string,width:number,foam=false)=>{
+   c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.setLineDash([]);
+   if(mask&1){c.beginPath();c.moveTo(x+1,y+4);c.quadraticCurveTo(x+8,y+1,x+15,y+4);c.quadraticCurveTo(x+23,y+7,x+31,y+3);c.stroke();}
+   if(mask&2){c.beginPath();c.moveTo(x+28,y+1);c.quadraticCurveTo(x+31,y+8,x+28,y+15);c.quadraticCurveTo(x+25,y+23,x+29,y+31);c.stroke();}
+   if(mask&4){c.beginPath();c.moveTo(x+1,y+28);c.quadraticCurveTo(x+8,y+25,x+15,y+28);c.quadraticCurveTo(x+23,y+31,x+31,y+27);c.stroke();}
+   if(mask&8){c.beginPath();c.moveTo(x+4,y+1);c.quadraticCurveTo(x+1,y+8,x+4,y+15);c.quadraticCurveTo(x+7,y+23,x+3,y+31);c.stroke();}
+   if(foam){c.strokeStyle='#f2f3dcaa';c.lineWidth=1.25;c.setLineDash([]);}
+  };
+  for(let f=0;f<4;f++)cell(17+f,(x,y)=>{
+   c.fillStyle=f%2?'#236d83':'#1d627b';c.fillRect(x,y,32,32);c.fillStyle='#174c69';c.fillRect(x,y+24,32,8);
+   c.strokeStyle=f%2?'#6bb0b2aa':'#5ca5aaa8';c.lineWidth=1.5;c.lineCap='round';
+   for(let r=0;r<3;r++){const yy=y+7+r*9,phase=f*2.4+r*4.1;c.beginPath();c.moveTo(x-2,yy+Math.sin(phase)*2);c.bezierCurveTo(x+7,yy-3+Math.sin(phase+1)*2,x+19,yy+3+Math.cos(phase)*1.5,x+34,yy-1+Math.sin(phase+2)*2);c.stroke();}
+   c.strokeStyle='#9bd0c4aa';c.lineWidth=1;c.beginPath();c.moveTo(x+2,y+15+f%2);c.quadraticCurveTo(x+10,y+12+f%2,x+17,y+15+f%2);c.stroke();
+  });
+  for(let mask=0;mask<16;mask++){
+   cell(21+mask,(x,y)=>{
+    c.fillStyle='#d7bf8c';c.fillRect(x,y,32,32);c.fillStyle='#c9af78';for(let k=0;k<7;k++)c.fillRect(x+((k*11+mask*3)%27),y+((k*13+5)%28),2,1);
+    c.fillStyle='#ead9ad';c.fillRect(x+7,y+9,3,2);c.fillRect(x+21,y+21,2,2);edge(x,y,mask,'#79b9b4',4,true);edge(x,y,mask,'#edf4df',1.4,true);
+   });
+   cell(37+mask,(x,y)=>{
+    c.fillStyle='#596963';c.fillRect(x,y,32,32);c.fillStyle='#71817a';c.fillRect(x+3,y+3,26,26);
+    c.fillStyle='#91a096';c.fillRect(x+5,y+5,21,5);c.fillRect(x+9,y+15,14,3);c.fillRect(x+5,y+24,18,2);
+    c.fillStyle='#3e514d';c.fillRect(x+2,y+11,6,3);c.fillRect(x+19,y+20,9,3);c.strokeStyle='#b5c0aa';c.lineWidth=1;
+    c.beginPath();c.moveTo(x+11,y+8);c.lineTo(x+14,y+13);c.lineTo(x+12,y+18);c.moveTo(x+24,y+5);c.lineTo(x+21,y+11);c.stroke();
+    if(mask&1){c.fillStyle='#a9b9a8';c.fillRect(x+1,y+1,30,4);c.fillStyle='#495a52';c.fillRect(x+1,y+5,30,2);}
+    if(mask&2){c.fillStyle='#a5b5a7';c.fillRect(x+27,y+1,4,30);c.fillStyle='#3b4d49';c.fillRect(x+25,y+1,2,30);}
+    if(mask&4){c.fillStyle='#465751';c.fillRect(x+1,y+26,30,5);c.fillStyle='#a7b5a5';c.fillRect(x+1,y+25,30,2);}
+    if(mask&8){c.fillStyle='#aebbaa';c.fillRect(x+1,y+1,4,30);c.fillStyle='#3d5149';c.fillRect(x+5,y+1,2,30);}
+   });
+   cell(53+mask,(x,y)=>{
+    c.fillStyle='#214d38';c.fillRect(x,y,32,32);const greens=['#2d6544','#37784b','#4a8954','#1b4434'];
+    for(let k=0;k<7;k++){c.fillStyle=greens[(k+mask)%greens.length];c.beginPath();c.arc(x+((k*13+5)%31),y+((k*9+4)%30),5+(k%2),0,Math.PI*2);c.fill();}
+    c.fillStyle='#72a75d';c.fillRect(x+7,y+7,4,3);c.fillRect(x+21,y+18,5,3);c.fillStyle='#183b30';c.fillRect(x+12,y+23,5,4);
+    if(mask&1){c.fillStyle='#183e2d';c.fillRect(x,y,32,5);c.fillStyle='#327048';c.fillRect(x+2,y+4,28,3);}
+    if(mask&2){c.fillStyle='#183e2d';c.fillRect(x+27,y,5,32);c.fillStyle='#327048';c.fillRect(x+24,y+2,3,28);}
+    if(mask&4){c.fillStyle='#183e2d';c.fillRect(x,y+27,32,5);c.fillStyle='#327048';c.fillRect(x+2,y+24,28,3);}
+    if(mask&8){c.fillStyle='#183e2d';c.fillRect(x,y,5,32);c.fillStyle='#327048';c.fillRect(x+4,y+2,3,28);}
+   });
+   cell(69+mask,(x,y)=>{
+    c.fillStyle='#795536';c.fillRect(x,y,32,32);c.fillStyle='#986d40';for(let r=0;r<4;r++)c.fillRect(x+2,y+3+r*8,28,3);
+    const vegetables=(mask&1)!==0;
+    for(let r=0;r<3;r++)for(let k=0;k<4;k++){const px=x+4+k*7+(r%2)*2,py=y+5+r*8;if(vegetables){c.fillStyle='#3e7140';c.fillRect(px,py,3,5);c.fillStyle='#9bb85b';c.fillRect(px-1,py,5,2);}else{c.fillStyle='#d6b45b';c.fillRect(px+1,py-2,2,6);c.fillStyle='#f0d27a';c.fillRect(px,py-3,4,2);}}
+    if(mask&1){c.fillStyle='#4d3828';c.fillRect(x,y,32,2);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x+k,y,2,4);}
+    if(mask&2){c.fillStyle='#4d3828';c.fillRect(x+30,y,2,32);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x+27,y+k,4,2);}
+    if(mask&4){c.fillStyle='#4d3828';c.fillRect(x,y+30,32,2);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x+k,y+28,2,4);}
+    if(mask&8){c.fillStyle='#4d3828';c.fillRect(x,y,2,32);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x,y+k,4,2);}
+   });
+   cell(101+mask,(x,y)=>{
+    c.fillStyle='#765134';c.fillRect(x,y,32,32);c.fillStyle='#95683e';
+    for(let r=0;r<4;r++)c.fillRect(x+2,y+3+r*8,28,3);
+    for(let r=0;r<3;r++)for(let k=0;k<4;k++){
+     const px=x+4+k*7+(r%2)*2,py=y+5+r*8;
+     c.fillStyle='#3d713e';c.beginPath();c.arc(px+1,py+2,3.2,0,Math.PI*2);c.fill();
+     c.fillStyle='#79a84d';c.beginPath();c.arc(px-1,py+2,2.1,0,Math.PI*2);c.arc(px+3,py+1,2.1,0,Math.PI*2);c.fill();
+     c.fillStyle='#d0dc83';c.fillRect(px,py,2,2);
+    }
+    if(mask&1){c.fillStyle='#4d3828';c.fillRect(x,y,32,2);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x+k,y,2,4);}
+    if(mask&2){c.fillStyle='#4d3828';c.fillRect(x+30,y,2,32);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x+27,y+k,4,2);}
+    if(mask&4){c.fillStyle='#4d3828';c.fillRect(x,y+30,32,2);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x+k,y+28,2,4);}
+    if(mask&8){c.fillStyle='#4d3828';c.fillRect(x,y,2,32);c.fillStyle='#b08b5e';for(let k=4;k<32;k+=8)c.fillRect(x,y+k,4,2);}
+    // The smallest vegetable plot gets one scarecrow marker, not a repeated decoration on every row.
+    if(mask===5){c.fillStyle='#5a3e2b';c.fillRect(x+15,y+8,2,20);c.fillRect(x+8,y+14,16,2);c.fillStyle='#d6b86b';c.fillRect(x+10,y+10,12,3);c.fillRect(x+12,y+6,8,4);c.fillStyle='#3f6650';c.fillRect(x+11,y+16,10,8);c.fillStyle='#d9c18b';c.fillRect(x+8,y+18,4,5);c.fillRect(x+21,y+18,4,5);}
+   });
+   cell(85+mask,(x,y)=>{
+    c.fillStyle='#76a75e';c.fillRect(x,y,32,32);c.fillStyle='#b59664';c.fillRect(x+8,y+8,16,16);c.fillStyle='#c4a979';
+    if(!(mask&1))c.fillRect(x+8,y,16,16);if(!(mask&2))c.fillRect(x+16,y+8,16,16);if(!(mask&4))c.fillRect(x+8,y+16,16,16);if(!(mask&8))c.fillRect(x,y+8,16,16);
+    c.fillStyle='#90734e';c.fillRect(x+10,y+10,12,2);c.fillRect(x+5,y+22,4,2);c.fillStyle='#8caa62';
+    if(mask&1)c.fillRect(x+2,y+1,28,2);if(mask&2)c.fillRect(x+29,y+2,2,28);if(mask&4)c.fillRect(x+2,y+29,28,2);if(mask&8)c.fillRect(x+1,y+2,2,28);
+   });
+   cell(117+mask,(x,y)=>{
+    c.fillStyle='#d8c18c';c.fillRect(x,y,32,32);
+    c.fillStyle='#c7ad77';for(let k=0;k<8;k++)c.fillRect(x+((k*9+mask*2)%29),y+((k*13+3)%30),2,1);
+    c.fillStyle='#f0dfb5';c.fillRect(x+5,y+7,3,2);c.fillRect(x+21,y+20,2,2);c.fillRect(x+13,y+26,2,1);
+    // Grass fringe only where beach sand meets land; the shore-facing side remains soft sand.
+    if(mask&1){c.fillStyle='#77a86a';c.fillRect(x,y,32,4);c.fillStyle='#588b59';for(let k=2;k<32;k+=7)c.fillRect(x+k,y+2,2,3);}
+    if(mask&2){c.fillStyle='#77a86a';c.fillRect(x+28,y,4,32);c.fillStyle='#588b59';for(let k=2;k<32;k+=7)c.fillRect(x+27,y+k,3,2);}
+    if(mask&4){c.fillStyle='#77a86a';c.fillRect(x,y+28,32,4);c.fillStyle='#588b59';for(let k=2;k<32;k+=7)c.fillRect(x+k,y+27,2,3);}
+    if(mask&8){c.fillStyle='#77a86a';c.fillRect(x,y,4,32);c.fillStyle='#588b59';for(let k=2;k<32;k+=7)c.fillRect(x+2,y+k,3,2);}
+   });
+  }
  });
 }
 function person(color:string):HTMLCanvasElement{return canvas(24,30,c=>{c.fillStyle='#0005';c.fillRect(3,27,18,2);c.fillStyle='#493629';c.fillRect(5,2,14,7);c.fillRect(4,5,3,8);c.fillRect(17,5,3,8);c.fillStyle='#f2c18f';c.fillRect(7,7,10,9);c.fillStyle='#3b3028';c.fillRect(9,10,2,2);c.fillRect(14,10,2,2);c.fillStyle='#244d49';c.fillRect(5,16,14,8);c.fillStyle=color;c.fillRect(6,16,12,7);c.fillStyle='#5b4938';c.fillRect(6,23,5,5);c.fillRect(14,23,5,5);});}
@@ -28,7 +109,7 @@ function owl():HTMLCanvasElement{return canvas(30,34,c=>{c.fillStyle='#0004';c.f
 function tree():HTMLCanvasElement{return canvas(52,58,c=>{c.fillStyle='#62452f';c.fillRect(22,31,9,25);c.fillStyle='#244d39';c.fillRect(5,20,42,28);c.fillRect(10,9,33,29);c.fillRect(17,3,20,19);c.fillStyle='#34764b';c.fillRect(3,22,19,19);c.fillRect(29,15,19,24);c.fillStyle='#65a95e';c.fillRect(9,18,10,7);c.fillRect(20,6,9,8);c.fillRect(33,22,10,8);});}
 function stone():HTMLCanvasElement{return canvas(64,76,c=>{c.fillStyle='#0005';c.fillRect(7,68,50,5);c.fillStyle='#4a5147';c.fillRect(8,28,48,40);c.fillStyle='#7c8b75';c.fillRect(12,24,40,42);c.fillStyle='#a8b69a';c.fillRect(18,18,28,48);c.fillStyle='#d7c58c';c.fillRect(22,13,20,9);c.fillStyle='#b5d7ca';c.fillRect(24,29,16,30);c.fillStyle='#e8fff0';c.fillRect(29,34,6,18);c.fillStyle='#e6d28b';c.fillRect(29,5,6,6);});}
 class Village extends P.Scene{
- player:any=null;keys:any=null;wasd:any=null;action:any=null;map:any;ground:any;grid:number[]=[];npcs:any[]=[];near:any=null;mouseMarker:any=null;districts:any[]=[];activeDistrict='village';portal:any=null;worldLabels:any[]=[];landmarkSprites:any[]=[];buildingCatalog:any=null;buildingSprites:any[]=[];autoWalk:any=null;objectiveTarget:any=null;minimap:any=null;miniCtx:any=null;roadGids:Set<number>=new Set(CONFIG.roadGids);spawnPoint:any=null;tutorialStep=0;tutorialDone=false;mobile=false;buildingBodies:any[]=[];
+ player:any=null;keys:any=null;wasd:any=null;action:any=null;map:any;ground:any;grid:number[]=[];npcs:any[]=[];near:any=null;mouseMarker:any=null;districts:any[]=[];activeDistrict='village';portal:any=null;worldLabels:any[]=[];landmarkSprites:any[]=[];buildingCatalog:any=null;buildingSprites:any[]=[];autoWalk:any=null;objectiveTarget:any=null;minimap:any=null;miniCtx:any=null;roadGids:Set<number>=new Set([...CONFIG.roadGids,...Array.from({length:16},(_,i)=>85+i)]);spawnPoint:any=null;tutorialStep=0;tutorialDone=false;mobile=false;buildingBodies:any[]=[];waterCells:any[]=[];waterFrame=0;farmGids:Set<number>=new Set([...Array.from({length:16},(_,i)=>69+i),...Array.from({length:16},(_,i)=>101+i)]);controlsHintVisible=false;controlsHintElapsed=0;controlsHintMoved=0;controlsHintLastX=0;controlsHintLastY=0;controlsHintHasPos=false;
  constructor(){super({key:'Village'});}
  preload():void{this.load.on('loaderror',()=>loadingError('Không tải được dữ liệu thế giới. Hãy tải lại game.'));this.load.tilemapTiledJSON('overworld','./maps/village.json?v=compact80');this.load.json('building-catalog','./public/config/building-catalog.json?v=building-kit-1');}
  create():void{
@@ -42,6 +123,9 @@ class Village extends P.Scene{
   this.ground.setCullPadding(3,3);
   this.grid=(this.cache.tilemap.get('overworld')?.data?.layers?.find((l:any)=>l.name==='Ground')?.data||[]).map((v:any)=>Number(v)||0);
   if(this.grid.length!==CONFIG.worldWidth*CONFIG.worldHeight)throw new Error('Kích thước dữ liệu nền không khớp cấu hình thế giới.');
+  this.waterCells=[];this.grid.forEach((gid:number,i:number)=>{if(gid>=17&&gid<=20)this.waterCells.push({x:i%CONFIG.worldWidth,y:Math.floor(i/CONFIG.worldWidth)});});
+  if(this.waterCells.length)this.time.addEvent({delay:500,loop:true,callback:()=>{this.waterFrame=(this.waterFrame+1)%4;const tileIndex=16+this.waterFrame;this.waterCells.forEach(p=>this.ground.putTileAt(tileIndex,p.x,p.y,false));}});
+
   this.physics.world.setBounds(6*32,6*32,(CONFIG.worldWidth-12)*32,(CONFIG.worldHeight-12)*32);
   this.cameras.main.setBounds(0,0,m.widthInPixels,m.heightInPixels);
   const spawn=objectLayerObjects(m,'Spawn')[0];if(!spawn)throw new Error('Không có điểm Spawn.');
@@ -64,7 +148,7 @@ class Village extends P.Scene{
   this.input.keyboard.addCapture(['UP','DOWN','LEFT','RIGHT','SPACE']);
   this.mouseMarker=this.add.circle(0,0,10,0xf4d58b,.9).setStrokeStyle(3,0x173927).setDepth(5000).setVisible(false);
   this.input.on('pointerdown',(p:any)=>{if(p.leftButtonDown()&&!this.isUi(p)){this.startAutoWalkTo(p.worldX,p.worldY);}});
-  this.setupMinimap();this.setupHud();
+  this.setupMinimap();this.setupHud();this.setupControlsHint();
   const tutorialSeen=localStorage.getItem('wq-tutorial-done')==='1';
   this.tutorialDone=tutorialSeen;
   this.objectiveTarget=this.teacherNpc()||{x:this.spawnPoint.x,y:this.spawnPoint.y};
@@ -191,7 +275,7 @@ class Village extends P.Scene{
  walkable(tx:number,ty:number):boolean{
   if(tx<6||tx>=74||ty<6||ty>=54)return false;
   const gid=this.grid[ty*CONFIG.worldWidth+tx];
-  return gid===2||this.roadGids.has(gid);
+  return gid===2||this.roadGids.has(gid)||this.farmGids.has(gid);
  }
  nearestWalkable(tx:number,ty:number):any{
   for(let r=0;r<=10;r++)for(let y=ty-r;y<=ty+r;y++)for(let x=tx-r;x<=tx+r;x++)if(Math.abs(x-tx)+Math.abs(y-ty)<=r&&this.walkable(x,y))return {x,y};
@@ -230,22 +314,43 @@ class Village extends P.Scene{
   this.minimap=$('minimap-canvas') as HTMLCanvasElement|null;
   this.miniCtx=this.minimap?.getContext('2d')||null;
   if(!this.minimap||!this.miniCtx)return;
-  this.minimap.addEventListener('pointerdown',(e:PointerEvent)=>{
-   const r=this.minimap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*CONFIG.worldWidth,y=(e.clientY-r.top)/r.height*CONFIG.worldHeight;
-   this.startAutoWalkTo(x*32,y*32);
-  });
+  this.minimap.addEventListener('pointerdown',(e:PointerEvent)=>{e.preventDefault();$('world-map-open')?.click();});
   this.updateMinimap();
  }
  updateMinimap():void{
   if(!this.minimap||!this.miniCtx||!this.player||!this.grid.length)return;
   const c=this.miniCtx,w=this.minimap.width,h=this.minimap.height,sx=w/CONFIG.worldWidth,sy=h/CONFIG.worldHeight;
-  c.clearRect(0,0,w,h);c.fillStyle='#173b30';c.fillRect(0,0,w,h);
+  const at=(x:number,y:number)=>this.grid[y*CONFIG.worldWidth+x]||0;
+  const isRoad=(gid:number)=>gid>=3&&gid<=9||gid>=85&&gid<=100;
+  c.clearRect(0,0,w,h);c.fillStyle='#081f27';c.fillRect(0,0,w,h);
   for(let y=0;y<CONFIG.worldHeight;y++)for(let x=0;x<CONFIG.worldWidth;x++){
-   const gid=this.grid[y*CONFIG.worldWidth+x];if(this.roadGids.has(gid)){const ix=gid===2?0:gid-3;c.fillStyle=gid===2?'#d8c69a':'#'+ROAD_COLORS[Math.max(0,Math.min(7,ix))].toString(16).padStart(6,'0');c.fillRect(x*sx,y*sy,Math.ceil(sx),Math.ceil(sy));}
+   const gid=at(x,y);let color='';
+   if(gid>=17&&gid<=20)color='#15536e';
+   else if(gid>=21&&gid<=36||gid>=117&&gid<=132)color='#bea16c';
+   else if(gid>=37&&gid<=52)color='#66736d';
+   else if(gid>=53&&gid<=68)color='#174532';
+   else if(gid>=69&&gid<=84||gid>=101&&gid<=116)color='#795538';
+   else if(gid===1)color='#477a4b';
+   if(color){c.fillStyle=color;c.fillRect(x*sx,y*sy,Math.ceil(sx),Math.ceil(sy));}
   }
-  this.districts.forEach(d=>{const x=(d.x+d.width/2)/32,y=(d.y+d.height/2)/32;c.fillStyle='#f4db8c';c.beginPath();c.arc(x*sx,y*sy,4,0,Math.PI*2);c.fill();c.fillStyle='#f8f3de';c.font='bold 11px sans-serif';c.fillText(String(d.shortName||d.name).slice(0,8),x*sx+4,y*sy-4);});
-  if(this.objectiveTarget){const ox=this.objectiveTarget.x/32*sx,oy=this.objectiveTarget.y/32*sy;c.fillStyle='#ffdf68';c.font='bold 18px sans-serif';c.fillText('★',ox-5,oy+6);}
-  const px=this.player.x/32*sx,py=this.player.y/32*sy;c.save();c.translate(px,py);c.rotate(Math.atan2(this.player.body.velocity.y,this.player.body.velocity.x)||0);c.fillStyle='#ffffff';c.beginPath();c.moveTo(6,0);c.lineTo(-4,-4);c.lineTo(-4,4);c.closePath();c.fill();c.restore();
+  // Roads are rendered as connected strokes at least 2 CSS pixels wide (4 backing pixels).
+  c.strokeStyle='#e0c58e';c.lineWidth=4;c.lineCap='round';c.lineJoin='round';
+  c.beginPath();
+  for(let y=0;y<CONFIG.worldHeight;y++)for(let x=0;x<CONFIG.worldWidth;x++){
+   if(!isRoad(at(x,y)))continue;
+   const cx=(x+.5)*sx,cy=(y+.5)*sy;
+   for(const [dx,dy] of [[1,0],[0,1]]){const nx=x+dx,ny=y+dy;if(nx<CONFIG.worldWidth&&ny<CONFIG.worldHeight&&isRoad(at(nx,ny))){c.moveTo(cx,cy);c.lineTo((nx+.5)*sx,(ny+.5)*sy);}}
+  }
+  c.stroke();
+  const palette=['#f0b64e','#62c6b3','#ab87e3','#e17d69','#74a8e1','#9fca62','#dc9ac3','#d4bd76','#71c4d5'];
+  this.districts.forEach((d,i)=>{const x=(d.x+d.width/2)/32,y=(d.y+d.height/2)/32;c.fillStyle=palette[i%palette.length];c.strokeStyle='#f5f2de';c.lineWidth=2;c.beginPath();c.arc(x*sx,y*sy,5,0,Math.PI*2);c.fill();c.stroke();});
+  if(this.objectiveTarget){
+   const ox=this.objectiveTarget.x/32*sx,oy=this.objectiveTarget.y/32*sy;c.fillStyle='#ffe16a';c.strokeStyle='#56421a';c.lineWidth=1.6;c.beginPath();
+   for(let i=0;i<10;i++){const angle=-Math.PI/2+i*Math.PI/5,r=i%2?3.2:7,px=ox+Math.cos(angle)*r,py=oy+Math.sin(angle)*r;if(i===0)c.moveTo(px,py);else c.lineTo(px,py);}
+   c.closePath();c.fill();c.stroke();
+  }
+  const px=this.player.x/32*sx,py=this.player.y/32*sy;c.save();c.translate(px,py);c.rotate(Math.atan2(this.player.body.velocity.y,this.player.body.velocity.x)||0);
+  c.fillStyle='#fff';c.strokeStyle='#102027';c.lineWidth=2;c.beginPath();c.moveTo(7,0);c.lineTo(-5,-4.5);c.lineTo(-5,4.5);c.closePath();c.fill();c.stroke();c.restore();
  }
  setQuest(text:string,targetKey?:string):void{
   const el=$('quest-title');if(el)el.textContent=text;
@@ -277,6 +382,35 @@ class Village extends P.Scene{
   $('tutorial-skip')?.addEventListener('click',()=>this.finishTutorial());
   const sel=$('font-size-setting') as HTMLSelectElement|null,saved=localStorage.getItem('wq-font-scale')||'normal';document.documentElement.dataset.fontScale=saved;
   if(sel){sel.value=saved;sel.addEventListener('change',()=>{document.documentElement.dataset.fontScale=sel.value;localStorage.setItem('wq-font-scale',sel.value);});}
+  $('controls-hint-close')?.addEventListener('click',()=>this.dismissControlsHint());
+  $('controls-help-open')?.addEventListener('click',()=> $('controls-guide')?.removeAttribute('hidden'));
+  $('controls-guide-close')?.addEventListener('click',()=> $('controls-guide')?.setAttribute('hidden',''));
+ }
+ setupControlsHint():void{
+  const el=$('hud-bottom-left');if(!el)return;el.setAttribute('hidden','');
+  let localSeen=false;try{localSeen=localStorage.getItem('controlsHintSeen')==='1'||localStorage.getItem('wq-tutorial-done')==='1';}catch{}
+  const markSeen=()=>{try{localStorage.setItem('controlsHintSeen','1');}catch{}};
+  if(localSeen){markSeen();return;}
+  const backend=(window as any).WordQuestBackend;
+  if(backend?.isReady?.()){if(backend.hasSeenControlsHint?.()){markSeen();return;}this.showControlsHint();}
+  window.addEventListener('wq-controls-hint-status',(event:any)=>{
+   if(event.detail?.seen){markSeen();this.dismissControlsHint(false);}
+   else this.showControlsHint();
+  });
+ }
+ showControlsHint():void{
+  if(this.controlsHintVisible)return;
+  try{if(localStorage.getItem('controlsHintSeen')==='1')return;}catch{}
+  const avatarScreen=$('avatar-screen');if(avatarScreen&&!avatarScreen.hidden)return;
+  const el=$('hud-bottom-left');if(!el)return;el.classList.remove('fade-out');el.removeAttribute('hidden');
+  this.controlsHintElapsed=0;this.controlsHintMoved=0;this.controlsHintLastX=this.player?.x||0;this.controlsHintLastY=this.player?.y||0;this.controlsHintHasPos=true;this.controlsHintVisible=true;
+ }
+ dismissControlsHint(save=true):void{
+  const el=$('hud-bottom-left');if(!el||(!this.controlsHintVisible&&el.hidden))return;
+  this.controlsHintVisible=false;el.classList.add('fade-out');
+  try{localStorage.setItem('controlsHintSeen','1');}catch{}
+  if(save){const backend=(window as any).WordQuestBackend;if(backend?.isReady?.()&&backend.markControlsHintSeen)Promise.resolve(backend.markControlsHintSeen()).catch((e:any)=>console.warn('Could not persist controls hint state',e));}
+  window.setTimeout(()=>el.setAttribute('hidden',''),350);
  }
  isOnScreen(x:number,y:number):boolean{
   const c=this.cameras.main,sx=(x-c.scrollX)*c.zoom,sy=(y-c.scrollY)*c.zoom;
@@ -354,7 +488,7 @@ class Village extends P.Scene{
   talk(target);
   if(target.npcKey==='teacher_owl'){this.objectiveTarget=this.districts.find(d=>d.key==='market_town')?{x:Number(this.districts.find(d=>d.key==='market_town').entranceX),y:Number(this.districts.find(d=>d.key==='market_town').entranceY)}:this.objectiveTarget;this.setQuest('Đi theo đường đến Phố chợ','market_town');}
  }
- update():void{
+ update(_time:number,delta:number):void{
   if(!this.player||!this.keys)return;
   let x=(this.keys.left.isDown||this.wasd.A.isDown?-1:0)+(this.keys.right.isDown||this.wasd.D.isDown?1:0)+touch.x;
   let y=(this.keys.up.isDown||this.wasd.W.isDown?-1:0)+(this.keys.down.isDown||this.wasd.S.isDown?1:0)+touch.y;
@@ -366,6 +500,13 @@ class Village extends P.Scene{
    else {const dx=p.x-this.player.x,dy=p.y-this.player.y,d=Math.hypot(dx,dy);if(d<13){this.autoWalk.index++;if(this.autoWalk.index>=this.autoWalk.points.length){this.autoWalk=null;this.player.setVelocity(0,0);this.mouseMarker?.setVisible(false);toast('Đã đến nơi!');}}else{x=dx/d;y=dy/d;}}
   }
   const n=Math.hypot(x,y);if(n>1){x/=n;y/=n;}
+  if(this.controlsHintVisible){
+   const frameMs=Math.max(0,Math.min(1000,Number(delta)||16));this.controlsHintElapsed+=frameMs;
+   const moved=this.controlsHintHasPos&&Math.hypot(this.player.x-this.controlsHintLastX,this.player.y-this.controlsHintLastY)>.05;
+   this.controlsHintLastX=this.player.x;this.controlsHintLastY=this.player.y;this.controlsHintHasPos=true;
+   if(moved)this.controlsHintMoved+=frameMs;
+   if(this.controlsHintMoved>=2000||this.controlsHintElapsed>=10000)this.dismissControlsHint();
+  }
   this.player.setVelocity(x*CONFIG.walkSpeed,y*CONFIG.walkSpeed).setDepth(this.player.y+this.player.displayHeight/2+1.01);
   const near=this.npcs.map(v=>({v,d:P.Math.Distance.Between(this.player.x,this.player.y,v.x,v.y)})).filter(v=>v.d<4.8*32).sort((a,b)=>a.d-b.d)[0];
   const pd=this.portal?P.Math.Distance.Between(this.player.x,this.player.y,this.portal.x,this.portal.y):Infinity;
@@ -387,7 +528,7 @@ function controls():void{
 }
 function start():void{
  ['dialog-close','dialog-continue'].forEach(id=>$(id)?.addEventListener('click',()=> $('dialog')?.setAttribute('hidden','')));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('dialog')?.setAttribute('hidden','');$('portal-stone-menu')?.setAttribute('hidden','');$('world-map')?.setAttribute('hidden','');$('npc-collection')?.setAttribute('hidden','');}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('dialog')?.setAttribute('hidden','');$('portal-stone-menu')?.setAttribute('hidden','');$('world-map')?.setAttribute('hidden','');$('npc-collection')?.setAttribute('hidden','');$('controls-guide')?.setAttribute('hidden','');$('profile-menu')?.setAttribute('hidden','');$('profile-open')?.setAttribute('aria-expanded','false');}});
  if(!P){loadingError('Không tải được thư viện game.');return;}controls();
  game=new P.Game({type:P.AUTO,parent:'game-root',width:innerWidth,height:innerHeight,backgroundColor:'#79b96b',scale:{mode:P.Scale.RESIZE,autoCenter:P.Scale.CENTER_BOTH},pixelArt:true,antialias:false,antialiasGL:false,roundPixels:true,physics:{default:'arcade',arcade:{debug:false}},scene:[Village]});
  (window as any).WordQuestGame=game;
