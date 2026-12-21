@@ -93,18 +93,34 @@ function doGet(){
  try{assertTeacher_();return HtmlService.createHtmlOutputFromFile('Index').setTitle('Smartcom · Quản trị học tập')}
  catch(e){return HtmlService.createHtmlOutput('<h2>Không có quyền truy cập</h2><p>Đăng nhập tài khoản giáo viên đã được cấp quyền.</p>')}
 }
+function adminEnsureIdHeader_(sheet){
+ const last=sheet.getLastColumn(),headers=last?sheet.getRange(1,1,1,last).getDisplayValues()[0]:[];
+ if(!headers.includes('Student ID'))sheet.getRange(1,last+1).setValue('Student ID');
+}
 function getAdminResults(){
- assertTeacher_();const book=adminBook_();
+ assertTeacher_();const roster=ensureAdminRoster_(),book=roster.book;
+ const idByPair=new Map();
+ if(roster.students.getLastRow()>1){
+  roster.students.getRange(2,1,roster.students.getLastRow()-1,ADMIN_STUDENT_HEADER.length).getDisplayValues().forEach(r=>{
+   if(r[0]&&r[1]&&r[2])idByPair.set(adminNorm_(r[1])+'|'+String(r[2]).trim().toUpperCase(),r[0]);
+  });
+ }
  const sheets=ADMIN_TABS.map(name=>{
   const sh=book.getSheetByName(name);if(!sh)throw new Error('Thiếu tab: '+name);
+  if(name==='PRACTICE_RESULTS'||name==='TEST_RESULTS')adminEnsureIdHeader_(sh);
   const n=sh.getLastRow(),cols=sh.getLastColumn();if(!n||!cols)return {name,rows:[]};
-  const rows=sh.getRange(1,1,n,cols).getDisplayValues();
-  const headers=rows[0],keep=new Set(['Attempt ID','Timestamp','Họ tên','Lớp','Skill','Dạng bài','Practice ID','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Nhóm bài','Kiểm tra điểm','Exam Type','Test ID','Test Title','Thời gian (s)','Status','Displayed Band']);
-  const indices=headers.map((h,i)=>keep.has(h)?i:-1).filter(i=>i>=0);
+  const rows=sh.getRange(1,1,n,cols).getDisplayValues(),headers=rows[0];
+  const keep=new Set(['Student ID','Attempt ID','Timestamp','Họ tên','Lớp','Skill','Dạng bài','Practice ID','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Nhóm bài','Kiểm tra điểm','Exam Type','Test ID','Test Title','Thời gian (s)','Status','Displayed Band']);
+  const indices=headers.map((h,i)=>keep.has(h)?i:-1).filter(i=>i>=0),nameIndex=headers.indexOf('Họ tên'),classIndex=headers.indexOf('Lớp');
+  const idIndex=headers.indexOf('Student ID');
   return {name,rows:rows.map((row,i)=>indices.map(j=>{
-   if(i===0||headers[j]!=='Chi tiết')return row[j];
+   if(i===0||headers[j]!=='Chi tiết'){
+    if(i>0&&headers[j]==='Student ID'&&!row[j]&&nameIndex>=0&&classIndex>=0)
+     return idByPair.get(adminNorm_(row[nameIndex])+'|'+String(row[classIndex]).trim().toUpperCase())||'';
+    return row[j];
+   }
    try{const d=JSON.parse(row[j]||'{}'),answers=JSON.stringify(d.answers??d.userAnswers??d.responses??d),digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,answers,Utilities.Charset.UTF_8).map(b=>('0'+(b&255).toString(16)).slice(-2)).join('');
-    return JSON.stringify({title:d.title,activity:d.activity,testTitle:d.testTitle,testId:d.testId,skill:d.skill,band:d.band,overallBand:d.overallBand,attemptId:d.attemptId,answers:answers==='{}'?undefined:digest});
+    return JSON.stringify({title:d.title,activity:d.activity,testTitle:d.testTitle,testId:d.testId,skill:d.skill,band:d.band,overallBand:d.overallBand,attemptId:d.attemptId,studentId:d.studentId|| (idIndex>=0?row[idIndex]:'') ,answers:answers==='{}'?undefined:digest});
    }catch(e){return ''}
   }))};
  });
