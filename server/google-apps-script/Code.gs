@@ -1,92 +1,132 @@
 /**
- * Smartcom IELTS result receiver (Google Apps Script, bound to the destination Sheet).
- * Deploy as Web app: Execute as Me; access Anyone. Use the /exec URL in the portal.
- * IMPORTANT: Keep existing sheet columns intact; append only.
+ * Smartcom IELTS result receiver + student roster API.
+ * Deploy as Web App: Execute as Me. Student roster is public read-only;
+ * only this receiver writes result rows. Teacher roster writes live in Admin/Code.gs.
  */
-// Verified destination spreadsheet: "Theo dõi BTVN".
-// Explicit ID works for both standalone and spreadsheet-bound Apps Script projects.
 const RESULT_SPREADSHEET_ID = '1pBSYFuiN6FNVrce1nMTUQa2INLyTrqrx4r7XWs_rVAA';
-const RESULT_RECEIVER_VERSION = '2026-11-26-v2';
-function workbook_() {return SpreadsheetApp.openById(RESULT_SPREADSHEET_ID)}
+const RESULT_RECEIVER_VERSION = '2026-12-21-roster-v1';
 const RESULT_TABS = {PRACTICE:'PRACTICE_RESULTS',TEST:'TEST_RESULTS'};
 const PRACTICE_HEADER = ['Timestamp','Họ tên','Lớp','Skill','Dạng bài','Practice ID','Điểm','Tổng','% Đúng','Thời gian','Chi tiết'];
 const TEST_HEADER = ['Timestamp','Họ tên','Lớp','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Kiểm tra điểm'];
 const INDEX_TAB = '_SC_ATTEMPT_INDEX';
-function json_(value, callback) {
-  const str = JSON.stringify(value);
-  if (callback && /^scAck_[A-Za-z0-9_]{1,80}$/.test(callback)) {
-    return ContentService.createTextOutput(callback+'('+str+');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+const CLASS_TAB = 'CLASSES';
+const STUDENT_TAB = 'STUDENTS';
+const CLASS_HEADER = ['Class ID','Mã lớp','Tên lớp','Trạng thái','Cập nhật lúc'];
+const STUDENT_HEADER = ['Student ID','Họ tên','Mã lớp','Trạng thái','Cập nhật lúc'];
+const LEGACY_CLASSES = ['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
+
+function workbook_(){return SpreadsheetApp.openById(RESULT_SPREADSHEET_ID)}
+function json_(value,callback){
+ const str=JSON.stringify(value);
+ if(callback&&/^sc(?:Ack|Roster)_[A-Za-z0-9_]{1,80}$/.test(callback))
+  return ContentService.createTextOutput(callback+'('+str+');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+ return ContentService.createTextOutput(str).setMimeType(ContentService.MimeType.JSON);
+}
+function getSheet_(ss,name,headers){
+ let sh=ss.getSheetByName(name);
+ if(!sh){sh=ss.insertSheet(name);sh.appendRow(headers)}
+ else if(sh.getLastRow()===0)sh.appendRow(headers);
+ return sh;
+}
+function makeId_(prefix){return prefix+'-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase()}
+function norm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
+function ensureRosterSheets_(ss){
+ const classes=getSheet_(ss,CLASS_TAB,CLASS_HEADER);
+ const students=getSheet_(ss,STUDENT_TAB,STUDENT_HEADER);
+ let classRows=classes.getLastRow()>1?classes.getRange(2,1,classes.getLastRow()-1,CLASS_HEADER.length).getValues():[];
+ const classCodes=new Set(classRows.map(r=>String(r[1]||'').trim().toUpperCase()).filter(Boolean));
+ const now=new Date(),newClasses=[];
+ LEGACY_CLASSES.forEach(code=>{if(!classCodes.has(code)){newClasses.push([makeId_('C'),code,code,'ACTIVE',now]);classCodes.add(code)}});
+ if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,CLASS_HEADER.length).setValues(newClasses);
+ // One-time migration: import distinct historical name/class pairs into the roster.
+ if(students.getLastRow()<=1){
+  const pairs=new Set(),rows=[];
+  [RESULT_TABS.PRACTICE,RESULT_TABS.TEST].forEach(tab=>{
+   const sh=ss.getSheetByName(tab);if(!sh||sh.getLastRow()<2)return;
+   const values=sh.getRange(2,1,sh.getLastRow()-1,Math.min(3,sh.getLastColumn())).getDisplayValues();
+   values.forEach(row=>{
+    const name=String(row[1]||'').trim().replace(/\s+/g,' '),code=String(row[2]||'').trim().toUpperCase();
+    if(!name||!code)return;
+    if(!classCodes.has(code)){rows.push(['C-'+Utilities.getUuid().slice(0,12),code,code,'ACTIVE',now]);classCodes.add(code)}
+    const k=norm_(name)+'|'+code;if(pairs.has(k))return;pairs.add(k);
+    rows.push(['S-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase(),name,code,'ACTIVE',now]);
+   });
+  });
+  // Separate class rows discovered in historical results from student rows.
+  const discoveredClasses=rows.filter(x=>String(x[0]).startsWith('C-'));
+  const discoveredStudents=rows.filter(x=>String(x[0]).startsWith('S-'));
+  if(discoveredClasses.length)classes.getRange(classes.getLastRow()+1,1,discoveredClasses.length,CLASS_HEADER.length).setValues(discoveredClasses);
+  if(discoveredStudents.length)students.getRange(students.getLastRow()+1,1,discoveredStudents.length,STUDENT_HEADER.length).setValues(discoveredStudents);
+ }
+ return {classes,students};
+}
+function activeRoster_(){
+ const ss=workbook_(),tabs=ensureRosterSheets_(ss);
+ const classRows=tabs.classes.getLastRow()>1?tabs.classes.getRange(2,1,tabs.classes.getLastRow()-1,CLASS_HEADER.length).getDisplayValues():[];
+ const studentRows=tabs.students.getLastRow()>1?tabs.students.getRange(2,1,tabs.students.getLastRow()-1,STUDENT_HEADER.length).getDisplayValues():[];
+ const classes=classRows.filter(r=>String(r[3]).toUpperCase()==='ACTIVE'&&r[1]).map(r=>({code:String(r[1]).trim(),name:String(r[2]||r[1]).trim()}));
+ const allowed=new Set(classes.map(c=>c.code.toUpperCase()));
+ const students=studentRows.filter(r=>String(r[3]).toUpperCase()==='ACTIVE'&&r[0]&&r[1]&&allowed.has(String(r[2]).trim().toUpperCase()))
+  .map(r=>({id:String(r[0]),name:String(r[1]).trim(),classCode:String(r[2]).trim()}));
+ classes.sort((a,b)=>a.code.localeCompare(b.code,'vi'));
+ students.sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+ return {classes,students};
+}
+function validateRosterStudent_(p){
+ const roster=activeRoster_();
+ const name=String(p.name||'').trim().replace(/\s+/g,' '),code=String(p.className||'').trim().toUpperCase(),studentId=String(p.studentId||'').trim();
+ if(studentId)return roster.students.some(s=>s.id===studentId&&norm_(s.name)===norm_(name)&&s.classCode.toUpperCase()===code);
+ return roster.students.filter(s=>norm_(s.name)===norm_(name)&&s.classCode.toUpperCase()===code).length===1;
+}
+function doPost(e){
+ const p=e?.parameter||{},mode=String(p.mode||'').trim().toUpperCase();
+ const supplied=String(p.attemptId||'').trim();
+ const fallback=[p.mode,p.name,p.className,p.practiceId||p.testId,p.submittedAt||'',p.score,p.total,p.durationSeconds,p.details].join('|');
+ const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,fallback,Utilities.Charset.UTF_8);
+ const legacyId=supplied||'legacy-'+digest.map(b=>('0'+(b&255).toString(16)).slice(-2)).join('').slice(0,40);
+ if(!RESULT_TABS[mode])return json_({ok:false,error:'INVALID_MODE'});
+ if(!legacyId||legacyId.length>160)return json_({ok:false,error:'MISSING_ATTEMPT_ID'});
+ if(!String(p.name||'').trim()||!String(p.className||'').trim())return json_({ok:false,error:'MISSING_STUDENT'});
+ const score=String(p.score??''),total=String(p.total??''),details=String(p.details||'{}').slice(0,48000);
+ const ss=workbook_(),lock=LockService.getScriptLock();
+ if(!lock.tryLock(20000))return json_({ok:false,error:'BUSY'});
+ try{
+  ensureRosterSheets_(ss);
+  if(!validateRosterStudent_(p))return json_({ok:false,error:'STUDENT_NOT_IN_ACTIVE_ROSTER'});
+  const index=getSheet_(ss,INDEX_TAB,['Attempt ID','Sheet','Row','Timestamp']);
+  const existing=index.createTextFinder(legacyId).matchEntireCell(true).findNext();
+  if(existing&&existing.getColumn()===1)return json_({ok:true,duplicate:true,attemptId:legacyId});
+  const now=new Date(),name=String(p.name).trim(),cls=String(p.className).trim();
+  const safeNumber=value=>value!==''&&Number.isFinite(Number(value))?Number(value):'';
+  let sheet,row;
+  if(mode==='PRACTICE'){
+   sheet=getSheet_(ss,RESULT_TABS.PRACTICE,PRACTICE_HEADER);
+   const percent=p.percent!==undefined&&p.percent!==''?safeNumber(p.percent):(Number(total)>0&&score!==''?Math.round(Number(score)/Number(total)*100):'');
+   row=[now,name,cls,String(p.skill||''),String(p.practiceType||p.activity||''),String(p.practiceId||''),safeNumber(score),safeNumber(total),percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details];
+  }else{
+   sheet=getSheet_(ss,RESULT_TABS.TEST,TEST_HEADER);
+   const percent=Number(total)>0&&score!==''?Math.round(Number(score)/Number(total)*100):'';
+   row=[now,name,cls,safeNumber(score),safeNumber(total),percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details,'Hợp lệ'];
   }
-  return ContentService.createTextOutput(str).setMimeType(ContentService.MimeType.JSON);
+  sheet.appendRow(row);const rowNo=sheet.getLastRow();index.appendRow([legacyId,sheet.getName(),rowNo,now]);SpreadsheetApp.flush();
+  return json_({ok:true,attemptId:legacyId,sheet:sheet.getName(),row:rowNo});
+ }catch(err){console.error(err);return json_({ok:false,error:'SERVER_WRITE_FAILED'})}
+ finally{lock.releaseLock()}
 }
-function getSheet_(ss, name, headers) {
-  let sheet=ss.getSheetByName(name);
-  if(!sheet) {sheet=ss.insertSheet(name);sheet.appendRow(headers);}
-  return sheet;
+function doGet(e){
+ const p=e?.parameter||{};
+ if(p.action==='roster'){
+  try{return json_({ok:true,schema:'sc-student-roster-v1',...activeRoster_()},p.callback)}
+  catch(error){console.error(error);return json_({ok:false,error:'ROSTER_UNAVAILABLE'},p.callback)}
+ }
+ if(p.action==='health'){
+  try{const book=workbook_();return json_({ok:true,service:'Smartcom IELTS result receiver',version:RESULT_RECEIVER_VERSION,ready:!!book.getSheetByName('PRACTICE_RESULTS')})}
+  catch(error){console.error(error);return json_({ok:false,error:'SHEET_UNAVAILABLE'},p.callback)}
+ }
+ if(p.action!=='status')return json_({ok:true,service:'Smartcom IELTS result receiver',version:RESULT_RECEIVER_VERSION},p.callback);
+ const id=String(p.attemptId||'').trim();if(!id)return json_({ok:false,error:'MISSING_ATTEMPT_ID'},p.callback);
+ const index=workbook_().getSheetByName(INDEX_TAB);if(!index)return json_({ok:true,recorded:false,attemptId:id},p.callback);
+ const cell=index.createTextFinder(id).matchEntireCell(true).findNext();
+ return json_({ok:true,recorded:!!(cell&&cell.getColumn()===1),attemptId:id},p.callback);
 }
-function doPost(e) {
-  const p=e?.parameter||{};
-  const mode=String(p.mode||'').trim().toUpperCase();
-  // Older exercises may not send attemptId: derive a stable best-effort key.
-  // New exercises must provide their own unique attemptId.
-  const supplied=String(p.attemptId||'').trim();
-  const fallback=[p.mode,p.name,p.className,p.practiceId||p.testId,p.submittedAt||'',p.score,p.total,p.durationSeconds,p.details].join('|');
-  const digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,fallback,Utilities.Charset.UTF_8);
-  const legacyId='legacy-'+digest.map(b=>('0'+(b&255).toString(16)).slice(-2)).join('').slice(0,40);
-  const id=supplied||legacyId;
-  if(!RESULT_TABS[mode])return json_({ok:false,error:'INVALID_MODE'});
-  if(!id||id.length>160)return json_({ok:false,error:'MISSING_ATTEMPT_ID'});
-  if(!String(p.name||'').trim()||!String(p.className||'').trim())return json_({ok:false,error:'MISSING_STUDENT'});
-  const score=String(p.score??''),total=String(p.total??'');
-  const details=String(p.details||'{}').slice(0,48000);
-  const ss=workbook_();
-  const lock=LockService.getDocumentLock()||LockService.getScriptLock();
-  if(!lock.tryLock(20000))return json_({ok:false,error:'BUSY'});
-  try {
-    const index=getSheet_(ss,INDEX_TAB,['Attempt ID','Sheet','Row','Timestamp']);
-    const existing=index.createTextFinder(id).matchEntireCell(true).findNext();
-    if(existing && existing.getColumn()===1)return json_({ok:true,duplicate:true,attemptId:id});
-    const now=new Date(),name=String(p.name).trim(),cls=String(p.className).trim();
-    const safeNumber=(value)=>value!=='' && Number.isFinite(Number(value))?Number(value):'';
-    let sheet, row;
-    if(mode==='PRACTICE') {
-      sheet=getSheet_(ss,RESULT_TABS.PRACTICE,PRACTICE_HEADER);
-      const percent=p.percent!==undefined&&p.percent!==''?safeNumber(p.percent):
-        (Number(total)>0 && score!==''?Math.round(Number(score)/Number(total)*100):'');
-      row=[now,name,cls,String(p.skill||''),String(p.practiceType||p.activity||''),
-       String(p.practiceId||''),safeNumber(score),safeNumber(total),
-       percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details];
-    } else {
-      sheet=getSheet_(ss,RESULT_TABS.TEST,TEST_HEADER);
-      const percent=Number(total)>0&&score!==''?Math.round(Number(score)/Number(total)*100):'';
-      row=[now,name,cls,safeNumber(score),safeNumber(total),
-       percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details,'Hợp lệ'];
-    }
-    sheet.appendRow(row);
-    const rowNo=sheet.getLastRow();
-    index.appendRow([id,sheet.getName(),rowNo,now]);
-    SpreadsheetApp.flush();
-    return json_({ok:true,attemptId:id,sheet:sheet.getName(),row:rowNo});
-  } catch(err) {
-    console.error(err);
-    return json_({ok:false,error:'SERVER_WRITE_FAILED'});
-  } finally {lock.releaseLock();}
-}
-function doGet(e) {
-  const p=e?.parameter||{};
-  if(p.action==='health') {
-    try{
-      const book=workbook_();
-      return json_({ok:true,service:'Smartcom IELTS result receiver',
-        version:RESULT_RECEIVER_VERSION,ready:!!book.getSheetByName('PRACTICE_RESULTS')},p.callback);
-    }catch(error){console.error(error);return json_({ok:false,error:'SHEET_UNAVAILABLE'},p.callback)}
-  }
-  if(p.action!=='status')return json_({ok:true,service:'Smartcom IELTS result receiver',version:RESULT_RECEIVER_VERSION},p.callback);
-  const id=String(p.attemptId||'').trim();
-  if(!id)return json_({ok:false,error:'MISSING_ATTEMPT_ID'},p.callback);
-  const ss=workbook_();
-  const index=ss.getSheetByName(INDEX_TAB);
-  if(!index)return json_({ok:true,recorded:false,attemptId:id},p.callback);
-  const cell=index.createTextFinder(id).matchEntireCell(true).findNext();
-  return json_({ok:true,recorded:!!(cell&&cell.getColumn()===1),attemptId:id},p.callback);
-}
+function setupRosterSheets(){const ss=workbook_();ensureRosterSheets_(ss);return 'Đã khởi tạo CLASSES và STUDENTS.'}
