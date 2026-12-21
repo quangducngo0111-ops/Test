@@ -3,80 +3,303 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f4eb">
-<title>Giới thiệu bản thân · Sketchnote</title>
+<meta name="theme-color" content="#fbf7f0">
+<title>The Day I Found My People · Sketchnote</title>
 <style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color:#342e45;background:#faf8f2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 3% 0%,#fcebd9,transparent 25%),radial-gradient(circle at 97% 10%,#e9efff,transparent 26%),#faf8f2}
-button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:10;background:#fffdf8ee;border-bottom:1px solid #eae2d5;backdrop-filter:blur(12px)}
-.head{max-width:1280px;margin:auto;min-height:62px;padding:9px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.back{font-size:13px;font-weight:850;color:#74523c;text-decoration:none}.brand{font-size:12px;font-weight:950;letter-spacing:.07em;color:#6d4c37}
-main{max-width:1280px;margin:auto;padding:24px 18px 60px}
-.hero{padding:23px 26px;border:1px solid #fff;border-radius:22px;background:linear-gradient(115deg,#fff8ec,#f6efff 58%,#eaf5f7);box-shadow:0 10px 28px #5c4b3210}
-.eyebrow{font-size:10px;font-weight:950;letter-spacing:.13em;text-transform:uppercase;color:#a36d43}
-h1{font-size:clamp(27px,3.5vw,38px);letter-spacing:-.04em;margin:7px 0 5px;color:#46334a}
-.hero p{margin:0;color:#776c79;font-size:13px;line-height:1.6}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:19px 0 14px}
-.progress-copy{font-size:12px;font-weight:850;color:#786a79}.progress{width:190px;max-width:38vw;height:8px;background:#e9e2d9;border-radius:99px;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d89a61,#8d79ce);border-radius:99px;transition:width .2s}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:9px 13px;border:1px solid #e1d3c4;border-radius:11px;background:#fffdfa;color:#755337;font-size:11px;font-weight:900}.actions button.primary{background:#7951a3;color:#fff;border-color:#7951a3}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.flip-card{display:block;position:relative;width:100%;height:340px;min-width:0;border:0;padding:0;background:transparent;perspective:1200px;text-align:left;color:inherit;appearance:none;-webkit-appearance:none}
-.card-inner{display:block;position:relative;width:100%;height:100%;transition:transform .62s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
-.flip-card.flipped .card-inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;border:1px solid #e9dfd0;border-radius:19px;background:#fffefa;box-shadow:0 8px 22px #493c2d0b;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face-front{padding:12px}
-.art-wrap{height:258px;display:grid;place-items:center;border-radius:13px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fffefa,#f6f0e5)}
-.art-wrap svg{width:100%;height:100%;display:block}
-.front-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:11px 4px 2px;color:#897d82;font-size:10px;font-weight:800}
-.front-foot span:last-child{color:#bd8050}
-.face-back{transform:rotateY(180deg);padding:20px;background:linear-gradient(145deg,#fffefa,#f9f3ff)}
-.back-kicker{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#a17c60;font-weight:950}
-.word{font-size:27px;line-height:1.1;letter-spacing:-.04em;color:#573d76;font-weight:950;margin:9px 0 8px;overflow-wrap:anywhere}
-.ipa{font-size:12px;color:#94869a;font-weight:750;margin-bottom:9px}
-.meaning{font-size:14px;line-height:1.55;color:#51445b;font-weight:850}
-.example{margin-top:16px;padding:11px 12px;background:#fff;border:1px solid #eee5f2;border-radius:11px;color:#61566a;font-size:12px;line-height:1.65}
-.example strong{display:block;font-size:9px;letter-spacing:.1em;color:#9b7a58;text-transform:uppercase;margin-bottom:4px}
-.note{margin-top:auto;padding-top:12px;font-size:10px;color:#a18d9d}
-.flip-card:focus-visible{outline:3px solid #d99b61;outline-offset:4px;border-radius:20px}
-.footer-note{margin-top:17px;font-size:11px;color:#867b84;line-height:1.6}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.flip-card{height:330px}.word{font-size:23px}.face-back{padding:16px}}
-@media(max-width:430px){main{padding:17px 11px 45px}.head{padding-inline:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.flip-card{height:305px}.face-front{padding:8px}.art-wrap{height:235px}.word{font-size:20px}.meaning{font-size:12px}.example{font-size:10.5px;padding:8px}.face-back{padding:12px}}
-@media(prefers-reduced-motion:reduce){.card-inner{transition:none}}
+:root{font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;color:#3f3548;background:#fbf8f2;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 2%,#fff0df 0,transparent 25%),radial-gradient(circle at 92% 17%,#e9efff 0,transparent 27%),#fbf8f2}
+header{position:sticky;top:0;z-index:20;background:#fffdf9eF;border-bottom:1px solid #eee5d9;backdrop-filter:blur(13px)}
+.head{max-width:1180px;min-height:64px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{color:#876044;font-size:13px;font-weight:850;text-decoration:none}
+.brand{font-size:11px;font-weight:950;letter-spacing:.14em;color:#7c604f}
+.brand span{color:#b67b55}
+main{max-width:1180px;margin:auto;padding:28px 20px 64px}
+.hero{position:relative;overflow:hidden;border:1px solid #f0e2d3;border-radius:28px;padding:34px 38px;background:linear-gradient(115deg,#fff5e9 0%,#f5f0ff 54%,#eaf6f5 100%);box-shadow:0 16px 40px #69523d0d}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:220px;height:220px;right:-65px;top:-100px;background:#f3d9bb66}
+.hero:after{width:160px;height:160px;right:145px;bottom:-125px;background:#d9d4f566}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a36d48;font-size:10px;font-weight:950;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow:before{content:"";width:24px;height:2px;background:#d5a06f;border-radius:9px}
+.hero h1{position:relative;z-index:1;margin:10px 0 8px;color:#49384b;font-size:clamp(30px,5vw,48px);letter-spacing:-.055em;line-height:1.05}
+.hero p{position:relative;z-index:1;max-width:720px;margin:0;color:#7b6c7d;font-size:14px;line-height:1.75}
+.hero-note{display:inline-flex;position:relative;z-index:1;align-items:center;gap:8px;margin-top:18px;padding:9px 13px;border:1px solid #eadccf;border-radius:999px;background:#fffaf4b8;color:#806653;font-size:11px;font-weight:850}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:23px 0 15px;padding:14px 16px;border:1px solid #eee5da;border-radius:17px;background:#fffdf9}
+.progress-block{min-width:210px}
+.progress-copy{font-size:12px;font-weight:900;color:#66566b}
+.progress-track{width:220px;max-width:48vw;height:7px;margin-top:7px;overflow:hidden;border-radius:99px;background:#eee6dc}
+.progress-track i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#e4a66b,#9d83cf);transition:width .25s}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{padding:9px 13px;border:1px solid #e7d9cb;border-radius:11px;background:#fffaf4;color:#866042;font-size:11px;font-weight:900;cursor:pointer}
+.actions button.primary{border-color:#8e6bb0;background:#8e6bb0;color:#fff}
+.actions button:hover{transform:translateY(-1px)}
+.story{display:grid;gap:18px}
+.scene{display:grid;grid-template-columns:minmax(280px,.92fr) minmax(0,1.08fr);gap:25px;align-items:center;padding:19px;border:1px solid #eee4d8;border-radius:24px;background:#fffefa;box-shadow:0 10px 28px #65503a0a}
+.scene:nth-child(even){grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr)}
+.scene:nth-child(even) .art{order:2}
+.art{position:relative;overflow:hidden;min-width:0;border:1px solid #e8dfd8;border-radius:18px;background:#f8f1e9}
+.art svg{display:block;width:100%;height:auto;aspect-ratio:1.48}
+.scene-copy{padding:8px 9px}
+.scene-number{display:inline-flex;align-items:center;gap:7px;color:#b17a51;font-size:10px;font-weight:950;letter-spacing:.13em;text-transform:uppercase}
+.scene-number:before{content:"";width:7px;height:7px;border-radius:50%;background:#e0aa75;box-shadow:0 0 0 4px #f8eadb}
+.scene h2{margin:8px 0 10px;color:#4e3c50;font-size:clamp(21px,2.5vw,27px);letter-spacing:-.035em}
+.scene p{margin:0 0 11px;color:#5c5262;font-size:14px;line-height:2.05}
+.scene p:last-child{margin-bottom:0}
+.word-flash{position:relative;display:inline-block;vertical-align:middle;width:116px;height:43px;margin:0 3px;padding:0;border:0;border-radius:9px;background:transparent;cursor:pointer;perspective:700px;transform:translateY(-1px)}
+.flash-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.2,.75,.2,1)}
+.word-flash.is-flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e3d3c1;border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 8px #71584212}
+.flash-front{gap:7px;background:linear-gradient(135deg,#fff5e7,#f4efff);color:#906f9a}
+.flash-front b{display:grid;width:22px;height:22px;place-items:center;border-radius:7px;background:#fff;border:1px solid #e8d8ec;font-size:15px;color:#9771a3}
+.flash-front small{font-size:9px;font-weight:950;letter-spacing:.05em}
+.flash-back{transform:rotateY(180deg);flex-direction:column;gap:2px;padding:3px 5px;background:linear-gradient(135deg,#fffaf1,#f6efff);border-color:#cdb8db}
+.flash-back strong{color:#684783;font-size:13px;line-height:1.15;font-weight:950}
+.flash-back small{color:#927e9b;font-size:8px;line-height:1.1;font-weight:750}
+.flash-back em{max-width:100%;overflow:hidden;color:#65556d;font-size:8px;line-height:1.15;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.word-flash:focus-visible{outline:3px solid #d9a26f;outline-offset:3px;border-radius:11px}
+.scene-tag{display:inline-flex;margin-top:5px;padding:6px 9px;border-radius:999px;background:#f8f0e6;color:#947456;font-size:10px;font-weight:850}
+.story-ending{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:18px;padding:20px 22px;border:1px dashed #dccdbb;border-radius:20px;background:#fffaf2}
+.story-ending strong{display:block;margin-bottom:5px;color:#59445e;font-size:16px}
+.story-ending p{margin:0;color:#7d6f7e;font-size:13px;line-height:1.7}
+.ending-icon{display:grid;width:58px;height:58px;place-items:center;border-radius:18px;background:#f3e8fa;font-size:29px}
+.tip{margin-top:14px;padding:13px 16px;border-radius:14px;background:#f3eff9;color:#6b5c77;font-size:11px;line-height:1.7}
+@media(max-width:760px){
+ main{padding:18px 12px 46px}.head{padding-inline:13px}.hero{padding:25px 22px;border-radius:22px}
+ .scene,.scene:nth-child(even){grid-template-columns:1fr;gap:14px;padding:13px;border-radius:20px}
+ .scene:nth-child(even) .art{order:0}.scene-copy{padding:5px 4px 7px}
+ .scene h2{font-size:22px}.scene p{font-size:13px;line-height:2}
+ .toolbar{padding:12px}.progress-block{min-width:165px}.actions button{font-size:10px;padding:8px 10px}
+ .word-flash{width:105px;height:41px}.story-ending{grid-template-columns:1fr auto}
+}
+@media(max-width:390px){.word-flash{width:96px;height:39px}.flash-back strong{font-size:12px}.scene p{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.flash-inner{transition:none}.actions button:hover{transform:none}}
 </style>
 </head>
 <body>
-<header><div class="head"><a class="back" href="../">← Danh sách chủ đề</a><div class="brand">SKETCHNOTE · 01</div></div></header>
+<header><div class="head"><a class="back" href="../">← Danh sách chủ đề</a><div class="brand"><span>SKETCHNOTE</span> · STORY 01</div></div></header>
 <main>
-<section class="hero"><div class="eyebrow">Topic 01 · Introducing yourself</div><h1>Giới thiệu bản thân</h1><p>Quan sát tranh minh họa để đoán tính từ mô tả tính cách. Bấm vào từng thẻ để lật mặt sau, xem từ tiếng Anh, nghĩa và câu ví dụ.</p></section>
-<div class="toolbar"><div><div id="progressCopy" class="progress-copy">Đã khám phá 0/8 từ</div><div class="progress"><i id="progressBar"></i></div></div><div class="actions"><button id="reset">↺ Lật lại tất cả</button><button id="showAll" class="primary">Lật tất cả thẻ</button></div></div>
-<section class="cards" id="cards" aria-label="Thẻ từ vựng Sketchnote"></section>
-<p class="footer-note">Ghi nhớ: <b>boring</b> mô tả người/vật gây nhàm chán; <b>bored</b> mô tả cảm giác chán của người trải nghiệm. Ví dụ: “I am boring” ≠ “I am bored”.</p>
+<section class="hero">
+ <div class="eyebrow">A little story · 8 hidden words</div>
+ <h1>The Day I Found My People</h1>
+ <p>Một câu chuyện ngắn về cậu học sinh có những ngày đến trường giống hệt nhau, cho đến khi gặp những người bạn mới. Đọc câu chuyện, quan sát tranh và lật từng thẻ để khám phá từ vựng.</p>
+ <div class="hero-note">✦ Đọc trước · Đoán nghĩa · Lật thẻ để kiểm tra</div>
+</section>
+
+<div class="toolbar">
+ <div class="progress-block"><div class="progress-copy" id="progressCopy">Đã khám phá 0/8 từ</div><div class="progress-track"><i id="progressBar"></i></div></div>
+ <div class="actions">
+  <button type="button" id="hideAll">Úp tất cả</button>
+  <button type="button" id="showAll" class="primary">Lật tất cả</button>
+  <button type="button" id="resetProgress">↺ Học lại</button>
+ </div>
+</div>
+
+<section class="story" aria-label="The Day I Found My People">
+ <article class="scene">
+  <div class="art">
+   <svg viewBox="0 0 460 310" role="img" aria-label="Cậu học sinh ngồi một mình bên bàn học vào buổi sáng">
+    <defs>
+     <linearGradient id="room1" x2="1" y2="1"><stop stop-color="#fff1dc"/><stop offset="1" stop-color="#f3eafa"/></linearGradient>
+     <linearGradient id="shirt1" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e3f0"/></linearGradient>
+    </defs>
+    <rect width="460" height="310" fill="url(#room1)"/>
+    <circle cx="390" cy="54" r="28" fill="#f8cf7b" opacity=".9"/>
+    <path d="M0 226Q130 205 236 227T460 216V310H0Z" fill="#e7d7c9"/>
+    <rect x="28" y="30" width="124" height="116" rx="11" fill="#fffaf0" stroke="#d7c8bc" stroke-width="5"/>
+    <path d="M90 32V145M30 88H151" stroke="#d7c8bc" stroke-width="5"/>
+    <path d="M40 124Q76 90 137 125" fill="none" stroke="#e9bd82" stroke-width="5"/>
+    <circle cx="214" cy="74" r="30" fill="#fffdf8" stroke="#9b7e6a" stroke-width="5"/>
+    <path d="M214 50V75L231 86" fill="none" stroke="#9b7e6a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M190 35l-7-12M239 33l7-12M177 74h-14M252 74h14" stroke="#d49b59" stroke-width="4" stroke-linecap="round"/>
+    <rect x="76" y="218" width="310" height="21" rx="7" fill="#b98059"/>
+    <path d="M98 239v60m270-60v60" stroke="#9e6a4c" stroke-width="11" stroke-linecap="round"/>
+    <rect x="299" y="187" width="66" height="29" rx="4" fill="#e8c98d" stroke="#a67f61" stroke-width="3"/>
+    <path d="M307 196h49m-49 8h38" stroke="#b58e6d" stroke-width="3"/>
+    <path d="M168 204q-4-38 24-56q24-14 51 3q22 17 19 54l-14 27h-66z" fill="#443b4c"/>
+    <path d="M178 166q-3-41 33-52q36-7 52 24q8 19-2 47q-16-19-31-22q-28 16-52 3z" fill="#302c3b"/>
+    <ellipse cx="216" cy="177" rx="39" ry="45" fill="#f4c9a9"/>
+    <path d="M181 169q9-43 43-43q23 0 38 23q-25-7-43 7q-18 12-38 13z" fill="#302c3b"/>
+    <path d="M190 179q9 7 17 0m19 0q9 7 17 0" stroke="#4d4050" stroke-width="4" stroke-linecap="round"/>
+    <path d="M203 198q12 8 23 0" stroke="#ba7a79" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M191 191l7 4m37-4l-7 4" stroke="#e9a0a0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M174 226q38-34 84 0l14 63H158z" fill="url(#shirt1)" stroke="#8395b1" stroke-width="3"/>
+    <path d="M211 223l8 20l9-20" fill="#fff" stroke="#b7c5d5" stroke-width="3"/>
+    <path d="M221 244l-5 28l11 12l9-12l-7-28" fill="#8a6d9f"/>
+    <path d="M150 218q-18-20-32-4q-8 13 9 27l32 15m113-36q18-20 32-4q8 13-9 27l-31 15" fill="#f4c9a9" stroke="#c99583" stroke-width="3"/>
+    <path d="M105 186q-11-10-2-21m14 14q-6-14 5-19" fill="none" stroke="#a58bb0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M340 120q8-10 16 0q9-10 16 0q0 14-16 22q-16-8-16-22z" fill="#efb9b9" opacity=".75"/>
+   </svg>
+  </div>
+  <div class="scene-copy">
+   <div class="scene-number">Chapter 01 · 6:00 a.m.</div>
+   <h2>Same Old Morning</h2>
+   <p>For a long time, I thought I was <button class="word-flash" type="button" data-word="boring" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>boring</strong><small>/ˈbɔː.rɪŋ/</small><em>nhàm chán, tẻ nhạt</em></span></span></button>. My weekdays were always the same: I woke up at 6 a.m., went to school, finished my homework and went straight home.</p>
+   <span class="scene-tag">A familiar routine · Một thói quen quen thuộc</span>
+  </div>
+ </article>
+
+ <article class="scene">
+  <div class="art">
+   <svg viewBox="0 0 460 310" role="img" aria-label="Một cô bạn tóc hồng vui vẻ làm quen với cậu học sinh nhút nhát">
+    <defs><linearGradient id="hall2" x2="1" y2="1"><stop stop-color="#e8f1ff"/><stop offset="1" stop-color="#fff0e6"/></linearGradient></defs>
+    <rect width="460" height="310" fill="url(#hall2)"/>
+    <path d="M0 238L230 204L460 238V310H0Z" fill="#d9d2d1"/>
+    <path d="M0 0H460V44H0Z" fill="#fff9f3"/>
+    <rect x="28" y="64" width="103" height="139" rx="9" fill="#fffaf3" stroke="#c6d4e6" stroke-width="5"/>
+    <path d="M80 66V203M30 130H130" stroke="#c6d4e6" stroke-width="4"/>
+    <rect x="330" y="60" width="100" height="150" rx="9" fill="#f7e9de" stroke="#d5c4b9" stroke-width="5"/>
+    <path d="M354 60v150m26-150v150m25-150v150" stroke="#ddc9b8" stroke-width="2" opacity=".6"/>
+    <path d="M185 207q-10-48 19-75q26-22 56 4q17 17 12 69l-13 25h-70z" fill="#3d3748"/>
+    <ellipse cx="228" cy="144" rx="38" ry="44" fill="#f3c7aa"/>
+    <path d="M190 141q-3-50 37-57q35 2 47 38q-21-11-37-6q-23 27-47 25z" fill="#342d3c"/>
+    <path d="M202 148q8 7 15 0m20 0q8 7 15 0" stroke="#4e4050" stroke-width="4" stroke-linecap="round"/>
+    <path d="M216 167q10-6 19 0" stroke="#bb8280" stroke-width="3" fill="none"/>
+    <path d="M203 161l-7 3m52-3l-7 3" stroke="#eaa0a2" stroke-width="5" stroke-linecap="round"/>
+    <path d="M187 215q42-31 83 0l16 79H169z" fill="#6f86b8" stroke="#53688f" stroke-width="3"/>
+    <path d="M204 217l24 25l24-25" fill="#fff" stroke="#d0d5e2" stroke-width="3"/>
+    <path d="M278 206q8-61 44-68q37 0 47 47l-4 42h-88z" fill="#b96c91"/>
+    <ellipse cx="327" cy="143" rx="37" ry="43" fill="#f4c6aa"/>
+    <path d="M288 145q-10-46 26-63q43-12 54 37q-18-15-34-13q-20 25-46 39z" fill="#d87fae"/>
+    <path d="M293 102q-22 28-12 78l-14-10q-9-54 20-84" fill="#e99ac1"/>
+    <path d="M314 148q8-9 16 0m17 0q8-9 16 0" stroke="#59465a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M325 168q12 13 25 0" stroke="#b96b7a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M310 162l-7 4m48-4l7 4" stroke="#e9959d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M288 220q41-36 81 0l12 74h-110z" fill="#f1b98d" stroke="#c58d70" stroke-width="3"/>
+    <path d="M285 221q-28 5-36-20m123 18q21-3 28-18" fill="none" stroke="#f4c6aa" stroke-width="12" stroke-linecap="round"/>
+    <path d="M269 188q-8-21-1-34" fill="none" stroke="#f4c6aa" stroke-width="12" stroke-linecap="round"/>
+    <path d="M257 149q-4-22 12-24q17 3 14 22" fill="#f4c6aa" stroke="#c99583" stroke-width="3"/>
+    <path d="M366 75q13-13 26 0q13-13 25 0q0 19-25 32q-26-13-26-32z" fill="#f4b6c8"/>
+    <path d="M154 82l5 12l12 4l-12 4l-5 12l-5-12l-12-4l12-4z" fill="#efc16e"/>
+    <circle cx="414" cy="40" r="6" fill="#e9ad83"/><circle cx="160" cy="45" r="5" fill="#a5acd9"/>
+   </svg>
+  </div>
+  <div class="scene-copy">
+   <div class="scene-number">Chapter 02 · Break time</div>
+   <h2>A Hello at Break Time</h2>
+   <p>On the first day of the new term, I felt <button class="word-flash" type="button" data-word="shy" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>shy</strong><small>/ʃaɪ/</small><em>nhút nhát, e dè</em></span></span></button> and sat alone during break. Then Mia, an <button class="word-flash" type="button" data-word="outgoing" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>outgoing</strong><small>/ˌaʊtˈɡəʊ.ɪŋ/</small><em>hướng ngoại, cởi mở</em></span></span></button> girl from my class, came over, smiled and invited me to join her group.</p>
+   <span class="scene-tag">A new friendship begins · Một tình bạn mới bắt đầu</span>
+  </div>
+ </article>
+
+ <article class="scene">
+  <div class="art">
+   <svg viewBox="0 0 460 310" role="img" aria-label="Nhóm bạn trò chuyện vui vẻ trong lớp cùng cô giáo thân thiện">
+    <defs><linearGradient id="class3" x2="0" y2="1"><stop stop-color="#fff4e7"/><stop offset="1" stop-color="#e9f3f1"/></linearGradient></defs>
+    <rect width="460" height="310" fill="url(#class3)"/>
+    <rect x="18" y="24" width="150" height="81" rx="10" fill="#e3f0ed" stroke="#c8dcd6" stroke-width="4"/>
+    <path d="M36 48h110M36 68h78M36 87h92" stroke="#a3bfb7" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 245q125-30 240 0t220-5v70H0z" fill="#ded4c9"/>
+    <rect x="50" y="213" width="360" height="16" rx="8" fill="#ad805e"/>
+    <path d="M72 228v68m316-68v68" stroke="#97704f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M120 203q-4-36 20-56q25-16 50 6q16 16 12 48l-12 21h-61z" fill="#a96f4d"/>
+    <ellipse cx="154" cy="158" rx="30" ry="35" fill="#f2c6a5"/>
+    <path d="M124 154q-1-39 34-48q33 8 35 42q-21-12-35-4q-17 14-34 10z" fill="#493832"/>
+    <path d="M139 159q7-7 13 0m16 0q7-7 13 0" stroke="#50404a" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M150 176q9 9 18 0" stroke="#b86e73" stroke-width="3" fill="none"/>
+    <path d="M115 216q38-29 77 0l12 48h-102z" fill="#91a8c8"/>
+    <path d="M252 198q-5-39 22-56q30-18 54 10q11 18 7 45l-13 25h-60z" fill="#e3b47e"/>
+    <ellipse cx="284" cy="151" rx="31" ry="36" fill="#f2c7a8"/>
+    <path d="M252 148q-1-45 36-51q29 6 38 34q-20-10-34-4q-17 16-40 21z" fill="#665044"/>
+    <path d="M269 154q7-7 14 0m17 0q7-7 14 0" stroke="#534453" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M277 171q14 16 27 0" stroke="#b55f69" stroke-width="4" fill="none"/>
+    <path d="M246 217q39-32 78 0l14 48h-109z" fill="#e8a78f"/>
+    <path d="M184 239q-8-26 17-34q24 7 21 29" fill="#f2c7a8" stroke="#c18e78" stroke-width="3"/>
+    <path d="M185 242q9-21 28-8" fill="none" stroke="#665044" stroke-width="8"/>
+    <path d="M203 221q20-13 37 1" stroke="#f2c7a8" stroke-width="11" stroke-linecap="round"/>
+    <path d="M345 55q13-13 26 0q13-13 26 0q0 18-26 32q-26-14-26-32z" fill="#f6c3c2"/>
+    <path d="M361 69l6 6l13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="224" cy="52" r="6" fill="#e4ad72"/><circle cx="248" cy="35" r="4" fill="#94afcd"/>
+    <path d="M330 110q10-15 21-2m-18 15q12-13 23 0" fill="none" stroke="#c09bc3" stroke-width="3" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <div class="scene-copy">
+   <div class="scene-number">Chapter 03 · Lunch time</div>
+   <h2>The Lunch Table</h2>
+   <p>Mia introduced me to Leo, who was incredibly <button class="word-flash" type="button" data-word="talkative" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>talkative</strong><small>/ˈtɔː.kə.tɪv/</small><em>hay nói, thích trò chuyện</em></span></span></button>. He could turn a simple hello into a ten-minute story. Luckily, our teacher was <button class="word-flash" type="button" data-word="easy-going" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>easy-going</strong><small>/ˌiː.ziˈɡəʊ.ɪŋ/</small><em>thoải mái, dễ tính</em></span></span></button>, so everyone felt comfortable sharing ideas.</p>
+   <span class="scene-tag">A friendly classroom · Một lớp học thân thiện</span>
+  </div>
+ </article>
+
+ <article class="scene">
+  <div class="art">
+   <svg viewBox="0 0 460 310" role="img" aria-label="Các bạn học sinh chuẩn bị gian hàng lễ hội trường học và thuyết trình">
+    <defs><linearGradient id="fest4" x2="1" y2="1"><stop stop-color="#fff0df"/><stop offset=".55" stop-color="#f5eaff"/><stop offset="1" stop-color="#e4f2f3"/></linearGradient></defs>
+    <rect width="460" height="310" fill="url(#fest4)"/>
+    <path d="M0 235Q120 211 228 239T460 228V310H0Z" fill="#e4d7cf"/>
+    <path d="M36 49q18-35 36 0q18-35 36 0q18-35 36 0" fill="none" stroke="#e5a66d" stroke-width="5"/>
+    <path d="M38 50v35m36-35v35m36-35v35m36-35v35" stroke="#e5a66d" stroke-width="3"/>
+    <path d="M40 83l28 25l28-25l28 25l28-25" fill="#f1c9a5" stroke="#c88d68" stroke-width="2"/>
+    <path d="M66 120q5-26 35-31q28 7 34 31" fill="#a4b5d8"/>
+    <rect x="38" y="190" width="150" height="20" rx="7" fill="#bf8e68"/>
+    <rect x="51" y="149" width="123" height="42" rx="6" fill="#fff9ec" stroke="#d9b98c" stroke-width="3"/>
+    <path d="M63 160h98m-98 12h73" stroke="#d4b38b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M196 215q-4-43 22-64q25-17 52 5q17 18 10 52l-12 25h-62z" fill="#403849"/>
+    <ellipse cx="239" cy="157" rx="34" ry="39" fill="#f2c6a8"/>
+    <path d="M205 153q-2-45 35-54q34 5 43 39q-20-12-38-5q-18 16-40 20z" fill="#342d3c"/>
+    <path d="M219 156q8-7 15 0m19 0q8-7 15 0" stroke="#51414d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M229 177q11 8 21-1" stroke="#b66d73" stroke-width="3" fill="none"/>
+    <path d="M195 217q44-34 90 0l18 78H177z" fill="#6f84b2" stroke="#536891" stroke-width="3"/>
+    <path d="M226 218l13 23l13-23" fill="#fff" stroke="#c2cbd9" stroke-width="3"/>
+    <path d="M247 225l46-54" stroke="#a57851" stroke-width="5" stroke-linecap="round"/>
+    <rect x="287" y="157" width="35" height="17" rx="7" transform="rotate(-49 287 157)" fill="#f4d28e" stroke="#b58a61" stroke-width="2"/>
+    <path d="M320 205q-4-37 20-51q28-14 48 11q13 17 7 44l-9 20h-55z" fill="#b36e8c"/>
+    <ellipse cx="356" cy="164" rx="30" ry="34" fill="#f3c7aa"/>
+    <path d="M326 155q-1-38 32-47q28 7 33 39q-21-12-39-3q-13 13-26 11z" fill="#d78db1"/>
+    <path d="M340 165q7-6 13 0m15 0q7-6 13 0" stroke="#554453" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M348 181q9 9 18 0" stroke="#b86e78" stroke-width="3" fill="none"/>
+    <path d="M324 219q34-26 70 0l12 52h-93z" fill="#d9a18b"/>
+    <path d="M401 146l7-13m-7 13l13-6" stroke="#e3ad66" stroke-width="4" stroke-linecap="round"/>
+    <path d="M300 66l8-17l8 17l17 8l-17 7l-8 17l-8-17l-17-7z" fill="#f2c36f"/>
+    <path d="M383 42q10-10 20 0q10-10 20 0q0 14-20 24q-20-10-20-24z" fill="#f4c0c8"/>
+    <circle cx="181" cy="92" r="6" fill="#9f9ad2"/><circle cx="421" cy="107" r="5" fill="#e8ad76"/>
+   </svg>
+  </div>
+  <div class="scene-copy">
+   <div class="scene-number">Chapter 04 · School festival</div>
+   <h2>A Project to Remember</h2>
+   <p>Our group began preparing for the school festival. Ben was <button class="word-flash" type="button" data-word="hardworking" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>hardworking</strong><small>/ˌhɑːdˈwɜː.kɪŋ/</small><em>chăm chỉ, siêng năng</em></span></span></button> and always finished his tasks early. I suggested a <button class="word-flash" type="button" data-word="creative" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>creative</strong><small>/kriˈeɪ.tɪv/</small><em>sáng tạo, nhiều ý tưởng</em></span></span></button> photo booth with a starry-night background.</p>
+   <p>On the festival day, I was nervous, but I was <button class="word-flash" type="button" data-word="adventurous" aria-label="Lật thẻ từ vựng"><span class="flash-inner"><span class="flash-face flash-front"><b>?</b><small>FLIP ME</small></span><span class="flash-face flash-back"><strong>adventurous</strong><small>/ədˈven.tʃər.əs/</small><em>ưa phiêu lưu, thích khám phá</em></span></span></button> enough to present our idea to the whole school. Everyone cheered. I realised that life becomes more interesting when we dare to try something new.</p>
+   <span class="scene-tag">A little courage · Một chút can đảm</span>
+  </div>
+ </article>
+</section>
+
+<section class="story-ending">
+ <div><strong>And that was the beginning of a new chapter.</strong><p>I didn't become a different person overnight. I simply found friends who helped me feel comfortable enough to show who I really was.</p></div>
+ <div class="ending-icon" aria-hidden="true">🌟</div>
+</section>
+<div class="tip">💡 Mẹo học: Hãy đoán từ dựa vào ngữ cảnh trước khi lật thẻ. Khi thẻ mở ra, đọc to từ mới và thử đặt một câu đúng với bản thân.</div>
 </main>
 <script>
 'use strict';
-const items=[
-{ id:'boring',word:'boring',ipa:'/ˈbɔː.rɪŋ/',meaning:'nhàm chán, tẻ nhạt (gây cảm giác buồn chán)',example:'I can be a boring person when I only talk about work.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một người ngáp khi đọc sách, bên cạnh là chiếc đồng hồ"><g stroke="#534943" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 42q-8-12 2-19q9-7 17 2q5-13 18-8q12 5 5 17"/><circle cx="213" cy="38" r="23" fill="#fff4d8"/><path d="M213 20v18l12 7"/><path d="M49 164q4-36 38-43l39 8q22 18 19 54H44z" fill="#82a8d0"/><path d="M71 105q-5-23 12-39q20-19 42 1q14 15 4 40l-20 19-31-5z" fill="#c58a59"/><path d="M76 83q12-22 40-17q14 3 17 19q-11-8-21-9q-18 8-36 7z" fill="#634835"/><path d="M88 100q8-8 15 0m13-2q8-8 15 0" /><path d="M101 112q10-3 17 3q-4 15-13 15q-9-3-4-18z" fill="#b95e58"/><path d="M83 149q20 12 43 0"/><path d="M25 185h80m-75-9h72" stroke="#ac8a60"/><path d="M174 78q-8-9 2-15q10-7 16 4q9-8 17 1q9 10-2 16"/><path d="M189 91q-9 11 2 16q10 4 15-6" stroke="#d9a35e"/></g><path d="M31 131q-8-13 1-20" stroke="#7c82b8" stroke-width="3" fill="none"/></svg>'},
-{ id:'outgoing',word:'outgoing',ipa:'/ˌaʊtˈɡəʊ.ɪŋ/',meaning:'hướng ngoại, cởi mở và thích giao tiếp',example:'I’m quite outgoing, so I enjoy meeting new people.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một nhóm bạn đang trò chuyện vui vẻ"><g stroke="#554a45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 73q-4-28 23-35q30-3 35 26l-3 37H36z" fill="#d59b6e"/><path d="M31 66q16-37 48-20l10 19q-24-11-42 3" fill="#664735"/><path d="M21 166q4-43 34-49q31 5 36 49" fill="#79a6d6"/><path d="M99 76q-3-33 27-39q30 2 31 36l-8 34h-43z" fill="#e4b07b"/><path d="M98 67q15-43 49-25q15 9 12 31q-13-17-29-17q-15 12-32 11" fill="#5e4037"/><path d="M91 165q5-48 39-48q35 0 40 48" fill="#f0b9a2"/><path d="M177 78q0-28 25-32q26 5 28 31l-6 30h-42z" fill="#a86e4d"/><path d="M176 67q11-31 38-17l13 20q-20-8-51-3" fill="#523b31"/><path d="M172 166q6-47 32-48q31 4 39 48" fill="#8abf9a"/></g><g fill="#fff9dc" stroke="#d69a53" stroke-width="3"><path d="M13 13q0-10 13-10h57q13 0 13 11v17q0 11-13 11H55l-12 10 2-10H26q-13 0-13-11z"/><path d="M144 7q0-7 11-7h63q11 0 11 10v16q0 10-11 10h-24l-11 11 1-11h-29q-11 0-11-10z"/></g><g fill="#d78c46"><path d="M42 24l6-7 6 7-6 7zM191 20l4-9 4 9 9 4-9 4-4 9-4-9-9-4z"/></g></svg>'},
-{ id:'shy',word:'shy',ipa:'/ʃaɪ/',meaning:'nhút nhát, e dè, thiếu tự tin khi giao tiếp',example:'I was shy when I first met my classmates.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một cô gái ngượng ngùng, lấy tay che một phần khuôn mặt"><g stroke="#594a48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M45 179q2-42 45-53q42 8 48 53" fill="#d9a2c1"/><path d="M69 108q-8-37 14-58q30-25 57 8q11 25 0 55l-22 30-38-5z" fill="#553a35"/><path d="M76 77q-6-34 27-39q30-4 43 23q-23-16-40-8q-14 19-30 24" fill="#493331"/><path d="M83 96q8 5 16 0m23 0q8 5 16 0" fill="none"/><path d="M100 112q13 8 25 0" fill="none"/><path d="M82 102q-18-11-27 10q-6 17 8 26q13 2 25-17z" fill="#f1c28f"/><path d="M125 102q17-10 25 9q6 17-8 28q-13 1-23-17z" fill="#f1c28f"/><path d="M59 119q12 8 19 21m55-22q-11 8-18 22" fill="none"/><path d="M89 110q6 5 12 0m25 0q-6 5-12 0" stroke="#d87e7e"/><path d="M33 34q-15 2-12 15m193-17q12 4 6 17" stroke="#d6a0ba"/></g><g fill="#e98a99"><circle cx="82" cy="112" r="5"/><circle cx="138" cy="112" r="5"/></g><path d="M184 52q18-18 36 0" stroke="#d6a0ba" stroke-width="3" fill="none"/></svg>'},
-{ id:'talkative',word:'talkative',ipa:'/ˈtɔː.kə.tɪv/',meaning:'hay nói, thích trò chuyện, nói nhiều',example:'My friends say I’m talkative when I feel comfortable.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một người nói chuyện hào hứng với nhiều bong bóng hội thoại"><g stroke="#554943" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M56 160q5-47 49-53q45 4 51 53" fill="#75a7a0"/><path d="M74 93q-7-32 17-50q29-18 49 9q14 21 1 49l-26 24-32-7z" fill="#c58e5e"/><path d="M75 68q9-37 48-28q16 4 23 24q-17-12-31-9q-19 17-40 13" fill="#594033"/><path d="M88 87q8-8 16 0m20 0q8-8 16 0" fill="none"/><path d="M105 100q14-15 29 0q-7 20-17 18q-9 0-12-18z" fill="#a64f50"/><path d="M78 138q32 17 63 0" fill="none"/></g><g fill="#fff9df" stroke="#d79a52" stroke-width="3"><path d="M6 14q0-11 12-11h59q12 0 12 11v20q0 11-12 11H48L34 57l2-12H18Q6 45 6 34z"/><path d="M151 12q0-10 12-10h80q12 0 12 10v22q0 10-12 10h-32l-11 12 1-12h-38q-12 0-12-10z"/><path d="M164 105q0-10 11-10h68q11 0 11 10v18q0 10-11 10h-25l-11 11 1-11h-33q-11 0-11-10z"/></g><g stroke="#c78d4c" stroke-width="3" stroke-linecap="round"><path d="M25 26h41M25 35h27M169 23h62M169 32h36M179 114h43"/></g><g fill="#e8ad4f"><path d="M119 23l5-12 5 12 12 5-12 5-5 12-5-12-12-5z"/><circle cx="238" cy="76" r="5"/><circle cx="27" cy="90" r="4"/></g></svg>'},
-{ id:'easy-going',word:'easy-going',ipa:'/ˌiː.ziˈɡəʊ.ɪŋ/',meaning:'thoải mái, dễ tính, không dễ bị làm phiền',example:'I’m easy-going and don’t get upset easily.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một người nằm thư giãn trên võng dưới tán cây"><g stroke="#5a5945" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 35q15 20 25 45M240 28q-17 23-27 50" stroke="#7b9b65"/><path d="M32 77q17-28 32-5q13-22 28 3q14-24 29 1" stroke="#83a66d"/><path d="M170 74q17-27 33-5q14-21 29 2" stroke="#83a66d"/><path d="M45 72q72 99 170 2" stroke="#b77e59" stroke-width="7"/><path d="M51 81q61 75 156 5" stroke="#f0d1a4" stroke-width="7"/><path d="M111 116q5-22 31-23q24 5 27 24q-3 13-26 16q-23 0-32-17z" fill="#c58d5e"/><path d="M111 105q12-25 35-15q16 7 22 22q-22-10-35-5" fill="#594336"/><path d="M128 116q8 4 15 0" stroke="#4d4037"/><path d="M120 133q-15 10-31 4m73-5q15 10 29 4" stroke="#c58d5e"/><circle cx="214" cy="37" r="19" fill="#f5ca62" stroke="#d89d4b"/><path d="M215 6v10m0 42v9m-30-30h-10m69 0h-10" stroke="#d5a34f"/></g></svg>'},
-{ id:'hardworking',word:'hardworking',ipa:'/ˌhɑːdˈwɜː.kɪŋ/',meaning:'chăm chỉ, siêng năng và luôn nỗ lực làm việc',example:'I’m hardworking and always finish my tasks on time.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một học sinh chăm chú viết bài bên chồng sách và đồng hồ"><g stroke="#554a45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 170h218" stroke="#9b7958"/><path d="M59 143q4-38 37-43q34 4 38 43" fill="#7291bb"/><path d="M71 92q-4-28 20-43q30-17 48 12q8 19-2 38l-22 20-32-9z" fill="#c58d5e"/><path d="M74 68q8-27 38-24q20 4 28 24q-22-13-38-5q-15 11-28 5" fill="#543a31"/><path d="M84 82l10-3m23 0l10 3m-30 17q8-5 16 0" fill="none"/><path d="M111 118l41 22" stroke="#c58d5e"/><path d="M120 153l38-12l34 19l-39 13z" fill="#fff6e1"/><path d="M156 160l36-9v14l-36 9z" fill="#edc878"/><path d="M27 159l26-8v16l-26 8z" fill="#8aa9ca"/><path d="M27 150l26-8v9l-26 8z" fill="#e7b86a"/><circle cx="210" cy="47" r="25" fill="#fff1cf"/><path d="M210 29v19l12 7" fill="none"/><path d="M184 47h-8m68 0h-8m-26-26v-8m0 70v-8" fill="none" stroke="#d3a052"/></g><path d="M138 130l14 18" stroke="#755d45" stroke-width="4" stroke-linecap="round"/></svg>'},
-{ id:'creative',word:'creative',ipa:'/kriˈeɪ.tɪv/',meaning:'sáng tạo, có nhiều ý tưởng mới và độc đáo',example:'I enjoy finding creative ways to solve problems.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một người vẽ tranh với bảng màu, cọ vẽ và bóng đèn ý tưởng"><g stroke="#594b45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M45 162q8-47 48-51q43 3 49 51" fill="#88b7a5"/><path d="M68 101q-4-29 19-48q28-18 49 8q12 22-2 47l-24 17-31-7z" fill="#c58f61"/><path d="M69 72q9-30 40-27q20 2 30 24q-21-12-38-5q-17 12-32 8" fill="#593c33"/><path d="M84 91q8-6 15 0m20-1q8-6 15 0" fill="none"/><path d="M100 108q9 4 17-2" fill="none"/><path d="M143 134l31-50" stroke="#9c6a46" stroke-width="7"/><path d="M164 88l13-22" stroke="#e19b51" stroke-width="5"/><path d="M150 170q-9-25 18-34q25-8 39 9q5 20-16 27q-21 10-41-2z" fill="#fff1d1"/><circle cx="162" cy="154" r="6" fill="#e67d70" stroke="none"/><circle cx="181" cy="149" r="6" fill="#e2bd58" stroke="none"/><circle cx="195" cy="161" r="6" fill="#78a7d8" stroke="none"/><path d="M177 35q-4-25 17-29q22 5 16 27l-10 13v12h-16V46z" fill="#fff0b4"/><path d="M184 55h17m-15 8h13" fill="none"/><path d="M188 20q7 10 13 0" stroke="#dba146"/><path d="M30 35l8-8m-5 25l-11 3m177 73l8-9m-4 22l13 1" fill="none" stroke="#d8a34e"/></g><path d="M191 46l-4-8m9 8l4-8" stroke="#d59a4a" stroke-width="3" stroke-linecap="round"/></svg>'},
-{ id:'adventurous',word:'adventurous',ipa:'/ədˈven.tʃər.əs/',meaning:'ưa phiêu lưu, thích khám phá và thử trải nghiệm mới',example:'I’m adventurous and love trying new activities.',art:'<svg viewBox="0 0 260 210" role="img" aria-label="Một người leo núi với ba lô và lá cờ trên đỉnh"><g stroke="#554a45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 177l55-78l34 43l40-69l102 104z" fill="#d4e2f1"/><path d="M103 177l42-66l19 24l-19 42z" fill="#93acc9"/><path d="M145 73l18-1l-2 43" fill="none"/><path d="M162 73l53 7l-5 26l-48-7z" fill="#df7d65"/><path d="M122 111q-12-20 0-35q12-15 25 0q8 14 1 32l-12 12z" fill="#c58e61"/><path d="M123 82q7-18 23-9l5 15q-17-8-28 1" fill="#493930"/><path d="M114 114l-10 31l20 10l20-25l-8-18z" fill="#e6a14b"/><path d="M116 126l-12 24l14 8m17-19l-2 30l16 3" fill="none"/><path d="M106 145l-19 18m50 11l19 1" fill="none"/><path d="M113 115l-17 4l-10 19l16 8l15-18" fill="#7696bc"/><path d="M95 122l-8 14" fill="none"/><path d="M30 56l10-11m-3 22l-15 3m184-19l8-10" fill="none" stroke="#d9a04e"/></g><path d="M36 157l19-28l11 18l-13 10z" fill="#fff5dc"/><circle cx="215" cy="35" r="15" fill="#f4cc6a" stroke="#d89f4b" stroke-width="3"/></svg>'}
-];
 const $=id=>document.getElementById(id);
-const student=(()=>{try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch(e){return null}})();
-const progressKey='SC_SKETCHNOTE_INTRO_V1_'+(student?.name&&student?.className?(student.name+'|'+student.className).toLowerCase():'guest');
-let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(progressKey)||'[]'))}catch(e){}
-function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify([...seen]))}catch(e){}}
-function updateProgress(){$('progressCopy').textContent='Đã khám phá '+seen.size+'/'+items.length+' từ';$('progressBar').style.width=(seen.size/items.length*100)+'%'}
-function render(){
- $('cards').innerHTML=items.map(item=>'<button type="button" class="flip-card" data-id="'+item.id+'" aria-pressed="false" aria-label="Bấm để lật thẻ và xem từ vựng"><span class="card-inner"><span class="face face-front"><span class="art-wrap">'+item.art+'</span><span class="front-foot"><span>Quan sát hình và đoán từ</span><span>↻ Lật thẻ</span></span></span><span class="face face-back"><span class="back-kicker">Personality adjective</span><span class="word">'+item.word+'</span><span class="ipa">'+item.ipa+'</span><span class="meaning">'+item.meaning+'</span><span class="example"><strong>Example</strong>'+item.example+'</span><span class="note">Bấm lần nữa để xem lại hình minh họa.</span></span></span></button>').join('');
- document.querySelectorAll('.flip-card').forEach(card=>card.addEventListener('click',()=>{card.classList.toggle('flipped');const open=card.classList.contains('flipped');card.setAttribute('aria-pressed',String(open));if(open&&!seen.has(card.dataset.id)){seen.add(card.dataset.id);saveProgress();updateProgress()}}));
- items.forEach(item=>{if(seen.has(item.id)){const card=document.querySelector('[data-id="'+item.id+'"]');if(card)card.classList.add('seen')}});updateProgress();
+const profile=()=>{try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch(e){return null}};
+const student=profile();
+const progressKey='SC_SKETCHNOTE_STORY01_'+(student?.name&&student?.className?(student.name+'|'+student.className).toLocaleLowerCase('vi'):'guest');
+let seen=new Set();
+try{const stored=JSON.parse(localStorage.getItem(progressKey)||'[]');if(Array.isArray(stored))seen=new Set(stored)}catch(e){}
+const cards=[...document.querySelectorAll('.word-flash')];
+function save(){try{localStorage.setItem(progressKey,JSON.stringify([...seen]))}catch(e){}}
+function updateProgress(){
+ const total=new Set(cards.map(c=>c.dataset.word)).size;
+ $('progressCopy').textContent='Đã khám phá '+seen.size+'/'+total+' từ';
+ $('progressBar').style.width=(Math.min(total,seen.size)/total*100)+'%';
 }
-$('reset').onclick=()=>{document.querySelectorAll('.flip-card').forEach(card=>{card.classList.remove('flipped');card.setAttribute('aria-pressed','false')});seen.clear();saveProgress();updateProgress()};
-$('showAll').onclick=()=>{document.querySelectorAll('.flip-card').forEach(card=>{card.classList.add('flipped');card.setAttribute('aria-pressed','true');seen.add(card.dataset.id)});saveProgress();updateProgress()};
-render();
+function setCard(card,open,mark=true){
+ card.classList.toggle('is-flipped',open);
+ card.setAttribute('aria-pressed',String(open));
+ if(open&&mark){seen.add(card.dataset.word);save();updateProgress()}
+}
+cards.forEach(card=>{
+ card.addEventListener('click',()=>setCard(card,!card.classList.contains('is-flipped')));
+ if(seen.has(card.dataset.word))card.classList.add('is-flipped');
+});
+$('showAll').addEventListener('click',()=>{cards.forEach(card=>setCard(card,true));});
+$('hideAll').addEventListener('click',()=>{cards.forEach(card=>setCard(card,false,false));});
+$('resetProgress').addEventListener('click',()=>{
+ seen.clear();cards.forEach(card=>setCard(card,false,false));save();updateProgress();
+});
+updateProgress();
 </script>
-</body></html>
+</body>
+</html>
