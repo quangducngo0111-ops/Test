@@ -18,7 +18,7 @@ function profile(){
  }catch(e){}
  return null;
 }
-function identity(p){return [p?.studentId||'',p?.name||'',p?.className||''].join('|').trim().toLowerCase()}
+function identity(p){return [p?.name||'',p?.className||''].join('|').trim().toLowerCase()}
 function read(key){
  try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a:[]}
  catch(e){return []}
