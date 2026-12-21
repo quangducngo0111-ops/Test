@@ -1,4 +1,4 @@
-const CACHE='sc-vocab-notebook-v1';const CORE=['./','./icon.svg','./manifest.webmanifest'];
+const CACHE='sc-vocab-notebook-v2';const CORE=['./','./icon.svg','./manifest.webmanifest','./sketchnote/','./sketchnote/introducing-yourself/'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('sc-vocab-notebook-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',event=>{const request=event.request;if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
