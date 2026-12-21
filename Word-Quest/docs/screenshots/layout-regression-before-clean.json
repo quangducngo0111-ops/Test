@@ -1,0 +1,995 @@
+{
+  "prefix": "before-clean",
+  "reports": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 1694,
+            "top": 16,
+            "right": 1904,
+            "bottom": 234,
+            "width": 210,
+            "height": 218
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 1694,
+          "top": 16,
+          "right": 1904,
+          "bottom": 58,
+          "width": 210,
+          "height": 42
+        },
+        "minimap": {
+          "left": 1694,
+          "top": 66,
+          "right": 1854,
+          "bottom": 186,
+          "width": 160,
+          "height": 120
+        },
+        "tools": {
+          "rect": {
+            "left": 1694,
+            "top": 194,
+            "right": 1888,
+            "bottom": 234,
+            "width": 194,
+            "height": 40
+          },
+          "display": "flex",
+          "wrap": "nowrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 1694,
+              "top": 194,
+              "right": 1753.328125,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 1761.328125,
+              "top": 194,
+              "right": 1820.671875,
+              "bottom": 234,
+              "width": 59.34375,
+              "height": 40
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 1828.671875,
+              "top": 194,
+              "right": 1888,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            },
+            "title": "",
+            "aria": null
+          }
+        ],
+        "outside": [
+          {
+            "id": "",
+            "tag": "span",
+            "text": "Cửa hàng & Tủ đồ",
+            "r": {
+              "left": 1807.84375,
+              "top": 205,
+              "right": 1931.84375,
+              "bottom": 223,
+              "width": 124,
+              "height": 18
+            }
+          }
+        ],
+        "overlaps": [
+          {
+            "a": {
+              "id": "npc-collection-open",
+              "tag": "button",
+              "text": "📖\nCư dân",
+              "r": {
+                "left": 1761.328125,
+                "top": 194,
+                "right": 1820.671875,
+                "bottom": 234,
+                "width": 59.34375,
+                "height": 40
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "Cửa hàng & Tủ đồ",
+              "r": {
+                "left": 1807.84375,
+                "top": 205,
+                "right": 1931.84375,
+                "bottom": 223,
+                "width": 124,
+                "height": 18
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "",
+              "tag": "span",
+              "text": "Cư dân",
+              "r": {
+                "left": 1778,
+                "top": 205,
+                "right": 1827,
+                "bottom": 223,
+                "width": 49,
+                "height": 18
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "Cửa hàng & Tủ đồ",
+              "r": {
+                "left": 1807.84375,
+                "top": 205,
+                "right": 1931.84375,
+                "bottom": 223,
+                "width": 124,
+                "height": 18
+              }
+            }
+          }
+        ],
+        "textIssues": [
+          {
+            "kind": "scroll-overflow",
+            "id": "world-map-open",
+            "text": "🗺️ Bản đồ",
+            "scrollWidth": 65,
+            "clientWidth": 57
+          },
+          {
+            "kind": "text-outside-button",
+            "button": "world-map-open",
+            "text": "Bản đồ",
+            "rect": {
+              "left": 1710.171875,
+              "top": 205,
+              "right": 1760.171875,
+              "bottom": 223
+            },
+            "buttonRect": {
+              "left": 1694,
+              "top": 194,
+              "right": 1753.328125,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            }
+          },
+          {
+            "kind": "scroll-overflow",
+            "id": "npc-collection-open",
+            "text": "📖 Cư dân",
+            "scrollWidth": 65,
+            "clientWidth": 57
+          },
+          {
+            "kind": "text-outside-button",
+            "button": "npc-collection-open",
+            "text": "Cư dân",
+            "rect": {
+              "left": 1778,
+              "top": 205,
+              "right": 1827,
+              "bottom": 223
+            },
+            "buttonRect": {
+              "left": 1761.328125,
+              "top": 194,
+              "right": 1820.671875,
+              "bottom": 234,
+              "width": 59.34375,
+              "height": 40
+            }
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1807.84375,
+              "top": 205,
+              "right": 1931.84375,
+              "bottom": 223
+            }
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1807.84375,
+              "top": 205,
+              "right": 1931.84375,
+              "bottom": 223
+            }
+          },
+          {
+            "kind": "scroll-overflow",
+            "id": "wardrobe-open",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "scrollWidth": 102,
+            "clientWidth": 57
+          },
+          {
+            "kind": "text-outside-button",
+            "button": "wardrobe-open",
+            "text": "Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1807.84375,
+              "top": 205,
+              "right": 1931.84375,
+              "bottom": 223
+            },
+            "buttonRect": {
+              "left": 1828.671875,
+              "top": 194,
+              "right": 1888,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            }
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1807.84375,
+              "top": 205,
+              "right": 1931.84375,
+              "bottom": 223
+            }
+          }
+        ],
+        "missing": []
+      },
+      "failures": [
+        "Top-right column gap must be 12px",
+        "Minimap overlaps player badge / has less than 12px gap",
+        "Action row overlaps minimap / has less than 12px gap",
+        "Action buttons must use a wrapping flex row",
+        "world-map-open is not 44x44px",
+        "world-map-open is missing its tooltip or accessible label",
+        "npc-collection-open is not 44x44px",
+        "npc-collection-open is missing its tooltip or accessible label",
+        "wardrobe-open is not 44x44px",
+        "wardrobe-open is missing its tooltip or accessible label",
+        "HUD element outside viewport:  {\"left\":1807.84375,\"top\":205,\"right\":1931.84375,\"bottom\":223,\"width\":124,\"height\":18}",
+        "HUD overlap: npc-collection-open/📖\nCư dân overlaps /Cửa hàng & Tủ đồ",
+        "HUD overlap: /Cư dân overlaps /Cửa hàng & Tủ đồ",
+        "scroll-overflow: world-map-open",
+        "text-outside-button: world-map-open",
+        "scroll-overflow: npc-collection-open",
+        "text-outside-button: npc-collection-open",
+        "text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+        "text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+        "scroll-overflow: wardrobe-open",
+        "text-outside-button: wardrobe-open",
+        "text-outside-viewport: Cửa hàng & Tủ đồ"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 1140,
+            "top": 16,
+            "right": 1350,
+            "bottom": 234,
+            "width": 210,
+            "height": 218
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "8px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 1140,
+          "top": 16,
+          "right": 1350,
+          "bottom": 58,
+          "width": 210,
+          "height": 42
+        },
+        "minimap": {
+          "left": 1140,
+          "top": 66,
+          "right": 1300,
+          "bottom": 186,
+          "width": 160,
+          "height": 120
+        },
+        "tools": {
+          "rect": {
+            "left": 1140,
+            "top": 194,
+            "right": 1334,
+            "bottom": 234,
+            "width": 194,
+            "height": 40
+          },
+          "display": "flex",
+          "wrap": "nowrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 1140,
+              "top": 194,
+              "right": 1199.328125,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 1207.328125,
+              "top": 194,
+              "right": 1266.671875,
+              "bottom": 234,
+              "width": 59.34375,
+              "height": 40
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 1274.671875,
+              "top": 194,
+              "right": 1334,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            },
+            "title": "",
+            "aria": null
+          }
+        ],
+        "outside": [
+          {
+            "id": "",
+            "tag": "span",
+            "text": "Cửa hàng & Tủ đồ",
+            "r": {
+              "left": 1253.84375,
+              "top": 205,
+              "right": 1377.84375,
+              "bottom": 223,
+              "width": 124,
+              "height": 18
+            }
+          }
+        ],
+        "overlaps": [
+          {
+            "a": {
+              "id": "npc-collection-open",
+              "tag": "button",
+              "text": "📖\nCư dân",
+              "r": {
+                "left": 1207.328125,
+                "top": 194,
+                "right": 1266.671875,
+                "bottom": 234,
+                "width": 59.34375,
+                "height": 40
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "Cửa hàng & Tủ đồ",
+              "r": {
+                "left": 1253.84375,
+                "top": 205,
+                "right": 1377.84375,
+                "bottom": 223,
+                "width": 124,
+                "height": 18
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "",
+              "tag": "span",
+              "text": "Cư dân",
+              "r": {
+                "left": 1224,
+                "top": 205,
+                "right": 1273,
+                "bottom": 223,
+                "width": 49,
+                "height": 18
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "Cửa hàng & Tủ đồ",
+              "r": {
+                "left": 1253.84375,
+                "top": 205,
+                "right": 1377.84375,
+                "bottom": 223,
+                "width": 124,
+                "height": 18
+              }
+            }
+          }
+        ],
+        "textIssues": [
+          {
+            "kind": "scroll-overflow",
+            "id": "world-map-open",
+            "text": "🗺️ Bản đồ",
+            "scrollWidth": 65,
+            "clientWidth": 57
+          },
+          {
+            "kind": "text-outside-button",
+            "button": "world-map-open",
+            "text": "Bản đồ",
+            "rect": {
+              "left": 1156.171875,
+              "top": 205,
+              "right": 1206.171875,
+              "bottom": 223
+            },
+            "buttonRect": {
+              "left": 1140,
+              "top": 194,
+              "right": 1199.328125,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            }
+          },
+          {
+            "kind": "scroll-overflow",
+            "id": "npc-collection-open",
+            "text": "📖 Cư dân",
+            "scrollWidth": 65,
+            "clientWidth": 57
+          },
+          {
+            "kind": "text-outside-button",
+            "button": "npc-collection-open",
+            "text": "Cư dân",
+            "rect": {
+              "left": 1224,
+              "top": 205,
+              "right": 1273,
+              "bottom": 223
+            },
+            "buttonRect": {
+              "left": 1207.328125,
+              "top": 194,
+              "right": 1266.671875,
+              "bottom": 234,
+              "width": 59.34375,
+              "height": 40
+            }
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1253.84375,
+              "top": 205,
+              "right": 1377.84375,
+              "bottom": 223
+            }
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1253.84375,
+              "top": 205,
+              "right": 1377.84375,
+              "bottom": 223
+            }
+          },
+          {
+            "kind": "scroll-overflow",
+            "id": "wardrobe-open",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "scrollWidth": 102,
+            "clientWidth": 57
+          },
+          {
+            "kind": "text-outside-button",
+            "button": "wardrobe-open",
+            "text": "Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1253.84375,
+              "top": 205,
+              "right": 1377.84375,
+              "bottom": 223
+            },
+            "buttonRect": {
+              "left": 1274.671875,
+              "top": 194,
+              "right": 1334,
+              "bottom": 234,
+              "width": 59.328125,
+              "height": 40
+            }
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 1253.84375,
+              "top": 205,
+              "right": 1377.84375,
+              "bottom": 223
+            }
+          }
+        ],
+        "missing": []
+      },
+      "failures": [
+        "Top-right column gap must be 12px",
+        "Minimap overlaps player badge / has less than 12px gap",
+        "Action row overlaps minimap / has less than 12px gap",
+        "Action buttons must use a wrapping flex row",
+        "world-map-open is not 44x44px",
+        "world-map-open is missing its tooltip or accessible label",
+        "npc-collection-open is not 44x44px",
+        "npc-collection-open is missing its tooltip or accessible label",
+        "wardrobe-open is not 44x44px",
+        "wardrobe-open is missing its tooltip or accessible label",
+        "HUD element outside viewport:  {\"left\":1253.84375,\"top\":205,\"right\":1377.84375,\"bottom\":223,\"width\":124,\"height\":18}",
+        "HUD overlap: npc-collection-open/📖\nCư dân overlaps /Cửa hàng & Tủ đồ",
+        "HUD overlap: /Cư dân overlaps /Cửa hàng & Tủ đồ",
+        "scroll-overflow: world-map-open",
+        "text-outside-button: world-map-open",
+        "scroll-overflow: npc-collection-open",
+        "text-outside-button: npc-collection-open",
+        "text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+        "text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+        "scroll-overflow: wardrobe-open",
+        "text-outside-button: wardrobe-open",
+        "text-outside-viewport: Cửa hàng & Tủ đồ"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 672,
+            "top": 8,
+            "right": 804,
+            "bottom": 189,
+            "width": 132,
+            "height": 181
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "6px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 672,
+          "top": 8,
+          "right": 804,
+          "bottom": 50,
+          "width": 132,
+          "height": 42
+        },
+        "minimap": {
+          "left": 672,
+          "top": 56,
+          "right": 792,
+          "bottom": 146,
+          "width": 120,
+          "height": 90
+        },
+        "tools": {
+          "rect": {
+            "left": 672,
+            "top": 152,
+            "right": 792,
+            "bottom": 189,
+            "width": 120,
+            "height": 37
+          },
+          "display": "flex",
+          "wrap": "nowrap",
+          "gap": "6px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 672,
+              "top": 152,
+              "right": 726,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 732,
+              "top": 152,
+              "right": 786,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 792,
+              "top": 152,
+              "right": 846,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            },
+            "title": "",
+            "aria": null
+          }
+        ],
+        "outside": [
+          {
+            "id": "wardrobe-open",
+            "tag": "button",
+            "text": "👕",
+            "r": {
+              "left": 792,
+              "top": 152,
+              "right": 846,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            }
+          }
+        ],
+        "overlaps": [],
+        "textIssues": [
+          {
+            "kind": "text-outside-viewport",
+            "text": "Khách tham quan",
+            "rect": {
+              "left": 703,
+              "top": 20,
+              "right": 827,
+              "bottom": 38
+            }
+          },
+          {
+            "kind": "scroll-overflow",
+            "id": "player-name",
+            "text": "Khách tham quan",
+            "scrollWidth": 124,
+            "clientWidth": 56
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 806.5,
+              "top": 158,
+              "right": 831.5,
+              "bottom": 183
+            }
+          }
+        ],
+        "missing": []
+      },
+      "failures": [
+        "Top-right column gap must be 12px",
+        "Top-right column must keep 16px right margin",
+        "Minimap overlaps player badge / has less than 12px gap",
+        "Action row overlaps minimap / has less than 12px gap",
+        "Action buttons must use a wrapping flex row",
+        "Action row gap must be 8px",
+        "world-map-open is not 44x44px",
+        "world-map-open is missing its tooltip or accessible label",
+        "npc-collection-open is not 44x44px",
+        "npc-collection-open is missing its tooltip or accessible label",
+        "wardrobe-open is not 44x44px",
+        "wardrobe-open is missing its tooltip or accessible label",
+        "HUD element outside viewport: wardrobe-open {\"left\":792,\"top\":152,\"right\":846,\"bottom\":189,\"width\":54,\"height\":37}",
+        "text-outside-viewport: Khách tham quan",
+        "scroll-overflow: player-name",
+        "text-outside-viewport: 👕 Cửa hàng & Tủ đồ"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 527,
+            "top": 8,
+            "right": 659,
+            "bottom": 189,
+            "width": 132,
+            "height": 181
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "6px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 527,
+          "top": 8,
+          "right": 659,
+          "bottom": 50,
+          "width": 132,
+          "height": 42
+        },
+        "minimap": {
+          "left": 527,
+          "top": 56,
+          "right": 647,
+          "bottom": 146,
+          "width": 120,
+          "height": 90
+        },
+        "tools": {
+          "rect": {
+            "left": 527,
+            "top": 152,
+            "right": 647,
+            "bottom": 189,
+            "width": 120,
+            "height": 37
+          },
+          "display": "flex",
+          "wrap": "nowrap",
+          "gap": "6px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 527,
+              "top": 152,
+              "right": 581,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 587,
+              "top": 152,
+              "right": 641,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            },
+            "title": "",
+            "aria": null
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 647,
+              "top": 152,
+              "right": 701,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            },
+            "title": "",
+            "aria": null
+          }
+        ],
+        "outside": [
+          {
+            "id": "wardrobe-open",
+            "tag": "button",
+            "text": "👕",
+            "r": {
+              "left": 647,
+              "top": 152,
+              "right": 701,
+              "bottom": 189,
+              "width": 54,
+              "height": 37
+            }
+          }
+        ],
+        "overlaps": [],
+        "textIssues": [
+          {
+            "kind": "text-outside-viewport",
+            "text": "Khách tham quan",
+            "rect": {
+              "left": 566,
+              "top": 20,
+              "right": 690,
+              "bottom": 38
+            }
+          },
+          {
+            "kind": "scroll-overflow",
+            "id": "player-name",
+            "text": "Khách tham quan",
+            "scrollWidth": 124,
+            "clientWidth": 48
+          },
+          {
+            "kind": "text-outside-viewport",
+            "text": "👕 Cửa hàng & Tủ đồ",
+            "rect": {
+              "left": 661.5,
+              "top": 158,
+              "right": 686.5,
+              "bottom": 183
+            }
+          }
+        ],
+        "missing": []
+      },
+      "failures": [
+        "Top-right column gap must be 12px",
+        "Top-right column must keep 16px right margin",
+        "Minimap overlaps player badge / has less than 12px gap",
+        "Action row overlaps minimap / has less than 12px gap",
+        "Action buttons must use a wrapping flex row",
+        "Action row gap must be 8px",
+        "world-map-open is not 44x44px",
+        "world-map-open is missing its tooltip or accessible label",
+        "npc-collection-open is not 44x44px",
+        "npc-collection-open is missing its tooltip or accessible label",
+        "wardrobe-open is not 44x44px",
+        "wardrobe-open is missing its tooltip or accessible label",
+        "HUD element outside viewport: wardrobe-open {\"left\":647,\"top\":152,\"right\":701,\"bottom\":189,\"width\":54,\"height\":37}",
+        "text-outside-viewport: Khách tham quan",
+        "scroll-overflow: player-name",
+        "text-outside-viewport: 👕 Cửa hàng & Tủ đồ"
+      ]
+    }
+  ],
+  "failures": [
+    "1920x1080: Top-right column gap must be 12px",
+    "1920x1080: Minimap overlaps player badge / has less than 12px gap",
+    "1920x1080: Action row overlaps minimap / has less than 12px gap",
+    "1920x1080: Action buttons must use a wrapping flex row",
+    "1920x1080: world-map-open is not 44x44px",
+    "1920x1080: world-map-open is missing its tooltip or accessible label",
+    "1920x1080: npc-collection-open is not 44x44px",
+    "1920x1080: npc-collection-open is missing its tooltip or accessible label",
+    "1920x1080: wardrobe-open is not 44x44px",
+    "1920x1080: wardrobe-open is missing its tooltip or accessible label",
+    "1920x1080: HUD element outside viewport:  {\"left\":1807.84375,\"top\":205,\"right\":1931.84375,\"bottom\":223,\"width\":124,\"height\":18}",
+    "1920x1080: HUD overlap: npc-collection-open/📖\nCư dân overlaps /Cửa hàng & Tủ đồ",
+    "1920x1080: HUD overlap: /Cư dân overlaps /Cửa hàng & Tủ đồ",
+    "1920x1080: scroll-overflow: world-map-open",
+    "1920x1080: text-outside-button: world-map-open",
+    "1920x1080: scroll-overflow: npc-collection-open",
+    "1920x1080: text-outside-button: npc-collection-open",
+    "1920x1080: text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+    "1920x1080: text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+    "1920x1080: scroll-overflow: wardrobe-open",
+    "1920x1080: text-outside-button: wardrobe-open",
+    "1920x1080: text-outside-viewport: Cửa hàng & Tủ đồ",
+    "1366x768: Top-right column gap must be 12px",
+    "1366x768: Minimap overlaps player badge / has less than 12px gap",
+    "1366x768: Action row overlaps minimap / has less than 12px gap",
+    "1366x768: Action buttons must use a wrapping flex row",
+    "1366x768: world-map-open is not 44x44px",
+    "1366x768: world-map-open is missing its tooltip or accessible label",
+    "1366x768: npc-collection-open is not 44x44px",
+    "1366x768: npc-collection-open is missing its tooltip or accessible label",
+    "1366x768: wardrobe-open is not 44x44px",
+    "1366x768: wardrobe-open is missing its tooltip or accessible label",
+    "1366x768: HUD element outside viewport:  {\"left\":1253.84375,\"top\":205,\"right\":1377.84375,\"bottom\":223,\"width\":124,\"height\":18}",
+    "1366x768: HUD overlap: npc-collection-open/📖\nCư dân overlaps /Cửa hàng & Tủ đồ",
+    "1366x768: HUD overlap: /Cư dân overlaps /Cửa hàng & Tủ đồ",
+    "1366x768: scroll-overflow: world-map-open",
+    "1366x768: text-outside-button: world-map-open",
+    "1366x768: scroll-overflow: npc-collection-open",
+    "1366x768: text-outside-button: npc-collection-open",
+    "1366x768: text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+    "1366x768: text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+    "1366x768: scroll-overflow: wardrobe-open",
+    "1366x768: text-outside-button: wardrobe-open",
+    "1366x768: text-outside-viewport: Cửa hàng & Tủ đồ",
+    "812x375: Top-right column gap must be 12px",
+    "812x375: Top-right column must keep 16px right margin",
+    "812x375: Minimap overlaps player badge / has less than 12px gap",
+    "812x375: Action row overlaps minimap / has less than 12px gap",
+    "812x375: Action buttons must use a wrapping flex row",
+    "812x375: Action row gap must be 8px",
+    "812x375: world-map-open is not 44x44px",
+    "812x375: world-map-open is missing its tooltip or accessible label",
+    "812x375: npc-collection-open is not 44x44px",
+    "812x375: npc-collection-open is missing its tooltip or accessible label",
+    "812x375: wardrobe-open is not 44x44px",
+    "812x375: wardrobe-open is missing its tooltip or accessible label",
+    "812x375: HUD element outside viewport: wardrobe-open {\"left\":792,\"top\":152,\"right\":846,\"bottom\":189,\"width\":54,\"height\":37}",
+    "812x375: text-outside-viewport: Khách tham quan",
+    "812x375: scroll-overflow: player-name",
+    "812x375: text-outside-viewport: 👕 Cửa hàng & Tủ đồ",
+    "667x375: Top-right column gap must be 12px",
+    "667x375: Top-right column must keep 16px right margin",
+    "667x375: Minimap overlaps player badge / has less than 12px gap",
+    "667x375: Action row overlaps minimap / has less than 12px gap",
+    "667x375: Action buttons must use a wrapping flex row",
+    "667x375: Action row gap must be 8px",
+    "667x375: world-map-open is not 44x44px",
+    "667x375: world-map-open is missing its tooltip or accessible label",
+    "667x375: npc-collection-open is not 44x44px",
+    "667x375: npc-collection-open is missing its tooltip or accessible label",
+    "667x375: wardrobe-open is not 44x44px",
+    "667x375: wardrobe-open is missing its tooltip or accessible label",
+    "667x375: HUD element outside viewport: wardrobe-open {\"left\":647,\"top\":152,\"right\":701,\"bottom\":189,\"width\":54,\"height\":37}",
+    "667x375: text-outside-viewport: Khách tham quan",
+    "667x375: scroll-overflow: player-name",
+    "667x375: text-outside-viewport: 👕 Cửa hàng & Tủ đồ"
+  ]
+}
