@@ -9,131 +9,131 @@ const ADMIN_CLASS_HEADER=['Class ID','Mã lớp','Tên lớp','Trạng thái','C
 const ADMIN_STUDENT_HEADER=['Student ID','Họ tên','Mã lớp','Trạng thái','Cập nhật lúc'];
 const ADMIN_DEFAULT_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
 const INITIAL_ROSTER = {
-  "SS25A1.1": [
-    "ngô bảo minh",
-    "phù linh phong",
-    "lê hà anh thư",
-    "trần khánh ngọc a",
-    "nguyễn gia phúc",
-    "dương đức duy",
-    "võ danh sơn",
-    "đoàn chí huy",
-    "chử minh đức anh",
-    "trần lương huy",
-    "lê gia hưng",
-    "lê quý thiên",
-    "trần thanh an",
-    "tạ phan tuấn khang",
-    "lê quốc bắc",
-    "nguyễn mai phương",
-    "trần thảo phương",
-    "trần khánh ngọc b",
-    "nguyễn thị linh nhi",
-    "bùi thiên phú",
-    "ngô bảo châu",
-    "lưu ngọc linh",
-    "nguyễn quốc đạt"
+  "Ss25a1.1": [
+    "Ngô Bảo Minh",
+    "Phù Linh Phong",
+    "Lê Hà Anh Thư",
+    "Trần Khánh Ngọc A",
+    "Nguyễn Gia Phúc",
+    "Dương Đức Duy",
+    "Võ Danh Sơn",
+    "Đoàn Chí Huy",
+    "Chử Minh Đức Anh",
+    "Trần Lương Huy",
+    "Lê Gia Hưng",
+    "Lê Quý Thiên",
+    "Trần Thanh An",
+    "Tạ Phan Tuấn Khang",
+    "Lê Quốc Bắc",
+    "Nguyễn Mai Phương",
+    "Trần Thảo Phương",
+    "Trần Khánh Ngọc B",
+    "Nguyễn Thị Linh Nhi",
+    "Bùi Thiên Phú",
+    "Ngô Bảo Châu",
+    "Lưu Ngọc Linh",
+    "Nguyễn Quốc Đạt"
   ],
-  "XD25A02.1": [
-    "nguyễn công thái lâm",
-    "nguyễn tuấn minh",
-    "đỗ hoàng khánh vân",
-    "nguyễn đăng dương",
-    "lưu an huy",
-    "vũ lam ngọc",
-    "đặng ngọc anh",
-    "trần anh minh",
-    "nguyễn thanh trang",
-    "nguyễn sơn tùng",
-    "lại hiền anh",
-    "nguyễn ngọc minh anh",
-    "bùi văn hà",
-    "trịnh ngọc tuệ lâm",
-    "phạm đình bảo nam",
-    "nguyễn lê bảo nhi",
-    "đỗ tuấn phong",
-    "vũ hoàng sơn",
-    "trần thủy trúc",
-    "nguyễn hải đăng",
-    "nguyễn hà gia huân",
-    "dương diệu linh",
-    "phạm gia phong",
-    "trần quang huy"
+  "Xd25a02.1": [
+    "Nguyễn Công Thái Lâm",
+    "Nguyễn Tuấn Minh",
+    "Đỗ Hoàng Khánh Vân",
+    "Nguyễn Đăng Dương",
+    "Lưu An Huy",
+    "Vũ Lam Ngọc",
+    "Đặng Ngọc Anh",
+    "Trần Anh Minh",
+    "Nguyễn Thanh Trang",
+    "Nguyễn Sơn Tùng",
+    "Lại Hiền Anh",
+    "Nguyễn Ngọc Minh Anh",
+    "Bùi Văn Hà",
+    "Trịnh Ngọc Tuệ Lâm",
+    "Phạm Đình Bảo Nam",
+    "Nguyễn Lê Bảo Nhi",
+    "Đỗ Tuấn Phong",
+    "Vũ Hoàng Sơn",
+    "Trần Thủy Trúc",
+    "Nguyễn Hải Đăng",
+    "Nguyễn Hà Gia Huân",
+    "Dương Diệu Linh",
+    "Phạm Gia Phong",
+    "Trần Quang Huy"
   ],
-  "XD25A02.2": [
-    "nguyễn mai hoài anh",
-    "chu bích diệp",
-    "nguyễn thị hương giang",
-    "phạm thiên huy",
-    "đinh anh khoa",
-    "đinh hoàng bảo linh",
-    "dương quỳnh mai",
-    "trần bảo ngọc",
-    "hoàng gia nguyên",
-    "nguyễn ngân thư",
-    "vũ hà chi",
-    "nguyễn minh hưng",
-    "phạm an hoàng minh",
-    "hồ bá hải",
-    "hoàng bảo châu",
-    "vũ nguyễn hà an",
-    "nguyễn thành vinh",
-    "nguyễn đỗ ngọc hà",
-    "bùi tuấn tú",
-    "nguyễn hải bình",
-    "nguyễn hoàng minh",
-    "vũ nhật minh"
+  "Xd25a02.2": [
+    "Nguyễn Mai Hoài Anh",
+    "Chu Bích Diệp",
+    "Nguyễn Thị Hương Giang",
+    "Phạm Thiên Huy",
+    "Đinh Anh Khoa",
+    "Đinh Hoàng Bảo Linh",
+    "Dương Quỳnh Mai",
+    "Trần Bảo Ngọc",
+    "Hoàng Gia Nguyên",
+    "Nguyễn Ngân Thư",
+    "Vũ Hà Chi",
+    "Nguyễn Minh Hưng",
+    "Phạm An Hoàng Minh",
+    "Hồ Bá Hải",
+    "Hoàng Bảo Châu",
+    "Vũ Nguyễn Hà An",
+    "Nguyễn Thành Vinh",
+    "Nguyễn Đỗ Ngọc Hà",
+    "Bùi Tuấn Tú",
+    "Nguyễn Hải Bình",
+    "Nguyễn Hoàng Minh",
+    "Vũ Nhật Minh"
   ],
-  "XD26A03.1": [
-    "dương quỳnh anh",
-    "trần trung anh",
-    "nguyễn hữu hoàng bách",
-    "phạm linh đan",
-    "trần thanh huyền",
-    "lưu anh khoa",
-    "phí bảo lam",
-    "nguyễn phương lâm",
-    "nguyễn diệu phương linh",
-    "nguyễn hà phương linh",
-    "đặng trần bảo lộc",
-    "đỗ ánh ngọc",
-    "vũ đình nguyên",
-    "bùi hạnh như",
-    "phạm lý hà phương",
-    "nguyễn phương thảo",
-    "nguyễn hữu thịnh",
-    "trần huyền thư",
-    "trịnh minh trí",
-    "trần danh tùng",
-    "chu phương bảo uyên",
-    "nguyễn hà uyên",
-    "lê nguyên ngọc"
+  "Xd26a03.1": [
+    "Dương Quỳnh Anh",
+    "Trần Trung Anh",
+    "Nguyễn Hữu Hoàng Bách",
+    "Phạm Linh Đan",
+    "Trần Thanh Huyền",
+    "Lưu Anh Khoa",
+    "Phí Bảo Lam",
+    "Nguyễn Phương Lâm",
+    "Nguyễn Diệu Phương Linh",
+    "Nguyễn Hà Phương Linh",
+    "Đặng Trần Bảo Lộc",
+    "Đỗ Ánh Ngọc",
+    "Vũ Đình Nguyên",
+    "Bùi Hạnh Như",
+    "Phạm Lý Hà Phương",
+    "Nguyễn Phương Thảo",
+    "Nguyễn Hữu Thịnh",
+    "Trần Huyền Thư",
+    "Trịnh Minh Trí",
+    "Trần Danh Tùng",
+    "Chu Phương Bảo Uyên",
+    "Nguyễn Hà Uyên",
+    "Lê Nguyên Ngọc"
   ],
-  "OP.ESS.11": [
-    "mai vân anh",
-    "nguyễn chu bảo khánh",
-    "nguyễn hà châu",
-    "phan thị thảo chi",
-    "nguyễn minh đức",
-    "đỗ diệu linh",
-    "nguyễn đức anh",
-    "trần thị nhài",
-    "ngô thế bách 2011",
-    "nguyễn khánh linh",
-    "nguyễn hải thanh",
-    "đỗ quỳnh nga",
-    "vũ khánh ngọc",
-    "ngọc hà",
-    "nguyễn nhật minh",
-    "lý hiển minh"
+  "Op.ess.11": [
+    "Mai Vân Anh",
+    "Nguyễn Chu Bảo Khánh",
+    "Nguyễn Hà Châu",
+    "Phan Thị Thảo Chi",
+    "Nguyễn Minh Đức",
+    "Đỗ Diệu Linh",
+    "Nguyễn Đức Anh",
+    "Trần Thị Nhài",
+    "Ngô Thế Bách 2011",
+    "Nguyễn Khánh Linh",
+    "Nguyễn Hải Thanh",
+    "Đỗ Quỳnh Nga",
+    "Vũ Khánh Ngọc",
+    "Ngọc Hà",
+    "Nguyễn Nhật Minh",
+    "Lý Hiển Minh"
   ],
-  "OP.AD.07": [
-    "vũ tiến huy",
-    "lê thanh vân",
-    "bùi bảo châu",
-    "nguyễn kiên trung",
-    "lê huyền thư",
-    "đỗ thị bạch dương"
+  "Op.ad.07": [
+    "Vũ Tiến Huy",
+    "Lê Thanh Vân",
+    "Bùi Bảo Châu",
+    "Nguyễn Kiên Trung",
+    "Lê Huyền Thư",
+    "Đỗ Thị Bạch Dương"
   ]
 };
 
@@ -146,6 +146,10 @@ function assertTeacher_(){
 function adminBook_(){return SpreadsheetApp.openById(ADMIN_BOOK_ID)}
 function adminSheet_(book,name,headers){let sh=book.getSheetByName(name);if(!sh){sh=book.insertSheet(name);sh.appendRow(headers)}else if(!sh.getLastRow())sh.appendRow(headers);return sh}
 function adminId_(prefix){return prefix+'-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase()}
+function adminStudentName_(value){
+ const lower=String(value||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi');
+ return lower.split(' ').map(word=>word.split('-').map(part=>part?part.charAt(0).toLocaleUpperCase('vi')+part.slice(1):part).join('-')).join(' ');
+}
 function adminNorm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
 function adminClassCode_(value){
  const code=String(value||'').trim().replace(/\s+/g,'').toUpperCase();
@@ -175,7 +179,11 @@ function ensureAdminRoster_(){
  const studentLast=students.getLastRow();
  if(studentLast>1){
   const rows=students.getRange(2,1,studentLast-1,ADMIN_STUDENT_HEADER.length).getValues();let changed=false;
-  rows.forEach(r=>{const normalized=adminClassCode_(r[2]);if(normalized&&String(r[2]||'').trim()!==normalized){r[2]=normalized;changed=true;}});
+  rows.forEach(r=>{
+   const normalized=adminClassCode_(r[2]),capitalized=adminStudentName_(r[1]);
+   if(normalized&&String(r[2]||'').trim()!==normalized){r[2]=normalized;changed=true;}
+   if(capitalized&&String(r[1]||'')!==capitalized){r[1]=capitalized;changed=true;}
+  });
   if(changed)students.getRange(2,1,rows.length,ADMIN_STUDENT_HEADER.length).setValues(rows);
  }
  ADMIN_DEFAULT_CLASSES.forEach(rawCode=>{
@@ -189,7 +197,7 @@ function ensureAdminRoster_(){
  Object.entries(INITIAL_ROSTER).forEach(([rawCode,names])=>{
   const code=adminClassCode_(rawCode);
   if(!codes.has(code)){newClasses.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code);}
-  names.forEach(name=>{const key=adminNorm_(name)+'|'+code;if(!existingPairs.has(key)){seedRows.push([adminId_('S'),name,code,'ACTIVE',now]);existingPairs.add(key);}});
+  names.forEach(name=>{const key=adminNorm_(name)+'|'+code;if(!existingPairs.has(key)){seedRows.push([adminId_('S'),adminStudentName_(name),code,'ACTIVE',now]);existingPairs.add(key);}});
  });
  // Write this batch once; the previous implementation appended it twice.
  if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,ADMIN_CLASS_HEADER.length).setValues(newClasses);
@@ -241,7 +249,7 @@ function adminSetClassStatus(code,status){
  return adminListRoster();
 }
 function adminSaveStudent(studentId,name,classCode){
- assertTeacher_();studentId=String(studentId||'').trim();name=String(name||'').trim().replace(/\s+/g,' ');classCode=adminClassCode_(classCode);
+ assertTeacher_();studentId=String(studentId||'').trim();name=adminStudentName_(name);classCode=adminClassCode_(classCode);
  if(!name||name.length>120)throw new Error('Vui lòng nhập họ tên (tối đa 120 ký tự).');
  const t=ensureAdminRoster_(),activeClasses=t.classes.getLastRow()>1?t.classes.getRange(2,1,t.classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getDisplayValues():[];
  if(!activeClasses.some(r=>String(r[1]).trim().toUpperCase()===classCode&&String(r[3]).toUpperCase()==='ACTIVE'))throw new Error('Hãy chọn một lớp đang hoạt động.');
