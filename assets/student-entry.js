@@ -70,7 +70,7 @@ if(!nativeStart)return;
 const startName=typeof window.startExam==='function'?'startExam':'startPractice';
 const validStart=function(){
  if(started)return;
- const student=normalize({name:nameInput.value,className:classInput.value});
+ const student=normalize({...getProfile(),name:nameInput.value,className:classInput.value});
  if(!student){
    const error=document.getElementById('startError')||document.getElementById('startErr');
    if(error)error.textContent='Vui lòng đăng nhập từ trang chủ và chọn học sinh trong danh sách lớp.';
