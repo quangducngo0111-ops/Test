@@ -55,7 +55,7 @@ function adminSaveClass(code,name){
  if(!/^[A-Z0-9][A-Z0-9._-]{1,31}$/.test(code))throw new Error('Mã lớp chỉ gồm chữ in hoa, số và . _ - (2–32 ký tự).');
  const t=ensureAdminRoster_(),sh=t.classes,last=sh.getLastRow(),values=last>1?sh.getRange(2,1,last-1,ADMIN_CLASS_HEADER.length).getValues():[];
  const index=values.findIndex(r=>String(r[1]).trim().toUpperCase()===code),now=new Date();
- if(index>=0){const row=index+2;sh.getRange(row,3,1,3).setValues([[name,'ACTIVE',now]])}
+ if(index>=0){const row=index+2,currentStatus=String(values[index][3]||'ACTIVE').toUpperCase();sh.getRange(row,3,1,3).setValues([[name,currentStatus,now]])}
  else sh.appendRow([adminId_('C'),code,name,'ACTIVE',now]);
  return adminListRoster();
 }
@@ -80,7 +80,7 @@ function adminSaveStudent(studentId,name,classCode){
   const i=values.findIndex(r=>String(r[0])===studentId);if(i<0)throw new Error('Không tìm thấy học sinh cần cập nhật.');
   const dupe=values.findIndex((r,j)=>j!==i&&adminNorm_(r[1])===adminNorm_(name)&&String(r[2]).trim().toUpperCase()===classCode&&String(r[3]).toUpperCase()==='ACTIVE');
   if(dupe>=0)throw new Error('Một học sinh cùng tên đã tồn tại trong lớp.');
-  sh.getRange(i+2,2,1,4).setValues([[name,classCode,'ACTIVE',new Date()]]);
+  sh.getRange(i+2,2,1,4).setValues([[name,classCode,String(values[i][3]||'ACTIVE').toUpperCase(),new Date()]]);
  }
  return adminListRoster();
 }
