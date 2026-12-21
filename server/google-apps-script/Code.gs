@@ -107,7 +107,7 @@ function doPost(e){
   if(mode==='PRACTICE'){
    sheet=getSheet_(ss,RESULT_TABS.PRACTICE,PRACTICE_HEADER);ensureColumn_(sheet,'Student ID');
    const percent=p.percent!==undefined&&p.percent!==''?safeNumber(p.percent):(Number(total)>0&&score!==''?Math.round(Number(score)/Number(total)*100):'');
-   row=[now,name,cls,String(p.skill||''),String(p.practiceType||p.activity||''),String(p.practiceId||''),safeNumber(score),safeNumber(total),percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details];
+   row=[now,name,cls,String(p.skill||''),String(p.practiceType||p.activity||''),String(p.practiceId||''),safeNumber(score),safeNumber(total),percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details,String(p.studentId||'')];
   }else{
    sheet=getSheet_(ss,RESULT_TABS.TEST,TEST_HEADER);ensureColumn_(sheet,'Student ID');
    const percent=Number(total)>0&&score!==''?Math.round(Number(score)/Number(total)*100):'';
