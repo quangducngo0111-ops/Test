@@ -1,35 +1,58 @@
-# Smartcom IELTS → Google Sheets receiver (deployment checklist)
+# Smartcom IELTS → Google Sheets receiver + roster
 
-> **Important:** Editing `Code.gs` on GitHub does **not** modify a deployed Apps Script Web App. The developer must redeploy the running receiver.
+Destination: [Theo dõi BTVN](https://docs.google.com/spreadsheets/d/1pBSYFuiN6FNVrce1nMTUQa2INLyTrqrx4r7XWs_rVAA/edit)
 
-## Verified destination
+The receiver keeps the existing result tabs and appends only new result rows:
+- `PRACTICE_RESULTS`
+- `TEST_RESULTS`
+- `_SC_ATTEMPT_INDEX` for idempotent attempt IDs
 
-- Google Sheet: **Theo dõi BTVN**
-- Destination: https://docs.google.com/spreadsheets/d/1pBSYFuiN6FNVrce1nMTUQa2INLyTrqrx4r7XWs_rVAA/edit
-- Scores appear in **PRACTICE_RESULTS** and **TEST_RESULTS**.
-- `_SC_ATTEMPT_INDEX` is created by this receiver after the first successfully accepted POST; it is used for idempotent `attemptId` checks.
+It now also manages/read-validates the student roster in:
+- `CLASSES`: `Class ID, Mã lớp, Tên lớp, Trạng thái, Cập nhật lúc`
+- `STUDENTS`: `Student ID, Họ tên, Mã lớp, Trạng thái, Cập nhật lúc`
 
-The repository also contains `backend/google-apps-script/class-score-receiver.gs`, which writes to per-class tabs and has **no JSONP status endpoint**. Do not accidentally deploy that file in place of the result receiver unless you intentionally want the different destination/schema.
+## First-time roster migration
 
-## Safe deployment
+The first request to `/exec?action=roster` or the teacher admin setup creates these two tabs if missing. It seeds the nine legacy class codes and imports distinct student/class pairs from existing `PRACTICE_RESULTS` and `TEST_RESULTS` rows. Existing result tabs are not renamed, cleared, or rewritten. New classes and students are then maintained from the teacher workspace.
 
-1. In Google Apps Script, **back up any existing project** and its deployment configuration. If it handles other workflows, **create a separate project** (using `script.google.com`) rather than overwriting the existing `doPost`.
-2. Copy the complete contents of `server/google-apps-script/Code.gs`. It specifies the destination spreadsheet ID explicitly and can work as either a standalone project or a bound script under an account with access to the destination Sheet.
-3. Save, authorize access to Google Sheets, then choose **Deploy → New deployment → Web app** (or **Manage deployments → Edit → New version** when updating the same Web App).
-4. Choose **Execute as: Me**. Set **Who has access: Anyone** only when institution policy permits. A public endpoint must be protected against abuse for production use; client-side secrets do not provide protection.
-5. Open the deployed `/exec?action=health` URL. The updated receiver should return an `ok:true`, `ready:true`, and `version:2026-11-26-v2` JSON object. A missing version indicates an old deployment.
-6. Copy the **actual newly deployed /exec URL** to the `ENDPOINT` constant in `Practice/shared/attempt-history.js`. The shared recorder now routes **Reading Practice** requests to that one endpoint even if older lessons still contain a hardcoded URL. Other test flows with direct URLs must be migrated separately.
-7. Perform **one synthetic practice submission**. Verify a new row in `PRACTICE_RESULTS` and its `attemptId` in `_SC_ATTEMPT_INDEX`. Check `/exec?action=status&attemptId=<the same ID>` returns `recorded:true`. Delete only your synthetic test records afterward.
+The student list endpoint is read-only and returns only active class codes and active student names/IDs. Those names are therefore visible to anyone who can access the public portal; do not put confidential student information in the display-name field. Choosing a name is an identification workflow, not password-based authentication.
 
-### Frontend data safety
+## Deploy the result receiver
 
-- Every new graded Reading submission now accepts either a string or a `URLSearchParams` request body, records locally, and sends the **same attemptId** on the first POST and any safe retry.
-- Do **not** infer success from `fetch(..., {mode:'no-cors'})`. Only an explicit server acknowledgement for that attempt ID confirms a recorded Sheet row.
-- Previously submitted browser-local records might be present under `SC_ATTEMPT_HISTORY_V1` and `SC_RESULT_OUTBOX_V2`. **Do not automatically resend old unknown-status attempts**, because older clients may have sent the first request without the later-generated attempt ID, and retrying could duplicate a score.
-- **Reading Library** is ungraded reading and currently stores reading progress locally. It is not supposed to write an exam score to `PRACTICE_RESULTS`.
+> A GitHub commit does not change the running Apps Script deployment. The following steps are required in the Google account that owns/has access to the existing spreadsheet.
 
-## Receiver field contract
+1. Back up the current Apps Script project and deployment settings. If it handles other unrelated workflows, use a dedicated receiver project.
+2. Copy the complete current `server/google-apps-script/Code.gs` into that project.
+3. Save and authorize Google Sheets access.
+4. Deploy → Manage deployments → Edit the existing Web App → create a **new version**. Keep the currently used deployment URL if updating that deployment. Configure **Execute as: Me** and access according to institution policy; the student-facing portal needs public read access to the roster and result submission.
+5. Verify `/exec?action=health` returns `ok:true`, `ready:true`, and version `2026-12-21-roster-v1`.
+6. Verify `/exec?action=roster` returns `schema:"sc-student-roster-v1"`, active classes and students. If the roster is empty apart from classes, add students through the teacher workspace.
+7. Ensure the actual deployed `/exec` URL matches the `ENDPOINT` constants in both `assets/student-roster.js` and `Practice/shared/attempt-history.js`.
+8. Submit one test attempt for a roster student. Verify a row appears in the expected result tab and the same attempt ID appears in `_SC_ATTEMPT_INDEX`. Verify `/exec?action=status&attemptId=...` returns `recorded:true`.
 
-`mode, name, className, skill, practiceType, practiceId, score, total, percent, attemptId, durationSeconds, details, submittedAt`
+The receiver validates that the submitted student ID, name and class match an active roster entry. Older clients that do not send a student ID are accepted only when the name/class pair uniquely identifies one active student. Unknown, inactive or mismatched student/class pairs are rejected.
 
-The status endpoint supports JSONP with a `scAck_` callback because the public Apps Script service does not provide normal CORS headers. The endpoint responds with `recorded:true` only after the indexed row was written.
+## Deploy the teacher workspace
+
+The teacher interface is a separate, private Apps Script Web App. It is not the public GitHub page itself.
+
+1. Use the existing dedicated Admin Apps Script project if it is already deployed, or create a new standalone project.
+2. Copy the current `Admin/Code.gs` into `Code.gs`; add `Admin/index.html` as an HTML file named `Index`.
+3. In Script Properties, set `SC_ADMIN_EMAILS` to the comma-separated teacher email addresses allowed to manage the roster and view results. Empty means deny all.
+4. Deploy → Manage deployments → Edit → new version. Set **Execute as: User accessing the web app**. Restrict access to the institution's account audience where available. Each teacher must also have Google Sheets permission to the workbook.
+5. Test with an allowed teacher and an unlisted account. The unlisted account must not view or change roster or results.
+
+The Admin page adds and edits class display names, activates/deactivates classes, adds/edits students, and activates/deactivates students. Deactivation preserves old score rows and student records. Do not deploy the private Admin project as "Execute as Me" for anonymous access.
+
+## Frontend behavior
+
+- The portal login loads active classes and students from the receiver API. Selecting a class filters the student dropdown.
+- Every roster student has a unique `Student ID`. The portal stores that ID with the existing local profile and sends it with each result.
+- The shared recorder continues to write to `PRACTICE_RESULTS` and `TEST_RESULTS`; it does not send result data to GitHub.
+- The receiver keeps duplicate-attempt protection via `attemptId`. Do not automatically resend old unverified outbox entries.
+- Existing browser-local records remain local. Historical rows are not deleted or rewritten.
+- This project does not add password authentication or prove the person using a selected student name is that student.
+
+## Submission field contract
+
+`mode, name, className, studentId, skill, practiceType, practiceId, score, total, percent, attemptId, durationSeconds, details, submittedAt`
