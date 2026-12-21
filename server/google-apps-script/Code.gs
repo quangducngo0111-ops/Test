@@ -165,7 +165,7 @@ function ensureColumn_(sheet,header){
 }
 function norm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
 function classCode_(value){
- const code=String(value||'').trim().replace(/\\s+/g,'').toUpperCase();
+ const code=String(value||'').trim().replace(/\s+/g,'').toUpperCase();
  return code==='SS25A1.1'?'SS25A01.1':code;
 }
 function collapseClassRows_(sheet){
@@ -235,7 +235,7 @@ function ensureRosterSheets_(ss){
    const sh=ss.getSheetByName(tab);if(!sh||sh.getLastRow()<2)return;
    const values=sh.getRange(2,1,sh.getLastRow()-1,Math.min(3,sh.getLastColumn())).getDisplayValues();
    values.forEach(row=>{
-    const name=String(row[1]||'').trim().replace(/\\s+/g,' '),code=classCode_(row[2]);
+    const name=String(row[1]||'').trim().replace(/\s+/g,' '),code=classCode_(row[2]);
     if(!name||!code)return;
     if(!classCodes.has(code)){rows.push(['C-'+Utilities.getUuid().slice(0,12),code,code,'ACTIVE',now]);classCodes.add(code);}
     const key=norm_(name)+'|'+code;if(pairs.has(key))return;pairs.add(key);
@@ -268,7 +268,7 @@ function activeRoster_(){
 }
 function validateRosterStudent_(p){
  const roster=activeRoster_();
- const name=String(p.name||'').trim().replace(/\s+/g,' '),code=String(p.className||'').trim().toUpperCase(),studentId=String(p.studentId||'').trim();
+ const name=String(p.name||'').trim().replace(/\s+/g,' '),code=classCode_(p.className),studentId=String(p.studentId||'').trim();
  if(studentId)return roster.students.some(s=>s.id===studentId&&norm_(s.name)===norm_(name)&&s.classCode.toUpperCase()===code);
  return roster.students.filter(s=>norm_(s.name)===norm_(name)&&s.classCode.toUpperCase()===code).length===1;
 }
