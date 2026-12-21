@@ -4,7 +4,7 @@
  * only this receiver writes result rows. Teacher roster writes live in Admin/Code.gs.
  */
 const RESULT_SPREADSHEET_ID = '1pBSYFuiN6FNVrce1nMTUQa2INLyTrqrx4r7XWs_rVAA';
-const RESULT_RECEIVER_VERSION = '2026-12-21-roster-v1';
+const RESULT_RECEIVER_VERSION = '2026-12-21-roster-v2';
 const RESULT_TABS = {PRACTICE:'PRACTICE_RESULTS',TEST:'TEST_RESULTS'};
 const PRACTICE_HEADER = ['Timestamp','Họ tên','Lớp','Skill','Dạng bài','Practice ID','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Student ID'];
 const TEST_HEADER = ['Timestamp','Họ tên','Lớp','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Kiểm tra điểm','Student ID'];
