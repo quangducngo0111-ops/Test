@@ -2375,7 +2375,7 @@ function normalizeStudent(v){
   const byId=v.studentId?window.SmartcomRoster.find(v.studentId):null;
   const match=byId&&byId.classCode===className
     ?byId
-    :ROSTER_STUDENTS.find(item=>item.classCode===className&&item.name.toLocaleLowerCase('vi')===String(v.name||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase('vi'));
+    :ROSTER_STUDENTS.find(item=>item.classCode===className&&item.name.toLocaleLowerCase('vi')===String(v.name||'').trim().toLocaleLowerCase('vi'));
   return match?{studentId:match.id,name:match.name,className:match.classCode}:null;
 }
 
@@ -3358,7 +3358,7 @@ $('studentForm')
     if(!student){
 
       $('formError').textContent=
-        'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+        'Vui lòng chọn lớp và họ tên trong danh sách.';
 
       return;
 
