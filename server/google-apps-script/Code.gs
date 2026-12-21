@@ -13,7 +13,7 @@ const CLASS_TAB = 'CLASSES';
 const STUDENT_TAB = 'STUDENTS';
 const CLASS_HEADER = ['Class ID','Mã lớp','Tên lớp','Trạng thái','Cập nhật lúc'];
 const STUDENT_HEADER = ['Student ID','Họ tên','Mã lớp','Trạng thái','Cập nhật lúc'];
-const LEGACY_CLASSES = ['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25A1.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
+const LEGACY_CLASSES = ['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
 const INITIAL_ROSTER = {
   "SS25A1.1": [
     "ngô bảo minh",
@@ -164,23 +164,69 @@ function ensureColumn_(sheet,header){
  if(!names.includes(header))sheet.getRange(1,last+1).setValue(header);
 }
 function norm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
+function classCode_(value){
+ const code=String(value||'').trim().replace(/\\s+/g,'').toUpperCase();
+ return code==='SS25A1.1'?'SS25A01.1':code;
+}
+function collapseClassRows_(sheet){
+ const last=sheet.getLastRow();
+ const rows=last>1?sheet.getRange(2,1,last-1,CLASS_HEADER.length).getValues():[];
+ const keep=new Map(),remove=[];
+ rows.forEach((r,i)=>{
+  const code=classCode_(r[1]);if(!code)return;
+  const rowNumber=i+2,oldCode=String(r[1]||'').trim();
+  const title=String(r[2]||'').trim();
+  const status=String(r[3]||'ACTIVE').toUpperCase();
+  if(!keep.has(code)){
+   keep.set(code,{rowNumber,title:(!title||title.toUpperCase()===oldCode.toUpperCase())?code:title,status});
+  }else{
+   const current=keep.get(code);
+   if(status==='ACTIVE')current.status='ACTIVE';
+   remove.push(rowNumber);
+  }
+ });
+ keep.forEach((item,code)=>{
+  sheet.getRange(item.rowNumber,2,1,3).setValues([[code,item.title,item.status]]);
+ });
+ remove.sort((a,b)=>b-a).forEach(row=>sheet.deleteRow(row));
+ return new Set(keep.keys());
+}
 function ensureRosterSheets_(ss){
  const classes=getSheet_(ss,CLASS_TAB,CLASS_HEADER);
  const students=getSheet_(ss,STUDENT_TAB,STUDENT_HEADER);
- let classRows=classes.getLastRow()>1?classes.getRange(2,1,classes.getLastRow()-1,CLASS_HEADER.length).getValues():[];
- const classCodes=new Set(classRows.map(r=>String(r[1]||'').trim().toUpperCase()).filter(Boolean));
+ const classCodes=collapseClassRows_(classes);
  const now=new Date(),newClasses=[];
- LEGACY_CLASSES.forEach(code=>{if(!classCodes.has(code)){newClasses.push([makeId_('C'),code,code,'ACTIVE',now]);classCodes.add(code)}});
- if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,CLASS_HEADER.length).setValues(newClasses);
- // One-time migration: import distinct historical name/class pairs into the roster.
- // Seed the teacher-provided roster idempotently; keep existing records and IDs.
- const existingPairs=new Set();
- if(students.getLastRow()>1)students.getRange(2,1,students.getLastRow()-1,STUDENT_HEADER.length).getDisplayValues().forEach(r=>existingPairs.add(norm_(r[1])+'|'+String(r[2]||'').trim().toUpperCase()));
- const seedRows=[];
- Object.entries(INITIAL_ROSTER).forEach(([code,names])=>{
-  if(!classCodes.has(code.toUpperCase())){newClasses.push([makeId_('C'),code,code,'ACTIVE',now]);classCodes.add(code.toUpperCase())}
-  names.forEach(name=>{const key=norm_(name)+'|'+code.toUpperCase();if(!existingPairs.has(key)){seedRows.push([makeId_('S'),name,code,'ACTIVE',now]);existingPairs.add(key)}});
+ // Normalize old class aliases and merge the two spellings into one class.
+ const studentLast=students.getLastRow();
+ if(studentLast>1){
+  const studentRows=students.getRange(2,1,studentLast-1,STUDENT_HEADER.length).getValues();
+  let changed=false;
+  studentRows.forEach(r=>{
+   const normalized=classCode_(r[2]);
+   if(normalized&&String(r[2]||'').trim()!==normalized){r[2]=normalized;changed=true;}
+  });
+  if(changed)students.getRange(2,1,studentRows.length,STUDENT_HEADER.length).setValues(studentRows);
+ }
+ LEGACY_CLASSES.forEach(rawCode=>{
+  const code=classCode_(rawCode);
+  if(!classCodes.has(code)){newClasses.push([makeId_('C'),code,code,'ACTIVE',now]);classCodes.add(code);}
  });
+ // Seed teacher-provided students idempotently, using canonical class codes.
+ const existingPairs=new Set();
+ if(students.getLastRow()>1){
+  students.getRange(2,1,students.getLastRow()-1,STUDENT_HEADER.length).getDisplayValues()
+   .forEach(r=>existingPairs.add(norm_(r[1])+'|'+classCode_(r[2])));
+ }
+ const seedRows=[];
+ Object.entries(INITIAL_ROSTER).forEach(([rawCode,names])=>{
+  const code=classCode_(rawCode);
+  if(!classCodes.has(code)){newClasses.push([makeId_('C'),code,code,'ACTIVE',now]);classCodes.add(code);}
+  names.forEach(name=>{
+   const key=norm_(name)+'|'+code;
+   if(!existingPairs.has(key)){seedRows.push([makeId_('S'),name,code,'ACTIVE',now]);existingPairs.add(key);}
+  });
+ });
+ // Append new classes once only. Previously this array was written twice.
  if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,CLASS_HEADER.length).setValues(newClasses);
  if(seedRows.length)students.getRange(students.getLastRow()+1,1,seedRows.length,STUDENT_HEADER.length).setValues(seedRows);
  if(students.getLastRow()<=1){
@@ -189,16 +235,15 @@ function ensureRosterSheets_(ss){
    const sh=ss.getSheetByName(tab);if(!sh||sh.getLastRow()<2)return;
    const values=sh.getRange(2,1,sh.getLastRow()-1,Math.min(3,sh.getLastColumn())).getDisplayValues();
    values.forEach(row=>{
-    const name=String(row[1]||'').trim().replace(/\s+/g,' '),code=String(row[2]||'').trim().toUpperCase();
+    const name=String(row[1]||'').trim().replace(/\\s+/g,' '),code=classCode_(row[2]);
     if(!name||!code)return;
-    if(!classCodes.has(code)){rows.push(['C-'+Utilities.getUuid().slice(0,12),code,code,'ACTIVE',now]);classCodes.add(code)}
-    const k=norm_(name)+'|'+code;if(pairs.has(k))return;pairs.add(k);
+    if(!classCodes.has(code)){rows.push(['C-'+Utilities.getUuid().slice(0,12),code,code,'ACTIVE',now]);classCodes.add(code);}
+    const key=norm_(name)+'|'+code;if(pairs.has(key))return;pairs.add(key);
     rows.push(['S-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase(),name,code,'ACTIVE',now]);
    });
   });
-  // Separate class rows discovered in historical results from student rows.
-  const discoveredClasses=rows.filter(x=>String(x[0]).startsWith('C-'));
-  const discoveredStudents=rows.filter(x=>String(x[0]).startsWith('S-'));
+  const discoveredClasses=rows.filter(r=>String(r[0]).startsWith('C-'));
+  const discoveredStudents=rows.filter(r=>String(r[0]).startsWith('S-'));
   if(discoveredClasses.length)classes.getRange(classes.getLastRow()+1,1,discoveredClasses.length,CLASS_HEADER.length).setValues(discoveredClasses);
   if(discoveredStudents.length)students.getRange(students.getLastRow()+1,1,discoveredStudents.length,STUDENT_HEADER.length).setValues(discoveredStudents);
  }
@@ -208,10 +253,15 @@ function activeRoster_(){
  const ss=workbook_(),tabs=ensureRosterSheets_(ss);
  const classRows=tabs.classes.getLastRow()>1?tabs.classes.getRange(2,1,tabs.classes.getLastRow()-1,CLASS_HEADER.length).getDisplayValues():[];
  const studentRows=tabs.students.getLastRow()>1?tabs.students.getRange(2,1,tabs.students.getLastRow()-1,STUDENT_HEADER.length).getDisplayValues():[];
- const classes=classRows.filter(r=>String(r[3]).toUpperCase()==='ACTIVE'&&r[1]).map(r=>({code:String(r[1]).trim(),name:String(r[2]||r[1]).trim()}));
- const allowed=new Set(classes.map(c=>c.code.toUpperCase()));
- const students=studentRows.filter(r=>String(r[3]).toUpperCase()==='ACTIVE'&&r[0]&&r[1]&&allowed.has(String(r[2]).trim().toUpperCase()))
-  .map(r=>({id:String(r[0]),name:String(r[1]).trim(),classCode:String(r[2]).trim()}));
+ const classMap=new Map();
+ classRows.forEach(r=>{
+  const code=classCode_(r[1]);
+  if(!code||String(r[3]).toUpperCase()!=='ACTIVE')return;
+  if(!classMap.has(code))classMap.set(code,{code,name:String(r[2]||code).trim()});
+ });
+ const classes=[...classMap.values()],allowed=new Set(classes.map(c=>c.code));
+ const students=studentRows.filter(r=>String(r[3]).toUpperCase()==='ACTIVE'&&r[0]&&r[1]&&allowed.has(classCode_(r[2])))
+  .map(r=>({id:String(r[0]),name:String(r[1]).trim(),classCode:classCode_(r[2])}));
  classes.sort((a,b)=>a.code.localeCompare(b.code,'vi'));
  students.sort((a,b)=>a.name.localeCompare(b.name,'vi'));
  return {classes,students};
