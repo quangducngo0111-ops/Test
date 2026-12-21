@@ -410,7 +410,7 @@ main{
   outline:none;
 }
 
-.field input:focus{
+.field input:focus,.field select:focus{
   border-color:#9876f6;
 
   box-shadow:
@@ -2104,7 +2104,6 @@ function fillRosterLogin(classCode='',studentId='') {
   if(!ACTIVE_CLASSES.length)$('classHelp').textContent='Chưa tải được danh sách lớp. Hãy thử tải lại trang sau khi quản trị viên kích hoạt hệ thống.';
   else $('classHelp').textContent='Chọn lớp trước, sau đó chọn đúng tên của bạn trong danh sách.';
 }
-$('studentClass')?.addEventListener('change',()=>fillRosterLogin($('studentClass').value));
 
 const PHOTO_DB = 'IELTS_PRACTICE_PROFILE_PHOTOS';
 const PHOTO_STORE = 'photos';
@@ -3493,6 +3492,7 @@ if(changeStudentTop){
 
 
 async function init(){
+  $('studentClass').addEventListener('change',()=>fillRosterLogin($('studentClass').value));
   try{
     const roster=await window.SmartcomRoster.load();
     ACTIVE_CLASSES=roster.classes;
