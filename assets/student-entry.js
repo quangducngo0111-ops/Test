@@ -15,7 +15,7 @@
 'use strict';
 if(!document.querySelector('script[data-sc-area-loader]')){const t=document.createElement('script');t.dataset.scAreaLoader='1';t.src=new URL('area-theme-loader.js?v=20261118-premium02',document.currentScript.src).href;document.head.append(t);}
 if(!document.querySelector('script[data-sc-outline-icons]')){const iconScript=document.createElement('script');iconScript.dataset.scOutlineIcons='1';iconScript.src=new URL('smartcom-outline-icons.js?v=20261118-icons01',document.currentScript.src).href;document.head.append(iconScript);}
-const CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
+const LEGACY_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
 const STUDENT_KEY='IELTS_PRACTICE_STUDENT';
 const nameInput=document.getElementById('studentName');
 const classInput=document.getElementById('studentClass');
@@ -25,8 +25,11 @@ const canonical=v=>CLASSES.find(c=>c.toLowerCase()===String(v||'').trim().toLowe
 function normalize(obj){
  if(!obj||typeof obj!=='object')return null;
  const name=String(obj.name||'').trim().replace(/\s+/g,' ');
- const className=canonical(obj.className);
- return name&&className?{name,className}:null;
+ const className=String(obj.className||'').trim();
+ const studentId=String(obj.studentId||'').trim();
+ if(studentId&&name&&className)return {studentId,name,className};
+ const allowed=LEGACY_CLASSES.find(c=>c.toLowerCase()===className.toLowerCase())||'';
+ return name&&allowed?{studentId:'',name,className:allowed}:null;
 }
 function getProfile(){
  try{return normalize(JSON.parse(localStorage.getItem(STUDENT_KEY)||'null'))}catch(e){return null}
@@ -70,7 +73,7 @@ const validStart=function(){
  const student=normalize({name:nameInput.value,className:classInput.value});
  if(!student){
    const error=document.getElementById('startError')||document.getElementById('startErr');
-   if(error)error.textContent='Vui lòng nhập họ tên và chọn đúng một trong 8 lớp có sẵn.';
+   if(error)error.textContent='Vui lòng đăng nhập từ trang chủ và chọn học sinh trong danh sách lớp.';
    else alert('Vui lòng nhập họ tên và chọn lớp hợp lệ.');
    classInput.focus();
    return;
