@@ -1,37 +1,110 @@
 /**
- * Standalone teacher dashboard. Create a SEPARATE Apps Script project.
- * Deploy as user accessing the web app. Never publish as "execute as me".
- * Script property SC_ADMIN_EMAILS contains the comma-separated teacher emails.
- * No data is returned to unauthenticated visitors or written to the spreadsheet.
+ * Private teacher workspace API. Deploy as "User accessing the web app".
+ * Set SC_ADMIN_EMAILS in Script Properties; every mutation checks this allowlist.
  */
-const ADMIN_BOOK_ID='1pBSYFuiN6FNVrce1nMTUQa2INLyTrqrx4r7XWs_rVAA';
+const ADMIN_BOOK_ID='1pBSYFuiN6NfvRce1nMTUQa2INLyTrqrx4r7XWs_rVAA';
 const ADMIN_TABS=['PRACTICE_RESULTS','TEST_RESULTS','Writing Full','Writing Task 1'];
+const ADMIN_CLASS_TAB='CLASSES',ADMIN_STUDENT_TAB='STUDENTS';
+const ADMIN_CLASS_HEADER=['Class ID','Mã lớp','Tên lớp','Trạng thái','Cập nhật lúc'];
+const ADMIN_STUDENT_HEADER=['Student ID','Họ tên','Mã lớp','Trạng thái','Cập nhật lúc'];
+const ADMIN_DEFAULT_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
 function assertTeacher_(){
  const email=String(Session.getActiveUser().getEmail()||'').trim().toLowerCase();
  const allowed=String(PropertiesService.getScriptProperties().getProperty('SC_ADMIN_EMAILS')||'').split(/[,;\n]/).map(v=>v.trim().toLowerCase()).filter(Boolean);
  if(!email||!allowed.includes(email))throw new Error('Tài khoản chưa được cấp quyền quản trị.');
- // Execute as accessing user: the account must also have access to the original Sheet.
  return email;
+}
+function adminBook_(){return SpreadsheetApp.openById(ADMIN_BOOK_ID)}
+function adminSheet_(book,name,headers){let sh=book.getSheetByName(name);if(!sh){sh=book.insertSheet(name);sh.appendRow(headers)}else if(!sh.getLastRow())sh.appendRow(headers);return sh}
+function adminId_(prefix){return prefix+'-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase()}
+function adminNorm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
+function ensureAdminRoster_(){
+ const book=adminBook_(),classes=adminSheet_(book,ADMIN_CLASS_TAB,ADMIN_CLASS_HEADER),students=adminSheet_(book,ADMIN_STUDENT_TAB,ADMIN_STUDENT_HEADER);
+ const classRows=classes.getLastRow()>1?classes.getRange(2,1,classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getValues():[];
+ const codes=new Set(classRows.map(r=>String(r[1]||'').trim().toUpperCase()).filter(Boolean)),now=new Date(),newClasses=[];
+ ADMIN_DEFAULT_CLASSES.forEach(code=>{if(!codes.has(code)){newClasses.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code)}});
+ if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,ADMIN_CLASS_HEADER.length).setValues(newClasses);
+ if(students.getLastRow()<=1){
+  const pairs=new Set(),newStudents=[],discovered=[];
+  ['PRACTICE_RESULTS','TEST_RESULTS'].forEach(tab=>{
+   const sh=book.getSheetByName(tab);if(!sh||sh.getLastRow()<2)return;
+   sh.getRange(2,1,sh.getLastRow()-1,Math.min(3,sh.getLastColumn())).getDisplayValues().forEach(row=>{
+    const name=String(row[1]||'').trim().replace(/\s+/g,' '),code=String(row[2]||'').trim().toUpperCase();
+    if(!name||!code)return;
+    if(!codes.has(code)){discovered.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code)}
+    const k=adminNorm_(name)+'|'+code;if(pairs.has(k))return;pairs.add(k);
+    newStudents.push([adminId_('S'),name,code,'ACTIVE',now]);
+   });
+  });
+  if(discovered.length)classes.getRange(classes.getLastRow()+1,1,discovered.length,ADMIN_CLASS_HEADER.length).setValues(discovered);
+  if(newStudents.length)students.getRange(students.getLastRow()+1,1,newStudents.length,ADMIN_STUDENT_HEADER.length).setValues(newStudents);
+ }
+ return {book,classes,students};
+}
+function adminListRoster(){
+ assertTeacher_();const t=ensureAdminRoster_();
+ const classes=t.classes.getLastRow()>1?t.classes.getRange(2,1,t.classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getDisplayValues():[];
+ const students=t.students.getLastRow()>1?t.students.getRange(2,1,t.students.getLastRow()-1,ADMIN_STUDENT_HEADER.length).getDisplayValues():[];
+ return {
+  classes:classes.filter(r=>r[1]).map(r=>({id:r[0],code:r[1],name:r[2]||r[1],status:String(r[3]||'ACTIVE').toUpperCase()})),
+  students:students.filter(r=>r[0]&&r[1]).map(r=>({id:r[0],name:r[1],classCode:r[2],status:String(r[3]||'ACTIVE').toUpperCase()}))
+ };
+}
+function adminSaveClass(code,name){
+ assertTeacher_();code=String(code||'').trim().toUpperCase();name=String(name||'').trim()||code;
+ if(!/^[A-Z0-9][A-Z0-9._-]{1,31}$/.test(code))throw new Error('Mã lớp chỉ gồm chữ in hoa, số và . _ - (2–32 ký tự).');
+ const t=ensureAdminRoster_(),sh=t.classes,last=sh.getLastRow(),values=last>1?sh.getRange(2,1,last-1,ADMIN_CLASS_HEADER.length).getValues():[];
+ const index=values.findIndex(r=>String(r[1]).trim().toUpperCase()===code),now=new Date();
+ if(index>=0){const row=index+2;sh.getRange(row,3,1,3).setValues([[name,'ACTIVE',now]])}
+ else sh.appendRow([adminId_('C'),code,name,'ACTIVE',now]);
+ return adminListRoster();
+}
+function adminSetClassStatus(code,status){
+ assertTeacher_();code=String(code||'').trim().toUpperCase();status=String(status||'').toUpperCase();
+ if(!['ACTIVE','INACTIVE'].includes(status))throw new Error('Trạng thái không hợp lệ.');
+ const t=ensureAdminRoster_(),sh=t.classes;
+ if(sh.getLastRow()>1){const rows=sh.getRange(2,1,sh.getLastRow()-1,ADMIN_CLASS_HEADER.length).getValues();const i=rows.findIndex(r=>String(r[1]).trim().toUpperCase()===code);if(i<0)throw new Error('Không tìm thấy lớp.');sh.getRange(i+2,4,1,2).setValues([[status,new Date()]])}
+ return adminListRoster();
+}
+function adminSaveStudent(studentId,name,classCode){
+ assertTeacher_();studentId=String(studentId||'').trim();name=String(name||'').trim().replace(/\s+/g,' ');classCode=String(classCode||'').trim().toUpperCase();
+ if(!name||name.length>120)throw new Error('Vui lòng nhập họ tên (tối đa 120 ký tự).');
+ const t=ensureAdminRoster_(),activeClasses=t.classes.getLastRow()>1?t.classes.getRange(2,1,t.classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getDisplayValues():[];
+ if(!activeClasses.some(r=>String(r[1]).trim().toUpperCase()===classCode&&String(r[3]).toUpperCase()==='ACTIVE'))throw new Error('Hãy chọn một lớp đang hoạt động.');
+ const sh=t.students,last=sh.getLastRow(),values=last>1?sh.getRange(2,1,last-1,ADMIN_STUDENT_HEADER.length).getValues():[];
+ if(!studentId){
+  const duplicate=values.find(r=>adminNorm_(r[1])===adminNorm_(name)&&String(r[2]).trim().toUpperCase()===classCode&&String(r[3]).toUpperCase()==='ACTIVE');
+  if(duplicate)throw new Error('Học sinh này đã có trong lớp.');
+  sh.appendRow([adminId_('S'),name,classCode,'ACTIVE',new Date()]);
+ }else{
+  const i=values.findIndex(r=>String(r[0])===studentId);if(i<0)throw new Error('Không tìm thấy học sinh cần cập nhật.');
+  const dupe=values.findIndex((r,j)=>j!==i&&adminNorm_(r[1])===adminNorm_(name)&&String(r[2]).trim().toUpperCase()===classCode&&String(r[3]).toUpperCase()==='ACTIVE');
+  if(dupe>=0)throw new Error('Một học sinh cùng tên đã tồn tại trong lớp.');
+  sh.getRange(i+2,2,1,4).setValues([[name,classCode,'ACTIVE',new Date()]]);
+ }
+ return adminListRoster();
+}
+function adminSetStudentStatus(studentId,status){
+ assertTeacher_();status=String(status||'').toUpperCase();if(!['ACTIVE','INACTIVE'].includes(status))throw new Error('Trạng thái không hợp lệ.');
+ const t=ensureAdminRoster_(),sh=t.students;if(sh.getLastRow()>1){const rows=sh.getRange(2,1,sh.getLastRow()-1,ADMIN_STUDENT_HEADER.length).getValues();const i=rows.findIndex(r=>String(r[0])===String(studentId));if(i<0)throw new Error('Không tìm thấy học sinh.');sh.getRange(i+2,4,1,2).setValues([[status,new Date()]])}
+ return adminListRoster();
 }
 function doGet(){
  try{assertTeacher_();return HtmlService.createHtmlOutputFromFile('Index').setTitle('Smartcom · Quản trị học tập')}
  catch(e){return HtmlService.createHtmlOutput('<h2>Không có quyền truy cập</h2><p>Đăng nhập tài khoản giáo viên đã được cấp quyền.</p>')}
 }
 function getAdminResults(){
- assertTeacher_();
- const book=SpreadsheetApp.openById(ADMIN_BOOK_ID);
+ assertTeacher_();const book=adminBook_();
  const sheets=ADMIN_TABS.map(name=>{
   const sh=book.getSheetByName(name);if(!sh)throw new Error('Thiếu tab: '+name);
   const n=sh.getLastRow(),cols=sh.getLastColumn();if(!n||!cols)return {name,rows:[]};
   const rows=sh.getRange(1,1,n,cols).getDisplayValues();
-  // Only send fields needed for the dashboard. Do not transfer essays or prompts.
   const headers=rows[0],keep=new Set(['Attempt ID','Timestamp','Họ tên','Lớp','Skill','Dạng bài','Practice ID','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Nhóm bài','Kiểm tra điểm','Exam Type','Test ID','Test Title','Thời gian (s)','Status','Displayed Band']);
   const indices=headers.map((h,i)=>keep.has(h)?i:-1).filter(i=>i>=0);
-  return {name,rows:rows.map((r,i)=>indices.map(j=>{
-   if(i===0||headers[j]!=='Chi tiết')return r[j];
-   // Keep limited metadata and a stable fingerprint for suspected duplicate detection.
-   try{const d=JSON.parse(r[j]||'{}'),text=JSON.stringify(d.answers??d.userAnswers??d.responses??d),digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,text,Utilities.Charset.UTF_8).map(b=>('0'+(b&255).toString(16)).slice(-2)).join('');
-    return JSON.stringify({title:d.title,activity:d.activity,testTitle:d.testTitle,testId:d.testId,skill:d.skill,band:d.band,overallBand:d.overallBand,attemptId:d.attemptId,answers:text==='{}'?undefined:digest});
+  return {name,rows:rows.map((row,i)=>indices.map(j=>{
+   if(i===0||headers[j]!=='Chi tiết')return row[j];
+   try{const d=JSON.parse(row[j]||'{}'),answers=JSON.stringify(d.answers??d.userAnswers??d.responses??d),digest=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,answers,Utilities.Charset.UTF_8).map(b=>('0'+(b&255).toString(16)).slice(-2)).join('');
+    return JSON.stringify({title:d.title,activity:d.activity,testTitle:d.testTitle,testId:d.testId,skill:d.skill,band:d.band,overallBand:d.overallBand,attemptId:d.attemptId,answers:answers==='{}'?undefined:digest});
    }catch(e){return ''}
   }))};
  });
