@@ -9,12 +9,15 @@ async function enterDemo(page){
  const demo=page.locator('#demo-mode');
  if(await demo.isVisible().catch(()=>false))await demo.click();
  await page.waitForFunction(()=>document.getElementById('auth-screen')?.hidden===true,{timeout:10000});
+ // The first-time tutorial panel can sit above the avatar confirmation button.
+ // Hide it before clicking so the test exercises the avatar-to-controls-hint flow.
+ await page.evaluate(()=>document.getElementById('tutorial-panel')?.setAttribute('hidden',''));
  const avatarSave=page.locator('#avatar-save');
  if(await avatarSave.isVisible().catch(()=>false)){
   await avatarSave.click();
   await page.waitForFunction(()=>document.getElementById('avatar-screen')?.hidden===true,{timeout:10000});
  }
- await page.evaluate(()=>document.getElementById('tutorial-panel')?.setAttribute('hidden',''));
+
 }
 const first=await context.newPage();
 await enterDemo(first);
