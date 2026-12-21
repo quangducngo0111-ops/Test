@@ -14,6 +14,12 @@ if(await page.locator('#demo-mode').isVisible().catch(()=>false)){
  await page.locator('#demo-mode').click();
  await page.waitForFunction(()=>document.getElementById('auth-screen')?.hidden===true,{timeout:5000});
 }
+const avatarSave=page.locator('#avatar-save');
+if(await avatarSave.isVisible().catch(()=>false)){
+ await avatarSave.click();
+ await page.waitForFunction(()=>document.getElementById('avatar-screen')?.hidden===true,{timeout:5000});
+}
+await page.evaluate(()=>document.getElementById('tutorial-panel')?.setAttribute('hidden',''));
 await page.waitForFunction(ids=>ids.every(id=>{const e=document.getElementById(id);if(!e||e.hidden||e.disabled)return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden';}),actionIds,{timeout:30000});
 await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 const response=await page.request.get(new URL('maps/village.json',base).toString());
