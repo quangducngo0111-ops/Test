@@ -4,7 +4,7 @@
  * unless the endpoint explicitly supports a readable acknowledgement.
  */
 (()=>{'use strict';
-if(window.SmartcomHistory?.version>=8)return;
+if(window.SmartcomHistory?.version>=9)return;
 const STORAGE='SC_ATTEMPT_HISTORY_V1';
 // V4: an opaque response is NOT proof that Apps Script saved the row.
 // Retain the original body for recovery but never silently resend it (duplicate risk).
@@ -38,7 +38,7 @@ function save(payload){
  }
  const entries=all();
  const record={
-  ...payload,owner:identity(p),name:p.name,className:p.className,
+  ...payload,owner:identity(p),studentId:p.studentId||'',name:p.name,className:p.className,
   skill:payload.skill||'Unknown',kind:payload.kind==='Test'?'Test':'Practice',
   attemptId:payload.attemptId||newId(),savedAt:new Date().toISOString()
  };
@@ -58,7 +58,7 @@ function formBody(record){
   band:record.band??null};
  return new URLSearchParams({
   mode:record.kind==='Test'?'TEST':'PRACTICE',
-  name:record.name,className:record.className,skill:record.skill,
+  name:record.name,className:record.className,studentId:record.studentId||profile()?.studentId||'',skill:record.skill,
   practiceType:record.title||record.skill,practiceId:String(record.exerciseId||record.path||location.pathname),
   activity:record.title||record.skill,testId:String(record.exerciseId||record.path||location.pathname),
   score:record.score==null?'':String(record.score),
@@ -387,7 +387,7 @@ function showReceipt(record){
  box.textContent=(record.score!=null?'Kết quả: '+record.score+'/'+(record.total??'?')+'. ':'')+
   message+' Mã lượt làm: '+record.attemptId;
 }
-window.SmartcomHistory={version:8,save,submit,draft,list,all,profile,report,flush,outbox,receiptStatus,syncFromServer};
+window.SmartcomHistory={version:9,save,submit,draft,list,all,profile,report,flush,outbox,receiptStatus,syncFromServer};
 window.addEventListener('sc:attempt-completed',event=>{if(event.detail)report(event.detail)});
 window.addEventListener('sc:attempt-saved',event=>showReceipt(event.detail));
 window.addEventListener('sc:result-status',event=>showReceipt(event.detail));
