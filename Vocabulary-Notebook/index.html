@@ -47,6 +47,18 @@ input[type=search]{padding:11px;border:1px solid #dbd1e8;border-radius:12px;min-
 <div class="sc-unified-user"><span class="sc-unified-user-name" data-sc-shared-student></span><a class="sc-unified-change" href="../?changeStudent=1">Đổi học sinh</a></div>
 </div></header>
 <main><section class="hero"><h1>Sổ tay từ vựng</h1><p>Nhấp đúp vào từ ở các trang học → Thêm vào sổ tay → chọn từ → chơi game để ghi nhớ.</p></section>
+<section class="panel sketchnote-entry">
+<style>
+.sketchnote-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(115deg,#fff9ed,#f5efff 64%,#edf7f7);border-color:#eadfce}
+.sketchnote-entry .sketchnote-kicker{display:inline-block;color:#a16c42;font-size:10px;font-weight:950;letter-spacing:.12em}
+.sketchnote-entry h2{margin:6px 0;color:#503b55;font-size:23px}
+.sketchnote-entry p{margin:0;color:#786e7b;font-size:13px;line-height:1.6}
+.sketchnote-entry a{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:12px 17px;border-radius:12px;background:#7951a3;color:white;font-size:12px;font-weight:900}
+@media(max-width:650px){.sketchnote-entry{align-items:flex-start;flex-direction:column}.sketchnote-entry a{width:100%}}
+</style>
+<div><span class="sketchnote-kicker">HỌC TỪ VỰNG BẰNG HÌNH ẢNH</span><h2>🎨 Sketchnote</h2><p>Đoán từ qua hình minh họa, bấm lật thẻ để xem từ tiếng Anh, nghĩa và câu ví dụ.</p></div>
+<a href="./sketchnote/">Khám phá chủ đề →</a>
+</section>
 <section class="panel"><div class="toolbar"><div><h2>Những từ đã lưu</h2><p class="dim" id="scope">Dữ liệu lưu trong trình duyệt theo tên và lớp của học sinh.</p></div><span id="count">0 từ</span></div>
 <div class="toolbar"><div class="tools"><input type="search" id="search" placeholder="Tìm từ trong sổ tay"><button id="all">Chọn tất cả</button><button id="none">Bỏ chọn</button></div><span id="selectedCount">0 từ đã chọn</span></div>
 <div class="list" id="words"></div><p class="dim" id="empty"></p></section>
