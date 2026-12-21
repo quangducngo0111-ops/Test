@@ -6,8 +6,8 @@
 const RESULT_SPREADSHEET_ID = '1pBSYFuiN6FNVrce1nMTUQa2INLyTrqrx4r7XWs_rVAA';
 const RESULT_RECEIVER_VERSION = '2026-12-21-roster-v1';
 const RESULT_TABS = {PRACTICE:'PRACTICE_RESULTS',TEST:'TEST_RESULTS'};
-const PRACTICE_HEADER = ['Timestamp','Họ tên','Lớp','Skill','Dạng bài','Practice ID','Điểm','Tổng','% Đúng','Thời gian','Chi tiết'];
-const TEST_HEADER = ['Timestamp','Họ tên','Lớp','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Kiểm tra điểm'];
+const PRACTICE_HEADER = ['Timestamp','Họ tên','Lớp','Skill','Dạng bài','Practice ID','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Student ID'];
+const TEST_HEADER = ['Timestamp','Họ tên','Lớp','Điểm','Tổng','% Đúng','Thời gian','Chi tiết','Kiểm tra điểm','Student ID'];
 const INDEX_TAB = '_SC_ATTEMPT_INDEX';
 const CLASS_TAB = 'CLASSES';
 const STUDENT_TAB = 'STUDENTS';
@@ -29,6 +29,11 @@ function getSheet_(ss,name,headers){
  return sh;
 }
 function makeId_(prefix){return prefix+'-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase()}
+function ensureColumn_(sheet,header){
+ const last=sheet.getLastColumn();
+ const names=last?sheet.getRange(1,1,1,last).getDisplayValues()[0]:[];
+ if(!names.includes(header))sheet.getRange(1,last+1).setValue(header);
+}
 function norm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
 function ensureRosterSheets_(ss){
  const classes=getSheet_(ss,CLASS_TAB,CLASS_HEADER);
@@ -100,13 +105,13 @@ function doPost(e){
   const safeNumber=value=>value!==''&&Number.isFinite(Number(value))?Number(value):'';
   let sheet,row;
   if(mode==='PRACTICE'){
-   sheet=getSheet_(ss,RESULT_TABS.PRACTICE,PRACTICE_HEADER);
+   sheet=getSheet_(ss,RESULT_TABS.PRACTICE,PRACTICE_HEADER);ensureColumn_(sheet,'Student ID');
    const percent=p.percent!==undefined&&p.percent!==''?safeNumber(p.percent):(Number(total)>0&&score!==''?Math.round(Number(score)/Number(total)*100):'');
    row=[now,name,cls,String(p.skill||''),String(p.practiceType||p.activity||''),String(p.practiceId||''),safeNumber(score),safeNumber(total),percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details];
   }else{
-   sheet=getSheet_(ss,RESULT_TABS.TEST,TEST_HEADER);
+   sheet=getSheet_(ss,RESULT_TABS.TEST,TEST_HEADER);ensureColumn_(sheet,'Student ID');
    const percent=Number(total)>0&&score!==''?Math.round(Number(score)/Number(total)*100):'';
-   row=[now,name,cls,safeNumber(score),safeNumber(total),percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details,'Hợp lệ'];
+   row=[now,name,cls,safeNumber(score),safeNumber(total),percent===''?'':String(percent)+'%',safeNumber(String(p.durationSeconds||'')),details,'Hợp lệ',String(p.studentId||'')];
   }
   sheet.appendRow(row);const rowNo=sheet.getLastRow();index.appendRow([legacyId,sheet.getName(),rowNo,now]);SpreadsheetApp.flush();
   return json_({ok:true,attemptId:legacyId,sheet:sheet.getName(),row:rowNo});
