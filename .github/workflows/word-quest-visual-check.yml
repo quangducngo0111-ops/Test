@@ -1,0 +1,61 @@
+name: Word Quest visual regression
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'Word-Quest/**'
+      - '.github/workflows/word-quest-visual-check.yml'
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  visual-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Word Quest dependencies
+        working-directory: Word-Quest
+        run: npm install --no-audit --no-fund
+      - name: Build Word Quest
+        working-directory: Word-Quest
+        run: npm run build
+      - name: Install Playwright Chromium
+        working-directory: Word-Quest
+        run: npx playwright install --with-deps chromium
+      - name: Start preview
+        working-directory: Word-Quest
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/wq-visual-preview.log 2>&1 &
+          npx --yes wait-on --timeout 45000 http://127.0.0.1:4173/
+      - name: Capture baseline screenshots and run HUD regression
+        working-directory: Word-Quest
+        env:
+          WQ_SCREENSHOT_PREFIX: before
+        run: npm run test:layout
+      - name: Upload screenshot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: word-quest-ui-regression-${{ github.run_id }}
+          path: Word-Quest/docs/screenshots/
+          if-no-files-found: warn
+      - name: Commit captured screenshots to the PR branch
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add Word-Quest/docs/screenshots/
+          if ! git diff --cached --quiet; then
+            git commit -m "test(word-quest): capture HUD regression screenshots"
+            git push origin "HEAD:$BRANCH"
+          fi
