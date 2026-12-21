@@ -7,7 +7,7 @@ const ADMIN_TABS=['PRACTICE_RESULTS','TEST_RESULTS','Writing Full','Writing Task
 const ADMIN_CLASS_TAB='CLASSES',ADMIN_STUDENT_TAB='STUDENTS';
 const ADMIN_CLASS_HEADER=['Class ID','Mã lớp','Tên lớp','Trạng thái','Cập nhật lúc'];
 const ADMIN_STUDENT_HEADER=['Student ID','Họ tên','Mã lớp','Trạng thái','Cập nhật lúc'];
-const ADMIN_DEFAULT_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25A1.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
+const ADMIN_DEFAULT_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
 const INITIAL_ROSTER = {
   "SS25A1.1": [
     "ngô bảo minh",
@@ -147,19 +147,51 @@ function adminBook_(){return SpreadsheetApp.openById(ADMIN_BOOK_ID)}
 function adminSheet_(book,name,headers){let sh=book.getSheetByName(name);if(!sh){sh=book.insertSheet(name);sh.appendRow(headers)}else if(!sh.getLastRow())sh.appendRow(headers);return sh}
 function adminId_(prefix){return prefix+'-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase()}
 function adminNorm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
+function adminClassCode_(value){
+ const code=String(value||'').trim().replace(/\\s+/g,'').toUpperCase();
+ return code==='SS25A1.1'?'SS25A01.1':code;
+}
+function collapseAdminClassRows_(sheet){
+ const last=sheet.getLastRow();
+ const rows=last>1?sheet.getRange(2,1,last-1,ADMIN_CLASS_HEADER.length).getValues():[];
+ const keep=new Map(),remove=[];
+ rows.forEach((r,i)=>{
+  const code=adminClassCode_(r[1]);if(!code)return;
+  const rowNumber=i+2,oldCode=String(r[1]||'').trim();
+  const title=String(r[2]||'').trim(),status=String(r[3]||'ACTIVE').toUpperCase();
+  if(!keep.has(code)){
+   keep.set(code,{rowNumber,title:(!title||title.toUpperCase()===oldCode.toUpperCase())?code:title,status});
+  }else{
+   const current=keep.get(code);if(status==='ACTIVE')current.status='ACTIVE';remove.push(rowNumber);
+  }
+ });
+ keep.forEach((item,code)=>sheet.getRange(item.rowNumber,2,1,3).setValues([[code,item.title,item.status]]));
+ remove.sort((a,b)=>b-a).forEach(row=>sheet.deleteRow(row));
+ return new Set(keep.keys());
+}
 function ensureAdminRoster_(){
  const book=adminBook_(),classes=adminSheet_(book,ADMIN_CLASS_TAB,ADMIN_CLASS_HEADER),students=adminSheet_(book,ADMIN_STUDENT_TAB,ADMIN_STUDENT_HEADER);
- const classRows=classes.getLastRow()>1?classes.getRange(2,1,classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getValues():[];
- const codes=new Set(classRows.map(r=>String(r[1]||'').trim().toUpperCase()).filter(Boolean)),now=new Date(),newClasses=[];
- ADMIN_DEFAULT_CLASSES.forEach(code=>{if(!codes.has(code)){newClasses.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code)}});
- if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,ADMIN_CLASS_HEADER.length).setValues(newClasses);
- const existingPairs=new Set();
- if(students.getLastRow()>1)students.getRange(2,1,students.getLastRow()-1,ADMIN_STUDENT_HEADER.length).getDisplayValues().forEach(r=>existingPairs.add(adminNorm_(r[1])+'|'+String(r[2]||'').trim().toUpperCase()));
- const seedRows=[];
- Object.entries(INITIAL_ROSTER).forEach(([code,names])=>{
-  if(!codes.has(code.toUpperCase())){newClasses.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code.toUpperCase())}
-  names.forEach(name=>{const key=adminNorm_(name)+'|'+code.toUpperCase();if(!existingPairs.has(key)){seedRows.push([adminId_('S'),name,code,'ACTIVE',now]);existingPairs.add(key)}});
+ const codes=collapseAdminClassRows_(classes),now=new Date(),newClasses=[];
+ const studentLast=students.getLastRow();
+ if(studentLast>1){
+  const rows=students.getRange(2,1,studentLast-1,ADMIN_STUDENT_HEADER.length).getValues();let changed=false;
+  rows.forEach(r=>{const normalized=adminClassCode_(r[2]);if(normalized&&String(r[2]||'').trim()!==normalized){r[2]=normalized;changed=true;}});
+  if(changed)students.getRange(2,1,rows.length,ADMIN_STUDENT_HEADER.length).setValues(rows);
+ }
+ ADMIN_DEFAULT_CLASSES.forEach(rawCode=>{
+  const code=adminClassCode_(rawCode);
+  if(!codes.has(code)){newClasses.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code);}
  });
+ const existingPairs=new Set();
+ if(students.getLastRow()>1)students.getRange(2,1,students.getLastRow()-1,ADMIN_STUDENT_HEADER.length).getDisplayValues()
+  .forEach(r=>existingPairs.add(adminNorm_(r[1])+'|'+adminClassCode_(r[2])));
+ const seedRows=[];
+ Object.entries(INITIAL_ROSTER).forEach(([rawCode,names])=>{
+  const code=adminClassCode_(rawCode);
+  if(!codes.has(code)){newClasses.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code);}
+  names.forEach(name=>{const key=adminNorm_(name)+'|'+code;if(!existingPairs.has(key)){seedRows.push([adminId_('S'),name,code,'ACTIVE',now]);existingPairs.add(key);}});
+ });
+ // Write this batch once; the previous implementation appended it twice.
  if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,ADMIN_CLASS_HEADER.length).setValues(newClasses);
  if(seedRows.length)students.getRange(students.getLastRow()+1,1,seedRows.length,ADMIN_STUDENT_HEADER.length).setValues(seedRows);
  if(students.getLastRow()<=1){
@@ -167,10 +199,10 @@ function ensureAdminRoster_(){
   ['PRACTICE_RESULTS','TEST_RESULTS'].forEach(tab=>{
    const sh=book.getSheetByName(tab);if(!sh||sh.getLastRow()<2)return;
    sh.getRange(2,1,sh.getLastRow()-1,Math.min(3,sh.getLastColumn())).getDisplayValues().forEach(row=>{
-    const name=String(row[1]||'').trim().replace(/\s+/g,' '),code=String(row[2]||'').trim().toUpperCase();
+    const name=String(row[1]||'').trim().replace(/\\s+/g,' '),code=adminClassCode_(row[2]);
     if(!name||!code)return;
-    if(!codes.has(code)){discovered.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code)}
-    const k=adminNorm_(name)+'|'+code;if(pairs.has(k))return;pairs.add(k);
+    if(!codes.has(code)){discovered.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code);}
+    const key=adminNorm_(name)+'|'+code;if(pairs.has(key))return;pairs.add(key);
     newStudents.push([adminId_('S'),name,code,'ACTIVE',now]);
    });
   });
@@ -181,15 +213,19 @@ function ensureAdminRoster_(){
 }
 function adminListRoster(){
  assertTeacher_();const t=ensureAdminRoster_();
- const classes=t.classes.getLastRow()>1?t.classes.getRange(2,1,t.classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getDisplayValues():[];
- const students=t.students.getLastRow()>1?t.students.getRange(2,1,t.students.getLastRow()-1,ADMIN_STUDENT_HEADER.length).getDisplayValues():[];
+ const classRows=t.classes.getLastRow()>1?t.classes.getRange(2,1,t.classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getDisplayValues():[];
+ const studentRows=t.students.getLastRow()>1?t.students.getRange(2,1,t.students.getLastRow()-1,ADMIN_STUDENT_HEADER.length).getDisplayValues():[];
+ const classMap=new Map();
+ classRows.filter(r=>r[1]).forEach(r=>{
+  const code=adminClassCode_(r[1]);if(!classMap.has(code))classMap.set(code,{id:r[0],code,name:r[2]||code,status:String(r[3]||'ACTIVE').toUpperCase()});
+ });
  return {
-  classes:classes.filter(r=>r[1]).map(r=>({id:r[0],code:r[1],name:r[2]||r[1],status:String(r[3]||'ACTIVE').toUpperCase()})),
-  students:students.filter(r=>r[0]&&r[1]).map(r=>({id:r[0],name:r[1],classCode:r[2],status:String(r[3]||'ACTIVE').toUpperCase()}))
+  classes:[...classMap.values()],
+  students:studentRows.filter(r=>r[0]&&r[1]).map(r=>({id:r[0],name:r[1],classCode:adminClassCode_(r[2]),status:String(r[3]||'ACTIVE').toUpperCase()}))
  };
 }
 function adminSaveClass(code,name){
- assertTeacher_();code=String(code||'').trim().toUpperCase();name=String(name||'').trim()||code;
+ assertTeacher_();code=adminClassCode_(code);name=String(name||'').trim()||code;
  if(!/^[A-Z0-9][A-Z0-9._-]{1,31}$/.test(code))throw new Error('Mã lớp chỉ gồm chữ in hoa, số và . _ - (2–32 ký tự).');
  const t=ensureAdminRoster_(),sh=t.classes,last=sh.getLastRow(),values=last>1?sh.getRange(2,1,last-1,ADMIN_CLASS_HEADER.length).getValues():[];
  const index=values.findIndex(r=>String(r[1]).trim().toUpperCase()===code),now=new Date();
@@ -198,7 +234,7 @@ function adminSaveClass(code,name){
  return adminListRoster();
 }
 function adminSetClassStatus(code,status){
- assertTeacher_();code=String(code||'').trim().toUpperCase();status=String(status||'').toUpperCase();
+ assertTeacher_();code=adminClassCode_(code);status=String(status||'').toUpperCase();
  if(!['ACTIVE','INACTIVE'].includes(status))throw new Error('Trạng thái không hợp lệ.');
  const t=ensureAdminRoster_(),sh=t.classes;
  if(sh.getLastRow()>1){const rows=sh.getRange(2,1,sh.getLastRow()-1,ADMIN_CLASS_HEADER.length).getValues();const i=rows.findIndex(r=>String(r[1]).trim().toUpperCase()===code);if(i<0)throw new Error('Không tìm thấy lớp.');sh.getRange(i+2,4,1,2).setValues([[status,new Date()]])}
