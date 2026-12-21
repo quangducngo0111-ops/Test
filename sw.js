@@ -1,6 +1,6 @@
 /* IELTS Test Portal PWA: navigation is network-first to avoid stale exams.
    Only the entry shell and icons are cached. Exam assets/questions/audio remain network requests. */
-const VERSION='ielts-shell-v2-20261114';
+const VERSION='ielts-shell-v3-20261221-roster';
 const SCOPE=self.registration.scope;
 const HOME=new URL('./',SCOPE).href;
 const SHELL=[HOME,new URL('manifest.webmanifest',SCOPE).href,
