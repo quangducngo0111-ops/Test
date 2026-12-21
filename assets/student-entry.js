@@ -47,7 +47,7 @@ datalist.id='readingClassOptions';
 document.body.appendChild(datalist);
 function refreshOptions(value){
  const prefix=String(value||'').trim().toLowerCase();
- datalist.replaceChildren(...LEGACY_CLASSES.filter(x=>x.toLowerCase().startsWith(prefix)).map(label=>{
+ datalist.replaceChildren(...LEGACY_LEGACY_CLASSES.filter(x=>x.toLowerCase().startsWith(prefix)).map(label=>{
   const opt=document.createElement('option');opt.value=label;return opt;
  }));
 }
