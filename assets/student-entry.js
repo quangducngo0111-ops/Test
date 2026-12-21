@@ -21,7 +21,7 @@ const nameInput=document.getElementById('studentName');
 const classInput=document.getElementById('studentClass');
 if(!nameInput||!classInput)return;
 let started=false;
-const canonical=v=>CLASSES.find(c=>c.toLowerCase()===String(v||'').trim().toLowerCase())||'';
+const canonical=v=>LEGACY_CLASSES.find(c=>c.toLowerCase()===String(v||'').trim().toLowerCase())||'';
 function normalize(obj){
  if(!obj||typeof obj!=='object')return null;
  const name=String(obj.name||'').trim().replace(/\s+/g,' ');
@@ -47,7 +47,7 @@ datalist.id='readingClassOptions';
 document.body.appendChild(datalist);
 function refreshOptions(value){
  const prefix=String(value||'').trim().toLowerCase();
- datalist.replaceChildren(...CLASSES.filter(x=>x.toLowerCase().startsWith(prefix)).map(label=>{
+ datalist.replaceChildren(...LEGACY_CLASSES.filter(x=>x.toLowerCase().startsWith(prefix)).map(label=>{
   const opt=document.createElement('option');opt.value=label;return opt;
  }));
 }
