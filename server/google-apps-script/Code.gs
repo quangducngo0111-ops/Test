@@ -13,7 +13,136 @@ const CLASS_TAB = 'CLASSES';
 const STUDENT_TAB = 'STUDENTS';
 const CLASS_HEADER = ['Class ID','Mã lớp','Tên lớp','Trạng thái','Cập nhật lúc'];
 const STUDENT_HEADER = ['Student ID','Họ tên','Mã lớp','Trạng thái','Cập nhật lúc'];
-const LEGACY_CLASSES = ['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
+const LEGACY_CLASSES = ['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25A1.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
+const INITIAL_ROSTER = {
+  "SS25A1.1": [
+    "Ngô Bảo Minh",
+    "Phù Linh Phong",
+    "Lê Hà Anh Thư",
+    "Trần Khánh Ngọc A",
+    "Nguyễn Gia Phúc",
+    "Dương Đức Duy",
+    "Võ Danh Sơn",
+    "Đoàn Chí Huy",
+    "Chử Minh Đức Anh",
+    "Trần Lương Huy",
+    "Lê Gia Hưng",
+    "Lê Quý Thiên",
+    "Trần Thanh An",
+    "Tạ Phan Tuấn Khang",
+    "Lê Quốc Bắc",
+    "Nguyễn Mai Phương",
+    "Trần Thảo Phương",
+    "Trần Khánh Ngọc B",
+    "Nguyễn Thị Linh Nhi",
+    "Bùi Thiên Phú",
+    "Ngô Bảo Châu",
+    "Lưu Ngọc Linh",
+    "Nguyễn Quốc Đạt"
+  ],
+  "XD25A02.1": [
+    "Nguyễn Công Thái Lâm",
+    "Nguyễn Tuấn Minh",
+    "Đỗ Hoàng Khánh Vân",
+    "Nguyễn Đăng Dương",
+    "Lưu An Huy",
+    "Vũ Lam Ngọc",
+    "Đặng Ngọc Anh",
+    "Trần Anh Minh",
+    "Nguyễn Thanh Trang",
+    "Nguyễn Sơn Tùng",
+    "Lại Hiền Anh",
+    "Nguyễn Ngọc Minh Anh",
+    "Bùi Văn Hà",
+    "Trịnh Ngọc Tuệ Lâm",
+    "Phạm Đình Bảo Nam",
+    "Nguyễn Lê Bảo Nhi",
+    "Đỗ Tuấn Phong",
+    "Vũ Hoàng Sơn",
+    "Trần Thủy Trúc",
+    "Nguyễn Hải Đăng",
+    "Nguyễn Hà Gia Huân",
+    "Dương Diệu Linh",
+    "Phạm Gia Phong",
+    "Trần Quang Huy"
+  ],
+  "XD25A02.2": [
+    "Nguyễn Mai Hoài Anh",
+    "Chu Bích Diệp",
+    "Nguyễn Thị Hương Giang",
+    "Phạm Thiên Huy",
+    "Đinh Anh Khoa",
+    "Đinh Hoàng Bảo Linh",
+    "Dương Quỳnh Mai",
+    "Trần Bảo Ngọc",
+    "Hoàng Gia Nguyên",
+    "Nguyễn Ngân Thư",
+    "Vũ Hà Chi",
+    "Nguyễn Minh Hưng",
+    "Phạm An Hoàng Minh",
+    "Hồ Bá Hải",
+    "Hoàng Bảo Châu",
+    "Vũ Nguyễn Hà An",
+    "Nguyễn Thành Vinh",
+    "Nguyễn Đỗ Ngọc Hà",
+    "Bùi Tuấn Tú",
+    "Nguyễn Hải Bình",
+    "Nguyễn Hoàng Minh",
+    "Vũ Nhật Minh"
+  ],
+  "XD26A03.1": [
+    "Dương Quỳnh Anh",
+    "Trần Trung Anh",
+    "Nguyễn Hữu Hoàng Bách",
+    "Phạm Linh Đan",
+    "Trần Thanh Huyền",
+    "Lưu Anh Khoa",
+    "Phí Bảo Lam",
+    "Nguyễn Phương Lâm",
+    "Nguyễn Diệu Phương Linh",
+    "Nguyễn Hà Phương Linh",
+    "Đặng Trần Bảo Lộc",
+    "Đỗ Ánh Ngọc",
+    "Vũ Đình Nguyên",
+    "Bùi Hạnh Như",
+    "Phạm Lý Hà Phương",
+    "Nguyễn Phương Thảo",
+    "Nguyễn Hữu Thịnh",
+    "Trần Huyền Thư",
+    "Trịnh Minh Trí",
+    "Trần Danh Tùng",
+    "Chu Phương Bảo Uyên",
+    "Nguyễn Hà Uyên",
+    "Lê Nguyên Ngọc"
+  ],
+  "OP.ESS.11": [
+    "Mai Vân Anh",
+    "Nguyễn Chu Bảo Khánh",
+    "Nguyễn Hà Châu",
+    "Phan Thị Thảo Chi",
+    "Nguyễn Minh Đức",
+    "Đỗ Diệu Linh",
+    "Nguyễn Đức Anh",
+    "Trần Thị Nhài",
+    "Ngô Thế Bách 2011",
+    "Nguyễn Khánh Linh",
+    "Nguyễn Hải Thanh",
+    "Đỗ Quỳnh Nga",
+    "Vũ Khánh Ngọc",
+    "Ngọc Hà",
+    "Nguyễn Nhật Minh",
+    "Lý Hiển Minh"
+  ],
+  "OP.AD.07": [
+    "Vũ Tiến Huy",
+    "Lê Thanh Vân",
+    "Bùi Bảo Châu",
+    "Nguyễn Kiên Trung",
+    "Lê Huyền Thư",
+    "Đỗ Thị Bạch Dương"
+  ]
+};
+
 
 function workbook_(){return SpreadsheetApp.openById(RESULT_SPREADSHEET_ID)}
 function json_(value,callback){
@@ -44,6 +173,16 @@ function ensureRosterSheets_(ss){
  LEGACY_CLASSES.forEach(code=>{if(!classCodes.has(code)){newClasses.push([makeId_('C'),code,code,'ACTIVE',now]);classCodes.add(code)}});
  if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,CLASS_HEADER.length).setValues(newClasses);
  // One-time migration: import distinct historical name/class pairs into the roster.
+ // Seed the teacher-provided roster idempotently; keep existing records and IDs.
+ const existingPairs=new Set();
+ if(students.getLastRow()>1)students.getRange(2,1,students.getLastRow()-1,STUDENT_HEADER.length).getDisplayValues().forEach(r=>existingPairs.add(norm_(r[1])+'|'+String(r[2]||'').trim().toUpperCase()));
+ const seedRows=[];
+ Object.entries(INITIAL_ROSTER).forEach(([code,names])=>{
+  if(!classCodes.has(code.toUpperCase())){newClasses.push([makeId_('C'),code,code,'ACTIVE',now]);classCodes.add(code.toUpperCase())}
+  names.forEach(name=>{const key=norm_(name)+'|'+code.toUpperCase();if(!existingPairs.has(key)){seedRows.push([makeId_('S'),name,code,'ACTIVE',now]);existingPairs.add(key)}});
+ });
+ if(newClasses.length)classes.getRange(classes.getLastRow()+1,1,newClasses.length,CLASS_HEADER.length).setValues(newClasses);
+ if(seedRows.length)students.getRange(students.getLastRow()+1,1,seedRows.length,STUDENT_HEADER.length).setValues(seedRows);
  if(students.getLastRow()<=1){
   const pairs=new Set(),rows=[];
   [RESULT_TABS.PRACTICE,RESULT_TABS.TEST].forEach(tab=>{
