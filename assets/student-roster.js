@@ -18,10 +18,19 @@ async function load(options={}){
  if(!options.force&&cached&&Date.now()<expires)return cached;
  if(pending)return pending;
  pending=request().then(data=>{
-  const classes=data.classes.map(c=>({code:String(c.code||'').trim(),name:String(c.name||c.code||'').trim()})).filter(c=>c.code);
-  const allowed=new Set(classes.map(c=>c.code.toUpperCase()));
-  const students=data.students.map(s=>({id:String(s.id||'').trim(),name:String(s.name||'').trim().replace(/\s+/g,' '),classCode:String(s.classCode||'').trim()}))
-   .filter(s=>s.id&&s.name&&allowed.has(s.classCode.toUpperCase()));
+  const canonicalClassCode=value=>{
+   const code=String(value||'').trim().replace(/\s+/g,'').toUpperCase();
+   return code==='SS25A1.1'?'SS25A01.1':code;
+  };
+  const classMap=new Map();
+  data.classes.forEach(item=>{
+   const code=canonicalClassCode(item.code);if(!code)return;
+   if(!classMap.has(code))classMap.set(code,{code,name:String(item.name||code).trim()});
+  });
+  const classes=[...classMap.values()];
+  const allowed=new Set(classes.map(item=>item.code));
+  const students=data.students.map(s=>({id:String(s.id||'').trim(),name:String(s.name||'').trim().replace(/\s+/g,' '),classCode:canonicalClassCode(s.classCode)}))
+   .filter(s=>s.id&&s.name&&allowed.has(s.classCode));
   cached={classes,students};expires=Date.now()+60000;return cached;
  }).finally(()=>{pending=null});
  return pending;
