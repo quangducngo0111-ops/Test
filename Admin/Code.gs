@@ -9,7 +9,7 @@ const ADMIN_CLASS_HEADER=['Class ID','Mã lớp','Tên lớp','Trạng thái','C
 const ADMIN_STUDENT_HEADER=['Student ID','Họ tên','Mã lớp','Trạng thái','Cập nhật lúc'];
 const ADMIN_DEFAULT_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
 const INITIAL_ROSTER = {
-  "Ss25a1.1": [
+  "SS25A1.1": [
     "Ngô Bảo Minh",
     "Phù Linh Phong",
     "Lê Hà Anh Thư",
@@ -34,7 +34,7 @@ const INITIAL_ROSTER = {
     "Lưu Ngọc Linh",
     "Nguyễn Quốc Đạt"
   ],
-  "Xd25a02.1": [
+  "XD25A02.1": [
     "Nguyễn Công Thái Lâm",
     "Nguyễn Tuấn Minh",
     "Đỗ Hoàng Khánh Vân",
@@ -60,7 +60,7 @@ const INITIAL_ROSTER = {
     "Phạm Gia Phong",
     "Trần Quang Huy"
   ],
-  "Xd25a02.2": [
+  "XD25A02.2": [
     "Nguyễn Mai Hoài Anh",
     "Chu Bích Diệp",
     "Nguyễn Thị Hương Giang",
@@ -84,7 +84,7 @@ const INITIAL_ROSTER = {
     "Nguyễn Hoàng Minh",
     "Vũ Nhật Minh"
   ],
-  "Xd26a03.1": [
+  "XD26A03.1": [
     "Dương Quỳnh Anh",
     "Trần Trung Anh",
     "Nguyễn Hữu Hoàng Bách",
@@ -109,7 +109,7 @@ const INITIAL_ROSTER = {
     "Nguyễn Hà Uyên",
     "Lê Nguyên Ngọc"
   ],
-  "Op.ess.11": [
+  "OP.ESS.11": [
     "Mai Vân Anh",
     "Nguyễn Chu Bảo Khánh",
     "Nguyễn Hà Châu",
@@ -127,13 +127,17 @@ const INITIAL_ROSTER = {
     "Nguyễn Nhật Minh",
     "Lý Hiển Minh"
   ],
-  "Op.ad.07": [
+  "OP.AD.07": [
     "Vũ Tiến Huy",
     "Lê Thanh Vân",
     "Bùi Bảo Châu",
     "Nguyễn Kiên Trung",
     "Lê Huyền Thư",
     "Đỗ Thị Bạch Dương"
+  ],
+  "TEST": [
+    "Ngô Quảng Đức",
+    "Lý Quốc Trưởng"
   ]
 };
 
