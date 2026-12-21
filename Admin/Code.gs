@@ -148,7 +148,7 @@ function adminSheet_(book,name,headers){let sh=book.getSheetByName(name);if(!sh)
 function adminId_(prefix){return prefix+'-'+Utilities.getUuid().replace(/-/g,'').slice(0,16).toUpperCase()}
 function adminNorm_(v){return String(v||'').trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('vi')}
 function adminClassCode_(value){
- const code=String(value||'').trim().replace(/\\s+/g,'').toUpperCase();
+ const code=String(value||'').trim().replace(/\s+/g,'').toUpperCase();
  return code==='SS25A1.1'?'SS25A01.1':code;
 }
 function collapseAdminClassRows_(sheet){
@@ -199,7 +199,7 @@ function ensureAdminRoster_(){
   ['PRACTICE_RESULTS','TEST_RESULTS'].forEach(tab=>{
    const sh=book.getSheetByName(tab);if(!sh||sh.getLastRow()<2)return;
    sh.getRange(2,1,sh.getLastRow()-1,Math.min(3,sh.getLastColumn())).getDisplayValues().forEach(row=>{
-    const name=String(row[1]||'').trim().replace(/\\s+/g,' '),code=adminClassCode_(row[2]);
+    const name=String(row[1]||'').trim().replace(/\s+/g,' '),code=adminClassCode_(row[2]);
     if(!name||!code)return;
     if(!codes.has(code)){discovered.push([adminId_('C'),code,code,'ACTIVE',now]);codes.add(code);}
     const key=adminNorm_(name)+'|'+code;if(pairs.has(key))return;pairs.add(key);
@@ -241,7 +241,7 @@ function adminSetClassStatus(code,status){
  return adminListRoster();
 }
 function adminSaveStudent(studentId,name,classCode){
- assertTeacher_();studentId=String(studentId||'').trim();name=String(name||'').trim().replace(/\s+/g,' ');classCode=String(classCode||'').trim().toUpperCase();
+ assertTeacher_();studentId=String(studentId||'').trim();name=String(name||'').trim().replace(/\s+/g,' ');classCode=adminClassCode_(classCode);
  if(!name||name.length>120)throw new Error('Vui lòng nhập họ tên (tối đa 120 ký tự).');
  const t=ensureAdminRoster_(),activeClasses=t.classes.getLastRow()>1?t.classes.getRange(2,1,t.classes.getLastRow()-1,ADMIN_CLASS_HEADER.length).getDisplayValues():[];
  if(!activeClasses.some(r=>String(r[1]).trim().toUpperCase()===classCode&&String(r[3]).toUpperCase()==='ACTIVE'))throw new Error('Hãy chọn một lớp đang hoạt động.');
