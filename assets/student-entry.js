@@ -66,7 +66,7 @@ function loadRosterClient(){
 }
 function matchingStudent(saved,roster){
  if(!saved)return null;
- let classCode=String(saved.className||'').trim().replace(/\\s+/g,'').toUpperCase();
+ let classCode=String(saved.className||'').trim().replace(/\s+/g,'').toUpperCase();
  if(classCode==='SS25A1.1')classCode='SS25A01.1';
  const byId=saved.studentId?window.SmartcomRoster.find(saved.studentId):null;
  if(byId&&byId.classCode.toUpperCase()===classCode)return byId;
