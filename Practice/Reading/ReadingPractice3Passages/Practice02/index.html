@@ -31,7 +31,25 @@
 .evidence-note{font-size:11px;background:#fff;border:1px dashed #d4d9e5;color:#5a6070;border-radius:8px;padding:9px 10px;margin-top:8px}
 mark.auto-evidence-focus{background:#ffe66b;color:inherit;box-shadow:0 0 0 2px rgba(250,203,60,.25);border-radius:3px;padding:1px 0;transition:background .2s}
 @media(max-width:600px){.evidence mark.evidence-quote{font-size:12px}}
-.sheet-report{margin-top:14px;border-top:1px solid #dcd6f5;padding-top:12px}.report-head{font-weight:900;color:#281260;margin-bottom:7px}.report-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #e9e5f6;font-size:11px}.report-state.sent{color:#256d60}.report-state.failed{color:#b52e41}.report-state.sending{color:#6b4db6}.sheet-report button{margin:10px 0 5px}.sheet-report .small{line-height:1.55}</style><style>
+.sheet-report{margin-top:14px;border-top:1px solid #dcd6f5;padding-top:12px}.report-head{font-weight:900;color:#281260;margin-bottom:7px}.report-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #e9e5f6;font-size:11px}.report-state.sent{color:#256d60}.report-state.failed{color:#b52e41}.report-state.sending{color:#6b4db6}.sheet-report button{margin:10px 0 5px}.sheet-report .small{line-height:1.55}
+/* Layout refinements for compact answer formats */
+.notes-table{table-layout:fixed;width:100%}
+.notes-table th:first-child,.notes-table td:first-child{width:20%;min-width:105px}
+.notes-table th:nth-child(2),.notes-table td:nth-child(2){width:80%}
+.notes-table td:first-child{overflow-wrap:anywhere}
+.answer-choice{display:inline-flex;vertical-align:middle;align-items:center;gap:6px;margin:4px 7px 4px 0;padding:5px 10px;border:1px solid #e0e5f1;border-radius:9px;background:#fbfaff;min-height:34px}
+.answer-choice input{margin:0;accent-color:#6544d5}
+.quiz-line:has(.answer-choice){display:block}
+.quiz-line:has(.answer-choice)>strong{display:block;margin-bottom:7px}
+.matching-select{display:block;width:min(100%,560px);margin-top:8px;padding:9px 12px;border:1px solid #d9d3ed;border-radius:9px;background:#fbfaff;color:#28213e;font:inherit}
+.ending-bank .ending-option{cursor:grab;user-select:none;background:#fff;border:1px solid #ded8ef;border-radius:9px;margin:6px 0;padding:9px 11px}
+.ending-bank .ending-option:active{cursor:grabbing}
+.sentence-ending-line{display:block}
+.ending-drop{display:inline-flex;align-items:center;min-height:39px;min-width:min(100%,280px);max-width:100%;margin:8px 0 2px;padding:7px 12px;border:1.5px dashed #9b8bd1;border-radius:9px;background:#faf8ff;color:#756b8c;font-size:12px}
+.ending-drop.drag-over{background:#eee8ff;border-color:#6544d5;color:#392277}
+.ending-drop.filled{border-style:solid;background:#f1edff;color:#2e1a6b;font-weight:750}
+@media(max-width:620px){.notes-table th:first-child,.notes-table td:first-child{width:28%;min-width:90px}.answer-choice{margin-right:4px;padding:5px 8px}.matching-select{width:100%}.ending-drop{width:100%}}
+</style><style>
 .choice-guide{background:#f8f6ff;border:1px solid #cfc3f6;border-radius:12px;padding:13px 15px;margin:13px 0 17px;display:grid;gap:8px}.choice-guide-title{font-size:13px;font-weight:900;color:#281260;margin-bottom:3px}.choice-guide-row{display:flex;align-items:flex-start;gap:11px;background:white;border:1px solid #e4dff6;border-radius:9px;padding:9px 11px;font-size:13px;line-height:1.55}.choice-letter{display:inline-flex;justify-content:center;align-items:center;flex:0 0 30px;width:30px;height:30px;background:#e9e3ff;border:1px solid #d1c6fa;border-radius:8px;color:#372177;font-weight:950}.summary-passage{border:1px solid #d8dff0;border-radius:13px;padding:17px 20px;background:#fff;margin-top:12px}.summary-passage h4{text-align:center;color:#21164b;margin:0 0 15px;font-size:17px}.summary-passage p{font-size:14px;line-height:2.7;margin:0;text-align:left}.inline-answer{white-space:nowrap;display:inline-flex;gap:5px;align-items:center;vertical-align:baseline}.inline-answer label{color:#35217c;font-size:12px;font-weight:950}.inline-answer input{min-width:0!important;width:120px!important;padding:6px 8px!important;display:inline-block;border-radius:6px!important;font-size:13px!important}.three-choice{margin-top:12px}.question-emphasis{font-size:13px;font-weight:900;color:#21164b}.three-option{display:flex;align-items:flex-start;gap:11px;padding:12px;margin:7px 0;border:1px solid #dfe4f1;border-radius:10px;background:#fff;line-height:1.55;font-size:13px;cursor:pointer}.three-option:has(input:checked){background:#f1edff;border-color:#8268dd}.three-option input{margin-top:8px;accent-color:#6544d5}.three-status{padding:11px;background:#f4f1ff;border-radius:9px;font-weight:850;color:#45278b;margin-top:12px}.three-option .choice-letter{margin-top:0}.group>p.small{line-height:1.7}
 
 /* Các lựa chọn dùng cùng một kiểu nút tròn.
@@ -140,17 +158,25 @@ function threeChoiceHTML(){const chosen=[38,39,40].map(n=>String(state.answers[n
 function questionHTML(q,g,done){
  const a=state.answers[q.n]||'',opts=q.choices||q.options||g.options||[];
  let input='';
- if(opts.length){
+ const isDropdown=g.type==='matching' && (g.title.includes('Matching headings')||g.title.includes('Matching people with ideas'));
+ const isEnding=g.type==='matching' && g.title.includes('Matching sentence endings');
+ if(isEnding){
+  const chosen=a?((g.optionBank||[]).find(x=>x[0]===a)||[])[1]:'';
+  input='<div class="ending-drop '+(a?'filled':'')+'" data-ending-drop="'+q.n+'" data-num="'+q.n+'" tabindex="0" role="button" aria-label="Drop an ending after question '+q.n+'">'+(a?'<b>'+esc(a)+'</b> '+esc(chosen):'Kéo đáp án A–G vào đây')+'</div>';
+ }else if(isDropdown){
+  input='<select class="matching-select" data-num="'+q.n+'" '+(done?'disabled':'')+'><option value="">— Chọn đáp án —</option>'+opts.map(opt=>{const key=typeof opt==='string'?opt:opt.key,label=typeof opt==='string'?opt:opt.text;return '<option value="'+esc(key)+'" '+(normal(a)===normal(key)?'selected':'')+'>'+esc(key+(typeof opt==='string'?'':' · '+label))+'</option>';}).join('')+'</select>';
+ }else if(opts.length){
   input=opts.map(opt=>{
    const key=typeof opt==='string'?opt:opt.key,label=typeof opt==='string'?opt:opt.text;
    return '<label class="answer-choice"><input type="radio" name="q'+q.n+'" data-num="'+q.n+'"'+(g.unique?' data-match-group="'+g.start+'"':'')+' value="'+esc(key)+'" '+(normal(a)===normal(key)?'checked':'')+' '+(done?'disabled':'')+'><span>'+(typeof opt==='string'?esc(label):'<b>'+esc(key)+'</b> '+esc(label))+'</span></label>';
   }).join('');
  }else input='<input type="text" data-num="'+q.n+'" value="'+esc(a)+'" placeholder="Đáp án câu '+q.n+'" autocomplete="off" spellcheck="false" '+(done?'disabled':'')+'>';
- return '<div class="quiz-line" id="q'+q.n+'"'+(g.unique?' data-match-line="'+g.start+'"':'')+'><strong>'+q.n+'. '+esc(q.text)+'</strong>'+input+(done?inlineReview(q.n):'')+'</div>';
+ return '<div class="quiz-line '+(isEnding?'sentence-ending-line':'')+'" id="q'+q.n+'"'+(g.unique?' data-match-line="'+g.start+'"':'')+'><strong>'+q.n+'. '+esc(q.text)+'</strong>'+input+(done?inlineReview(q.n):'')+'</div>';
 }
 function renderBank(g){
  if(!g.optionBank||!g.optionBank.length)return '';
- return '<aside class="p1-bank" aria-label="'+esc(g.optionTitle||'List of options')+'"><h4>'+esc(g.optionTitle||'List of options')+'</h4>'+g.optionBank.map(([key,value])=>'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(key)+'</span><span>'+esc(value)+'</span></div>').join('')+'</aside>';
+ const isEnding=g.type==='matching' && g.title.includes('Matching sentence endings');
+ return '<aside class="p1-bank '+(isEnding?'ending-bank':'')+'" aria-label="'+esc(g.optionTitle||'List of options')+'"><h4>'+esc(g.optionTitle||'List of options')+'</h4>'+g.optionBank.map(([key,value])=>isEnding?'<div class="p1-bank-row ending-option" draggable="true" data-ending-key="'+esc(key)+'"><span class="p1-bank-number">'+esc(key)+'</span><span>'+esc(value)+'</span></div>':'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(key)+'</span><span>'+esc(value)+'</span></div>').join('')+'</aside>';
 }
 function inlineField(n,done){
  return '<span class="p1-gap" id="q'+n+'"><span class="p1-gap-number">'+n+'</span><input class="inline-answer" type="text" data-num="'+n+'" value="'+esc(state.answers[n]||'')+'" placeholder="........" autocomplete="off" spellcheck="false" '+(done?'disabled':'')+'></span>';
@@ -194,6 +220,17 @@ $('passTabs').innerHTML=PASSAGES.map((x,j)=>`<button class="${i===j?'active':''}
 $('passageHost').innerHTML=state.markup[i]||p.article;renderNotes();
 $('questionHost').innerHTML=`<span class="eyebrow">Reading Passage ${i+1} · Questions ${d.q[0].n}–${d.q.at(-1).n}</span><h2>${esc(d.title)}</h2><p class="small">Trả lời đầy đủ ${d.q.length} câu để nộp Passage. Sau khi nộp, em sẽ xem được đáp án và giải thích.</p>`+d.groups.map(g=>groupHTML(g,i,done)).join('');
 document.querySelectorAll('[data-num]').forEach(el=>el.addEventListener(el.type==='text'?'input':'change',()=>{if(state.submitted[i])return;state.answers[el.dataset.num]=el.value;save();updateProgress();updateSubmitButton();updateNav();updateMatchingConstraints()}));
+document.querySelectorAll('[data-ending-key]').forEach(option=>{
+ option.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',option.dataset.endingKey);e.dataTransfer.effectAllowed='copy';});
+});
+document.querySelectorAll('[data-ending-drop]').forEach(zone=>{
+ const applyEnding=key=>{if(done)return;const bank=PASSAGES[i].data.groups.find(g=>g.title.includes('Matching sentence endings'))?.optionBank||[];const item=bank.find(x=>x[0]===key);if(!item)return;state.answers[zone.dataset.num]=key;zone.classList.add('filled');zone.innerHTML='<b>'+esc(key)+'</b> '+esc(item[1]);save();updateProgress();updateSubmitButton();updateNav();};
+ zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over');});
+ zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
+ zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag-over');applyEnding(e.dataTransfer.getData('text/plain'));});
+ zone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const key=prompt('Nhập chữ cái đáp án A–G:');if(key)applyEnding(key.trim().toUpperCase());}});
+});
+
 document.querySelectorAll('[data-find]').forEach(b=>{b.onclick=()=>findEvidence(Number(b.dataset.find));b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();findEvidence(Number(b.dataset.find))}}});
  document.querySelectorAll('[data-three]').forEach(el=>el.addEventListener('change',()=>{const selected=[...document.querySelectorAll('[data-three]:checked')];if(selected.length>3){el.checked=false;return;}updateThree()}));
 $('submitHost').innerHTML=`<div class="submitbar"><div><b>${done?'✓ Passage đã nộp':'Nộp bài Passage '+(i+1)}</b><div class="small" id="submitNote">${done?`${marks(i)}/${questions(i).length} câu đúng. Có thể xem phần chữa phía trên.`:'Hãy làm đủ '+questions(i).length+' câu trước khi nộp.'}</div></div><button id="submitPass" class="action" ${done||!allAnswered(i)?'disabled':''}>${done?'Đã nộp':'Nộp Passage '+(i+1)}</button></div>`;
