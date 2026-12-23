@@ -49,6 +49,15 @@ mark.auto-evidence-focus{background:#ffe66b;color:inherit;box-shadow:0 0 0 2px r
 .ending-drop.drag-over{background:#eee8ff;border-color:#6544d5;color:#392277}
 .ending-drop.filled{border-style:solid;background:#f1edff;color:#2e1a6b;font-weight:750}
 @media(max-width:620px){.notes-table th:first-child,.notes-table td:first-child{width:28%;min-width:90px}.answer-choice{margin-right:4px;padding:5px 8px}.matching-select{width:100%}.ending-drop{width:100%}}
+
+/* Force TRUE/FALSE/NOT GIVEN and YES/NO/NOT GIVEN into one horizontal row */
+.group.group-type-tfn .quiz-line{display:block}
+.group.group-type-tfn .quiz-line strong{display:block;margin-bottom:9px}
+.group.group-type-tfn .answer-choice{display:inline-flex!important;width:auto!important;vertical-align:middle;margin:3px 8px 3px 0;white-space:nowrap}
+/* Visually separate option keys from their text */
+.p1-bank-row{display:flex;align-items:flex-start;gap:12px}
+.p1-bank-number{display:inline-flex;flex:0 0 30px;min-width:30px;justify-content:center;margin-right:0}
+.ending-bank .p1-bank-row{gap:12px}
 </style><style>
 .choice-guide{background:#f8f6ff;border:1px solid #cfc3f6;border-radius:12px;padding:13px 15px;margin:13px 0 17px;display:grid;gap:8px}.choice-guide-title{font-size:13px;font-weight:900;color:#281260;margin-bottom:3px}.choice-guide-row{display:flex;align-items:flex-start;gap:11px;background:white;border:1px solid #e4dff6;border-radius:9px;padding:9px 11px;font-size:13px;line-height:1.55}.choice-letter{display:inline-flex;justify-content:center;align-items:center;flex:0 0 30px;width:30px;height:30px;background:#e9e3ff;border:1px solid #d1c6fa;border-radius:8px;color:#372177;font-weight:950}.summary-passage{border:1px solid #d8dff0;border-radius:13px;padding:17px 20px;background:#fff;margin-top:12px}.summary-passage h4{text-align:center;color:#21164b;margin:0 0 15px;font-size:17px}.summary-passage p{font-size:14px;line-height:2.7;margin:0;text-align:left}.inline-answer{white-space:nowrap;display:inline-flex;gap:5px;align-items:center;vertical-align:baseline}.inline-answer label{color:#35217c;font-size:12px;font-weight:950}.inline-answer input{min-width:0!important;width:120px!important;padding:6px 8px!important;display:inline-block;border-radius:6px!important;font-size:13px!important}.three-choice{margin-top:12px}.question-emphasis{font-size:13px;font-weight:900;color:#21164b}.three-option{display:flex;align-items:flex-start;gap:11px;padding:12px;margin:7px 0;border:1px solid #dfe4f1;border-radius:10px;background:#fff;line-height:1.55;font-size:13px;cursor:pointer}.three-option:has(input:checked){background:#f1edff;border-color:#8268dd}.three-option input{margin-top:8px;accent-color:#6544d5}.three-status{padding:11px;background:#f4f1ff;border-radius:9px;font-weight:850;color:#45278b;margin-top:12px}.three-option .choice-letter{margin-top:0}.group>p.small{line-height:1.7}
 
@@ -199,7 +208,7 @@ function groupHTML(g,i,done){
  if(g.type==='notes')content=renderNoteRows(g,done);
  else if(g.type==='summary')content=renderSummary(g,qs,done);
  else content=qs.map(q=>questionHTML(q,g,done)).join('');
- return '<section class="group" data-group-start="'+g.start+'"><h3>'+esc(g.title)+'</h3><p class="small">'+esc(g.instruction)+'</p>'+renderBank(g)+content+'</section>';
+ return '<section class="group group-type-'+esc(g.type)+'" data-group-start="'+g.start+'"><h3>'+esc(g.title)+'</h3><p class="small">'+esc(g.instruction)+'</p>'+renderBank(g)+content+'</section>';
 }
 function updateThree(){const selected=[...document.querySelectorAll('[data-three]:checked')].map(x=>x.dataset.three);[38,39,40].forEach((n,j)=>state.answers[n]=selected[j]||'');save();updateProgress();updateSubmitButton();updateNav();const info=$('threeStatus');if(info)info.textContent=`Đã chọn ${selected.length}/3: ${selected.join(', ')||'—'}`;}
 
