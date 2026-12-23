@@ -94,6 +94,34 @@ mark.auto-evidence-focus{background:#ffe66b;color:inherit;box-shadow:0 0 0 2px r
  .workspace>.pane{height:auto;max-height:none}
  .workspace>.reading-pane{max-height:55vh}
 }
+
+/* Final viewport fit: remove the unused space under the Reading workspace */
+.page{padding-bottom:12px}
+.workspace{
+ min-height:calc(100vh - 225px);
+ min-height:calc(100dvh - 225px);
+ align-items:stretch;
+}
+.workspace>.pane{
+ height:calc(100vh - 225px);
+ height:calc(100dvh - 225px);
+ min-height:480px;
+ max-height:none;
+}
+@media(max-width:850px){
+ .page{padding-bottom:12px}
+ .workspace{min-height:0;align-items:stretch}
+ .workspace>.reading-pane{
+  height:auto;
+  max-height:50vh;
+ }
+ .workspace>.questions-pane{
+  height:auto;
+  min-height:calc(100vh - 245px);
+  min-height:calc(100dvh - 245px);
+  max-height:none;
+ }
+}
 </style></head><body><div class="overlay" id="startOverlay"><div class="modal"><span class="eyebrow">READING PRACTICE</span><h2>Reading 3 Passages · Practice 01</h2><p class="small">3 bài đọc · 40 câu · Có giải thích và dẫn chứng sau khi nộp từng Passage.</p><div class="field"><label>Lớp</label><select id="studentClass" required><option value="">Đang tải danh sách lớp…</option></select></div><div class="field"><label>Họ và tên</label><select id="studentName" required disabled><option value="">Chọn lớp trước</option></select></div><p id="startError" style="color:#ba354e;font-size:12px"></p><button class="action" id="startBtn" style="width:100%">Bắt đầu luyện</button></div></div>
 <header class="top"><a href="../index.html">← Reading 3 Passages</a><span class="top-mid">📖 Reading 3 Passages · Practice 01</span><div class="top-right"><span class="student" id="studentLabel"></span><span class="timer" id="timer">00:00</span></div></header>
 <main class="page"><section class="hero"><div style="flex:1"></div><div style="flex:2"><h1 id="heroTitle">Reading Practice 01</h1><p>3 Passages · 40 câu · Luyện tập và chữa bài theo từng Passage</p></div><div class="progress-area" style="flex:1"><div class="progress-head"><span>Tiến độ</span><span id="progressText">0/40 câu</span></div><div class="track"><div id="progressFill"></div></div></div></section>
