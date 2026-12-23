@@ -59,16 +59,16 @@ mark.auto-evidence-focus{background:#ffe66b;color:inherit;box-shadow:0 0 0 2px r
 .p1-bank-number{display:inline-flex;flex:0 0 30px;min-width:30px;justify-content:center;margin-right:0}
 .ending-bank .p1-bank-row{gap:12px}
 
-/* Matching sentence endings: keep the option bank beside the questions while the question pane scrolls */
-.group-sentence-endings{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,.82fr);column-gap:14px;align-items:start}
-.group-sentence-endings>h3,.group-sentence-endings>p.small{grid-column:1/-1}
-.group-sentence-endings>.ending-bank{grid-column:2;grid-row:3;position:sticky;top:10px;align-self:start;max-height:calc(100vh - 270px);overflow-y:auto;overscroll-behavior:contain;z-index:4;margin:0;padding:10px;background:#fbfaff;box-shadow:0 5px 16px #28126012}
+/* Matching sentence endings: answer bank stays above the questions on every screen size */
+.group-sentence-endings{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.group-sentence-endings>h3,.group-sentence-endings>p.small{grid-column:1}
+.group-sentence-endings>.ending-bank{grid-column:1;grid-row:3;position:sticky;top:8px;align-self:start;max-height:min(260px,calc(100vh - 230px));overflow-y:auto;overscroll-behavior:contain;z-index:8;margin:0 0 10px;padding:10px;background:#fbfaff;box-shadow:0 5px 16px #28126018}
 .group-sentence-endings>.sentence-ending-line{grid-column:1;min-width:0}
 .group-sentence-endings .ending-option{line-height:1.45}
 @media(max-width:850px){
  .questions-pane{overflow:visible}
- .group-sentence-endings{grid-template-columns:1fr}
- .group-sentence-endings>.ending-bank{grid-column:1;grid-row:auto;position:sticky;top:75px;max-height:220px;overflow-y:auto;margin:0 0 10px}
+ .group-sentence-endings{grid-template-columns:minmax(0,1fr)}
+ .group-sentence-endings>.ending-bank{grid-column:1;grid-row:3;position:sticky;top:75px;max-height:220px;overflow-y:auto;margin:0 0 10px}
  .group-sentence-endings>.sentence-ending-line{grid-column:1}
 }
 </style><style>
