@@ -185,7 +185,8 @@ function questionHTML(q,g,done){
 function renderBank(g){
  if(!g.optionBank||!g.optionBank.length)return '';
  const isEnding=g.type==='matching' && g.title.includes('Matching sentence endings');
- return '<aside class="p1-bank '+(isEnding?'ending-bank':'')+'" aria-label="'+esc(g.optionTitle||'List of options')+'"><h4>'+esc(g.optionTitle||'List of options')+'</h4>'+g.optionBank.map(([key,value])=>isEnding?'<div class="p1-bank-row ending-option" draggable="true" data-ending-key="'+esc(key)+'"><span class="p1-bank-number">'+esc(key)+'</span><span>'+esc(value)+'</span></div>':'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(key)+'</span><span>'+esc(value)+'</span></div>').join('')+'</aside>';
+ const used=isEnding?new Set(PASSAGES[state.active].data.q.filter(q=>q.n>=g.start&&q.n<=g.end).map(q=>state.answers[q.n]).filter(Boolean)):new Set();
+ return '<aside class="p1-bank '+(isEnding?'ending-bank':'')+'" aria-label="'+esc(g.optionTitle||'List of options')+'"><h4>'+esc(g.optionTitle||'List of options')+'</h4>'+g.optionBank.filter(([key])=>!isEnding||!used.has(key)).map(([key,value])=>isEnding?'<div class="p1-bank-row ending-option" draggable="true" data-ending-key="'+esc(key)+'"><span class="p1-bank-number">'+esc(key)+'</span><span>'+esc(value)+'</span></div>':'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(key)+'</span><span>'+esc(value)+'</span></div>').join('')+'</aside>';
 }
 function inlineField(n,done){
  return '<span class="p1-gap" id="q'+n+'"><span class="p1-gap-number">'+n+'</span><input class="inline-answer" type="text" data-num="'+n+'" value="'+esc(state.answers[n]||'')+'" placeholder="........" autocomplete="off" spellcheck="false" '+(done?'disabled':'')+'></span>';
@@ -233,7 +234,7 @@ document.querySelectorAll('[data-ending-key]').forEach(option=>{
  option.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',option.dataset.endingKey);e.dataTransfer.effectAllowed='copy';});
 });
 document.querySelectorAll('[data-ending-drop]').forEach(zone=>{
- const applyEnding=key=>{if(done)return;const bank=PASSAGES[i].data.groups.find(g=>g.title.includes('Matching sentence endings'))?.optionBank||[];const item=bank.find(x=>x[0]===key);if(!item)return;state.answers[zone.dataset.num]=key;zone.classList.add('filled');zone.innerHTML='<b>'+esc(key)+'</b> '+esc(item[1]);save();updateProgress();updateSubmitButton();updateNav();};
+ const applyEnding=key=>{if(done)return;const bank=PASSAGES[i].data.groups.find(g=>g.title.includes('Matching sentence endings'))?.optionBank||[];const item=bank.find(x=>x[0]===key);if(!item)return;const alreadyUsed=Object.entries(state.answers).some(([num,value])=>Number(num)!==Number(zone.dataset.num)&&value===key&&Number(num)>=32&&Number(num)<=37);if(alreadyUsed)return;state.answers[zone.dataset.num]=key;zone.classList.add('filled');zone.innerHTML='<b>'+esc(key)+'</b> '+esc(item[1]);document.querySelectorAll('[data-ending-key]').forEach(option=>{if(option.dataset.endingKey===key)option.remove();});save();updateProgress();updateSubmitButton();updateNav();};
  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over');});
  zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
  zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag-over');applyEnding(e.dataTransfer.getData('text/plain'));});
