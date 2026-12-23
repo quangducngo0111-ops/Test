@@ -431,7 +431,7 @@ function findEvidence(n){
 
 function start(){const selected=$('studentName').selectedOptions?.[0],name=selected?.dataset.studentName||selected?.textContent?.trim()||$('studentName').value.trim(),cl=$('studentClass').value.trim();if(!name||!cl||!selected?.value){$('startError').textContent='Vui lòng chọn lớp và họ tên trong danh sách học sinh.';return}state.name=name;state.className=cl;state.studentId=selected.value;state.started=true;state.lastTick=Date.now();save();$('startOverlay').classList.add('hidden');render()}
 $('startBtn').onclick=start;
-try{const info=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(info){$('studentName').value=info.name||'';$('studentClass').value=info.className||''}}catch{}
+try{const info=JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null');if(info){$('studentName').value=info.name||'';$('studentClass').value=info.className||'';if(state.started&&state.name===info.name&&state.className===info.className&&info.studentId&&!state.studentId){state.studentId=info.studentId;save()}}}catch{}
 if(state.started){state.lastTick=Date.now();$('startOverlay').classList.add('hidden');render();retryPendingReports()}else $('startOverlay').classList.remove('hidden');
 </script><script src="../../reading-silk-tools.js?v=20261127-silk-tools-unified01"></script><script src="../../../../Practice/shared/smartcom-ui.js?v=20261203-interior-all01"></script><script src="../../../../assets/student-entry.js?v=20261223-roster03"></script>
 </body></html>
