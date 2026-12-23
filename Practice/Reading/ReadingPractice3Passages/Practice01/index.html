@@ -81,6 +81,19 @@ mark.auto-evidence-focus{background:#ffe66b;color:inherit;box-shadow:0 0 0 2px r
   opacity: .72;
 }
 
+
+/* Use the available viewport height for the reading and question work areas */
+@media(min-width:851px){
+ .workspace{align-items:stretch}
+ .workspace>.pane{
+  height:max(420px,calc(100vh - 245px));
+  max-height:calc(100vh - 245px);
+ }
+}
+@media(max-width:850px){
+ .workspace>.pane{height:auto;max-height:none}
+ .workspace>.reading-pane{max-height:55vh}
+}
 </style></head><body><div class="overlay" id="startOverlay"><div class="modal"><span class="eyebrow">READING PRACTICE</span><h2>Reading 3 Passages · Practice 01</h2><p class="small">3 bài đọc · 40 câu · Có giải thích và dẫn chứng sau khi nộp từng Passage.</p><div class="field"><label>Lớp</label><select id="studentClass" required><option value="">Đang tải danh sách lớp…</option></select></div><div class="field"><label>Họ và tên</label><select id="studentName" required disabled><option value="">Chọn lớp trước</option></select></div><p id="startError" style="color:#ba354e;font-size:12px"></p><button class="action" id="startBtn" style="width:100%">Bắt đầu luyện</button></div></div>
 <header class="top"><a href="../index.html">← Reading 3 Passages</a><span class="top-mid">📖 Reading 3 Passages · Practice 01</span><div class="top-right"><span class="student" id="studentLabel"></span><span class="timer" id="timer">00:00</span></div></header>
 <main class="page"><section class="hero"><div style="flex:1"></div><div style="flex:2"><h1 id="heroTitle">Reading Practice 01</h1><p>3 Passages · 40 câu · Luyện tập và chữa bài theo từng Passage</p></div><div class="progress-area" style="flex:1"><div class="progress-head"><span>Tiến độ</span><span id="progressText">0/40 câu</span></div><div class="track"><div id="progressFill"></div></div></div></section>
