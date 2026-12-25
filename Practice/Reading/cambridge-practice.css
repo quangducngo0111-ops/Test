@@ -1640,3 +1640,8 @@ html body .questions .p1-notes .inline-answer{width:clamp(100px,15vw,175px)!impo
 html body .questions .p1-exam-section :is(.inline-answer,.answer-select):focus{outline:2px solid #a9d9db!important;outline-offset:1px}
 .p1-note-reviews .review[hidden]{display:none!important}
 @media(max-width:620px){html body .questions .p1-bank,html body .questions .p1-notes{padding:12px!important}.p1-bank-row{grid-template-columns:29px minmax(0,1fr)}html body .questions .p1-notes .inline-answer{width:110px!important}.p1-judgement{grid-template-columns:85px 1fr}}
+
+/* Post-submit unanswered-question emphasis (enabled only on selected lessons). */
+.question-card.unanswered-card{border:2px solid #e6a1aa!important;background:#fff1f2!important;box-shadow:0 0 0 3px rgba(230,161,170,.16)!important}
+.nav button.unanswered{background:#ffe2e5!important;border-color:#df8d99!important;color:#9d2638!important;font-weight:900}
+.reading-unified-review .reading-unanswered{background:#ffe8eb;color:#a52b3d}
