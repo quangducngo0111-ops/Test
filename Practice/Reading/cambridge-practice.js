@@ -516,7 +516,7 @@ function renderReviewCard(n){
   'Đáp án theo bộ đề: '+esc(answer)+'. Chưa có phân tích và trích dẫn được xác minh cho câu này; không suy đoán bằng chứng chỉ từ đáp án.';
  target.hidden=false;
  target.innerHTML='<div class="inline-review reading-unified-review">'+
-  '<div class="review-title">Câu '+n+' <span class="reading-review-status '+(correct?'reading-good':'reading-bad')+'">'+(correct?'✓ Chính xác':'✕ Chưa chính xác')+'</span></div>'+
+  '<div class="review-title">Câu '+n+' <span class="reading-review-status '+(!String(answers[n]||'').trim()&&D.highlightUnanswered?'reading-unanswered':correct?'reading-good':'reading-bad')+'">'+(!String(answers[n]||'').trim()&&D.highlightUnanswered?'Chưa trả lời':correct?'✓ Chính xác':'✕ Chưa chính xác')+'</span></div>'+
   '<div class="review-row"><span class="review-label">Câu hỏi</span><span>'+esc(question)+'</span></div>'+
   '<div class="review-row"><span class="review-label">Đáp án em chọn</span><span class="review-user">'+esc(user)+'</span></div>'+
   '<div class="review-row"><span class="review-label">Đáp án đúng</span><span class="review-correct">'+esc(answer)+'</span></div>'+
@@ -568,10 +568,14 @@ $('submit').addEventListener('click',async()=>{
  submitted=true;clearInterval(tick);localStorage.setItem(key+'_seconds',String(elapsed));
  let score=0;
  for(let n=beginning;n<=ending;n++){
+  const hasAnswer=!!String(answers[n]||'').trim();
   const good=isCorrect(n,answers[n]||'');if(good)score++;
-  $('row'+n)?.querySelectorAll('input,select').forEach(el=>el.disabled=true);
-  $('row'+n)?.closest('[data-multi-start]')?.querySelectorAll('[data-multi-choice]').forEach(el=>el.disabled=true);
+  const questionRow=$('row'+n);
+  questionRow?.classList.toggle('unanswered-card',!!D.highlightUnanswered&&!hasAnswer);
+  questionRow?.querySelectorAll('input,select').forEach(el=>el.disabled=true);
+  questionRow?.closest('[data-multi-start]')?.querySelectorAll('[data-multi-choice]').forEach(el=>el.disabled=true);
   $('nav'+n).classList.add(good?'correct':'wrong');
+  $('nav'+n).classList.toggle('unanswered',!!D.highlightUnanswered&&!hasAnswer);
  }
  renderAllReviews();
  $('result').hidden=false;
