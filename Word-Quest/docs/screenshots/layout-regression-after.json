@@ -1,0 +1,1025 @@
+{
+  "prefix": "after",
+  "reports": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 1704,
+            "top": 16,
+            "right": 1904,
+            "bottom": 248,
+            "width": 200,
+            "height": 232
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 1704,
+          "top": 16,
+          "right": 1904,
+          "bottom": 60,
+          "width": 200,
+          "height": 44
+        },
+        "minimap": {
+          "left": 1744,
+          "top": 72,
+          "right": 1904,
+          "bottom": 192,
+          "width": 160,
+          "height": 120
+        },
+        "tools": {
+          "rect": {
+            "left": 1704,
+            "top": 204,
+            "right": 1904,
+            "bottom": 248,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 1756,
+              "top": 204,
+              "right": 1800,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 1808,
+              "top": 204,
+              "right": 1852,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 1860,
+              "top": 204,
+              "right": 1904,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [],
+        "textIssues": [],
+        "missing": []
+      },
+      "failures": []
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 1150,
+            "top": 16,
+            "right": 1350,
+            "bottom": 248,
+            "width": 200,
+            "height": 232
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 1150,
+          "top": 16,
+          "right": 1350,
+          "bottom": 60,
+          "width": 200,
+          "height": 44
+        },
+        "minimap": {
+          "left": 1190,
+          "top": 72,
+          "right": 1350,
+          "bottom": 192,
+          "width": 160,
+          "height": 120
+        },
+        "tools": {
+          "rect": {
+            "left": 1150,
+            "top": 204,
+            "right": 1350,
+            "bottom": 248,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 1202,
+              "top": 204,
+              "right": 1246,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 1254,
+              "top": 204,
+              "right": 1298,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 1306,
+              "top": 204,
+              "right": 1350,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [],
+        "textIssues": [],
+        "missing": []
+      },
+      "failures": []
+    },
+    {
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 596,
+            "top": 16,
+            "right": 796,
+            "bottom": 216,
+            "width": 200,
+            "height": 200
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 596,
+          "top": 16,
+          "right": 796,
+          "bottom": 58,
+          "width": 200,
+          "height": 42
+        },
+        "minimap": {
+          "left": 676,
+          "top": 70,
+          "right": 796,
+          "bottom": 160,
+          "width": 120,
+          "height": 90
+        },
+        "tools": {
+          "rect": {
+            "left": 596,
+            "top": 172,
+            "right": 796,
+            "bottom": 216,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 648,
+              "top": 172,
+              "right": 692,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 700,
+              "top": 172,
+              "right": 744,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 752,
+              "top": 172,
+              "right": 796,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [
+          {
+            "a": {
+              "id": "hud-top",
+              "tag": "header",
+              "text": "← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển ",
+              "r": {
+                "left": 16,
+                "top": 16,
+                "right": 796,
+                "bottom": 216,
+                "width": 780,
+                "height": 200
+              }
+            },
+            "b": {
+              "id": "objective-arrow",
+              "tag": "div",
+              "text": "➤\n1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 156.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 62
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "hud-top",
+              "tag": "header",
+              "text": "← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển ",
+              "r": {
+                "left": 16,
+                "top": 16,
+                "right": 796,
+                "bottom": 216,
+                "width": 780,
+                "height": 200
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "➤",
+              "r": {
+                "left": 753.75,
+                "top": 156.5,
+                "right": 782.25,
+                "bottom": 190.5,
+                "width": 28.5,
+                "height": 34
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "hud-top",
+              "tag": "header",
+              "text": "← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển ",
+              "r": {
+                "left": 16,
+                "top": 16,
+                "right": 796,
+                "bottom": 216,
+                "width": 780,
+                "height": 200
+              }
+            },
+            "b": {
+              "id": "objective-distance",
+              "tag": "b",
+              "text": "1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 192.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 26
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "hud-right-column",
+              "tag": "div",
+              "text": "Khách tham quan\n🪙 —\n☷",
+              "r": {
+                "left": 596,
+                "top": 16,
+                "right": 796,
+                "bottom": 216,
+                "width": 200,
+                "height": 200
+              }
+            },
+            "b": {
+              "id": "objective-arrow",
+              "tag": "div",
+              "text": "➤\n1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 156.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 62
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "hud-right-column",
+              "tag": "div",
+              "text": "Khách tham quan\n🪙 —\n☷",
+              "r": {
+                "left": 596,
+                "top": 16,
+                "right": 796,
+                "bottom": 216,
+                "width": 200,
+                "height": 200
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "➤",
+              "r": {
+                "left": 753.75,
+                "top": 156.5,
+                "right": 782.25,
+                "bottom": 190.5,
+                "width": 28.5,
+                "height": 34
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "hud-right-column",
+              "tag": "div",
+              "text": "Khách tham quan\n🪙 —\n☷",
+              "r": {
+                "left": 596,
+                "top": 16,
+                "right": 796,
+                "bottom": 216,
+                "width": 200,
+                "height": 200
+              }
+            },
+            "b": {
+              "id": "objective-distance",
+              "tag": "b",
+              "text": "1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 192.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 26
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "minimap-panel",
+              "tag": "div",
+              "text": "",
+              "r": {
+                "left": 676,
+                "top": 70,
+                "right": 796,
+                "bottom": 160,
+                "width": 120,
+                "height": 90
+              }
+            },
+            "b": {
+              "id": "objective-arrow",
+              "tag": "div",
+              "text": "➤\n1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 156.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 62
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "minimap-panel",
+              "tag": "div",
+              "text": "",
+              "r": {
+                "left": 676,
+                "top": 70,
+                "right": 796,
+                "bottom": 160,
+                "width": 120,
+                "height": 90
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "➤",
+              "r": {
+                "left": 753.75,
+                "top": 156.5,
+                "right": 782.25,
+                "bottom": 190.5,
+                "width": 28.5,
+                "height": 34
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "minimap-canvas",
+              "tag": "canvas",
+              "text": "",
+              "r": {
+                "left": 678,
+                "top": 72,
+                "right": 794,
+                "bottom": 158,
+                "width": 116,
+                "height": 86
+              }
+            },
+            "b": {
+              "id": "objective-arrow",
+              "tag": "div",
+              "text": "➤\n1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 156.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 62
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "minimap-canvas",
+              "tag": "canvas",
+              "text": "",
+              "r": {
+                "left": 678,
+                "top": 72,
+                "right": 794,
+                "bottom": 158,
+                "width": 116,
+                "height": 86
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "➤",
+              "r": {
+                "left": 753.75,
+                "top": 156.5,
+                "right": 782.25,
+                "bottom": 190.5,
+                "width": 28.5,
+                "height": 34
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "",
+              "tag": "div",
+              "text": "🗺️\n   📖\n   👕",
+              "r": {
+                "left": 596,
+                "top": 172,
+                "right": 796,
+                "bottom": 216,
+                "width": 200,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "objective-arrow",
+              "tag": "div",
+              "text": "➤\n1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 156.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 62
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "",
+              "tag": "div",
+              "text": "🗺️\n   📖\n   👕",
+              "r": {
+                "left": 596,
+                "top": 172,
+                "right": 796,
+                "bottom": 216,
+                "width": 200,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "➤",
+              "r": {
+                "left": 753.75,
+                "top": 156.5,
+                "right": 782.25,
+                "bottom": 190.5,
+                "width": 28.5,
+                "height": 34
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "",
+              "tag": "div",
+              "text": "🗺️\n   📖\n   👕",
+              "r": {
+                "left": 596,
+                "top": 172,
+                "right": 796,
+                "bottom": 216,
+                "width": 200,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "objective-distance",
+              "tag": "b",
+              "text": "1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 192.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 26
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "npc-collection-open",
+              "tag": "button",
+              "text": "📖",
+              "r": {
+                "left": 700,
+                "top": 172,
+                "right": 744,
+                "bottom": 216,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "objective-arrow",
+              "tag": "div",
+              "text": "➤\n1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 156.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 62
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "npc-collection-open",
+              "tag": "button",
+              "text": "📖",
+              "r": {
+                "left": 700,
+                "top": 172,
+                "right": 744,
+                "bottom": 216,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "objective-distance",
+              "tag": "b",
+              "text": "1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 192.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 26
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "wardrobe-open",
+              "tag": "button",
+              "text": "👕",
+              "r": {
+                "left": 752,
+                "top": 172,
+                "right": 796,
+                "bottom": 216,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "objective-arrow",
+              "tag": "div",
+              "text": "➤\n1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 156.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 62
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "wardrobe-open",
+              "tag": "button",
+              "text": "👕",
+              "r": {
+                "left": 752,
+                "top": 172,
+                "right": 796,
+                "bottom": 216,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "",
+              "tag": "span",
+              "text": "➤",
+              "r": {
+                "left": 753.75,
+                "top": 156.5,
+                "right": 782.25,
+                "bottom": 190.5,
+                "width": 28.5,
+                "height": 34
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "wardrobe-open",
+              "tag": "button",
+              "text": "👕",
+              "r": {
+                "left": 752,
+                "top": 172,
+                "right": 796,
+                "bottom": 216,
+                "width": 44,
+                "height": 44
+              }
+            },
+            "b": {
+              "id": "objective-distance",
+              "tag": "b",
+              "text": "1 giây",
+              "r": {
+                "left": 740.5,
+                "top": 192.5,
+                "right": 795.5,
+                "bottom": 218.5,
+                "width": 55,
+                "height": 26
+              }
+            }
+          },
+          {
+            "a": {
+              "id": "",
+              "tag": "div",
+              "text": "",
+              "r": {
+                "left": 22,
+                "top": 237,
+                "right": 142,
+                "bottom": 357,
+                "width": 120,
+                "height": 120
+              }
+            },
+            "b": {
+              "id": "joystick-knob",
+              "tag": "div",
+              "text": "",
+              "r": {
+                "left": 56,
+                "top": 271,
+                "right": 108,
+                "bottom": 323,
+                "width": 52,
+                "height": 52
+              }
+            }
+          }
+        ],
+        "textIssues": [
+          {
+            "kind": "text-outside-button",
+            "button": "quest-toggle",
+            "text": "Khám phá khu vực",
+            "rect": {
+              "left": 100.765625,
+              "top": 66,
+              "right": 229.765625,
+              "bottom": 84
+            },
+            "buttonRect": {
+              "left": 26,
+              "top": 67,
+              "right": 236,
+              "bottom": 109.6875,
+              "width": 210,
+              "height": 42.6875
+            }
+          }
+        ],
+        "missing": []
+      },
+      "failures": [
+        "HUD overlap: hud-top/← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển  overlaps objective-arrow/➤\n1 giây",
+        "HUD overlap: hud-top/← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển  overlaps /➤",
+        "HUD overlap: hud-top/← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển  overlaps objective-distance/1 giây",
+        "HUD overlap: hud-right-column/Khách tham quan\n🪙 —\n☷ overlaps objective-arrow/➤\n1 giây",
+        "HUD overlap: hud-right-column/Khách tham quan\n🪙 —\n☷ overlaps /➤",
+        "HUD overlap: hud-right-column/Khách tham quan\n🪙 —\n☷ overlaps objective-distance/1 giây",
+        "HUD overlap: minimap-panel/ overlaps objective-arrow/➤\n1 giây",
+        "HUD overlap: minimap-panel/ overlaps /➤",
+        "HUD overlap: minimap-canvas/ overlaps objective-arrow/➤\n1 giây",
+        "HUD overlap: minimap-canvas/ overlaps /➤",
+        "HUD overlap: /🗺️\n   📖\n   👕 overlaps objective-arrow/➤\n1 giây",
+        "HUD overlap: /🗺️\n   📖\n   👕 overlaps /➤",
+        "HUD overlap: /🗺️\n   📖\n   👕 overlaps objective-distance/1 giây",
+        "HUD overlap: npc-collection-open/📖 overlaps objective-arrow/➤\n1 giây",
+        "HUD overlap: npc-collection-open/📖 overlaps objective-distance/1 giây",
+        "HUD overlap: wardrobe-open/👕 overlaps objective-arrow/➤\n1 giây",
+        "HUD overlap: wardrobe-open/👕 overlaps /➤",
+        "HUD overlap: wardrobe-open/👕 overlaps objective-distance/1 giây",
+        "HUD overlap: / overlaps joystick-knob/",
+        "text-outside-button: quest-toggle"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 451,
+            "top": 16,
+            "right": 651,
+            "bottom": 216,
+            "width": 200,
+            "height": 200
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 451,
+          "top": 16,
+          "right": 651,
+          "bottom": 58,
+          "width": 200,
+          "height": 42
+        },
+        "minimap": {
+          "left": 531,
+          "top": 70,
+          "right": 651,
+          "bottom": 160,
+          "width": 120,
+          "height": 90
+        },
+        "tools": {
+          "rect": {
+            "left": 451,
+            "top": 172,
+            "right": 651,
+            "bottom": 216,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 503,
+              "top": 172,
+              "right": 547,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 555,
+              "top": 172,
+              "right": 599,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 607,
+              "top": 172,
+              "right": 651,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [
+          {
+            "a": {
+              "id": "",
+              "tag": "div",
+              "text": "",
+              "r": {
+                "left": 22,
+                "top": 237,
+                "right": 142,
+                "bottom": 357,
+                "width": 120,
+                "height": 120
+              }
+            },
+            "b": {
+              "id": "joystick-knob",
+              "tag": "div",
+              "text": "",
+              "r": {
+                "left": 56,
+                "top": 271,
+                "right": 108,
+                "bottom": 323,
+                "width": 52,
+                "height": 52
+              }
+            }
+          }
+        ],
+        "textIssues": [],
+        "missing": []
+      },
+      "failures": [
+        "HUD overlap: / overlaps joystick-knob/"
+      ]
+    }
+  ],
+  "failures": [
+    "812x375: HUD overlap: hud-top/← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển  overlaps objective-arrow/➤\n1 giây",
+    "812x375: HUD overlap: hud-top/← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển  overlaps /➤",
+    "812x375: HUD overlap: hud-top/← Trang chủ\nNHIỆM VỤ\nKhám phá khu vực\n0/3\n↕ Kéo joystick để di chuyển  overlaps objective-distance/1 giây",
+    "812x375: HUD overlap: hud-right-column/Khách tham quan\n🪙 —\n☷ overlaps objective-arrow/➤\n1 giây",
+    "812x375: HUD overlap: hud-right-column/Khách tham quan\n🪙 —\n☷ overlaps /➤",
+    "812x375: HUD overlap: hud-right-column/Khách tham quan\n🪙 —\n☷ overlaps objective-distance/1 giây",
+    "812x375: HUD overlap: minimap-panel/ overlaps objective-arrow/➤\n1 giây",
+    "812x375: HUD overlap: minimap-panel/ overlaps /➤",
+    "812x375: HUD overlap: minimap-canvas/ overlaps objective-arrow/➤\n1 giây",
+    "812x375: HUD overlap: minimap-canvas/ overlaps /➤",
+    "812x375: HUD overlap: /🗺️\n   📖\n   👕 overlaps objective-arrow/➤\n1 giây",
+    "812x375: HUD overlap: /🗺️\n   📖\n   👕 overlaps /➤",
+    "812x375: HUD overlap: /🗺️\n   📖\n   👕 overlaps objective-distance/1 giây",
+    "812x375: HUD overlap: npc-collection-open/📖 overlaps objective-arrow/➤\n1 giây",
+    "812x375: HUD overlap: npc-collection-open/📖 overlaps objective-distance/1 giây",
+    "812x375: HUD overlap: wardrobe-open/👕 overlaps objective-arrow/➤\n1 giây",
+    "812x375: HUD overlap: wardrobe-open/👕 overlaps /➤",
+    "812x375: HUD overlap: wardrobe-open/👕 overlaps objective-distance/1 giây",
+    "812x375: HUD overlap: / overlaps joystick-knob/",
+    "812x375: text-outside-button: quest-toggle",
+    "667x375: HUD overlap: / overlaps joystick-knob/"
+  ]
+}

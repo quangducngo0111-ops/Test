@@ -1,0 +1,398 @@
+{
+  "prefix": "after-final",
+  "reports": [
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 1704,
+            "top": 16,
+            "right": 1904,
+            "bottom": 248,
+            "width": 200,
+            "height": 232
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 1704,
+          "top": 16,
+          "right": 1904,
+          "bottom": 60,
+          "width": 200,
+          "height": 44
+        },
+        "minimap": {
+          "left": 1744,
+          "top": 72,
+          "right": 1904,
+          "bottom": 192,
+          "width": 160,
+          "height": 120
+        },
+        "tools": {
+          "rect": {
+            "left": 1704,
+            "top": 204,
+            "right": 1904,
+            "bottom": 248,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 1756,
+              "top": 204,
+              "right": 1800,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 1808,
+              "top": 204,
+              "right": 1852,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 1860,
+              "top": 204,
+              "right": 1904,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [],
+        "textIssues": [],
+        "missing": []
+      },
+      "failures": []
+    },
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 1150,
+            "top": 16,
+            "right": 1350,
+            "bottom": 248,
+            "width": 200,
+            "height": 232
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 1150,
+          "top": 16,
+          "right": 1350,
+          "bottom": 60,
+          "width": 200,
+          "height": 44
+        },
+        "minimap": {
+          "left": 1190,
+          "top": 72,
+          "right": 1350,
+          "bottom": 192,
+          "width": 160,
+          "height": 120
+        },
+        "tools": {
+          "rect": {
+            "left": 1150,
+            "top": 204,
+            "right": 1350,
+            "bottom": 248,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 1202,
+              "top": 204,
+              "right": 1246,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 1254,
+              "top": 204,
+              "right": 1298,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 1306,
+              "top": 204,
+              "right": 1350,
+              "bottom": 248,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [],
+        "textIssues": [],
+        "missing": []
+      },
+      "failures": []
+    },
+    {
+      "viewport": {
+        "width": 812,
+        "height": 375
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 596,
+            "top": 16,
+            "right": 796,
+            "bottom": 216,
+            "width": 200,
+            "height": 200
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 596,
+          "top": 16,
+          "right": 796,
+          "bottom": 58,
+          "width": 200,
+          "height": 42
+        },
+        "minimap": {
+          "left": 676,
+          "top": 70,
+          "right": 796,
+          "bottom": 160,
+          "width": 120,
+          "height": 90
+        },
+        "tools": {
+          "rect": {
+            "left": 596,
+            "top": 172,
+            "right": 796,
+            "bottom": 216,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 648,
+              "top": 172,
+              "right": 692,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 700,
+              "top": 172,
+              "right": 744,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 752,
+              "top": 172,
+              "right": 796,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [],
+        "textIssues": [],
+        "missing": []
+      },
+      "failures": []
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "audit": {
+        "column": {
+          "rect": {
+            "left": 451,
+            "top": 16,
+            "right": 651,
+            "bottom": 216,
+            "width": 200,
+            "height": 200
+          },
+          "display": "flex",
+          "direction": "column",
+          "gap": "12px",
+          "align": "stretch"
+        },
+        "status": {
+          "left": 451,
+          "top": 16,
+          "right": 651,
+          "bottom": 58,
+          "width": 200,
+          "height": 42
+        },
+        "minimap": {
+          "left": 531,
+          "top": 70,
+          "right": 651,
+          "bottom": 160,
+          "width": 120,
+          "height": 90
+        },
+        "tools": {
+          "rect": {
+            "left": 451,
+            "top": 172,
+            "right": 651,
+            "bottom": 216,
+            "width": 200,
+            "height": 44
+          },
+          "display": "flex",
+          "wrap": "wrap",
+          "gap": "8px"
+        },
+        "buttons": [
+          {
+            "id": "world-map-open",
+            "rect": {
+              "left": 503,
+              "top": 172,
+              "right": 547,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bản đồ",
+            "aria": "Bản đồ"
+          },
+          {
+            "id": "npc-collection-open",
+            "rect": {
+              "left": 555,
+              "top": 172,
+              "right": 599,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Bộ sưu tập",
+            "aria": "Bộ sưu tập"
+          },
+          {
+            "id": "wardrobe-open",
+            "rect": {
+              "left": 607,
+              "top": 172,
+              "right": 651,
+              "bottom": 216,
+              "width": 44,
+              "height": 44
+            },
+            "title": "Cửa hàng và tủ đồ",
+            "aria": "Cửa hàng và tủ đồ"
+          }
+        ],
+        "absoluteElements": [],
+        "outside": [],
+        "overlaps": [],
+        "textIssues": [],
+        "missing": []
+      },
+      "failures": []
+    }
+  ],
+  "failures": []
+}
