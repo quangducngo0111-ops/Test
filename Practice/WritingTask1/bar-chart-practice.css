@@ -96,3 +96,15 @@
 #checkQuiz{margin-top:8px}
 #quizSummary{margin:10px 0}
 #quizSummary strong{color:#281260}
+
+/* Keep the introductory instruction line like International Conferences. */
+.card.practice #stepRoot > .question{
+  padding:0;
+  margin:6px 0 12px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#263247;
+  font-weight:700;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
