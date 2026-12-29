@@ -6,6 +6,7 @@
     "orientation": "vertical",
     "categories": [
       2000,
+      2005,
       2010,
       2020
     ],
@@ -15,6 +16,7 @@
         "name": "Metro",
         "values": [
           30,
+          38,
           43,
           65
         ]
@@ -23,6 +25,7 @@
         "name": "Bus",
         "values": [
           55,
+          52,
           48,
           40
         ]
@@ -31,19 +34,119 @@
         "name": "Tram",
         "values": [
           12,
+          15,
           18,
           30
         ]
       }
     ],
     "sourceType": "original",
-    "prompt": "The bar chart compares public transport journeys in three cities using the categories shown. The figures are fictional and were prepared for IELTS Writing Task 1 practice.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "prompt": "The bar chart compares the number of public transport journeys made by three modes of transport (metro, bus and tram) in a city in 2000, 2005, 2010 and 2020. Figures are given in millions of journeys.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
     "guide": [
-      "Identify the overall rise or fall for each group over the years.",
-      "Compare the categories that grew most and those that declined.",
-      "Group similar trends and select significant contrasts or turning points."
+      "Bước 1 · Xác định đối tượng và đơn vị: biểu đồ so sánh số lượt hành trình bằng metro, bus và tram; đơn vị là triệu lượt (million journeys), không phải phần trăm.",
+      "Bước 2 · Xác định phạm vi thời gian: ghi nhận đủ bốn mốc 2000, 2005, 2010 và 2020; chú ý khoảng cách giữa các mốc không hoàn toàn bằng nhau.",
+      "Bước 3 · Nhận diện xu hướng từng nhóm: Metro tăng mạnh; Tram tăng đều; Bus giảm dần.",
+      "Bước 4 · Tìm điểm nổi bật và so sánh: Bus cao nhất lúc đầu; Metro vượt Bus vào năm 2020 và kết thúc ở mức cao nhất; Tram luôn thấp hơn hai nhóm còn lại.",
+      "Bước 5 · Chia nhóm thông tin: Body 1 có thể mô tả Metro và Tram (cùng tăng); Body 2 mô tả Bus (giảm) và so sánh thứ hạng cuối kỳ."
     ],
-    "overview": "Overall, Metro and Tram increased over the period, while Bus declined. The scale of change differed across the groups."
+    "overview": "Overall, Metro and Tram increased over the period, while Bus declined. The scale of change differed across the groups.",
+    "analysisQuestions": [
+      {
+        "label": "Đối tượng được so sánh là gì?",
+        "answer": "Số lượt hành trình bằng ba phương tiện giao thông công cộng: metro, bus và tram."
+      },
+      {
+        "label": "Đơn vị đo là gì?",
+        "answer": "Million journeys (triệu lượt hành trình), không phải people, percentage hay passengers."
+      },
+      {
+        "label": "Bốn mốc thời gian là gì?",
+        "answer": "2000, 2005, 2010 và 2020."
+      },
+      {
+        "label": "Nhóm nào tăng, nhóm nào giảm?",
+        "answer": "Metro và Tram tăng; Bus giảm."
+      },
+      {
+        "label": "Điểm so sánh nổi bật nhất là gì?",
+        "answer": "Bus đứng đầu năm 2000, nhưng Metro vượt lên và đạt mức cao nhất vào năm 2020."
+      },
+      {
+        "label": "Có thể chia Body 1 và Body 2 như thế nào?",
+        "answer": "Body 1: Metro và Tram (hai nhóm tăng). Body 2: Bus (nhóm giảm), kèm so sánh Metro–Bus ở cuối kỳ."
+      }
+    ],
+    "introVocab": [
+      {
+        "group": "Loại biểu đồ",
+        "items": [
+          [
+            "the bar chart",
+            "biểu đồ cột"
+          ],
+          [
+            "the chart",
+            "biểu đồ"
+          ]
+        ]
+      },
+      {
+        "group": "Đối tượng",
+        "items": [
+          [
+            "the number of public transport journeys",
+            "số lượt hành trình bằng phương tiện giao thông công cộng"
+          ],
+          [
+            "journeys made by public transport",
+            "các lượt di chuyển bằng phương tiện giao thông công cộng"
+          ],
+          [
+            "the use of public transport",
+            "việc sử dụng phương tiện giao thông công cộng"
+          ]
+        ]
+      },
+      {
+        "group": "Nhóm phương tiện",
+        "items": [
+          [
+            "three modes of transport",
+            "ba loại hình/phương tiện giao thông"
+          ],
+          [
+            "metro, bus and tram services",
+            "dịch vụ tàu điện ngầm, xe buýt và xe điện"
+          ]
+        ]
+      },
+      {
+        "group": "Thời gian",
+        "items": [
+          [
+            "in 2000, 2005, 2010 and 2020",
+            "vào các năm 2000, 2005, 2010 và 2020"
+          ],
+          [
+            "over the period from 2000 to 2020",
+            "trong giai đoạn từ 2000 đến 2020"
+          ]
+        ]
+      },
+      {
+        "group": "Đơn vị",
+        "items": [
+          [
+            "in millions of journeys",
+            "tính bằng triệu lượt hành trình"
+          ],
+          [
+            "measured in millions",
+            "được đo bằng đơn vị triệu"
+          ]
+        ]
+      }
+    ]
   },
   "energy-production-2005-2025": {
     "title": "Electricity generation by energy source (2005–2025)",
