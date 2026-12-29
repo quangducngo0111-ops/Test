@@ -45,11 +45,11 @@
     "guide": [
       "Bước 1 · Xác định nội dung: biểu đồ đang đếm điều gì và so sánh những nhóm nào?",
       "Bước 2 · Xác định đơn vị và thời gian: đọc nhãn trục tung, đơn vị đo và toàn bộ mốc năm trên trục ngang.",
-      "Bước 3 · Phân loại xu hướng: với từng nhóm, so sánh số liệu đầu kỳ và cuối kỳ để xác định tăng, giảm hay ổn định.",
-      "Bước 4 · Chọn đặc điểm nổi bật: tìm nhóm cao nhất/thấp nhất, thay đổi lớn nhất và điểm giao/đổi thứ hạng (nếu có).",
-      "Bước 5 · Lập bố cục: nhóm các đối tượng có xu hướng tương đồng vào cùng Body; dành đoạn còn lại cho xu hướng đối lập và so sánh."
+      "Bước 3 · Phân loại xu hướng: với từng thành phố, so sánh số liệu đầu kỳ và cuối kỳ để xác định tăng, giảm hay ổn định.",
+      "Bước 4 · Chọn đặc điểm nổi bật: tìm thành phố cao nhất/thấp nhất, thay đổi lớn nhất và điểm giao/đổi thứ hạng (nếu có).",
+      "Bước 5 · Lập bố cục: nhóm các thành phố có xu hướng tương đồng vào cùng Body; dành đoạn còn lại cho xu hướng đối lập và so sánh."
     ],
-    "overview": "Overall, Metro and Tram increased over the period, while Bus declined. The scale of change differed across the groups.",
+    "overview": "Overall, the number of public transport journeys increased in two cities, while the figure for the remaining city declined. City A recorded the highest figure by the end of the period.",
     "analysisQuestions": [
       {
         "label": "Đối tượng được đo lường là gì?",
