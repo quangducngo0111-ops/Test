@@ -33,9 +33,15 @@ jobs:
         run: |
           npm run preview -- --host 127.0.0.1 > /tmp/wq-regression-preview.log 2>&1 &
           npx --yes wait-on --timeout 30000 http://127.0.0.1:4173/
+      - name: Validate map transitions and border bands
+        working-directory: Word-Quest
+        run: npm run test:map-transitions
       - name: Run HUD and world-boundary regression tests
         working-directory: Word-Quest
         run: npm run test:layout
+      - name: Verify one-time controls hint
+        working-directory: Word-Quest
+        run: npm run test:controls-hint
       - name: Upload screenshots and layout report
         if: always()
         uses: actions/upload-artifact@v4
