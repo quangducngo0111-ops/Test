@@ -43,37 +43,37 @@
     "sourceType": "original",
     "prompt": "The bar chart compares the number of public transport journeys made by three modes of transport (metro, bus and tram) in a city in 2000, 2005, 2010 and 2020. Figures are given in millions of journeys.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
     "guide": [
-      "Bước 1 · Xác định đối tượng và đơn vị: biểu đồ so sánh số lượt hành trình bằng metro, bus và tram; đơn vị là triệu lượt (million journeys), không phải phần trăm.",
-      "Bước 2 · Xác định phạm vi thời gian: ghi nhận đủ bốn mốc 2000, 2005, 2010 và 2020; chú ý khoảng cách giữa các mốc không hoàn toàn bằng nhau.",
-      "Bước 3 · Nhận diện xu hướng từng nhóm: Metro tăng mạnh; Tram tăng đều; Bus giảm dần.",
-      "Bước 4 · Tìm điểm nổi bật và so sánh: Bus cao nhất lúc đầu; Metro vượt Bus vào năm 2020 và kết thúc ở mức cao nhất; Tram luôn thấp hơn hai nhóm còn lại.",
-      "Bước 5 · Chia nhóm thông tin: Body 1 có thể mô tả Metro và Tram (cùng tăng); Body 2 mô tả Bus (giảm) và so sánh thứ hạng cuối kỳ."
+      "Bước 1 · Xác định nội dung: biểu đồ đang đếm điều gì và so sánh những nhóm nào?",
+      "Bước 2 · Xác định đơn vị và thời gian: đọc nhãn trục tung, đơn vị đo và toàn bộ mốc năm trên trục ngang.",
+      "Bước 3 · Phân loại xu hướng: với từng nhóm, so sánh số liệu đầu kỳ và cuối kỳ để xác định tăng, giảm hay ổn định.",
+      "Bước 4 · Chọn đặc điểm nổi bật: tìm nhóm cao nhất/thấp nhất, thay đổi lớn nhất và điểm giao/đổi thứ hạng (nếu có).",
+      "Bước 5 · Lập bố cục: nhóm các đối tượng có xu hướng tương đồng vào cùng Body; dành đoạn còn lại cho xu hướng đối lập và so sánh."
     ],
     "overview": "Overall, Metro and Tram increased over the period, while Bus declined. The scale of change differed across the groups.",
     "analysisQuestions": [
       {
-        "label": "Đối tượng được so sánh là gì?",
-        "answer": "Số lượt hành trình bằng ba phương tiện giao thông công cộng: metro, bus và tram."
+        "label": "Đối tượng được đo lường là gì?",
+        "hint": "Đọc tiêu đề và nội dung trục/nhãn nhóm. Viết cụm danh từ, không viết xu hướng."
       },
       {
-        "label": "Đơn vị đo là gì?",
-        "answer": "Million journeys (triệu lượt hành trình), không phải people, percentage hay passengers."
+        "label": "Những nhóm nào được so sánh?",
+        "hint": "Liệt kê đủ ba phương tiện được thể hiện trong biểu đồ."
       },
       {
-        "label": "Bốn mốc thời gian là gì?",
-        "answer": "2000, 2005, 2010 và 2020."
+        "label": "Đơn vị và bốn mốc thời gian là gì?",
+        "hint": "Kiểm tra đơn vị ở trục tung; ghi đủ các năm, không tự thêm mốc."
       },
       {
-        "label": "Nhóm nào tăng, nhóm nào giảm?",
-        "answer": "Metro và Tram tăng; Bus giảm."
+        "label": "Xu hướng của từng nhóm ra sao?",
+        "hint": "So sánh điểm đầu và điểm cuối của Metro, Bus và Tram."
       },
       {
-        "label": "Điểm so sánh nổi bật nhất là gì?",
-        "answer": "Bus đứng đầu năm 2000, nhưng Metro vượt lên và đạt mức cao nhất vào năm 2020."
+        "label": "Đặc điểm nổi bật nhất là gì?",
+        "hint": "Xem nhóm cao nhất ở đầu kỳ và cuối kỳ; kiểm tra nhóm nào thay đổi thứ hạng."
       },
       {
-        "label": "Có thể chia Body 1 và Body 2 như thế nào?",
-        "answer": "Body 1: Metro và Tram (hai nhóm tăng). Body 2: Bus (nhóm giảm), kèm so sánh Metro–Bus ở cuối kỳ."
+        "label": "Em sẽ chia thông tin thành hai đoạn Body như thế nào?",
+        "hint": "Có thể nhóm các đối tượng cùng xu hướng; giải thích lý do chọn nhóm."
       }
     ],
     "introVocab": [
