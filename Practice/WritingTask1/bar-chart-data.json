@@ -246,7 +246,8 @@
             "answer": 0,
             "explanation": "Compare phù hợp vì biểu đồ đặt số liệu của ba thành phố cạnh nhau."
           }
-        ]
+        ],
+        "writingPrompt": "Viết một câu giới thiệu loại biểu đồ, đối tượng được so sánh, bốn mốc năm và đơn vị đo. Không đưa xu hướng vào Introduction."
       },
       "overview": {
         "vocab": [
@@ -355,7 +356,8 @@
             "answer": 1,
             "explanation": "Whereas dùng để đối chiếu hai xu hướng khác nhau."
           }
-        ]
+        ],
+        "writingPrompt": "Viết 1–2 câu nêu xu hướng chung của ba thành phố và điểm tương phản nổi bật giữa đầu kỳ và cuối kỳ."
       },
       "body1": {
         "vocab": [
@@ -464,7 +466,8 @@
             "answer": 0,
             "explanation": "Cấu trúc đúng là rise from X to Y; rise by X diễn đạt lượng thay đổi."
           }
-        ]
+        ],
+        "writingPrompt": "Viết đoạn Body 1 mô tả City A và City C: nêu số liệu đầu kỳ, cuối kỳ và những thay đổi đáng chú ý."
       },
       "body2": {
         "vocab": [
@@ -577,7 +580,8 @@
             "answer": 0,
             "explanation": "Higher than là cấu trúc so sánh đúng; không dùng higher to hoặc more higher."
           }
-        ]
+        ],
+        "writingPrompt": "Viết đoạn Body 2 mô tả xu hướng giảm của City B và so sánh số liệu cuối kỳ với hai thành phố còn lại."
       }
     }
   },
