@@ -302,22 +302,35 @@ function syncMulti(card){
 
 
 function p2Summary(text,start,end){
- const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const normalized=text.replace(/[\\u200b\\ufeff]/g,'').replace(/\\u00a0/g,' ');
+ const lines=normalized.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
  const first=lines.findIndex(x=>!/^(?:Complete the summary|Choose |Write (?:your answers|the correct letters?)|In boxes )/i.test(x));
  if(first<0)return null;
- const instruction=lines.slice(0,first).join('\n'),title=lines[first];
+ const instruction=lines.slice(0,first).join('\\n'),title=lines[first];
  let body=lines.slice(first+1),bank=[];
- const bankAt=body.findIndex(x=>/^A\s+.+\s+B\s+/.test(x));
- if(bankAt>=0){const bankText=body.slice(bankAt).join(' ');bank=[...bankText.matchAll(/(?:^|\s)([A-H])\s+(.+?)(?=\s+[A-H]\s+|$)/g)].map(m=>[m[1],m[2].trim()]);body=body.slice(0,bankAt);}
- const raw=body.join(' '),gap=/\b(\d{1,2})\s*[.…·_]{2,}/g;
- const found=[...raw.matchAll(gap)].map(m=>Number(m[1]));
+ // The source PDFs sometimes place A–F on two lines and insert zero-width spaces.
+ const bankAt=body.findIndex(x=>/^A\\s+/.test(x));
+ if(bankAt>=0){
+  const bankText=body.slice(bankAt).join(' ').replace(/[\\u200b\\ufeff]/g,' ').replace(/\\s+/g,' ').trim();
+  const matches=[...bankText.matchAll(/(?:^|\\s)([A-F])\\s+([\\s\\S]*?)(?=\\s+[A-F]\\s+|$)/g)];
+  bank=matches.map(m=>[m[1],m[2].trim()]).filter(x=>x[1]);
+  body=body.slice(0,bankAt);
+ }
+ const raw=body.join(' ').replace(/\\s+/g,' ').trim();
+ // Accept both repeated dots and the single ellipsis character used by some source files.
+ const gap=/\\b(\\d{1,2})\\s*(?:\\.{2,}|…+|·{2,}|_{2,})/g;
+ const matches=[...raw.matchAll(gap)],found=matches.map(m=>Number(m[1]));
  if(found.length!==end-start+1||found.some((n,i)=>n!==start+i))return null;
- if(/list of words/i.test(instruction)&&!bank.length)return null;
+ if(/list of words/i.test(instruction)&&bank.length<2)return null;
  let html='',last=0;
- for(const m of raw.matchAll(gap)){const n=Number(m[1]);html+=esc(raw.slice(last,m.index))+'<span class="p1-gap" id="row'+n+'"><span class="p1-gap-number">'+n+'</span>'+(bank.length?inlineChoice(n,bank.map(x=>x[0])):answerInput(n,'answer'))+'</span>';last=m.index+m[0].length;}
+ for(const m of matches){
+  const n=Number(m[1]);
+  html+=esc(raw.slice(last,m.index))+'<span class="p1-gap" id="row'+n+'"><span class="p1-gap-number">'+n+'</span>'+inlineChoice(n,bank.length?bank.map(x=>x[0]):[])+'</span>';
+  last=m.index+m[0].length;
+ }
  html+=esc(raw.slice(last));
- const bankHTML=bank.length?'<aside class="p1-bank"><h4>List of words and phrases</h4>'+bank.map(([a,b])=>'<div class="p1-bank-row"><span class="p1-bank-number">'+esc(a)+'</span><span>'+esc(b)+'</span></div>').join('')+'</aside>':'';
- return {instruction,html:'<div class="p1-notes"><h4>'+esc(title)+'</h4><div class="p2-summary-text">'+html+'</div>'+bankHTML+found.map(n=>'<div class="review" id="review'+n+'" hidden></div>').join('')+'</div>'};
+ const bankHTML=bank.length?'<aside class="p1-bank p2-summary-bank"><h4>List of words, A–F</h4><div class="p2-summary-bank-grid">'+bank.map(([a,b])=>'<div class="p2-summary-bank-item"><span class="p1-bank-number">'+esc(a)+'</span><span>'+esc(b)+'</span></div>').join('')+'</div></aside>':'';
+ return {instruction,html:'<div class="p1-notes p2-summary-card"><h4>'+esc(title)+'</h4><div class="p2-summary-text">'+html+'</div>'+bankHTML+found.map(n=>'<div class="review" id="review'+n+'" hidden></div>').join('')+'</div>'};
 }
 function p2EndingBank(text){
  const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean),at=lines.findIndex(x=>/^A\s+.+/.test(x));
