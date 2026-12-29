@@ -9,3 +9,23 @@
 .bar-chart{padding:15px 7px 8px;margin:12px 0 14px}.bar-chart svg{display:block;max-width:100%;height:auto}.bar-chart rect{transition:opacity .15s}.bar-chart rect:hover{opacity:.8}
 
 .field select{background-color:#fff;color:#263247;cursor:pointer;min-height:44px}
+
+/* Guided analysis + intro vocabulary support for Public Transport journeys */
+.analysis-prompts{margin:16px 0;padding:14px;border:1px solid #dce5f0;border-radius:13px;background:#f8fbff}
+.analysis-prompts>h3{margin:0 0 4px;color:#254f78;font-size:15px}
+.analysis-prompt{padding:11px 0;border-top:1px solid #e5edf5}
+.analysis-prompt label{display:block;font-size:12px;color:#26384d}
+.analysis-prompt label span{display:block;margin-top:4px;color:#68798b;font-weight:400;line-height:1.5}
+.analysis-prompt textarea{margin-top:8px;min-height:54px;width:100%;resize:vertical}
+.intro-vocab{margin:15px 0;padding:15px;border:1px solid #d9e5f1;border-radius:13px;background:#f8fbff}
+.intro-vocab>h3{margin:0 0 4px;color:#24547c;font-size:15px}
+.intro-vocab>p{margin:0 0 12px;color:#66798c;font-size:12px}
+.intro-vocab-group{margin-top:10px;padding-top:9px;border-top:1px solid #e2ebf3}
+.intro-vocab-group h4{margin:0 0 5px;color:#315f83;font-size:12px}
+.intro-vocab-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;padding:6px 0;font-size:12px;line-height:1.45}
+.intro-vocab-row strong{color:#26384d}
+.intro-vocab-row span{color:#65778a}
+.intro-frame{margin-top:12px;padding:11px 13px;border-radius:10px;background:#eef5fc;color:#38546d;font-size:12px}
+.intro-frame ul{margin:6px 0 0;padding-left:18px}
+.intro-frame li{margin:4px 0}
+@media(max-width:620px){.intro-vocab-row{grid-template-columns:1fr;gap:2px}.analysis-prompts,.intro-vocab{padding:11px}}
