@@ -302,23 +302,21 @@ function syncMulti(card){
 
 
 function p2Summary(text,start,end){
- const normalized=text.replace(/[\\u200b\\ufeff]/g,'').replace(/\\u00a0/g,' ');
- const lines=normalized.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+ const normalized=text.replace(/[\u200b\ufeff]/g,'').replace(/\u00a0/g,' ');
+ const lines=normalized.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const first=lines.findIndex(x=>!/^(?:Complete the summary|Choose |Write (?:your answers|the correct letters?)|In boxes )/i.test(x));
  if(first<0)return null;
- const instruction=lines.slice(0,first).join('\\n'),title=lines[first];
+ const instruction=lines.slice(0,first).join('\n'),title=lines[first];
  let body=lines.slice(first+1),bank=[];
- // The source PDFs sometimes place A–F on two lines and insert zero-width spaces.
- const bankAt=body.findIndex(x=>/^A\\s+/.test(x));
+ const bankAt=body.findIndex(x=>/^A\s+/.test(x));
  if(bankAt>=0){
-  const bankText=body.slice(bankAt).join(' ').replace(/[\\u200b\\ufeff]/g,' ').replace(/\\s+/g,' ').trim();
-  const matches=[...bankText.matchAll(/(?:^|\\s)([A-F])\\s+([\\s\\S]*?)(?=\\s+[A-F]\\s+|$)/g)];
+  const bankText=body.slice(bankAt).join(' ').replace(/[\u200b\ufeff]/g,' ').replace(/\s+/g,' ').trim();
+  const matches=[...bankText.matchAll(/(?:^|\s)([A-F])\s+([\s\S]*?)(?=\s+[A-F]\s+|$)/g)];
   bank=matches.map(m=>[m[1],m[2].trim()]).filter(x=>x[1]);
   body=body.slice(0,bankAt);
  }
- const raw=body.join(' ').replace(/\\s+/g,' ').trim();
- // Accept both repeated dots and the single ellipsis character used by some source files.
- const gap=/\\b(\\d{1,2})\\s*(?:\\.{2,}|…+|·{2,}|_{2,})/g;
+ const raw=body.join(' ').replace(/\s+/g,' ').trim();
+ const gap=/\b(\d{1,2})\s*(?:\.{2,}|…+|·{2,}|_{2,})/g;
  const matches=[...raw.matchAll(gap)],found=matches.map(m=>Number(m[1]));
  if(found.length!==end-start+1||found.some((n,i)=>n!==start+i))return null;
  if(/list of words/i.test(instruction)&&bank.length<2)return null;
@@ -365,7 +363,7 @@ if(groups.length){
   const multi=D.passage<=3?multiChoiceGroup(groupText,gStart,gEnd):null;
   const headingBank=D.passage<=3?p1HeadingBank(groupText):null;
   const notes=D.passage<=3&&/complete the notes/i.test(groupText)?p1Notes(groupText,gStart,gEnd):null;
-  const summary=D.passage>=2&&D.id!=='cam11-test2-p3'&&/complete the summary/i.test(groupText)?p2Summary(groupText,gStart,gEnd):null;
+  const summary=D.id!=='cam11-test2-p3'&&/complete the summary/i.test(groupText)?p2Summary(groupText,gStart,gEnd):null;
   const endings=D.passage>=2&&/complete each sentence with the correct/i.test(groupText)?p2EndingBank(groupText):null;
   const table=D.id==='cam12-test2-p3'&&gStart===27?p3BilingualTable(groupText,gStart,gEnd):null;
   if(table)instruction=table.instruction;
