@@ -198,7 +198,388 @@
           ]
         ]
       }
-    ]
+    ],
+    "writingSteps": {
+      "intro": {
+        "questions": [
+          {
+            "question": "Which option best paraphrases the task?",
+            "options": [
+              "The bar chart compares the number of public transport journeys in three cities.",
+              "The bar chart explains why people prefer public transport.",
+              "The bar chart shows the percentage of vehicles in three cities.",
+              "The bar chart compares the population of three cities."
+            ],
+            "answer": 0,
+            "explanation": "Cần giữ đúng đối tượng là số lượt hành trình bằng phương tiện công cộng ở ba thành phố."
+          },
+          {
+            "question": "What unit is used to measure the figures?",
+            "options": [
+              "Thousands of passengers",
+              "Millions of journeys",
+              "Percentage of residents",
+              "Number of vehicles"
+            ],
+            "answer": 1,
+            "explanation": "Đơn vị là million journeys (triệu lượt hành trình), không phải số người hay phần trăm."
+          },
+          {
+            "question": "Which set contains all four years shown?",
+            "options": [
+              "2000, 2005, 2010 and 2020",
+              "2000, 2010, 2015 and 2020",
+              "2000, 2005 and 2020",
+              "2005, 2010, 2015 and 2020"
+            ],
+            "answer": 0,
+            "explanation": "Biểu đồ có đủ bốn mốc 2000, 2005, 2010 và 2020."
+          },
+          {
+            "question": "Which verb is most suitable for introducing what the bar chart does?",
+            "options": [
+              "compares",
+              "causes",
+              "results",
+              "depends"
+            ],
+            "answer": 0,
+            "explanation": "Compare phù hợp vì biểu đồ đặt số liệu của ba thành phố cạnh nhau."
+          }
+        ]
+      },
+      "overview": {
+        "vocab": [
+          {
+            "group": "Mở đầu overview",
+            "items": [
+              [
+                "Overall, ...",
+                "Nhìn chung, ..."
+              ],
+              [
+                "In general, ...",
+                "Nhìn chung, ..."
+              ],
+              [
+                "On the whole, ...",
+                "Xét tổng thể, ..."
+              ]
+            ]
+          },
+          {
+            "group": "Diễn đạt xu hướng",
+            "items": [
+              [
+                "an upward trend / an increase",
+                "xu hướng tăng / sự gia tăng"
+              ],
+              [
+                "a downward trend / a decline",
+                "xu hướng giảm / sự suy giảm"
+              ],
+              [
+                "increased considerably",
+                "tăng đáng kể"
+              ],
+              [
+                "declined gradually",
+                "giảm dần"
+              ]
+            ]
+          },
+          {
+            "group": "So sánh và tương phản",
+            "items": [
+              [
+                "whereas / while",
+                "trong khi (tạo tương phản)"
+              ],
+              [
+                "by contrast / in contrast",
+                "trái lại"
+              ],
+              [
+                "the highest figure",
+                "mức cao nhất"
+              ],
+              [
+                "finish the period at the highest level",
+                "kết thúc giai đoạn ở mức cao nhất"
+              ]
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "Which statement gives the most accurate overall picture?",
+            "options": [
+              "All three cities experienced an increase.",
+              "City A and City C increased, while City B declined.",
+              "City B and City C declined, while City A remained stable.",
+              "The figures for all three cities remained unchanged."
+            ],
+            "answer": 1,
+            "explanation": "City A tăng từ 30 lên 65, City C tăng từ 12 lên 30, còn City B giảm từ 55 xuống 40."
+          },
+          {
+            "question": "Which city had the highest figure at the beginning but not at the end?",
+            "options": [
+              "City A",
+              "City B",
+              "City C",
+              "All three cities"
+            ],
+            "answer": 1,
+            "explanation": "City B cao nhất năm 2000 (55), nhưng City A đứng đầu năm 2020 (65)."
+          },
+          {
+            "question": "What should normally be prioritised in an IELTS Task 1 overview?",
+            "options": [
+              "The main trends and most noticeable comparisons",
+              "Every figure from every year",
+              "Possible reasons behind the changes",
+              "A detailed description of the first year only"
+            ],
+            "answer": 0,
+            "explanation": "Overview tập trung vào xu hướng lớn và điểm tương phản nổi bật, không liệt kê toàn bộ số liệu."
+          },
+          {
+            "question": "Choose the best linking word to show a contrast between two trends.",
+            "options": [
+              "because",
+              "whereas",
+              "therefore",
+              "for example"
+            ],
+            "answer": 1,
+            "explanation": "Whereas dùng để đối chiếu hai xu hướng khác nhau."
+          }
+        ]
+      },
+      "body1": {
+        "vocab": [
+          {
+            "group": "Miêu tả xu hướng tăng",
+            "items": [
+              [
+                "rose / increased",
+                "tăng"
+              ],
+              [
+                "climbed steadily",
+                "tăng đều đặn"
+              ],
+              [
+                "grew substantially",
+                "tăng đáng kể"
+              ],
+              [
+                "recorded a rise",
+                "ghi nhận sự gia tăng"
+              ]
+            ]
+          },
+          {
+            "group": "Nêu điểm đầu và điểm cuối",
+            "items": [
+              [
+                "rose from ... to ...",
+                "tăng từ ... lên ..."
+              ],
+              [
+                "increased by ...",
+                "tăng thêm ..."
+              ],
+              [
+                "reached ... in 2020",
+                "đạt mức ... vào năm 2020"
+              ],
+              [
+                "the figure for ...",
+                "số liệu của ..."
+              ]
+            ]
+          },
+          {
+            "group": "So sánh số liệu",
+            "items": [
+              [
+                "a higher figure than ...",
+                "mức cao hơn ..."
+              ],
+              [
+                "the largest increase",
+                "mức tăng lớn nhất"
+              ],
+              [
+                "respectively",
+                "lần lượt"
+              ]
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "Which two cities are best grouped together in Body 1?",
+            "options": [
+              "City A and City C, because both increased.",
+              "City A and City B, because both increased.",
+              "City B and City C, because both declined.",
+              "All three cities, because they followed the same trend."
+            ],
+            "answer": 0,
+            "explanation": "City A và City C đều tăng trong toàn giai đoạn, vì vậy có thể mô tả cùng nhau."
+          },
+          {
+            "question": "Which sentence accurately describes City A?",
+            "options": [
+              "The figure for City A rose from 30 million to 65 million journeys.",
+              "The figure for City A fell from 30 million to 65 million journeys.",
+              "City A remained at 30 million journeys throughout.",
+              "City A reached 65 million journeys in 2005."
+            ],
+            "answer": 0,
+            "explanation": "City A tăng từ 30 triệu lượt năm 2000 lên 65 triệu lượt năm 2020."
+          },
+          {
+            "question": "How should the change in City C be expressed?",
+            "options": [
+              "City C increased by 18 million journeys, from 12 to 30 million.",
+              "City C increased to 18 million journeys, from 12 to 30 million.",
+              "City C declined by 18 million journeys, from 12 to 30 million.",
+              "City C remained unchanged at 12 million journeys."
+            ],
+            "answer": 0,
+            "explanation": "City C tăng 18 triệu lượt, từ 12 lên 30 triệu lượt."
+          },
+          {
+            "question": "Which expression correctly introduces the final value after describing a rise?",
+            "options": [
+              "rose from 30 to 65",
+              "rose at 30 to 65",
+              "rose by 30 to 65",
+              "was rose from 30 to 65"
+            ],
+            "answer": 0,
+            "explanation": "Cấu trúc đúng là rise from X to Y; rise by X diễn đạt lượng thay đổi."
+          }
+        ]
+      },
+      "body2": {
+        "vocab": [
+          {
+            "group": "Miêu tả xu hướng giảm",
+            "items": [
+              [
+                "fell / decreased / declined",
+                "giảm"
+              ],
+              [
+                "fell gradually",
+                "giảm dần"
+              ],
+              [
+                "experienced a decline",
+                "trải qua sự suy giảm"
+              ],
+              [
+                "a downward trend",
+                "xu hướng đi xuống"
+              ]
+            ]
+          },
+          {
+            "group": "Nêu mức giảm",
+            "items": [
+              [
+                "fell from ... to ...",
+                "giảm từ ... xuống ..."
+              ],
+              [
+                "fell by ...",
+                "giảm ... (lượng giảm)"
+              ],
+              [
+                "dropped to ...",
+                "giảm xuống còn ..."
+              ],
+              [
+                "the figure stood at ...",
+                "số liệu ở mức ..."
+              ]
+            ]
+          },
+          {
+            "group": "So sánh cuối kỳ",
+            "items": [
+              [
+                "by the end of the period",
+                "vào cuối giai đoạn"
+              ],
+              [
+                "overtook",
+                "vượt qua"
+              ],
+              [
+                "higher than / lower than",
+                "cao hơn / thấp hơn"
+              ],
+              [
+                "in comparison with",
+                "so với"
+              ]
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "question": "Which sentence best describes City B?",
+            "options": [
+              "The figure for City B declined from 55 million to 40 million journeys.",
+              "The figure for City B increased from 55 million to 40 million journeys.",
+              "City B remained stable at 55 million journeys.",
+              "City B fell to 15 million journeys in 2020."
+            ],
+            "answer": 0,
+            "explanation": "City B giảm từ 55 triệu lượt năm 2000 xuống 40 triệu lượt năm 2020."
+          },
+          {
+            "question": "By how many million journeys did City B decrease?",
+            "options": [
+              "10 million",
+              "15 million",
+              "25 million",
+              "40 million"
+            ],
+            "answer": 1,
+            "explanation": "55 − 40 = 15 triệu lượt hành trình."
+          },
+          {
+            "question": "Which city recorded the highest figure in 2020?",
+            "options": [
+              "City A",
+              "City B",
+              "City C",
+              "The figures were equal"
+            ],
+            "answer": 0,
+            "explanation": "Năm 2020, City A đạt 65 triệu lượt, cao hơn City B (40) và City C (30)."
+          },
+          {
+            "question": "Choose the grammatically correct comparison.",
+            "options": [
+              "City A finished higher than City B.",
+              "City A finished higher to City B.",
+              "City A finished more higher than City B.",
+              "City A was finish higher than City B."
+            ],
+            "answer": 0,
+            "explanation": "Higher than là cấu trúc so sánh đúng; không dùng higher to hoặc more higher."
+          }
+        ]
+      }
+    }
   },
   "energy-production-2005-2025": {
     "title": "Electricity generation by energy source (2005–2025)",
