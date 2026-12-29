@@ -108,3 +108,29 @@
   font-weight:700;
 }
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+
+/* Complete six-step Writing Task 1 learning flow. */
+.stage-vocabulary{margin:14px 0 18px;padding:14px;border:1px solid #e3deef;border-radius:12px;background:#fff}
+.stage-vocabulary>h3{margin:0 0 4px;color:#281260;font-size:15px}
+.stage-vocab-group{margin:13px 0 0;padding-top:10px;border-top:1px solid #eeeaf5}
+.stage-vocab-group h4{margin:0 0 7px;color:#4a3291;font-size:12px}
+.stage-vocabulary .word-table{width:100%;border-collapse:collapse;font-size:12px}
+.stage-vocabulary .word-table th,.stage-vocabulary .word-table td{padding:8px 9px;border-bottom:1px solid #ebe7f3;text-align:left;vertical-align:top;line-height:1.5}
+.stage-vocabulary .word-table th{background:#f5f2ff;color:#352273;font-weight:800}
+.stage-vocabulary .word-table td:first-child{width:55%;font-weight:650;color:#29334a}
+.stage-vocabulary .intro-frame{margin-top:12px}
+.stage-vocabulary .intro-frame ul{margin:6px 0 0;padding-left:19px}
+.unlock-notice{margin:14px 0;padding:12px 14px;border:1px dashed #c9bee8;border-radius:10px;background:#faf8ff;color:#514477;font-size:12px;line-height:1.55}
+.step-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:15px;border-top:1px solid #e9e5f1}
+.step-controls .btn{min-width:125px}
+.step-controls .btn:disabled{opacity:.45;cursor:not-allowed}
+.quiz-item{margin:10px 0}
+.quiz-item legend{font-size:12.5px;line-height:1.55}
+.quiz-item .choice{font-size:12px}
+#stageQuizSummary{margin:12px 0}
+@media(max-width:620px){
+ .stage-vocabulary{padding:11px}
+ .stage-vocabulary .word-table th,.stage-vocabulary .word-table td{padding:7px 6px;font-size:11px}
+ .stage-vocabulary .word-table td:first-child{width:50%}
+ .step-controls .btn{min-width:0;flex:1}
+}
