@@ -1645,3 +1645,16 @@ html body .questions .p1-exam-section :is(.inline-answer,.answer-select):focus{o
 .question-card.unanswered-card{border:2px solid #e6a1aa!important;background:#fff1f2!important;box-shadow:0 0 0 3px rgba(230,161,170,.16)!important}
 .nav button.unanswered{background:#ffe2e5!important;border-color:#df8d99!important;color:#9d2638!important;font-weight:900}
 .reading-unified-review .reading-unanswered{background:#ffe8eb;color:#a52b3d}
+
+/* IELTS summary completion: preserve the passage as one continuous text with inline blanks and a compact A–F word bank. */
+.p2-summary-card{padding:16px 18px!important}
+.p2-summary-card>.p2-summary-text{font-size:13px!important;line-height:2.35!important;color:#303746!important;white-space:normal!important;margin:0 0 16px!important}
+.p2-summary-card .p1-gap{display:inline-flex!important;align-items:center!important;gap:5px!important;vertical-align:middle!important;white-space:nowrap!important;margin:0 3px!important}
+.p2-summary-card .p1-gap-number{font-size:11px!important;font-weight:800!important;color:#176775!important}
+.p2-summary-card .inline-choice{width:76px!important;min-width:76px!important;height:32px!important;margin:0!important;padding:4px 7px!important;border-radius:7px!important;font-size:12px!important}
+.p2-summary-bank{margin:14px 0 0!important;padding:13px 15px!important;background:#f8fbff!important;border-color:#dce8f2!important}
+.p2-summary-bank h4{font-size:13px!important;margin:0 0 8px!important;color:#28618a!important}
+.p2-summary-bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.p2-summary-bank-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:7px;align-items:baseline;padding:7px 0;border-top:1px solid #e7eef5;font-size:12px;line-height:1.45}
+.p2-summary-bank-item .p1-bank-number{color:#23618c;text-align:left}
+@media(max-width:620px){.p2-summary-card{padding:12px!important}.p2-summary-card>.p2-summary-text{font-size:12px!important;line-height:2.2!important}.p2-summary-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.p2-summary-card .inline-choice{width:68px!important;min-width:68px!important}}
