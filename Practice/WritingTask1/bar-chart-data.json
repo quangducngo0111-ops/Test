@@ -13,7 +13,7 @@
     "unit": "million journeys",
     "series": [
       {
-        "name": "Metro",
+        "name": "City A",
         "values": [
           30,
           38,
@@ -22,7 +22,7 @@
         ]
       },
       {
-        "name": "Bus",
+        "name": "City B",
         "values": [
           55,
           52,
@@ -31,7 +31,7 @@
         ]
       },
       {
-        "name": "Tram",
+        "name": "City C",
         "values": [
           12,
           15,
@@ -41,7 +41,7 @@
       }
     ],
     "sourceType": "original",
-    "prompt": "The bar chart compares the number of public transport journeys made by three modes of transport (metro, bus and tram) in a city in 2000, 2005, 2010 and 2020. Figures are given in millions of journeys.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "prompt": "The bar chart compares the number of public transport journeys made in three cities in 2000, 2005, 2010 and 2020. Figures are given in millions of journeys.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
     "guide": [
       "Bước 1 · Xác định nội dung: biểu đồ đang đếm điều gì và so sánh những nhóm nào?",
       "Bước 2 · Xác định đơn vị và thời gian: đọc nhãn trục tung, đơn vị đo và toàn bộ mốc năm trên trục ngang.",
@@ -53,27 +53,27 @@
     "analysisQuestions": [
       {
         "label": "Đối tượng được đo lường là gì?",
-        "hint": "Đọc tiêu đề và nội dung trục/nhãn nhóm. Viết cụm danh từ, không viết xu hướng."
+        "hint": "Đọc tiêu đề và nội dung biểu đồ. Viết cụm danh từ, không viết xu hướng."
       },
       {
         "label": "Những nhóm nào được so sánh?",
-        "hint": "Liệt kê đủ ba phương tiện được thể hiện trong biểu đồ."
+        "hint": "Liệt kê đủ ba thành phố được thể hiện."
       },
       {
         "label": "Đơn vị và bốn mốc thời gian là gì?",
         "hint": "Kiểm tra đơn vị ở trục tung; ghi đủ các năm, không tự thêm mốc."
       },
       {
-        "label": "Xu hướng của từng nhóm ra sao?",
-        "hint": "So sánh điểm đầu và điểm cuối của Metro, Bus và Tram."
+        "label": "Xu hướng của từng thành phố ra sao?",
+        "hint": "So sánh điểm đầu và điểm cuối của City A, City B và City C."
       },
       {
         "label": "Đặc điểm nổi bật nhất là gì?",
-        "hint": "Xem nhóm cao nhất ở đầu kỳ và cuối kỳ; kiểm tra nhóm nào thay đổi thứ hạng."
+        "hint": "Xem thành phố cao nhất ở đầu kỳ và cuối kỳ; thành phố nào thay đổi thứ hạng?"
       },
       {
         "label": "Em sẽ chia thông tin thành hai đoạn Body như thế nào?",
-        "hint": "Có thể nhóm các đối tượng cùng xu hướng; giải thích lý do chọn nhóm."
+        "hint": "Có thể nhóm các thành phố cùng xu hướng; giải thích lý do chọn nhóm."
       }
     ],
     "introVocab": [
@@ -98,25 +98,29 @@
             "số lượt hành trình bằng phương tiện giao thông công cộng"
           ],
           [
-            "journeys made by public transport",
-            "các lượt di chuyển bằng phương tiện giao thông công cộng"
+            "public transport use",
+            "việc sử dụng phương tiện giao thông công cộng"
           ],
           [
-            "the use of public transport",
-            "việc sử dụng phương tiện giao thông công cộng"
+            "journeys made by public transport",
+            "các lượt di chuyển bằng phương tiện giao thông công cộng"
           ]
         ]
       },
       {
-        "group": "Nhóm phương tiện",
+        "group": "Phạm vi so sánh",
         "items": [
           [
-            "three modes of transport",
-            "ba loại hình/phương tiện giao thông"
+            "in three cities",
+            "ở ba thành phố"
           ],
           [
-            "metro, bus and tram services",
-            "dịch vụ tàu điện ngầm, xe buýt và xe điện"
+            "across three different cities",
+            "trên ba thành phố khác nhau"
+          ],
+          [
+            "the three cities",
+            "ba thành phố"
           ]
         ]
       },
