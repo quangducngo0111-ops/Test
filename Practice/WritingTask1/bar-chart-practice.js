@@ -44,23 +44,137 @@ function analysisQuizHTML(){
   return '<fieldset class="quiz-item"><legend>'+(index+1)+'. '+esc(q.label)+'</legend>'+options+'<div class="inline-feedback" data-feedback="'+id+'" '+(show?'':'hidden')+'>'+feedback+'</div></fieldset>';
  }).join('');
 }
+function vocabularyHTML(part){
+ const groups=part==='intro'?data.introVocab:(data.writingSteps?.[part]?.vocab||[]);
+ if(!Array.isArray(groups)||!groups.length)return '<p class="meta">Chưa có bảng từ vựng cho bước này.</p>';
+ const title=part==='intro'?'Từ vựng hỗ trợ viết Introduction':'Từ vựng & cấu trúc cho '+section(state.step);
+ return '<div class="stage-vocabulary"><h3>1. Học từ vựng & cấu trúc</h3><p class="meta">'+title+'. Hãy chọn cách diễn đạt phù hợp, không cần sử dụng tất cả các cụm từ.</p>'+
+  groups.map(group=>'<section class="stage-vocab-group"><h4>'+esc(group.group)+'</h4><table class="word-table"><thead><tr><th>Từ / cụm từ</th><th>Ý nghĩa</th></tr></thead><tbody>'+
+   group.items.map(item=>'<tr><td>'+esc(item[0])+'</td><td>'+esc(item[1])+'</td></tr>').join('')+
+  '</tbody></table></section>').join('')+
+  (part==='intro'?'<div class="intro-frame"><b>Checklist trước khi viết:</b><ul><li>Paraphrase loại biểu đồ bằng “the bar chart”.</li><li>Nêu đúng đối tượng: số lượt hành trình ở ba thành phố.</li><li>Đưa đủ bốn mốc năm: 2000, 2005, 2010 và 2020.</li><li>Nêu đơn vị: “in millions of journeys”.</li><li>Chỉ giới thiệu thông tin, chưa mô tả xu hướng.</li></ul></div>':'')+
+ '</div>';
+}
+function stageQuizHTML(part){
+ const questions=data.writingSteps?.[part]?.questions||[];
+ return questions.map((q,index)=>{
+  const id=part+'-'+index;
+  const selected=state.quizzes?.[part]?.[index];
+  const show=state.reviews?.[part+'Quiz']===true;
+  const correct=selected===Number(q.answer);
+  const options=(q.options||[]).map((option,k)=>
+   '<label class="choice"><input type="radio" name="'+id+'" data-stage-quiz="'+part+'" data-stage-question="'+index+'" value="'+k+'" '+(selected===k?'checked':'')+'><span>'+esc(option)+'</span></label>'
+  ).join('');
+  const feedback=correct?'<span class="success">✓ Chính xác</span>':'<span class="error">✗ Chưa đúng.</span> '+esc(q.explanation||'');
+  return '<fieldset class="quiz-item"><legend>'+(index+1)+'. '+esc(q.question)+'</legend>'+options+
+   '<div class="inline-feedback" data-stage-feedback="'+id+'" '+(show?'':'hidden')+'>'+feedback+'</div></fieldset>';
+ }).join('');
+}
+function stageQuizScore(part){
+ const questions=data.writingSteps?.[part]?.questions||[];
+ const answers=state.quizzes?.[part]||{};
+ return questions.reduce((sum,q,index)=>sum+(answers[index]===Number(q.answer)?1:0),0);
+}
 function stepBody(){
  const s=state.step;
  if(s===0){
-  return '<p class="question">Quan sát biểu đồ và chọn câu trả lời chính xác. Kết quả sẽ được lưu thành ghi chú để sử dụng khi viết bài.</p>'+
+  return '<h2>Phân tích dữ liệu</h2><p class="question">Quan sát biểu đồ và chọn câu trả lời chính xác. Kết quả sẽ giúp em xác định xu hướng và cách nhóm thông tin trước khi viết.</p>'+
    analysisQuizHTML()+
    '<div class="actions"><button class="btn" id="checkQuiz" data-category="analysis">Kiểm tra phân tích</button></div>'+
    '<div class="feedback" id="quizSummary" hidden></div>'+
-   '<div class="info">Không cần sao chép toàn bộ số liệu. Chọn xu hướng chung và những số liệu đáng chú ý.</div>';
+   '<div class="info">Không cần sao chép toàn bộ số liệu. Hãy chọn xu hướng chung, điểm nổi bật và những so sánh đáng chú ý.</div>';
  }
  if(s===5){
   const combined=parts.map(p=>state.drafts[p]||'').filter(Boolean).join('\n\n');
-  return '<h2>Bài viết hoàn chỉnh</h2><p class="meta">Tổng hợp 4 phần thành bài IELTS Writing Task 1 (khuyến nghị từ 150 từ).</p><div class="field"><label for="writing">Bài viết của em</label><textarea id="writing" rows="17">'+esc(state.drafts.full||combined)+'</textarea></div><div class="meta" id="wordCount">'+words(state.drafts.full||combined)+' từ</div><div class="buttons"><button class="btn secondary" id="assemble" type="button">Gộp lại từ 4 phần</button><button class="btn" id="download" type="button">Tải bài viết (.txt)</button></div><div class="buttons"><button class="btn secondary" id="review" type="button">Kiểm tra cơ bản</button></div><div class="feedback" id="feedback" hidden></div>';
+  return '<h2>Bài viết hoàn chỉnh</h2><p class="meta">Tổng hợp Introduction, Overview, Body 1 và Body 2 thành bài IELTS Writing Task 1 (khuyến nghị từ 150 từ).</p>'+
+   '<div class="field"><label for="writing">Bài viết của em</label><textarea id="writing" rows="17">'+esc(state.drafts.full||combined)+'</textarea></div>'+
+   '<div class="meta" id="wordCount">'+words(state.drafts.full||combined)+' từ</div>'+
+   '<div class="buttons"><button class="btn secondary" id="assemble" type="button">Gộp lại từ 4 phần</button><button class="btn" id="download" type="button">Tải bài viết (.txt)</button></div>'+
+   '<div class="buttons"><button class="btn secondary" id="review" type="button">Kiểm tra cơ bản</button></div><div class="feedback" id="feedback" hidden></div>';
  }
- const part=parts[s-1],hints={intro:"Paraphrase loại biểu đồ, đối tượng, các nhóm, thời gian và đơn vị. Không nêu xu hướng cụ thể.",overview:"Nêu 2–3 đặc điểm nổi bật nhất, chưa cần liệt kê toàn bộ số liệu.",body1:"Nhóm thông tin theo đặc điểm nổi bật hoặc xu hướng tương đồng.",body2:"Trình bày các nhóm còn lại và so sánh có chọn lọc."};
- return '<h2>Viết '+esc(section(s))+'</h2><div class="question">'+esc(hints[part])+'</div>'+(part==='intro'?introVocabHTML():'')+'<div class="field"><label for="writing">Bài viết của em</label><textarea id="writing" placeholder="Write in English...">'+esc(state.drafts[part]||'')+'</textarea></div><div class="meta" id="wordCount">'+words(state.drafts[part]||'')+' từ</div><div class="buttons"><button class="btn secondary" id="review" type="button">Kiểm tra cơ bản</button>'+(part==='overview'?'<button class="btn secondary" id="modelToggle" type="button">Xem ví dụ Overview</button>':'')+'</div><div class="feedback" id="feedback" hidden></div>'+(part==='overview'?'<div class="model" id="model" hidden><b>Gợi ý Overview (tham khảo)</b><p>'+esc(data.overview)+'</p></div>':'');
+ const part=parts[s-1],meta=data.writingSteps?.[part]||{},passed=state.passed?.[part]===true;
+ const hints={
+  intro:'Paraphrase loại biểu đồ, đối tượng, phạm vi so sánh, thời gian và đơn vị. Không nêu xu hướng cụ thể.',
+  overview:'Chọn 2–3 đặc điểm lớn nhất: xu hướng chung và điểm tương phản nổi bật. Không liệt kê toàn bộ số liệu.',
+  body1:'Mô tả hai thành phố có cùng xu hướng tăng, chọn số liệu đầu kỳ, cuối kỳ và mức thay đổi đáng chú ý.',
+  body2:'Mô tả thành phố có xu hướng giảm, sau đó đối chiếu thứ hạng giữa các thành phố ở cuối kỳ.'
+ };
+ const questions=meta.questions||[],score=stageQuizScore(part),checked=state.reviews?.[part+'Quiz']===true;
+ return '<h2>Viết '+esc(section(s))+'</h2><p class="question">'+esc(hints[part]||'')+'</p>'+
+  vocabularyHTML(part)+
+  '<h3 class="subhead">2. Kiểm tra trước khi viết</h3><p class="mini">Chọn đáp án phù hợp. Cần đạt '+questions.length+'/'+questions.length+' câu đúng để mở phần thực hành viết. Có thể làm lại sau khi xem giải thích.</p>'+
+  stageQuizHTML(part)+
+  '<div class="actions"><button class="btn secondary" id="checkStageQuiz" data-stage="'+part+'">Kiểm tra '+esc(section(s))+'</button></div>'+
+  '<div class="feedback" id="stageQuizSummary" '+(checked?'':'hidden')+'>'+(checked?'<strong>'+score+'/'+questions.length+' câu đúng</strong>'+(passed?' · Đã mở khóa phần viết.':' · Ôn lại câu sai và kiểm tra lại.'):'')+'</div>'+
+  (passed?
+   '<h3 class="subhead">3. Thực hành viết '+esc(section(s))+'</h3><p class="question">'+esc(TASK_META[part]?.prompt||'')+'</p>'+
+   '<div class="field"><label for="writing">Bài viết của em</label><textarea id="writing" spellcheck="true" placeholder="Nhập đoạn viết tiếng Anh của em...">'+esc(state.drafts[part]||'')+'</textarea></div>'+
+   '<div class="meta" id="wordCount">'+words(state.drafts[part]||'')+' từ</div>'+
+   '<div class="buttons"><button class="btn secondary" id="review" type="button">Kiểm tra cơ bản</button>'+(part==='overview'?'<button class="btn secondary" id="modelToggle" type="button">Xem ví dụ Overview</button>':'')+'</div>'+
+   '<div class="feedback" id="feedback" hidden></div>'+(part==='overview'?'<div class="model" id="model" hidden><b>Gợi ý Overview (tham khảo)</b><p>'+esc(data.overview||'')+'</p></div>':'')
+   :'<div class="unlock-notice">Hoàn thành phần từ vựng và đạt toàn bộ câu hỏi trắc nghiệm để mở ô viết '+esc(section(s))+'.</div>');
 }
-function render(){if(!data)return;const s=state.step;$('welcome').hidden=state.started;$('workspace').hidden=!state.started;if(!state.started){$('studentName').value=student?.name||'';$('studentClass').value=student?.className||'';return}$('studentInfo').textContent=state.name+' · '+state.className;$('stepNav').innerHTML=steps.map((x,i)=>'<button type="button" data-step="'+i+'" class="'+(s===i?'active':'')+' '+(i<s?'done':'')+'">'+(i+1)+'. '+x+'</button>').join('');$('progress').style.width=(s+1)/steps.length*100+'%';$('stepTitle').textContent=section(s);$('stepRoot').innerHTML=stepBody();$('stepNav').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(Number(b.dataset.step)));document.querySelectorAll('[data-quiz]').forEach(input=>input.onchange=()=>{const id=input.dataset.question;const index=Number(id.split('-').pop());state.analysisChoices=state.analysisChoices||{};state.analysisChoices[index]=Number(input.value);state.reviews=state.reviews||{};state.reviews.analysisQuiz=false;save();document.querySelectorAll('[data-feedback]').forEach(node=>node.hidden=true);if($('quizSummary'))$('quizSummary').hidden=true});const check=$('checkQuiz');if(check)check.onclick=gradeAnalysis;document.querySelectorAll('[data-check]').forEach(b=>b.onchange=e=>{state.checked[Number(e.target.dataset.check)]=e.target.checked;save()});if($('writing'))$('writing').oninput=updateText;if($('modelToggle'))$('modelToggle').onclick=()=>{$('model').hidden=!$('model').hidden};if($('review'))$('review').onclick=review;if($('assemble'))$('assemble').onclick=()=>{state.drafts.full=parts.map(p=>state.drafts[p]||'').filter(Boolean).join('\n\n');save();render()};if($('download'))$('download').onclick=()=>{const blob=new Blob([data.title+'\n'+state.name+' | '+state.className+'\n\n'+(state.drafts.full||'')],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='IELTS_Writing_Task1_'+slug+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}}
+function render(){
+ if(!data)return;
+ const s=state.step;
+ $('welcome').hidden=state.started;
+ $('workspace').hidden=!state.started;
+ if(!state.started){$('studentName').value=student?.name||'';$('studentClass').value=student?.className||'';return}
+ $('studentInfo').textContent=state.name+' · '+state.className;
+ $('stepNav').innerHTML=steps.map((x,i)=>'<button type="button" data-step="'+i+'" class="'+(i===s?'active':'')+' '+(i<s?'done':'')+'">'+(i+1)+'. '+x+'</button>').join('');
+ $('progress').style.width=(s+1)/steps.length*100+'%';
+ $('stepTitle').textContent=section(s);
+ $('stepRoot').innerHTML=stepBody();
+ $('backButton').disabled=s===0;
+ $('nextButton').hidden=s===5;
+ $('nextButton').textContent=s===4?'Hoàn thiện bài →':'Bước tiếp →';
+ $('stepNav').querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(Number(b.dataset.step)));
+ document.querySelectorAll('[data-quiz]').forEach(input=>input.onchange=()=>{
+  const id=input.dataset.question,index=Number(id.split('-').pop());
+  state.analysisChoices=state.analysisChoices||{};
+  state.analysisChoices[index]=Number(input.value);
+  state.reviews=state.reviews||{};
+  state.reviews.analysisQuiz=false;
+  state.passed.analysis=false;
+  save();render();
+ });
+ document.querySelectorAll('[data-stage-quiz]').forEach(input=>input.onchange=()=>{
+  const part=input.dataset.stageQuiz,index=Number(input.dataset.stageQuestion);
+  state.quizzes=state.quizzes||{};
+  state.quizzes[part]=state.quizzes[part]||{};
+  state.quizzes[part][index]=Number(input.value);
+  state.reviews=state.reviews||{};
+  state.reviews[part+'Quiz']=false;
+  state.passed[part]=false;
+  save();render();
+ });
+ const check=$('checkQuiz');if(check)check.onclick=gradeAnalysis;
+ const stageCheck=$('checkStageQuiz');if(stageCheck)stageCheck.onclick=()=>gradeStageQuiz(stageCheck.dataset.stage);
+ if($('backButton'))$('backButton').onclick=()=>move(state.step-1);
+ if($('nextButton'))$('nextButton').onclick=()=>move(state.step+1);
+ document.querySelectorAll('[data-check]').forEach(b=>b.onchange=e=>{state.checked[Number(e.target.dataset.check)]=e.target.checked;save()});
+ if($('writing'))$('writing').oninput=updateText;
+ if($('modelToggle'))$('modelToggle').onclick=()=>{$('model').hidden=!$('model').hidden};
+ if($('review'))$('review').onclick=review;
+ if($('assemble'))$('assemble').onclick=()=>{state.drafts.full=parts.map(p=>state.drafts[p]||'').filter(Boolean).join('\n\n');save();render()};
+ if($('download'))$('download').onclick=()=>{
+  const blob=new Blob([data.title+'\n'+state.name+' | '+state.className+'\n\n'+(state.drafts.full||'')],{type:'text/plain;charset=utf-8'});
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='IELTS_Writing_Task1_'+slug+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ };
+}
+
+function gradeStageQuiz(part){
+ const rows=data.writingSteps?.[part]?.questions||[];
+ const answers=state.quizzes?.[part]||{};
+ let score=0;
+ rows.forEach((q,index)=>{if(answers[index]===Number(q.answer))score++;});
+ state.reviews=state.reviews||{};
+ state.reviews[part+'Quiz']=true;
+ state.passed=state.passed||{};
+ state.passed[part]=rows.length>0&&score===rows.length;
+ save();
+ render();
+}
 function gradeAnalysis(){
  const rows=Array.isArray(data.analysisQuestions)?data.analysisQuestions:[];
  let score=0;
@@ -90,6 +204,6 @@ function gradeAnalysis(){
 }
 function review(){const t=$('writing')?.value.trim()||'',found=[];if(!t)found.push('Chưa có nội dung để kiểm tra.');if(state.step===5&&words(t)<150)found.push('Task 1 thường yêu cầu tối thiểu 150 từ.');if(state.step!==1&&!/\d/.test(t)&&state.step!==2)found.push('Nên có số liệu phù hợp để hỗ trợ các nhận xét chính.');const el=$('feedback');el.hidden=false;el.textContent=found.length?found.join(' '):'Chưa thấy lỗi theo các quy tắc kiểm tra cơ bản. Đây không phải chấm band IELTS tự động.'}
 function move(i){if(i<0||i>=6)return;state.step=i;save();render();const top=$('stepNav').getBoundingClientRect().top+scrollY-90;scrollTo({top,behavior:'smooth'})}
-async function init(){try{setupWritingClassSelect();const r=await fetch('../../bar-chart-data.json?v=20261117-02',{cache:'no-store'});if(!r.ok)throw Error('Không tải được dữ liệu đề');data=(await r.json())[slug];if(!data)throw Error('Không tìm thấy bài');document.title=data.title+' — Writing Task 1';$('title').textContent=data.title;$('type').textContent='BAR CHART · '+data.dataType.toUpperCase();renderTask();showProvenance();student=getStudent();store='SC_WT1_BAR_V1_'+slug+'_'+((student?.name||'guest')+'|'+(student?.className||'')).toLowerCase();try{state=JSON.parse(localStorage.getItem(store)||'null')}catch{}state=state||{started:false,name:'',className:'',step:0,checked:{},analysisAnswers:{},analysisChoices:{},notes:'',drafts:{}};state.drafts=state.drafts||{};state.checked=state.checked||{};state.analysisAnswers=state.analysisAnswers||{};state.analysisChoices=state.analysisChoices||{};state.reviews=state.reviews||{};state.passed=state.passed||{};if(!Number.isInteger(state.step)||state.step<0||state.step>=steps.length)state.step=0;if(!state.started&&student?.name?.trim()&&canonicalWritingClass(student.className)){state.started=true;state.name=student.name.trim();state.className=student.className.trim();save();}$('start').onclick=()=>{const name=$('studentName').value.trim(),cls=$('studentClass').value.trim();if(!name){$('startError').textContent='Vui lòng nhập họ tên.';return}const chosen=canonicalWritingClass(cls);if(!chosen){$('startError').textContent='Vui lòng chọn lớp trong danh sách có sẵn.';return}state.name=name;state.className=chosen;state.started=true;saveWritingStudent(name,chosen);store='SC_WT1_BAR_V1_'+slug+'_'+(name+'|'+chosen).toLowerCase();save();render()};render()}catch(e){$('loadError').textContent='Không tải được bài: '+e.message}}
+async function init(){try{setupWritingClassSelect();const r=await fetch('../../bar-chart-data.json?v=20261229-stageflow02',{cache:'no-store'});if(!r.ok)throw Error('Không tải được dữ liệu đề');data=(await r.json())[slug];if(!data)throw Error('Không tìm thấy bài');document.title=data.title+' — Writing Task 1';$('title').textContent=data.title;$('type').textContent='BAR CHART · '+data.dataType.toUpperCase();renderTask();showProvenance();student=getStudent();store='SC_WT1_BAR_V1_'+slug+'_'+((student?.name||'guest')+'|'+(student?.className||'')).toLowerCase();try{state=JSON.parse(localStorage.getItem(store)||'null')}catch{}state=state||{started:false,name:'',className:'',step:0,checked:{},analysisAnswers:{},analysisChoices:{},notes:'',drafts:{}};state.drafts=state.drafts||{};state.checked=state.checked||{};state.analysisAnswers=state.analysisAnswers||{};state.analysisChoices=state.analysisChoices||{};state.quizzes=state.quizzes||{};state.reviews=state.reviews||{};state.passed=state.passed||{};if(!Number.isInteger(state.step)||state.step<0||state.step>=steps.length)state.step=0;if(!state.started&&student?.name?.trim()&&canonicalWritingClass(student.className)){state.started=true;state.name=student.name.trim();state.className=student.className.trim();save();}$('start').onclick=()=>{const name=$('studentName').value.trim(),cls=$('studentClass').value.trim();if(!name){$('startError').textContent='Vui lòng nhập họ tên.';return}const chosen=canonicalWritingClass(cls);if(!chosen){$('startError').textContent='Vui lòng chọn lớp trong danh sách có sẵn.';return}state.name=name;state.className=chosen;state.started=true;saveWritingStudent(name,chosen);store='SC_WT1_BAR_V1_'+slug+'_'+(name+'|'+chosen).toLowerCase();save();render()};render()}catch(e){$('loadError').textContent='Không tải được bài: '+e.message}}
 init();
 })();
