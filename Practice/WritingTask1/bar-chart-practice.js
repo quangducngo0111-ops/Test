@@ -107,7 +107,7 @@ function stepBody(){
   '<div class="actions"><button class="btn secondary" id="checkStageQuiz" data-stage="'+part+'">Kiểm tra '+esc(section(s))+'</button></div>'+
   '<div class="feedback" id="stageQuizSummary" '+(checked?'':'hidden')+'>'+(checked?'<strong>'+score+'/'+questions.length+' câu đúng</strong>'+(passed?' · Đã mở khóa phần viết.':' · Ôn lại câu sai và kiểm tra lại.'):'')+'</div>'+
   (passed?
-   '<h3 class="subhead">3. Thực hành viết '+esc(section(s))+'</h3><p class="question">'+esc(TASK_META[part]?.prompt||'')+'</p>'+
+   '<h3 class="subhead">3. Thực hành viết '+esc(section(s))+'</h3><p class="question">'+esc(meta.writingPrompt||'')+'</p>'+
    '<div class="field"><label for="writing">Bài viết của em</label><textarea id="writing" spellcheck="true" placeholder="Nhập đoạn viết tiếng Anh của em...">'+esc(state.drafts[part]||'')+'</textarea></div>'+
    '<div class="meta" id="wordCount">'+words(state.drafts[part]||'')+' từ</div>'+
    '<div class="buttons"><button class="btn secondary" id="review" type="button">Kiểm tra cơ bản</button>'+(part==='overview'?'<button class="btn secondary" id="modelToggle" type="button">Xem ví dụ Overview</button>':'')+'</div>'+
