@@ -29,3 +29,70 @@
 .intro-frame ul{margin:6px 0 0;padding-left:18px}
 .intro-frame li{margin:4px 0}
 @media(max-width:620px){.intro-vocab-row{grid-template-columns:1fr;gap:2px}.analysis-prompts,.intro-vocab{padding:11px}}
+
+
+/* Analysis multiple-choice UI — matched to Dynamic Datasets 01 (International Conferences). */
+.quiz-item{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:9px 0;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+}
+.quiz-item legend{
+  max-width:100%;
+  padding:0 6px;
+  color:#263247;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.55;
+  white-space:normal;
+}
+.choice{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  width:100%;
+  margin:7px 0;
+  padding:9px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:#263247;
+  font-size:12px;
+  line-height:1.5;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.choice:hover{
+  border-color:#bdb1e6;
+  background:#faf9ff;
+}
+.choice:has(input:checked){
+  border-color:#8e72e7;
+  background:#f1edff;
+}
+.choice input{
+  flex:0 0 auto;
+  margin:3px 0 0;
+  accent-color:#6544d5;
+}
+.choice span{min-width:0}
+.inline-feedback{
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:8px;
+  background:#f6f8fd;
+  color:#49556b;
+  font-size:12px;
+  line-height:1.55;
+}
+.inline-feedback[hidden],.quizSummary[hidden]{display:none!important}
+.success{color:var(--ok,#13754c);font-weight:800}
+.error{color:var(--bad,#ba3349);font-weight:800}
+#checkQuiz{margin-top:8px}
+#quizSummary{margin:10px 0}
+#quizSummary strong{color:#281260}
