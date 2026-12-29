@@ -52,28 +52,76 @@
     "overview": "Overall, the number of public transport journeys increased in two cities, while the figure for the remaining city declined. City A recorded the highest figure by the end of the period.",
     "analysisQuestions": [
       {
-        "label": "Đối tượng được đo lường là gì?",
-        "hint": "Đọc tiêu đề và nội dung biểu đồ. Viết cụm danh từ, không viết xu hướng."
+        "label": "Biểu đồ thể hiện thông tin gì?",
+        "hint": "Chọn cách mô tả chính xác nhất đối tượng được đo lường.",
+        "options": [
+          "The percentage of people using three types of public transport",
+          "The number of public transport journeys made in three cities",
+          "The number of public transport vehicles in three cities",
+          "The distance travelled by public transport in three cities"
+        ],
+        "answer": 1,
+        "explanation": "Biểu đồ thể hiện số lượt hành trình bằng phương tiện giao thông công cộng ở ba thành phố."
       },
       {
         "label": "Những nhóm nào được so sánh?",
-        "hint": "Liệt kê đủ ba thành phố được thể hiện."
+        "hint": "Chú ý đơn vị phân nhóm trong tiêu đề.",
+        "options": [
+          "Three types of public transport",
+          "Three age groups",
+          "Three different cities",
+          "Three countries"
+        ],
+        "answer": 2,
+        "explanation": "Đối tượng so sánh là ba thành phố, không phải ba loại phương tiện."
       },
       {
-        "label": "Đơn vị và bốn mốc thời gian là gì?",
-        "hint": "Kiểm tra đơn vị ở trục tung; ghi đủ các năm, không tự thêm mốc."
+        "label": "Đơn vị đo và các mốc thời gian nào là chính xác?",
+        "hint": "Đọc đơn vị và toàn bộ nhãn năm trên biểu đồ.",
+        "options": [
+          "Thousands of passengers; 2000, 2010 and 2020",
+          "Millions of journeys; 2000, 2005, 2010 and 2020",
+          "Percentages; 2000, 2005 and 2020",
+          "Millions of vehicles; 2000, 2010 and 2020"
+        ],
+        "answer": 1,
+        "explanation": "Đơn vị là million journeys và biểu đồ có bốn mốc: 2000, 2005, 2010 và 2020."
       },
       {
-        "label": "Xu hướng của từng thành phố ra sao?",
-        "hint": "So sánh điểm đầu và điểm cuối của City A, City B và City C."
+        "label": "Nhận định nào mô tả đúng xu hướng của ba thành phố?",
+        "hint": "So sánh số liệu đầu kỳ và cuối kỳ của từng thành phố.",
+        "options": [
+          "All three cities experienced a decline.",
+          "City A and City C increased, while City B declined.",
+          "City B increased, while City A and City C declined.",
+          "City A remained stable, while the other two declined."
+        ],
+        "answer": 1,
+        "explanation": "City A tăng từ 30 lên 65; City C tăng từ 12 lên 30; City B giảm từ 55 xuống 40."
       },
       {
-        "label": "Đặc điểm nổi bật nhất là gì?",
-        "hint": "Xem thành phố cao nhất ở đầu kỳ và cuối kỳ; thành phố nào thay đổi thứ hạng?"
+        "label": "Đặc điểm nổi bật nào đáng đưa vào Overview?",
+        "hint": "So sánh vị trí cao nhất ở đầu và cuối giai đoạn.",
+        "options": [
+          "City B remained the highest throughout the period.",
+          "City C had the largest number of journeys in every year.",
+          "City B started with the highest figure, but City A finished highest.",
+          "All three cities had almost identical figures in 2020."
+        ],
+        "answer": 2,
+        "explanation": "City B cao nhất năm 2000, nhưng City A tăng mạnh và đứng đầu vào năm 2020."
       },
       {
-        "label": "Em sẽ chia thông tin thành hai đoạn Body như thế nào?",
-        "hint": "Có thể nhóm các thành phố cùng xu hướng; giải thích lý do chọn nhóm."
+        "label": "Cách chia thông tin cho hai đoạn Body nào hợp lý nhất?",
+        "hint": "Nhóm các thành phố có xu hướng tương đồng.",
+        "options": [
+          "Body 1: City A and City C; Body 2: City B.",
+          "Body 1: City A and City B; Body 2: City C.",
+          "Body 1: 2000 only; Body 2: all remaining years.",
+          "Body 1: highest values; Body 2: lowest values only."
+        ],
+        "answer": 0,
+        "explanation": "City A và City C cùng tăng nên có thể mô tả trong Body 1; City B giảm nên tách riêng ở Body 2."
       }
     ],
     "introVocab": [
