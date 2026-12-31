@@ -8,8 +8,9 @@
 <title>Lexicon Guardians — Vệ Binh Từ Vựng</title>
 <link rel="stylesheet" href="./style.css?v=20261203-buildings03">
 <link rel="stylesheet" href="./lexicon-polish.css?v=20261231-runesurge03">
+<link rel="stylesheet" href="../game-studio.css?v=20261231-studio02">
 </head>
-<body>
+<body data-game-studio="guardians">
 <div class="app">
 <header class="top">
   <a class="back" href="../">← Vocabulary Practice</a>
@@ -128,6 +129,7 @@
   </div>
  </div>
 </div>
+<script>if(new URLSearchParams(location.search).has('fromNotebook')){document.querySelector('.back')?.setAttribute('href','../../Vocabulary-Notebook/')}</script>
 <script src="./art/lexicon-art.js?v=20261203-asset01" defer></script>
 <script src="./art/lexicon-sprites.js?v=20261203-forest-enemies02" defer></script>
 <script src="./art/forest-map.js?v=20261203-forest01" defer></script>
