@@ -39,7 +39,7 @@ function findPath(word,preferred){
   }
   if(walk(start))return path.slice();
  }
- return Array.from({length:Math.min(word.length,total)},(_,i)=>i);
+ const snake=[];for(let row=0;row<SIZE;row++){const cols=Array.from({length:SIZE},(_,col)=>col);if(row%2)cols.reverse();cols.forEach(col=>snake.push(row*SIZE+col))}return snake.slice(0,Math.min(word.length,total));
 }
 function buildBoard(word,embers){
  const path=findPath(word,embers),letters=Array(SIZE*SIZE).fill('');
