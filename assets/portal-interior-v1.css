@@ -226,3 +226,20 @@ html body.sc-interior-redesign :is(a,button,[role="button"]):focus-visible{
 /* A single seven-icon dock, identical to the portal; keep labels expandable. */
 @media(max-width:1000px){html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{max-width:min(650px,78vw)!important}}
 @media(max-width:680px){html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock{max-width:75vw!important}html body.sc-interior-redesign header.sc-lesson-navigation-ready #sc-top-quick-nav.sc-home-dock .sc-top-quick-link{width:auto!important;min-width:37px!important}}
+
+
+/* Standalone games: keep quick navigation above the fullscreen game canvas.
+   The dock itself must not block the game; only its real controls are clickable. */
+html body.sc-interior-redesign[data-game-studio] .sc-top-quick-fallback{
+ z-index:2147483000!important;
+ pointer-events:none!important;
+}
+html body.sc-interior-redesign[data-game-studio] .sc-top-quick-fallback #sc-top-quick-nav{
+ position:relative!important;
+ z-index:auto!important;
+ pointer-events:auto!important;
+}
+html body.sc-interior-redesign[data-game-studio] #sc-top-quick-panel{
+ z-index:2147483001!important;
+ pointer-events:auto!important;
+}
