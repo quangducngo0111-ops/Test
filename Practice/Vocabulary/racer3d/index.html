@@ -725,7 +725,7 @@ select{
     <button id="left">←</button>
 
     <div class="control-help">
-      A / D · ← / → · SWIPE
+      A / D · ← / → · 1 / 2 / 3 · TAP
     </div>
 
     <button id="right">→</button>
@@ -787,7 +787,7 @@ select{
         <strong style="color:#91efff">🏁 HƯỚNG DẪN CHƠI · 3 BƯỚC</strong>
         <ol style="margin:7px 0 0;padding-left:21px">
           <li><b>Quan sát câu hỏi</b> và 3 đáp án trên các cổng phía trước xe.</li>
-          <li><b>Dùng ← / → hoặc A / D</b> (điện thoại: vuốt) để chuyển sang làn có đáp án đúng.</li>
+          <li><b>Dùng ← / → hoặc A / D</b> để chuyển làn; có thể bấm trực tiếp đáp án, nhấn 1 / 2 / 3 hoặc vuốt trên điện thoại.</li>
           <li><b>Lái xuyên qua cổng đúng</b> để nhận Nitro tăng tốc. Chọn sai sẽ bị giảm tốc nhưng không mất mạng.</li>
         </ol>
       </div>
@@ -851,6 +851,11 @@ select{
         <div>
           <span>Đúng</span>
           <b id="finalAccuracy">—</b>
+        </div>
+
+        <div>
+          <span>Combo tốt nhất</span>
+          <b id="finalCombo">×0</b>
         </div>
 
       </div>
@@ -972,6 +977,7 @@ let finished=false;
 let raceTime=0;
 let score=0;
 let combo=0;
+let bestCombo=0;
 let difficulty="normal";
 
 let gate=null;
@@ -3801,6 +3807,7 @@ function resolveGate(){
   if(good){
 
     combo++;
+    bestCombo=Math.max(bestCombo,combo);
 
 
     score+=
@@ -4014,6 +4021,7 @@ function startRace(){
   score=0;
 
   combo=0;
+  bestCombo=0;
 
   lastJunction=-1;
 
@@ -4208,6 +4216,7 @@ function finishRace(){
       :
       0
     }%`;
+  $("finalCombo").textContent=`×${bestCombo}`;
 
 
   $("review").innerHTML=
@@ -4473,7 +4482,8 @@ function animate(){
 
   if(
     running &&
-    !finished
+    !finished &&
+    !paused
   ){
 
     update(dt);
