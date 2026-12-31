@@ -285,6 +285,29 @@ document.querySelectorAll('[data-launch-original-game]').forEach(b=>b.onclick=()
     sessionStorage.setItem('SC_NOTEBOOK_GAME_WORDS',JSON.stringify(selected));
     sessionStorage.setItem('SC_NOTEBOOK_GAME_AUTOSTART',handoff.game);
   }catch(err){console.warn('Session hand-off unavailable; localStorage fallback will be used.',err)}
+
+  // Vocab Racer has its own standalone entry point. Pass the selected Notebook
+  // words directly to the Racer so the intermediate Vocabulary screen never
+  // appears for even a moment.
+  if(handoff.game==='Vocab Racer 3D'){
+    try{
+      localStorage.setItem('VOCAB_RACER_RETURN_URL',new URL('./',window.location.href).href);
+      localStorage.setItem('VOCAB_RACER_ACTIVE_SET_V3',JSON.stringify({
+        title:'My Vocabulary Notebook',
+        skill:'notebook',
+        set:'selected-words',
+        direction:'vi-en',
+        source:'notebook-selection',
+        words:selected
+      }));
+    }catch(err){
+      alert('Không thể chuẩn bị bộ từ cho Vocab Racer 3D: '+err.message);
+      return;
+    }
+    location.href='../Practice/Vocabulary/racer3d/index.html?fromNotebook=1&v=20261231-direct02';
+    return;
+  }
+
   location.href='../Practice/Vocabulary/?notebook=1&handoff='+encodeURIComponent(handoffId);
 });render();renderDecks();
 </script>
