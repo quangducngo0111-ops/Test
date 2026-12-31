@@ -471,7 +471,9 @@ async function send(score,pct,dur,details){const p=new URLSearchParams({name:stu
 function start(){
   const n=studentName.value.trim(),c=studentClass.value.trim();
   if(!n||!c){startErr.style.display='block';return}
-  student={name:n,className:c};
+  let savedIdentity={};
+  try{savedIdentity=JSON.parse(localStorage.getItem(STUDENT_KEY)||'{}')||{}}catch(_){}
+  student={name:n,className:c,studentId:String(savedIdentity.studentId||'')};
   localStorage.setItem(STUDENT_KEY,JSON.stringify(student));
   localStorage.setItem('IELTS_STUDENT_NAME',n);
   localStorage.setItem('IELTS_STUDENT_CLASS',c);
@@ -544,5 +546,6 @@ applySavedAnnotations();
 
 startBtn.onclick=start;studentClass.addEventListener('keydown',e=>{if(e.key==='Enter')start()});submitBtn.onclick=()=>{if(confirm('Nộp bài Listening Test 02? Sau khi nộp em sẽ không sửa được đáp án.'))submit()};resetBtn.onclick=()=>{if(confirm('Xóa đáp án và làm lại từ đầu?')){localStorage.removeItem(STORE);location.reload()}};prefill();prog();
 </script>
+<script src="../../assets/student-entry.js?v=20261231-roster02"></script>
 <script src="../../Practice/shared/smartcom-ui.js?v=20261119-everywhere04"></script>
 <script src="../../Practice/Listening/listening-learning-tools.js?v=20261116-v6"></script><script src="../../assets/ielts-test-band.js?v=20261118-premium02"></script></body></html>
