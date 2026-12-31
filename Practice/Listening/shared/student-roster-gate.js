@@ -37,6 +37,17 @@ function updatePage(student){
  ['student','studentInfo','studentNameDisplay'].forEach(id=>{const el=$(id);if(el)el.textContent=label});
  document.body.dataset.scStudentId=student.id;
 }
+function beginLegacyTest(student){
+ // The older Part 3+4 page starts its timer and unlocks autosave through this button.
+ const startButton=$('startBtn'),nameInput=$('studentName'),classInput=$('studentClass');
+ if(startButton&&nameInput&&classInput){
+  nameInput.value=student.name;
+  classInput.value=student.classCode;
+  startButton.click();
+  // The legacy click handler writes the old two-field profile; restore the shared ID.
+  saveProfile(student);
+ }
+}
 function hideLegacyGates(){
  ['start','startModal','startScreen'].forEach(id=>{
   const el=$(id);if(el){el.style.setProperty('display','none','important');el.setAttribute('aria-hidden','true')}
@@ -127,6 +138,7 @@ function mount(){
   const chosen=roster?.students.find(s=>s.id===nameSelect.value&&s.classCode===classSelect.value);
   if(!chosen){error.textContent='Vui lòng chọn lớp và đúng tên học sinh trong danh sách.';return}
   const profile=saveProfile(chosen);
+  beginLegacyTest(chosen);saveProfile(chosen);
   updatePage(chosen);
   hideLegacyGates();
   overlay.remove();
@@ -141,7 +153,7 @@ async function init(){
   roster=await window.SmartcomRoster.load();
   const match=matchProfile(readProfile());
   if(match){
-   saveProfile(match);updatePage(match);hideLegacyGates();return;
+   saveProfile(match);beginLegacyTest(match);saveProfile(match);updatePage(match);hideLegacyGates();return;
   }
  }catch(_){/* The selection overlay will display an actionable retry state. */}
  mount();
