@@ -107,8 +107,9 @@ function choosePads(){
  return out.map((p,i)=>({x:p.x,y:p.y,type:i===6?"well":i===11?"locked":p.d>105&&i%3===0?"hill":i%7===4?"water":"stone"}));
 }
 buildPath();pads=choosePads();
-const S={phase:"study",paused:false,speed:1,wave:0,maxWave:5,health:100,ink:220,score:0,combo:0,correct:0,attempts:0,studyIndex:0,studySet:words.slice(0,10),seen:new Set(),selectedType:"quill",selectedPad:null,towers:[],enemies:[],bullets:[],fx:[],floating:[],misses:[],nextEnemyId:1,spawned:0,targetSpawn:0,spawnClock:0,reviewQueue:[],last:0,time:0,challengeLock:false,sound:true,finished:false,progressWave:0};
-const recordKey="LEXICON_GUARDIANS_V3_RESULTS";
+const S={phase:"study",paused:false,speed:1,wave:0,maxWave:5,health:100,ink:220,score:0,combo:0,correct:0,attempts:0,studyIndex:0,studySet:words.slice(0,10),seen:new Set(),selectedType:"quill",selectedPad:null,towers:[],enemies:[],bullets:[],fx:[],floating:[],misses:[],nextEnemyId:1,spawned:0,targetSpawn:0,spawnClock:0,reviewQueue:[],spellEmbers:[],spellChain:0,bestSpellChain:0,spellSurges:0,last:0,time:0,challengeLock:false,sound:true,finished:false,progressWave:0};
+const recordKey="LEXICON_GUARDIANS_V3_RESULTS",campaignKey="LEXICON_GUARDIANS_CAMPAIGN_V1";
+function readCampaign(){try{const value=JSON.parse(localStorage.getItem(campaignKey)||"{}");return value&&typeof value==="object"?value:{}}catch(_){return {}}}
 const DIFFICULTIES={
  easy:{name:"🌿 Dễ",ink:340,hp:100,enemyHp:.72,enemySpeed:.83,enemyCount:.76,enemyDamage:.72,bonus:1.25},
  hard:{name:"⚔️ Khó",ink:240,hp:100,enemyHp:1.1,enemySpeed:1.07,enemyCount:1.10,enemyDamage:1.12,bonus:1},
@@ -146,13 +147,18 @@ function realmPreview(r){
 }
 function renderRealmGallery(){
  const box=$("realmGrid");if(!box)return;
- box.innerHTML=REALMS.map((r,i)=>'<button type="button" class="realm-option '+(i===realmIndex?'active':'')+'" data-realm="'+i+'" aria-pressed="'+(i===realmIndex)+'" style="--realm-accent:'+r.accent+';--realm-sky:'+r.sky[0]+';--realm-ground:'+r.ground[0]+'"><span class="realm-option-scene">'+realmPreview(r)+'<span class="realm-option-art">'+r.icon+'</span><span class="realm-option-number">'+String(i+1).padStart(2,"0")+'</span></span><span class="realm-option-name">'+r.name+'</span><small>'+r.tag+'</small></button>').join("");
+ const campaign=readCampaign();
+ box.innerHTML=REALMS.map((r,i)=>{
+  const progress=campaign[r.id]||{},stars=Math.max(0,Math.min(3,Number(progress.stars)||0));
+  const starText="★".repeat(stars)+"☆".repeat(3-stars);
+  const best=progress.bestScore?Number(progress.bestScore).toLocaleString("vi-VN")+" điểm":"Chưa chinh phục";
+  return '<button type="button" class="realm-option '+(i===realmIndex?"active":"")+(stars?" conquered":"")+'" data-realm="'+i+'" aria-pressed="'+(i===realmIndex)+'" style="--realm-accent:'+r.accent+';--realm-sky:'+r.sky[0]+';--realm-ground:'+r.ground[0]+'"><span class="realm-option-scene">'+realmPreview(r)+'<span class="realm-option-art">'+r.icon+'</span><span class="realm-option-number">'+String(i+1).padStart(2,"0")+'</span></span><span class="realm-option-name">'+r.name+'</span><small>'+r.tag+'</small><span class="realm-progress"><b>'+starText+'</b><small>'+best+'</small></span></button>';
+ }).join("");
  box.querySelectorAll("[data-realm]").forEach(button=>button.addEventListener("click",()=>{
   const i=Number(button.dataset.realm);
   if(i===realmIndex)return;
   if((S.phase==="battle"||S.towers.length||S.wave>0||S.seen.size>0)&&!confirm("Chuyển bản đồ sẽ bắt đầu ván mới, tiến độ lượt chơi hiện tại sẽ được đặt lại. Tiếp tục?"))return;
-  chooseRealm(i);
-  restart();
+  chooseRealm(i);restart();
  }));
 }
 function chooseRealm(index){
@@ -166,7 +172,8 @@ function chooseRealm(index){
  $("chapterLabel").textContent="WORLD "+String(realmIndex+1).padStart(2,"0")+" · "+r.en;
  $("arenaBiome").textContent=r.en;
  $("arenaMapTitle").textContent=r.icon+" "+r.name;
- $("realmCounter").textContent=String(realmIndex+1).padStart(2,"0")+" / 10";
+ const conquered=Object.values(readCampaign()).filter(item=>Number(item.stars)>0).length;
+ $("realmCounter").textContent=String(realmIndex+1).padStart(2,"0")+" / 10 · "+conquered+" đã chinh phục";
  renderRealmGallery();
  log("🌍 "+r.name+" — "+r.tag+". Ôn từ để chuẩn bị phòng thủ.");
 }
@@ -275,7 +282,7 @@ function floater(x,y,text,color="#fff3b8"){S.floating.push({x,y,text,color,life:
 function updateHUD(){
 $("hpText").textContent=Math.max(0,Math.ceil(S.health))+" / "+mode().hp;$("hpFill").style.width=clamp(100*S.health/mode().hp,0,100)+"%";
 $("inkText").textContent=Math.floor(S.ink);$("waveText").textContent=S.wave+" / "+S.maxWave;
-$("scoreText").textContent=S.score.toLocaleString("vi-VN");$("comboText").textContent="×"+multiplier();
+$("scoreText").textContent=S.score.toLocaleString("vi-VN");$("comboText").textContent="×"+multiplier()+(S.spellChain?" · 🔥×"+(1+S.spellChain*.5):"");
 $("accuracyText").textContent=S.attempts?Math.round(100*S.correct/S.attempts)+"%":"—";
 $("studyProgress").textContent=S.seen.size+"/"+Math.min(8,S.studySet.length);
 $("studyFill").style.width=clamp(100*S.seen.size/Math.min(8,S.studySet.length),0,100)+"%";
