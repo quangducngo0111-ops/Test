@@ -32,7 +32,7 @@
 .review{margin-top:10px;border-top:1px dashed #f1b8bf;padding-top:10px;font-size:12px;line-height:1.55}.badans{color:#9f1239}.goodans{color:#166534}.why{margin-top:7px;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:8px 9px;color:#7c2d12}.review-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.ev,.trbtn{border:0;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:900}.ev{background:#e0f2fe;color:#075985}.trbtn{background:#ede9fe;color:#5b21b6}.transcript{display:none;margin-top:8px;border-left:3px solid #8b5cf6;background:#faf7ff;padding:9px 11px;border-radius:0 9px 9px 0;color:#4c3c69}.transcript.show{display:block}.timecode{font-weight:900;color:#6d28d9;margin-bottom:3px}
 .actions{position:sticky;bottom:0;z-index:20;background:linear-gradient(to top,#f5f7fb 70%,rgba(245,247,251,.80));padding:14px 0 9px;display:flex;gap:8px}.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:900}.primary{background:linear-gradient(100deg,var(--purple),#5035a1);color:#fff}.ghost{background:#e9ecf2;color:#343849}.result{display:none;background:#16122a;color:#fff;border-radius:16px;padding:18px;margin:5px 0 28px}.result.show{display:block}.big{font-size:38px;font-weight:950}.status.ok{color:#86efac}.status.err{color:#fda4af}
 .overlay{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:18px}.start{width:min(470px,100%);background:#fff;border-radius:22px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2)}.start h2{margin:4px 0 7px}.start p{color:var(--muted);font-size:13px;line-height:1.5}.field{margin-top:11px}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:5px}.field input{width:100%;padding:11px;border:1px solid #d7dbe4;border-radius:10px}.err{display:none;color:#b91c1c;font-size:12px;font-weight:800;margin-top:7px}
-@media(max-width:720px){.audio-row{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.topin{align-items:flex-start;padding:9px 0}.studentchip{display:none}.hero h1{font-size:27px}}
+@media(max-width:720px){.audio-row{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.topin{align-items:center;padding:9px 0;flex-wrap:wrap}.studentchip{display:inline-flex!important;max-width:48%;white-space:normal;text-align:right}.hero h1{font-size:27px}}
 
 /* Highlight + Take note */
 .text-tools{
@@ -467,17 +467,72 @@ audio.addEventListener('ended',()=>{
 });
 function addReview(box,selected,correct,item){const d=document.createElement('div');d.className='review';d.innerHTML=`<div>Đáp án em chọn: <b class="badans">${selected||'Chưa trả lời'}</b></div><div>Đáp án đúng: <b class="goodans">${correct}</b></div><div class="why"><b>Giải thích:</b> ${item.why}</div><div class="review-actions"><button class="ev">▶ Nghe đoạn chứa đáp án (${fmt(item.start)})</button><button class="trbtn">↗ Xem transcript</button></div><div class="transcript"><div class="timecode">${fmt(item.start)}–${fmt(item.end)}</div>${item.tr}</div>`;d.querySelector('.ev').onclick=()=>playEvidence(item.start,item.end);d.querySelector('.trbtn').onclick=()=>d.querySelector('.transcript').classList.toggle('show');box.appendChild(d)}
 function submit(auto=false){if(submitted)return;submitted=true;audioCard.classList.remove('playing');audioStatusText.textContent=auto?'Audio đã kết thúc':'Bài đã nộp · có thể nghe lại đoạn chứa đáp án';let score=0,details=[];Object.entries(Q).forEach(([n,q])=>{const a=getA(n),good=ok(q,a),box=document.getElementById('q'+n);if(good)score++;box.classList.add(good?'good':'bad');if(!good)addReview(box,a,q.display||q.a,q);details.push({question:Number(n),answer:a,correct:q.display||q.a,isCorrect:good})});Object.entries(GROUPS).forEach(([id,g])=>{const sel=groupVals(id),inter=sel.filter(x=>g.correct.includes(x)).length;score+=inter;const good=sel.length===2&&inter===2,box=document.getElementById('g'+id);box.classList.add(good?'good':'bad');if(!good)addReview(box,sel.join(', ')||'Chưa trả lời',g.correct.join(', '),g);details.push({question:id,answer:sel,correct:g.correct,score:inter,max:2})});document.querySelectorAll('input,select').forEach(e=>e.disabled=true);const pct=Math.round(score/40*100),dur=Math.floor((Date.now()-started)/1000);scoreBig.textContent=score+'/40';scoreTitle.textContent=pct+'%';scoreDetail.textContent=auto?'Audio đã kết thúc — hệ thống tự động nộp bài.':(pct>=85?'Rất tốt!':pct>=70?'Khá tốt. Hãy nghe lại các đoạn chứa đáp án ở câu sai.':'Hãy dùng nút Nghe đoạn chứa đáp án và transcript để review.');result.classList.add('show');submitBtn.disabled=true;localStorage.removeItem(STORE);send(score,pct,dur,details)}
-async function send(score,pct,dur,details){const p=new URLSearchParams({name:student.name,className:student.className,score:String(score),total:'40',percent:String(pct),duration:String(dur),details:JSON.stringify({testId:TEST_ID,title:'Listening Test 02 · V9T1',answers:details})});try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:p.toString()});sendStatus.textContent='đã gửi';sendStatus.className='status ok'}catch(e){sendStatus.textContent='chưa gửi được';sendStatus.className='status err'}}
+async function send(score,pct,dur,details){
+  const status=document.getElementById('sendStatus');
+  const title='Listening Test 02 · V9T1';
+  if(!window.SmartcomHistory?.report){
+    if(status){status.textContent='Chưa thể gửi: bộ đồng bộ kết quả chưa tải được.';status.className='status err'}
+    return;
+  }
+  const onResultStatus=event=>{
+    const record=event.detail;
+    if(!record||record.attemptId!==attemptRecord?.attemptId)return;
+    if(record.syncStatus==='acknowledged'){
+      if(status){status.textContent='Google Sheets đã xác nhận nhận kết quả.';status.className='status ok'}
+      window.removeEventListener('sc:result-status',onResultStatus);
+    }else if(record.syncStatus==='sent-unverified'){
+      if(status){status.textContent='Đã gửi yêu cầu nhưng chưa xác minh được dữ liệu trong Google Sheets. Bản ghi vẫn được giữ để đối chiếu.';status.className='status err'}
+      window.removeEventListener('sc:result-status',onResultStatus);
+    }
+  };
+  let attemptRecord=null;
+  window.addEventListener('sc:result-status',onResultStatus);
+  attemptRecord=window.SmartcomHistory.report({
+    kind:'Test',
+    skill:'Listening',
+    title,
+    exerciseId:TEST_ID,
+    path:location.pathname,
+    score:Number(score),
+    total:40,
+    durationSeconds:Number(dur)||0,
+    answers:details,
+    details:{testId:TEST_ID,title,answers:details,percent:Number(pct)||0},
+    submittedAt:new Date().toISOString()
+  });
+  if(!attemptRecord){
+    window.removeEventListener('sc:result-status',onResultStatus);
+    if(status){status.textContent='Chưa lưu được kết quả. Hãy kiểm tra lại tên và lớp đã chọn.';status.className='status err'}
+    return;
+  }
+  if(status){
+    status.textContent=navigator.onLine
+      ?'Đã lưu kết quả tại thiết bị; đang đồng bộ và xác minh với Google Sheets…'
+      :'Thiết bị đang ngoại tuyến. Kết quả đã lưu tại thiết bị và sẽ chờ kết nối để đồng bộ.';
+    status.className='status err';
+  }
+  if(!navigator.onLine)window.removeEventListener('sc:result-status',onResultStatus);
+}
 function start(){
-  const n=studentName.value.trim(),c=studentClass.value.trim();
-  if(!n||!c){startErr.style.display='block';return}
+  const nameField=document.getElementById('studentName');
+  const classField=document.getElementById('studentClass');
+  const n=String(nameField?.value||'').trim();
+  const c=String(classField?.value||'').trim();
+  if(!n||!c){document.getElementById('startErr').style.display='block';return}
   let savedIdentity={};
   try{savedIdentity=JSON.parse(localStorage.getItem(STUDENT_KEY)||'{}')||{}}catch(_){}
-  student={name:n,className:c,studentId:String(savedIdentity.studentId||'')};
+  const selectedOption=nameField?.selectedOptions?.[0];
+  const studentId=String(selectedOption?.dataset?.studentId||savedIdentity.studentId||'');
+  student={name:n,className:c,studentId};
   localStorage.setItem(STUDENT_KEY,JSON.stringify(student));
   localStorage.setItem('IELTS_STUDENT_NAME',n);
   localStorage.setItem('IELTS_STUDENT_CLASS',c);
-  studentChip.textContent=n+' · '+c;
+  const chip=document.getElementById('studentChip');
+  if(chip){
+    chip.textContent=n+' · '+c;
+    chip.style.display='inline-flex';
+    chip.title='Học sinh đang làm bài: '+n+' · '+c;
+  }
 
   // User's click on "Bắt đầu làm bài" is the browser gesture that starts audio.
   audio.currentTime=0;
@@ -547,5 +602,6 @@ applySavedAnnotations();
 startBtn.onclick=start;studentClass.addEventListener('keydown',e=>{if(e.key==='Enter')start()});submitBtn.onclick=()=>{if(confirm('Nộp bài Listening Test 02? Sau khi nộp em sẽ không sửa được đáp án.'))submit()};resetBtn.onclick=()=>{if(confirm('Xóa đáp án và làm lại từ đầu?')){localStorage.removeItem(STORE);location.reload()}};prefill();prog();
 </script>
 <script src="../../assets/student-entry.js?v=20261231-roster02"></script>
+<script src="../../Practice/shared/attempt-history.js?v=20261231-v9t1-sendfix01" data-sc-attempt-history="1"></script>
 <script src="../../Practice/shared/smartcom-ui.js?v=20261119-everywhere04"></script>
 <script src="../../Practice/Listening/listening-learning-tools.js?v=20261116-v6"></script><script src="../../assets/ielts-test-band.js?v=20261118-premium02"></script></body></html>
