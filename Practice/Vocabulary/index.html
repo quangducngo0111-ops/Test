@@ -20309,8 +20309,28 @@ async function init(){
   // Notebook launch: reuse all original Vocabulary games with selected student words.
   if(new URLSearchParams(location.search).get('notebook')==='1'){
     try{
-      const selected=JSON.parse(sessionStorage.getItem('SC_NOTEBOOK_GAME_WORDS')||'[]');
-      const valid=Array.isArray(selected)?selected.filter(item=>item?.word&&item?.meaning).slice(0,150):[];
+      const params=new URLSearchParams(location.search);
+      const requestedHandoff=params.get('handoff');
+      let handoff=null;
+      try{
+        const saved=JSON.parse(localStorage.getItem('SC_NOTEBOOK_GAME_HANDOFF_V1')||'null');
+        const now=Date.now();
+        if(saved&&saved.version===1&&Array.isArray(saved.words)&&
+          (!requestedHandoff||saved.id===requestedHandoff)&&
+          Number(saved.expiresAt)>now&&Number(saved.createdAt)<=now){
+          handoff=saved;
+        }
+      }catch(storageError){console.warn('Notebook persistent hand-off unavailable',storageError)}
+      // Prefer the persistent hand-off; sessionStorage remains as a legacy fallback.
+      let selected=handoff?.words;
+      if(!Array.isArray(selected)||!selected.length){
+        try{selected=JSON.parse(sessionStorage.getItem('SC_NOTEBOOK_GAME_WORDS')||'[]')}catch(_){selected=[]}
+      }
+      const valid=Array.isArray(selected)?selected
+        .filter(item=>item&&String(item.word||'').trim()&&String(item.meaning||'').trim())
+        .map(item=>({...item,word:String(item.word).trim(),meaning:String(item.meaning).trim()}))
+        .filter((item,index,all)=>all.findIndex(other=>String(other.word).toLocaleLowerCase()===String(item.word).toLocaleLowerCase())===index)
+        .slice(0,150):[];
       if(valid.length){
         selectedSkill='notebook';
         selectedSet='personal-'+valid.map(w=>w.word).join('|').split('').reduce((h,c)=>((h*31+c.charCodeAt(0))>>>0),0).toString(36);
@@ -20322,10 +20342,10 @@ async function init(){
         })));
         vocabularyStage='games';
         showGameList();
-        $('collectionTitle').textContent='📒 My Vocabulary Notebook · '+valid.length+' từ đã chọn';
-        // User has chosen the game in the Notebook; invoke its original launcher.
-        const autoName=sessionStorage.getItem('SC_NOTEBOOK_GAME_AUTOSTART');
-        sessionStorage.removeItem('SC_NOTEBOOK_GAME_AUTOSTART');
+        $('collectionTitle').textContent='📒 My Vocabulary Notebook · '+currentCollection.length+' từ đã chọn';
+        // The selected game is carried in the persistent hand-off as well.
+        const autoName=handoff?.game||sessionStorage.getItem('SC_NOTEBOOK_GAME_AUTOSTART')||'';
+        try{sessionStorage.removeItem('SC_NOTEBOOK_GAME_AUTOSTART')}catch(_){};
         const gameHandlers={
          'Lexicon Guardians':'startLexiconGuardians','Lexi Atelier':'startLexiAtelier',
          'Penalty Words':'startPenaltyWords','Dungeon of Words':'startDungeonOfWords',
@@ -20351,6 +20371,11 @@ async function init(){
         $('collectionBack').onclick=()=>location.href='../../Vocabulary-Notebook/';
         $('changeVocabLevel').onclick=()=>location.href='../../Vocabulary-Notebook/';
         $('vocabFlow').classList.add('hidden');
+      }else{
+        const warning=document.createElement('div');
+        warning.style.cssText='margin:18px 0;padding:16px;border:1px solid #f0c5a4;border-radius:14px;background:#fff6ed;color:#774324;font-weight:750;line-height:1.6';
+        warning.textContent='Không nhận được bộ từ đã chọn từ Sổ tay. Hãy quay lại Sổ tay, tích chọn ít nhất 4 từ có nghĩa rồi chọn game lại.';
+        $('homeScreen').prepend(warning);
       }
     }catch(error){console.error('Cannot open notebook game collection',error)}
   }
