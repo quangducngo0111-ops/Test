@@ -510,6 +510,7 @@ if(S.reviewQueue.length&&S.spawned%5===3){word=S.reviewQueue.shift();type="golem
 const def=E_TYPES[type],scale=(1+(S.wave-1)*.16)*mode().enemyHp,full=Math.round(def.hp*scale);
 S.enemies.push({id,type,boss:last||!!word,word,distance:0,x:paths[0][0],y:paths[0][1],hp:full,maxHp:full,speed:def.speed*(last?.70:1)*mode().enemySpeed,slow:0,freeze:0,burn:0,hit:0,stun:0,seed:rnd(0,6),escaped:false});
 S.spawned++;
+if(last){announce("⚠ BOSS · "+realm().monsters[5].toUpperCase());log("⚠ "+realm().monsters[5]+" đã xuất hiện! Hãy dùng Rune Spell và kết hợp các tháp để hạ gục trùm cuối.");}
 }
 function defeat(enemy){
 if(enemy.escaped)return;const reward=Math.round((enemy.boss?55:E_TYPES[enemy.type].reward)*mode().bonus);
@@ -564,21 +565,32 @@ log("🌟 Qua đợt "+S.wave+"! Nhận Mực Phép. Nâng cấp tháp hoặc b�
 }
 }
 function saveResult(win){
-try{const arr=JSON.parse(localStorage.getItem(recordKey)||"[]");arr.unshift({time:new Date().toISOString(),win,mapId:realm().id,mapName:realm().name,difficulty,score:S.score,wave:S.wave,accuracy:S.attempts?Math.round(100*S.correct/S.attempts):0,wrong:[...new Set(S.misses.map(a=>a.word.word))]});localStorage.setItem(recordKey,JSON.stringify(arr.slice(0,30)))}catch{}
+ const accuracy=S.attempts?Math.round(100*S.correct/S.attempts):0;
+ const stars=win?(accuracy>=90?3:accuracy>=75?2:1):0;
+ try{
+  const campaign=readCampaign(),previous=campaign[realm().id]||{};
+  campaign[realm().id]={stars:Math.max(Number(previous.stars)||0,stars),bestScore:Math.max(Number(previous.bestScore)||0,S.score),bestAccuracy:Math.max(Number(previous.bestAccuracy)||0,accuracy),runs:(Number(previous.runs)||0)+1,wins:(Number(previous.wins)||0)+(win?1:0),lastPlayed:new Date().toISOString(),bestChain:Math.max(Number(previous.bestChain)||0,S.bestSpellChain)};
+  localStorage.setItem(campaignKey,JSON.stringify(campaign));
+  const arr=JSON.parse(localStorage.getItem(recordKey)||"[]");
+  arr.unshift({time:new Date().toISOString(),win,mapId:realm().id,mapName:realm().name,difficulty,score:S.score,wave:S.wave,accuracy,stars,spellSurges:S.spellSurges,bestSpellChain:S.bestSpellChain,wrong:[...new Set(S.misses.map(a=>a.word.word))]});
+  localStorage.setItem(recordKey,JSON.stringify(arr.slice(0,30)));
+ }catch(error){console.warn("Could not save Lexicon Guardians progression",error)}
+ renderRealmGallery();
 }
 function finish(win){
 S.phase="done";S.finished=true;saveResult(win);sound(win?880:190,.32);
 $("modal").hidden=false;S.challengeLock=true;modalActive=true;
 $("modalKicker").textContent=win?"KINGDOM SAVED":"THE KINGDOM NEEDS YOU";
 $("modalTitle").textContent=win?"🏆 Lexica đã được cứu!":"🏰 Cổ Thành thất thủ";
-$("modalDesc").textContent=realm().icon+" "+realm().name+" · Hoàn thành "+S.wave+"/5 đợt · "+S.score.toLocaleString("vi-VN")+" điểm · Chính xác "+(S.attempts?Math.round(100*S.correct/S.attempts):0)+"%.";
+const finalAccuracy=S.attempts?Math.round(100*S.correct/S.attempts):0,finalStars=win?(finalAccuracy>=90?3:finalAccuracy>=75?2:1):0;
+$("modalDesc").textContent=realm().icon+" "+realm().name+" · Hoàn thành "+S.wave+"/5 đợt · "+S.score.toLocaleString("vi-VN")+" điểm · Chính xác "+finalAccuracy+"% · "+("★".repeat(finalStars)+"☆".repeat(3-finalStars))+" · Rune Spells: "+S.spellSurges+" · Chuỗi lửa tốt nhất ×"+(1+S.bestSpellChain*.5);
 $("modalQuestion").innerHTML='<div class="prompt">Mỗi lần chơi lại là một lần ghi nhớ từ vựng tốt hơn. Hãy thử chiến thuật mới!</div>';
 $("modalFeedback").innerHTML="";$("skipBtn").hidden=true;$("closeModal").hidden=true;$("answerBtn").disabled=false;$("answerBtn").textContent="↻ Chơi lại";
 $("answerBtn").onclick=()=>{modalClose();restart();showWizardStage("guide")};
 }
 function restart(){
  cancelPlacement();
-Object.assign(S,{phase:"study",paused:false,speed:1,wave:0,health:mode().hp,ink:mode().ink,score:0,combo:0,correct:0,attempts:0,studyIndex:0,studySet:shuffle(words).slice(0,10),seen:new Set(),selectedType:"quill",selectedPad:null,towers:[],enemies:[],bullets:[],fx:[],floating:[],misses:[],spawned:0,targetSpawn:0,spawnClock:0,reviewQueue:[],finished:false,challengeLock:false});
+Object.assign(S,{phase:"study",paused:false,speed:1,wave:0,health:mode().hp,ink:mode().ink,score:0,combo:0,correct:0,attempts:0,studyIndex:0,studySet:shuffle(words).slice(0,10),seen:new Set(),selectedType:"quill",selectedPad:null,towers:[],enemies:[],bullets:[],fx:[],floating:[],misses:[],spawned:0,targetSpawn:0,spawnClock:0,reviewQueue:[],spellEmbers:[],spellChain:0,bestSpellChain:0,spellSurges:0,finished:false,challengeLock:false});
 if(pads[11])pads[11].type="locked";menuPad=null;showWord();renderArsenal();renderSelected();showMode();log("Lật 8 thẻ Sách Phép, rồi xây tháp chuẩn bị cho 5 đợt quái.");updateHUD();
 }
 $("restartBtn").onclick=()=>{if(S.phase==="battle"&&!confirm("Bắt đầu lại sẽ xóa tiến độ ván chơi hiện tại. Tiếp tục?"))return;restart();showWizardStage("guide")};
