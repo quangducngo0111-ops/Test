@@ -4034,6 +4034,8 @@ function startRace(){
   lastJunction=-1;
 
 
+  if(gate){dispose(gate.group);gate=null;}
+
   player.distance=0;
 
   player.targetLane=1;
@@ -4055,9 +4057,7 @@ function startRace(){
     of ai
   ){
 
-    scene.remove(
-      a.car.group
-    );
+    dispose(a.car.group);
 
   }
 
