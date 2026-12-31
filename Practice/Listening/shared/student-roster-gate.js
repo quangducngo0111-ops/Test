@@ -38,15 +38,19 @@ function updatePage(student){
  document.body.dataset.scStudentId=student.id;
 }
 function beginLegacyTest(student){
- // The older Part 3+4 page starts its timer and unlocks autosave through this button.
  const startButton=$('startBtn'),nameInput=$('studentName'),classInput=$('studentClass');
- if(startButton&&nameInput&&classInput){
-  nameInput.value=student.name;
-  classInput.value=student.classCode;
+ if(!nameInput||!classInput)return;
+ nameInput.value=student.name;
+ classInput.value=student.classCode;
+ if(startButton){
+  // Older Part 3+4 lessons initialize their timer and autosave through this button.
   startButton.click();
-  // The legacy click handler writes the old two-field profile; restore the shared ID.
-  saveProfile(student);
+ }else if(typeof window.startPractice==='function'){
+  // Older Full Test / Note Completion pages initialize their own timer and audio here.
+  try{window.startPractice()}catch(error){console.warn('Listening start handler:',error)}
  }
+ // Legacy handlers store only name/class; restore the shared roster student ID.
+ saveProfile(student);
 }
 function hideLegacyGates(){
  ['start','startModal','startScreen'].forEach(id=>{
