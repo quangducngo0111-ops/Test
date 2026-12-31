@@ -497,7 +497,23 @@ function start(){
   audioCard.classList.add('playing');
   audioStatusText.textContent='Audio đang phát · không thể tua';
 }
-function prefill(){const p=new URLSearchParams(location.search);let s={};try{s=JSON.parse(localStorage.getItem(STUDENT_KEY)||'{}')}catch(e){};studentName.value=p.get('name')||s.name||localStorage.getItem('IELTS_STUDENT_NAME')||'';studentClass.value=p.get('className')||s.className||localStorage.getItem('IELTS_STUDENT_CLASS')||''}
+function prefill(){
+  // Older portal links may contain a learner's name/class. Remove those personal
+  // parameters and never use them to prefill a shareable/anonymous test link.
+  const params=new URLSearchParams(location.search);
+  let hadIdentity=false;
+  ['name','className','studentId'].forEach(key=>{
+    if(params.has(key)){params.delete(key);hadIdentity=true;}
+  });
+  if(hadIdentity){
+    const query=params.toString();
+    history.replaceState(history.state,'',location.pathname+(query?'?'+query:'')+location.hash);
+  }
+  let s={};
+  try{s=JSON.parse(localStorage.getItem(STUDENT_KEY)||'{}')}catch(e){}
+  studentName.value=s.name||localStorage.getItem('IELTS_STUDENT_NAME')||'';
+  studentClass.value=s.className||localStorage.getItem('IELTS_STUDENT_CLASS')||'';
+}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('tab'+b.dataset.tab).classList.add('active')})
 document.querySelectorAll('input[type="text"],input.textans,select,input[type="radio"]').forEach(e=>{e.addEventListener('input',()=>{save();prog()});e.addEventListener('change',()=>{save();prog()})})
 document.querySelectorAll('.choose2 input').forEach(c=>c.addEventListener('change',e=>{const root=e.target.closest('.choose2'),checked=[...root.querySelectorAll('input:checked')];if(checked.length>2){e.target.checked=false;alert('Chỉ chọn tối đa 2 đáp án.')}refreshSelected();save();prog()}))
