@@ -16116,7 +16116,11 @@ function prepareGame(game){
   }
 
 
+  // A Notebook-picked collection is a deliberate review set: allow replay
+  // even when the normal Vocabulary learning state marks it as completed.
   if(
+    !notebookReturnMode
+    &&
     isSetComplete()
   ){
 
@@ -16215,7 +16219,7 @@ function launchGame(
   beginFunction;
 
   // A game selected in the Notebook starts immediately; no second intro/start click.
-  if(notebookAutoLaunch){
+  if(notebookAutoLaunch||notebookReturnMode){
     notebookAutoLaunch=false;
     pendingGameBegin=null;
     $("gameIntroOverlay").classList.add("hidden");
