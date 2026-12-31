@@ -511,7 +511,6 @@ async function send(score,pct,dur,details){
       :'Thiết bị đang ngoại tuyến. Kết quả đã lưu tại thiết bị và sẽ chờ kết nối để đồng bộ.';
     status.className='status err';
   }
-  if(!navigator.onLine)window.removeEventListener('sc:result-status',onResultStatus);
 }
 function start(){
   const nameField=document.getElementById('studentName');
