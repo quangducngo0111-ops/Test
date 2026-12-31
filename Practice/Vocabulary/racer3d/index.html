@@ -787,7 +787,7 @@ select{
         <strong style="color:#91efff">🏁 HƯỚNG DẪN CHƠI · 3 BƯỚC</strong>
         <ol style="margin:7px 0 0;padding-left:21px">
           <li><b>Quan sát câu hỏi</b> và 3 đáp án trên các cổng phía trước xe.</li>
-          <li><b>Dùng ← / → hoặc A / D</b> để chuyển làn; có thể bấm trực tiếp đáp án, nhấn 1 / 2 / 3 hoặc vuốt trên điện thoại.</li>
+          <li><b>Dùng ← / → hoặc A / D</b> để chuyển làn; có thể bấm trực tiếp đáp án, nhấn 1 (trái), 2 (giữa), 3 (phải) hoặc vuốt trên điện thoại.</li>
           <li><b>Lái xuyên qua cổng đúng</b> để nhận Nitro tăng tốc. Chọn sai sẽ bị giảm tốc nhưng không mất mạng.</li>
         </ol>
       </div>
@@ -3651,9 +3651,9 @@ function showQuestion(q){
             <span>
               ${
                 [
-                  "TRÁI",
+                  "PHẢI",
                   "GIỮA",
-                  "PHẢI"
+                  "TRÁI"
                 ][i]
               }
             </span>
@@ -4576,7 +4576,7 @@ function bind(){
     if(!option||!running||paused||finished)return;
     player.targetLane=THREE.MathUtils.clamp(Number(option.dataset.lane),0,2);
     updateLaneUI();
-    flash(`Đã chọn làn ${["TRÁI","GIỮA","PHẢI"][player.targetLane]}`,"good",550);
+    flash(`Đã chọn làn ${["PHẢI","GIỮA","TRÁI"][player.targetLane]}`,"good",550);
   });
 
   $("start")
@@ -4663,7 +4663,7 @@ function bind(){
       }
       if(paused)return;
       if(key==="1"||key==="2"||key==="3"){
-        if(running&&!finished){player.targetLane=Number(key)-1;updateLaneUI();}
+        if(running&&!finished){player.targetLane=2-(Number(key)-1);updateLaneUI();}
         return;
       }
 
