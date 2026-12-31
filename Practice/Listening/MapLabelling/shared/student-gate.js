@@ -6,9 +6,9 @@ if(!script||window.__SC_MAP_ENGINE_LOADED)return;
 const PROFILE_KEY='IELTS_PRACTICE_STUDENT';
 const $=id=>document.getElementById(id);
 let roster=null,retryButton=null;
-function clean(v){return String(v==null?'':v).trim().replace(/\\s+/g,' ')}
+function clean(v){return String(v==null?'':v).trim().replace(/\s+/g,' ')}
 function canonicalClass(value){
- let code=clean(value).replace(/\\s+/g,'').toUpperCase();
+ let code=clean(value).replace(/\s+/g,'').toUpperCase();
  if(code==='SS25A1.1')code='SS25A01.1';
  return roster&&roster.classes.find(c=>c.code.toUpperCase()===code)?roster.classes.find(c=>c.code.toUpperCase()===code).code:'';
 }
