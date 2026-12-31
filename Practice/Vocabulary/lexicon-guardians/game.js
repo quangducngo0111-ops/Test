@@ -30,7 +30,9 @@ const seed=[
 let imported=[];try{imported=JSON.parse(sessionStorage.getItem("LEXICON_GUARDIANS_WORDS")||"[]")}catch{}
 let words=Array.isArray(imported)?imported.map(w=>({word:String(w.word||"").trim(),meaning:String(w.meaning||"").trim(),example:String(w.example||"").trim(),collocation:String(w.collocation||"").trim(),syn:String(w.syn||""),ant:String(w.ant||"")})).filter(w=>w.word&&w.meaning):[];
 words=[...new Map(words.map(w=>[normalize(w.word),w])).values()];
-if(words.length<8)words=seed;
+// The Notebook sends at least four validated words. Do not silently replace
+// a learner's smaller custom set with the built-in demo vocabulary.
+if(words.length<4)words=seed;
 words=words.slice(0,50);
 const shuffle=a=>{const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
 words=shuffle(words);
