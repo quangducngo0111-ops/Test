@@ -3959,6 +3959,8 @@ function beginRaceCountdown(){
       countdownTimer=setTimeout(()=>{
         countdownTimer=null;countdownActive=false;
         $("raceCountdown").classList.add("hidden");
+        $("pauseRace")?.classList.remove("hidden");
+        $("pauseRace").textContent="Ⅱ Tạm dừng · P";
         running=true;
         flash("🏁 XUẤT PHÁT!","good",1000);
       },420);
@@ -4095,8 +4097,7 @@ function startRace(){
 
 
   running=false;
-  $("pauseRace")?.classList.remove("hidden");
-  $("pauseRace").textContent="Ⅱ Tạm dừng · P";
+  $("pauseRace")?.classList.add("hidden");
   $("scoreValue").textContent="0";
   $("comboValue").textContent="×0";
   $("raceProgressFill").style.width="0%";
