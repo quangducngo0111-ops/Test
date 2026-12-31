@@ -49,6 +49,7 @@ function addOption(select,label,value){select.add(new Option(label,value))}
 function showError(message){
  if(!errorBox)return;
  errorBox.textContent=message;
+ errorBox.style.display=message?'block':'none';
  errorBox.style.color=!message||message.startsWith('Chọn lớp')?'#69758c':message.startsWith('Đã nhận diện')?'#137d50':'#ba354e';
 }
 function loadRosterClient(){
