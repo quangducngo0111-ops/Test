@@ -55,7 +55,7 @@ html,body,#game{background:#06101f;color:#f4fbff}
 #speedFx.active{opacity:.62;background:repeating-linear-gradient(110deg,transparent 0 8%,#9af7ff20 8.5%,transparent 9.5% 17%)}
 #damageFx.active{opacity:1}
 .screen{z-index:80;background:radial-gradient(ellipse at 50% 22%,#1b6da344,transparent 43%),linear-gradient(135deg,#03101ee8,#09162ce8 45%,#0c1c35e8);backdrop-filter:blur(12px)}
-.screen-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #80dffb55;border-radius:25px;background:radial-gradient(circle at 92% 0,#58d5e922,transparent 32%),linear-gradient(145deg,#0b2038f7,#09152af8 58%,#101c3cf7);box-shadow:0 30px 100px #010712bd,0 0 0 1px #b8f4ff14,inset 0 1px #ffffff20}
+.screen-card{position:relative;isolation:isolate;overflow:auto;border:1px solid #80dffb55;border-radius:25px;background:radial-gradient(circle at 92% 0,#58d5e922,transparent 32%),linear-gradient(145deg,#0b2038f7,#09152af8 58%,#101c3cf7);box-shadow:0 30px 100px #010712bd,0 0 0 1px #b8f4ff14,inset 0 1px #ffffff20}
 .screen-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,transparent 0 54%,#69e8ff08 54.2% 54.7%,transparent 55% 69%,#ffd47d08 69.2% 69.7%,transparent 70%)}
 .kicker{color:#75f0ff;letter-spacing:.2em}
 .screen-card h1,.screen-card h2{color:#f6fbff;text-shadow:0 3px 22px #5de5ff24}
