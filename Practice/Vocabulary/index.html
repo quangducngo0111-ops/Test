@@ -9959,6 +9959,7 @@ button:disabled{
 @media(max-width:650px){.notebook-game-launch{min-height:255px;margin-top:2px;padding:12px}.notebook-game-launch-icon{height:170px;width:min(230px,66vw)}.notebook-game-launch-icon img{max-height:170px}}
 @media(prefers-reduced-motion:reduce){.notebook-game-launch-icon{transition:none}}
 </style>
+<link rel="stylesheet" href="./game-studio.css?v=20261231-studio02">
 </head>
 
 
@@ -12724,6 +12725,10 @@ let lastFrame =
 
 let pendingGameBegin =
 null;
+
+// Notebook launch is a single tap: keep the learner's selected game and return route.
+let notebookReturnMode = false;
+let notebookAutoLaunch = false;
 
 
 let resultCompletedSet =
@@ -16209,6 +16214,14 @@ function launchGame(
   pendingGameBegin =
   beginFunction;
 
+  // A game selected in the Notebook starts immediately; no second intro/start click.
+  if(notebookAutoLaunch){
+    notebookAutoLaunch=false;
+    pendingGameBegin=null;
+    $("gameIntroOverlay").classList.add("hidden");
+    beginFunction();
+    return;
+  }
 
   const intro =
   GAME_INTROS[
@@ -16322,6 +16335,13 @@ function cancelGameIntro(){
 ========================================================= */
 
 function backToGameList(){
+
+  if(notebookReturnMode){
+    notebookReturnMode=false;
+    stopGame();
+    window.location.href="../../Vocabulary-Notebook/";
+    return;
+  }
 
   stopGame();
 
@@ -17088,7 +17108,7 @@ function startRacer(){
     nếu sau này thêm nút "Back to Vocabulary".
   */
   try{
-    localStorage.setItem("VOCAB_RACER_RETURN_URL",window.location.href);
+    localStorage.setItem("VOCAB_RACER_RETURN_URL",notebookReturnMode?new URL("../../Vocabulary-Notebook/",window.location.href).href:window.location.href);
     const payload={
       title:selectedSkill==='notebook'?'My Vocabulary Notebook':'Vocabulary · '+selectedSkill,
       skill:selectedSkill,set:selectedSet,direction:$("directionSelect")?.value||"vi-en",
@@ -17102,7 +17122,7 @@ function startRacer(){
     Cache-bust để GitHub Pages không giữ bản racer cũ.
   */
   window.location.href =
-  "./racer3d/index.html?v=20260924-full-threejs";
+  "./racer3d/index.html?v=20260924-full-threejs"+(notebookReturnMode?"&fromNotebook=1":"");
 
 }
 
@@ -20359,83 +20379,33 @@ async function init(){
           collocation:String(item.collocation||''),skills:['notebook'],set:selectedSet
         })));
         vocabularyStage='games';
-        showGameList();
-        $('collectionTitle').textContent='📒 My Vocabulary Notebook · '+currentCollection.length+' từ đã chọn';
-        // The selected game is carried in the persistent hand-off as well.
         const autoName=handoff?.game||sessionStorage.getItem('SC_NOTEBOOK_GAME_AUTOSTART')||'';
-        try{sessionStorage.removeItem('SC_NOTEBOOK_GAME_AUTOSTART')}catch(_){};
+        try{sessionStorage.removeItem('SC_NOTEBOOK_GAME_AUTOSTART')}catch(_){}
         const gameHandlers={
-         'Lexicon Guardians':'startLexiconGuardians','Lexi Atelier':'startLexiAtelier',
-         'Penalty Words':'startPenaltyWords','Dungeon of Words':'startDungeonOfWords',
-         'Whack a Word':'startWhack','Word Catcher':'startCatcher',
-         'Vocab Racer 3D':'startRacer','Alien Escape':'startMatch',
-         'Flappy Kākāpō':'startFlappy','Balloon Pop':'startBalloon',
-         'Shark Escape':'startShark','Monkey Code Lock':'startMonkey'
+          'Lexicon Guardians':'startLexiconGuardians','Lexi Atelier':'startLexiAtelier',
+          'Penalty Words':'startPenaltyWords','Dungeon of Words':'startDungeonOfWords',
+          'Whack a Word':'startWhack','Word Catcher':'startCatcher',
+          'Vocab Racer 3D':'startRacer','Alien Escape':'startMatch',
+          'Flappy Kākāpō':'startFlappy','Balloon Pop':'startBalloon',
+          'Shark Escape':'startShark','Monkey Code Lock':'startMonkey'
         };
-        if(autoName&&gameHandlers[autoName]){
-          // This journey has already selected a game in the Notebook.
-          // Show only its artwork as the single, clear launch action.
-          const gameIcons={
-            'Lexicon Guardians':{file:'lexicon.svg',emoji:'🏰'},
-            'Lexi Atelier':{file:'lexi-atelier.svg',emoji:'🎨'},
-            'Penalty Words':{emoji:'⚽'},
-            'Dungeon of Words':{emoji:'🏰'},
-            'Whack a Word':{file:'whack.svg',emoji:'🐭'},
-            'Word Catcher':{file:'catcher.svg',emoji:'🍎'},
-            'Vocab Racer 3D':{file:'racer.svg',emoji:'🏎️'},
-            'Alien Escape':{file:'alien.svg',emoji:'👽'},
-            'Flappy Kākāpō':{file:'flappy.svg',emoji:'🦜'},
-            'Balloon Pop':{file:'balloon.svg',emoji:'🎈'},
-            'Shark Escape':{file:'shark.svg',emoji:'🦈'},
-            'Monkey Code Lock':{file:'monkey.svg',emoji:'🐒'}
-          };
-          const icon=gameIcons[autoName]||{emoji:'🎮'};
-          const launch=document.createElement('section');
-          launch.className='notebook-game-launch';
-          launch.setAttribute('aria-label','Bắt đầu game đã chọn');
-          const heading=document.createElement('p');
-          heading.className='notebook-game-launch-caption';
-          heading.textContent='Bộ từ đã sẵn sàng · '+currentCollection.length+' từ';
-          const play=document.createElement('button');
-          play.type='button';
-          play.className='notebook-game-launch-icon';
-          play.setAttribute('aria-label','Bắt đầu '+autoName);
-          play.title='Bắt đầu '+autoName;
-          if(icon.file){
-            const image=document.createElement('img');
-            image.src='./assets/game-logos/'+icon.file+'?v=20261231-notebook-icon';
-            image.alt=autoName;
-            image.decoding='async';
-            image.loading='eager';
-            play.append(image);
-          }else{
-            play.textContent=icon.emoji;
-            play.classList.add('emoji-icon');
-          }
-          const label=document.createElement('strong');
-          label.className='notebook-game-launch-name';
-          label.textContent=autoName;
-          const hint=document.createElement('span');
-          hint.className='notebook-game-launch-hint';
-          hint.textContent='Chạm vào biểu tượng để bắt đầu';
-          play.addEventListener('click',()=>{
-            if(typeof window[gameHandlers[autoName]]==='function')window[gameHandlers[autoName]]();
-            else alert('Game này chưa tải xong. Vui lòng tải lại trang và thử lại.');
-          });
-          launch.append(heading,play,label,hint);
-          $('vocabGameStage').classList.add('hidden');
-          $('collectionScreen').classList.add('notebook-direct-game');
-          $('collectionScreen').querySelector(':scope > .stats')?.classList.add('hidden');
-          $('collectionScreen').querySelector('.screen-head').after(launch);
+        const embeddedGames=new Set([
+          'Whack a Word','Word Catcher','Alien Escape','Flappy Kākāpō',
+          'Balloon Pop','Shark Escape','Monkey Code Lock'
+        ]);
+        notebookReturnMode=true;
+        if(autoName&&gameHandlers[autoName]&&typeof window[gameHandlers[autoName]]==='function'){
+          // Direct route: tile click in Notebook -> selected game; no intermediate chooser.
+          notebookAutoLaunch=embeddedGames.has(autoName);
+          window[gameHandlers[autoName]]();
         }else{
-          $('collectionSubtitle').textContent='Không tìm thấy game vừa chọn. Hãy quay lại Sổ tay và chọn lại.';
+          notebookAutoLaunch=false;
+          notebookReturnMode=false;
+          const warning=document.createElement('div');
+          warning.style.cssText='margin:18px 0;padding:18px;border:2px solid #e9b76d;border-radius:16px;background:#fff8e9;color:#664323;font-weight:800;line-height:1.6';
+          warning.textContent='Không thể mở trò chơi đã chọn. Hãy quay lại Sổ tay và chọn lại game.';
+          $('homeScreen').prepend(warning);
         }
-        $('collectionSubtitle').textContent=autoName
-          ?'Bạn đã chọn '+autoName+'. Nhấn biểu tượng bên dưới để vào chơi.'
-          :'';
-        $('collectionBack').textContent='← Quay lại Sổ tay';
-        $('collectionBack').onclick=()=>location.href='../../Vocabulary-Notebook/';
-        $('changeVocabLevel').onclick=()=>location.href='../../Vocabulary-Notebook/';
         $('vocabFlow').classList.add('hidden');
       }else{
         const warning=document.createElement('div');
@@ -20835,7 +20805,7 @@ function startLexiconGuardians(){
     sessionStorage.setItem("LEXICON_GUARDIANS_WORDS",JSON.stringify(collection.map(item=>({word:item.word,meaning:item.meaning,example:item.example,collocation:item.collocation}))));
     sessionStorage.setItem("LEXICON_GUARDIANS_TOPIC",String(typeof selectedSkill!=="undefined"?selectedSkill:"Vocabulary"));
   }catch(err){console.warn("Không lưu được nhóm từ",err);alert("Không thể tải nhóm từ, vui lòng kiểm tra trình duyệt.");return}
-  window.location.href="./lexicon-guardians/";
+  window.location.href=notebookReturnMode?"./lexicon-guardians/?fromNotebook=1":"./lexicon-guardians/";
 }
 </script>
 
@@ -20846,7 +20816,7 @@ function startLexiAtelier(){
  try{
   sessionStorage.setItem("LEXI_ATELIER_WORDS",JSON.stringify(collection.map(item=>({word:item.word,meaning:item.meaning,example:item.example,collocation:item.collocation}))));
  }catch(err){console.warn("Lexi Atelier collection load failed",err);alert("Không thể tải nhóm từ. Vui lòng thử lại.");return}
- window.location.href="./lexi-atelier/";
+ window.location.href=notebookReturnMode?"./lexi-atelier/?fromNotebook=1":"./lexi-atelier/";
 }
 </script>
 
@@ -20860,7 +20830,7 @@ function launchVocabularyStandaloneGame(path,key){
    example:String(item.example||""),collocation:String(item.collocation||"")
   })).filter(item=>item.word&&item.meaning)));
  }catch(error){console.error("Cannot pass vocabulary to game",error);alert("Không thể tải bộ từ. Hãy thử lại.");return}
- window.location.href=path;
+ window.location.href=path+(notebookReturnMode?"?fromNotebook=1":"");
 }
 function startPenaltyWords(){launchVocabularyStandaloneGame("./penalty-words/","PENALTY_WORDS_WORDS")}
 function startDungeonOfWords(){launchVocabularyStandaloneGame("./dungeon-of-words/","DUNGEON_WORDS_WORDS")}
