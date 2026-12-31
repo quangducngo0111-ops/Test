@@ -5,7 +5,7 @@ const script=document.currentScript;
 if(!script||window.__SC_LISTENING_ROSTER_GATE__)return;
 window.__SC_LISTENING_ROSTER_GATE__=true;
 const PROFILE_KEY='IELTS_PRACTICE_STUDENT';
-let roster=null;
+let roster=null,retryButton=null;
 const $=id=>document.getElementById(id);
 const clean=v=>String(v??'').trim().replace(/\\s+/g,' ');
 function canonicalClass(value){
@@ -106,13 +106,14 @@ function mount(){
   nameSelect.value=students.some(s=>s.id===selectedId)?selectedId:'';
  }
  async function load(){
+  retryButton?.remove();retryButton=null;
   error.textContent='Đang kết nối nguồn danh sách học sinh…';
   submit.disabled=true;
   classSelect.disabled=true;
   nameSelect.disabled=true;
   try{
    await ensureRosterScript();
-   roster=await window.SmartcomRoster.load({force:true});
+   roster=await window.SmartcomRoster.load();
    if(!roster.classes.length||!roster.students.length)throw new Error('Danh sách lớp hoặc học sinh hiện chưa có dữ liệu.');
    classSelect.replaceChildren(new Option('— Chọn lớp —',''));
    roster.classes.slice().sort((a,b)=>a.code.localeCompare(b.code,'vi')).forEach(c=>classSelect.add(new Option(c.name&&c.name!==c.code?c.code+' · '+c.name:c.code,c.code)));
@@ -128,9 +129,9 @@ function mount(){
    error.textContent=(e?.message||'Không tải được danh sách học sinh.')+' Nhấn nút bên dưới để thử lại.';
    classSelect.replaceChildren(new Option('Không tải được danh sách lớp',''));
    nameSelect.replaceChildren(new Option('Chưa có danh sách học sinh',''));
-   const retry=document.createElement('button');retry.type='button';retry.textContent='Tải lại danh sách';
-   retry.onclick=()=>{retry.remove();load()};
-   submit.before(retry);
+   retryButton=document.createElement('button');retryButton.type='button';retryButton.textContent='Tải lại danh sách';
+   retryButton.onclick=()=>load();
+   submit.before(retryButton);
   }
  }
  overlay.querySelector('form').addEventListener('submit',event=>{
