@@ -50,8 +50,8 @@ kbd{background:#343958;padding:3px 6px;border-radius:5px;color:#fff}
 #modalActions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}aside h2,aside #status,aside .small,aside #inventory{grid-column:1/-1}#touch{display:flex}}
 @media(max-width:430px){aside{display:block}#options{grid-template-columns:1fr}.pad{grid-template-columns:repeat(3,43px)}}
-</style><style id="original-game-audio-controls">.music-toggle{border:1px solid #b7a2e5;border-radius:12px;background:#311d61;color:white;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.music-toggle[aria-pressed="false"]{opacity:.65}</style></head>
-<body><header><a href="../">← Vocabulary</a><h1>🏰 Dungeon of Words · Action RPG</h1><span>Lexiconia</span></header>
+</style><link rel="stylesheet" href="../game-studio.css?v=20261231-studio02"><style id="original-game-audio-controls">.music-toggle{border:1px solid #b7a2e5;border-radius:12px;background:#311d61;color:white;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.music-toggle[aria-pressed="false"]{opacity:.65}</style></head>
+<body data-game-studio="dungeon"><header><a id="dungeonBack" href="../">← Vocabulary</a><h1>🏰 Dungeon of Words · Action RPG</h1><span>Lexiconia</span></header>
 <div class="layout">
 <div id="game" aria-label="Dungeon of Words action game"></div>
 <aside><h2>⚔️ Trại thám hiểm</h2>
@@ -70,6 +70,7 @@ kbd{background:#343958;padding:3px 6px;border-radius:5px;color:#fff}
 </div>
 <div id="modal"><div class="dialog"><h2 id="modalTitle"></h2><p id="prompt"></p><div id="options"></div><p id="feedback"></p><div id="modalActions"></div></div></div>
 <script>
+if(new URLSearchParams(location.search).has('fromNotebook'))document.getElementById('dungeonBack').href='../../Vocabulary-Notebook/';
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
 const samples=[["protect","bảo vệ"],["knowledge","kiến thức"],["progress","tiến bộ"],["sustainable","bền vững"],["environment","môi trường"],["language","ngôn ngữ"],["resource","tài nguyên"],["develop","phát triển"]];
