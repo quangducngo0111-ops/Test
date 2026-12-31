@@ -30,7 +30,7 @@
    <h2>Chuẩn bị phòng thủ Lexica</h2>
    <p class="lex-wizard-lead">Mỗi từ vựng giúp kích hoạt sức mạnh cho tháp. Tìm hiểu luật chơi trước khi chọn chiến trường.</p>
    <div class="lex-guide-grid">
-    <div><b>📖 Học từ</b><p>Lật đủ 8 thẻ, học nghĩa, câu ví dụ và phát âm.</p></div>
+    <div><b>📖 Học từ</b><p>Lật các thẻ trong bộ từ; số thẻ cần học tối đa là 8.</p></div>
     <div><b>🏰 Xây tháp</b><p>Chạm bệ xây dựng và trả lời câu hỏi từ vựng để dựng tháp.</p></div>
     <div><b>⚔️ Chống quái</b><p>Đặt tháp chiến thuật, đánh bại 5 đợt quái và dùng chiêu hỗ trợ.</p></div>
     <div><b>✨ Nâng cấp</b><p>Chạm tháp để nâng cấp, sửa chữa hoặc bán khi cần.</p></div>
@@ -52,9 +52,9 @@
  </section>
  <section class="lex-wizard-panel" id="lexStudy" data-stage="study" hidden>
    <span class="eyebrow">BƯỚC 04 / 05 · TỪ VỰNG</span>
-   <h2>Học từ trước trận đấu</h2><p class="lex-wizard-lead">Lật ít nhất 8 thẻ để mở khóa. Bản đồ chiến đấu chưa xuất hiện ở bước này.</p>
+   <h2>Học từ trước trận đấu</h2><p class="lex-wizard-lead">Lật các thẻ được yêu cầu (tối đa 8) để mở khóa. Bản đồ chiến đấu chưa xuất hiện ở bước này.</p>
    <div id="wizardStudyMount"></div>
-   <div class="lex-wizard-actions"><button class="btn secondary" type="button" data-wizard-back="map">← Bản đồ</button><button type="button" class="btn primary" id="wizardStartBattle" disabled>🔒 Lật đủ 8 thẻ để vào trận</button></div>
+   <div class="lex-wizard-actions"><button class="btn secondary" type="button" data-wizard-back="map">← Bản đồ</button><button type="button" class="btn primary" id="wizardStartBattle" disabled>🔒 Lật thẻ để vào trận</button></div>
  </section>
 </section>
 <div id="lexBattleScreen" hidden>
@@ -90,7 +90,7 @@
    <p class="hint">Ôn nghĩa, ví dụ và nghe phát âm trước khi ra trận.</p>
    <div class="featured-card" id="featuredCard"><div class="card-top"><span>✦ WORD SPELL</span><span id="wordIndex">01 / 08</span></div><div class="bigword" id="wordText">Lexica</div><div class="meaning" id="wordMeaning">Vương quốc ngôn từ</div><p id="wordExample">Words are the magic that protects this kingdom.</p><div class="card-foot"><button id="pronounceBtn">🔊 Nghe phát âm</button><button id="flipCardBtn">Lật thẻ ↻</button></div></div>
    <div class="grimoire-actions"><button id="prevWord">← Từ trước</button><button id="nextWord">Từ tiếp →</button></div>
-   <div class="study-bar"><i id="studyFill"></i></div><div class="tiny" id="studyHint">Lật 8 thẻ để mở khóa phòng thủ</div>
+   <div class="study-bar"><i id="studyFill"></i></div><div class="tiny" id="studyHint">Lật đủ số thẻ yêu cầu để mở khóa phòng thủ</div>
   </section>
   <section class="panel arsenal-panel" id="arsenalPanel" hidden>
    <div class="panel-title"><h2>🏰 Kho tháp phòng thủ</h2><span class="tiny" id="buildSlotName">BỆ TRỐNG</span></div><p class="hint">Kéo tháp vào bệ sáng để xem tầm bắn và xây. Trên điện thoại có thể chạm tháp rồi chạm bệ.</p>
@@ -111,7 +111,7 @@
   <h2 id="lexTutorialTitle">Chinh phục 10 chiến trường Lexica</h2>
   <p>Chọn độ khó và bản đồ, học đủ 8 từ, sau đó bắt đầu xây tháp chiến đấu.</p><div class="difficulty-picker" id="difficultyPicker" role="group" aria-label="Chọn độ khó"><button type="button" data-difficulty="easy" class="active"><b>🌿 Dễ</b><small>Nhiều năng lượng · quái yếu hơn</small></button><button type="button" data-difficulty="hard"><b>⚔️ Khó</b><small>Chiến thuật cân bằng</small></button><button type="button" data-difficulty="hell"><b>🔥 Địa ngục</b><small>Quái đông, trâu và nhanh</small></button></div>
   <ol class="lex-tutorial-steps">
-   <li><b>📖 Học phép</b><span>Lật ít nhất <strong>8 thẻ từ vựng</strong> trong Sách Phép.</span></li>
+   <li><b>📖 Học phép</b><span>Lật tối đa <strong>8 thẻ</strong>; nếu bộ từ ít hơn 8, học toàn bộ thẻ trong Sách Phép.</span></li>
    <li><b>🏰 Xây tháp</b><span><strong>Bấm trực tiếp vào bệ đất trống</strong>, sau đó chọn tháp trong menu vừa mở. Trả lời thử thách từ vựng để xây.</span></li>
    <li><b>⚔️ Chống quái</b><span>Nhấn <strong>Bắt đầu đợt</strong> sau khi xây tháp. Tháp tự tấn công; dùng Phép Chí Mạng (SPACE) để hỗ trợ.</span></li>
    <li><b>✨ Nâng cấp</b><span><strong>Bấm trực tiếp vào trụ đang có</strong> để hiện nút nâng cấp, sửa hoặc bán. Click ra ngoài để đóng.</span></li>
