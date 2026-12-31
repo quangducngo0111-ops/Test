@@ -13,7 +13,7 @@ if(!window.SmartcomHistory&&!document.querySelector('script[data-sc-result-ledge
  (document.head||document.documentElement).append(tag);
 }
 const STUDENT_KEY='IELTS_PRACTICE_STUDENT';
-const errorBox=document.getElementById('startError');
+const errorBox=document.getElementById('startError')||document.getElementById('startErr');
 function toSelect(element,placeholder){
  if(!element)return null;
  if(element.tagName==='SELECT')return element;
