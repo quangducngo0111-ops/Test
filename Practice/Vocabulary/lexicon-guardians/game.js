@@ -432,7 +432,7 @@ if($("lexInput")){$("lexInput").focus();$("lexInput").onkeydown=e=>{if(e.key==="
 }
 function canBuildOn(type,pad){return type==="well"?pad.type==="well":pad.type!=="well"}
 function build(i){
-if(S.phase==="study"){log("Hãy lật ít nhất 8 thẻ để đánh thức phép thuật.");return}
+if(S.phase==="study"){log("Hãy lật đủ "+Math.min(8,S.studySet.length)+" thẻ để đánh thức phép thuật.");return}
 if(S.phase==="done")return;
 S.selectedPad=i;
 const existing=selectedTower();renderSelected();if(existing)return;
@@ -600,7 +600,7 @@ $("answerBtn").onclick=()=>{modalClose();restart();showWizardStage("guide")};
 function restart(){
  cancelPlacement();
 Object.assign(S,{phase:"study",paused:false,speed:1,wave:0,health:mode().hp,ink:mode().ink,score:0,combo:0,correct:0,attempts:0,studyIndex:0,studySet:shuffle(words).slice(0,10),seen:new Set(),selectedType:"quill",selectedPad:null,towers:[],enemies:[],bullets:[],fx:[],floating:[],misses:[],spawned:0,targetSpawn:0,spawnClock:0,reviewQueue:[],spellEmbers:[],spellChain:0,bestSpellChain:0,spellSurges:0,finished:false,challengeLock:false});
-if(pads[11])pads[11].type="locked";menuPad=null;showWord();renderArsenal();renderSelected();showMode();log("Lật 8 thẻ Sách Phép, rồi xây tháp chuẩn bị cho 5 đợt quái.");updateHUD();
+if(pads[11])pads[11].type="locked";menuPad=null;showWord();renderArsenal();renderSelected();showMode();log("Lật "+Math.min(8,S.studySet.length)+" thẻ Sách Phép, rồi xây tháp chuẩn bị cho 5 đợt quái.");updateHUD();
 }
 $("restartBtn").onclick=()=>{if(S.phase==="battle"&&!confirm("Bắt đầu lại sẽ xóa tiến độ ván chơi hiện tại. Tiếp tục?"))return;restart();showWizardStage("guide")};
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
