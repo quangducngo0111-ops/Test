@@ -180,3 +180,16 @@ footer{color:#7f9aa8}
  .hud-health{min-width:100%}
  .realm-option{min-height:130px}
 }
+
+/* Campaign stars on realm cards */
+.realm-progress{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:2px 9px 0;padding:7px 8px;border:1px solid #d6e7e7;border-radius:9px;background:linear-gradient(110deg,#f4faf7,#fff8e9)}
+.realm-progress b{color:#d39b3b;font:1000 11px Nunito,system-ui;letter-spacing:.04em;white-space:nowrap}
+.realm-progress small{color:#68818d!important;font-size:9px!important;text-align:right;line-height:1.2!important}
+.realm-option.conquered .realm-progress{border-color:#e5ca8b;background:linear-gradient(110deg,#fff8e5,#f0faf5)}
+.realm-option.conquered .realm-option-number{background:#116f75;color:#fff5d9}
+#comboText{font-size:clamp(14px,1.4vw,21px)}
+#criticalBtn{position:relative;overflow:hidden}
+#criticalBtn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#fff5b833,transparent);transform:translateX(-120%);transition:transform .5s}
+#criticalBtn:not(:disabled):hover:after{transform:translateX(120%)}
+#criticalBtn:disabled{filter:saturate(.6)}
+@media(max-width:660px){.realm-progress{margin:1px 7px 0;padding:6px}.realm-progress b{font-size:10px}.realm-progress small{font-size:8px!important}}
