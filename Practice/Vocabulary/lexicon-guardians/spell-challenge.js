@@ -103,7 +103,7 @@ document.addEventListener('keydown',event=>{
 });
 function open(options){
  if(!options||!String(options.word||'').trim())return false;
- const word=String(options.word).normalize('NFKC').trim().toUpperCase();if(word.length>SIZE*SIZE)return false;
+ const word=String(options.word).normalize('NFKC').trim().toUpperCase();if(!/^[A-Z]{3,25}$/.test(word))return false;
  const embers=Array.isArray(options.emberCells)?options.emberCells.slice(0,SIZE*SIZE):[];
  const boardState=buildBoard(word,embers);
  active={word,letters:boardState.letters,path:[],embers,chainLevel:Number(options.chainLevel)||0,attempts:0,onComplete:options.onComplete};
