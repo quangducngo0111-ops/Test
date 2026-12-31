@@ -7,9 +7,9 @@ window.__SC_LISTENING_ROSTER_GATE__=true;
 const PROFILE_KEY='IELTS_PRACTICE_STUDENT';
 let roster=null,retryButton=null;
 const $=id=>document.getElementById(id);
-const clean=v=>String(v??'').trim().replace(/\\s+/g,' ');
+const clean=v=>String(v??'').trim().replace(/\s+/g,' ');
 function canonicalClass(value){
- let code=clean(value).replace(/\\s+/g,'').toUpperCase();
+ let code=clean(value).replace(/\s+/g,'').toUpperCase();
  if(code==='SS25A1.1')code='SS25A01.1';
  return roster?.classes.find(c=>c.code.toUpperCase()===code)?.code||'';
 }
