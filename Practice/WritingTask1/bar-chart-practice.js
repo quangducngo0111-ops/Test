@@ -1,23 +1,90 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id),slug=document.body.dataset.barSlug,steps=['Phân tích','Introduction','Overview','Body 1','Body 2','Hoàn thiện'],parts=['intro','overview','body1','body2'],colors=['#3b0e90','#9377de','#f39b32','#408ec4','#75b9a2'];let data,student,store,state;
+const $=id=>document.getElementById(id),slug=document.body.dataset.barSlug,steps=['Phân tích','Introduction','Overview','Body 1','Body 2','Hoàn thiện'],parts=['intro','overview','body1','body2'],colors=['#3b0e90','#9377de','#f39b32','#408ec4','#75b9a2'];let data,student,store,state,roster;
 const words=t=>(t.trim().match(/\b[\w’'-]+\b/g)||[]).length;
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]))}
-const WRITING_CLASSES=['XD25A02.1','XD25A02.2','XD26A03.1','SS26.1','SS25A01.1','SS25IE2','OP.AD.07','OP.ESS.11','TEST'];
-function canonicalWritingClass(value){return WRITING_CLASSES.find(x=>x.toLowerCase()===String(value||'').trim().toLowerCase())||''}
-function setupWritingClassSelect(){
- const input=$('studentClass');if(!input||input.tagName==='SELECT')return;
- const select=document.createElement('select');select.id='studentClass';select.name=input.name||'studentClass';select.required=true;
- select.className=input.className;select.style.width='100%';
- select.append(new Option('— Chọn lớp —',''));
- WRITING_CLASSES.forEach(code=>select.append(new Option(code,code)));
- select.value=canonicalWritingClass(input.value);
- input.replaceWith(select);
+function canonicalWritingClass(value){
+ const code=String(value||'').trim().replace(/\\s+/g,'').toUpperCase();
+ return roster?.classes.find(item=>item.code.toUpperCase()===code)?.code||'';
 }
-function saveWritingStudent(name,className){
- const profile={name,className};
- try{localStorage.setItem('IELTS_PRACTICE_STUDENT',JSON.stringify(profile));for(const storage of [localStorage,sessionStorage]){storage.setItem('IELTS_STUDENT_NAME',name);storage.setItem('IELTS_STUDENT_CLASS',className)}}catch(e){}
+function loadRosterClient(){
+ if(window.SmartcomRoster?.version===1)return Promise.resolve();
+ return new Promise((resolve,reject)=>{
+  const existing=document.querySelector('script[data-sc-writing-roster]');
+  if(existing){
+   if(window.SmartcomRoster?.version===1){resolve();return}
+   existing.addEventListener('load',resolve,{once:true});
+   existing.addEventListener('error',()=>reject(new Error('Không tải được danh sách học sinh.')),{once:true});
+   return;
+  }
+  const tag=document.createElement('script');
+  tag.dataset.scWritingRoster='1';
+  tag.src=new URL('../../../../assets/student-roster.js?v=20261221-roster02',location.href).href;
+  tag.onload=resolve;
+  tag.onerror=()=>reject(new Error('Không tải được danh sách học sinh.'));
+  document.head.append(tag);
+ });
+}
+function matchingWritingStudent(saved){
+ if(!saved||!roster)return null;
+ const savedClass=canonicalWritingClass(saved.className);
+ const byId=saved.studentId?window.SmartcomRoster.find(saved.studentId):null;
+ if(byId&&byId.classCode===savedClass)return byId;
+ return roster.students.find(item=>
+  item.classCode===savedClass&&
+  item.name.toLocaleLowerCase('vi')===String(saved.name||'').trim().toLocaleLowerCase('vi')
+ )||null;
+}
+function fillWritingStudents(classCode,selectedId=''){
+ const select=$('studentName');
+ select.replaceChildren(new Option(classCode?'— Chọn tên học sinh —':'— Chọn lớp trước —',''));
+ const students=roster.students.filter(item=>item.classCode===classCode)
+  .sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+ students.forEach(item=>{
+  const option=new Option(item.name,item.id);
+  option.dataset.studentName=item.name;
+  select.add(option);
+ });
+ select.disabled=!students.length;
+ select.value=students.some(item=>item.id===selectedId)?selectedId:'';
+}
+function setupWritingRoster(saved){
+ const classSelect=$('studentClass');
+ classSelect.replaceChildren(new Option('— Chọn lớp —',''));
+ roster.classes.slice().sort((a,b)=>a.code.localeCompare(b.code,'vi')).forEach(item=>{
+  classSelect.add(new Option(item.name&&item.name!==item.code?item.code+' · '+item.name:item.code,item.code));
+ });
+ const matched=matchingWritingStudent(saved);
+ const savedClass=matched?.classCode||canonicalWritingClass(saved?.className);
+ classSelect.value=savedClass;
+ fillWritingStudents(savedClass,matched?.id||'');
+ classSelect.addEventListener('change',()=>fillWritingStudents(classSelect.value));
+ return matched;
+}
+function saveWritingStudent(studentRecord){
+ const profile={studentId:studentRecord.id,name:studentRecord.name,className:studentRecord.classCode};
+ try{
+  localStorage.setItem('IELTS_PRACTICE_STUDENT',JSON.stringify(profile));
+  for(const storage of [localStorage,sessionStorage]){
+   storage.setItem('IELTS_STUDENT_NAME',profile.name);
+   storage.setItem('IELTS_STUDENT_CLASS',profile.className);
+  }
+ }catch(e){}
 }
 function getStudent(){try{return JSON.parse(localStorage.getItem('IELTS_PRACTICE_STUDENT')||'null')}catch{return null}}
+function makeStudentStore(studentRecord){
+ return 'SC_WT1_BAR_V1_'+slug+'_'+((studentRecord?.name||'guest')+'|'+(studentRecord?.classCode||'')).toLowerCase();
+}
+function ensurePracticeState(){
+ state=state||{started:false,name:'',className:'',step:0,checked:{},analysisAnswers:{},analysisChoices:{},notes:'',drafts:{}};
+ state.drafts=state.drafts||{};
+ state.checked=state.checked||{};
+ state.analysisAnswers=state.analysisAnswers||{};
+ state.analysisChoices=state.analysisChoices||{};
+ state.quizzes=state.quizzes||{};
+ state.reviews=state.reviews||{};
+ state.passed=state.passed||{};
+ if(!Number.isInteger(state.step)||state.step<0||state.step>=steps.length)state.step=0;
+}
 function save(){try{localStorage.setItem(store,JSON.stringify(state))}catch{};try{const text=Object.values(state.drafts||{}).filter(Boolean).join('\n\n');if(text.trim()&&window.SmartcomHistory){window.SmartcomHistory.draft({attemptId:'draft-'+location.pathname,kind:'Practice',skill:'Writing',title:data?.title||document.title,exerciseId:location.pathname,path:location.pathname,text:state.drafts?.full||text,wordCount:(text.match(/\b[\w'-]+\b/g)||[]).length,step:state.step})}}catch{}}
 function section(i){return steps[i]}
 function showProvenance(){const el=document.querySelector('.task .source:last-of-type');if(!el)return;if(slug==='public-transport-2000-2020'){el.hidden=true;return}const type=data.sourceType||'user-pdf';const messages={'external-example':'Số liệu lấy từ bài hướng dẫn luyện IELTS trên website được ghi nguồn. Đây là bài luyện tham khảo, không khẳng định là đề IELTS chính thức.','original':'Bộ số liệu Bar Chart giả định, được biên soạn để luyện IELTS Writing Task 1. Không phải thống kê thực tế hoặc đề IELTS chính thức.','source':'Số liệu dựng lại từ tài liệu tham khảo công khai; đề và biểu đồ được trình bày lại để luyện tập.','adapted':'Số liệu tổng hợp lại theo nhóm từ một bài tham khảo công khai; không giữ nguyên toàn bộ cách chia nhóm trong nguồn.','source-simulation':'Dữ liệu minh họa giả định từ một bài hướng dẫn trực tuyến; không phải số liệu thực tế.','user-pdf':'Số liệu chuyển từ PDF bài tập người dùng cung cấp.'};el.textContent=messages[type]||messages.original;if(data.sourceUrl){el.append(' ');const link=document.createElement('a');link.href=data.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Xem nguồn tham khảo';el.append(link)}}
@@ -119,7 +186,7 @@ function render(){
  const s=state.step;
  $('welcome').hidden=state.started;
  $('workspace').hidden=!state.started;
- if(!state.started){$('studentName').value=student?.name||'';$('studentClass').value=student?.className||'';return}
+ if(!state.started){$('studentName').value=student?.id||'';$('studentClass').value=student?.classCode||$('studentClass').value;return}
  $('studentInfo').textContent=state.name+' · '+state.className;
  $('stepNav').innerHTML=steps.map((x,i)=>'<button type="button" data-step="'+i+'" class="'+(i===s?'active':'')+' '+(i<s?'done':'')+'">'+(i+1)+'. '+x+'</button>').join('');
  $('progress').style.width=(s+1)/steps.length*100+'%';
@@ -204,6 +271,38 @@ function gradeAnalysis(){
 }
 function review(){const t=$('writing')?.value.trim()||'',found=[];if(!t)found.push('Chưa có nội dung để kiểm tra.');if(state.step===5&&words(t)<150)found.push('Task 1 thường yêu cầu tối thiểu 150 từ.');if(state.step!==1&&!/\d/.test(t)&&state.step!==2)found.push('Nên có số liệu phù hợp để hỗ trợ các nhận xét chính.');const el=$('feedback');el.hidden=false;el.textContent=found.length?found.join(' '):'Chưa thấy lỗi theo các quy tắc kiểm tra cơ bản. Đây không phải chấm band IELTS tự động.'}
 function move(i){if(i<0||i>=6)return;state.step=i;save();render();const top=$('stepNav').getBoundingClientRect().top+scrollY-90;scrollTo({top,behavior:'smooth'})}
-async function init(){try{setupWritingClassSelect();const r=await fetch('../../bar-chart-data.json?v=20261229-stageflow04',{cache:'no-store'});if(!r.ok)throw Error('Không tải được dữ liệu đề');data=(await r.json())[slug];if(!data)throw Error('Không tìm thấy bài');document.title=data.title+' — Writing Task 1';$('title').textContent=data.title;$('type').textContent='BAR CHART · '+data.dataType.toUpperCase();renderTask();showProvenance();student=getStudent();store='SC_WT1_BAR_V1_'+slug+'_'+((student?.name||'guest')+'|'+(student?.className||'')).toLowerCase();try{state=JSON.parse(localStorage.getItem(store)||'null')}catch{}state=state||{started:false,name:'',className:'',step:0,checked:{},analysisAnswers:{},analysisChoices:{},notes:'',drafts:{}};state.drafts=state.drafts||{};state.checked=state.checked||{};state.analysisAnswers=state.analysisAnswers||{};state.analysisChoices=state.analysisChoices||{};state.quizzes=state.quizzes||{};state.reviews=state.reviews||{};state.passed=state.passed||{};if(!Number.isInteger(state.step)||state.step<0||state.step>=steps.length)state.step=0;if(!state.started&&student?.name?.trim()&&canonicalWritingClass(student.className)){state.started=true;state.name=student.name.trim();state.className=student.className.trim();save();}$('start').onclick=()=>{const name=$('studentName').value.trim(),cls=$('studentClass').value.trim();if(!name){$('startError').textContent='Vui lòng nhập họ tên.';return}const chosen=canonicalWritingClass(cls);if(!chosen){$('startError').textContent='Vui lòng chọn lớp trong danh sách có sẵn.';return}state.name=name;state.className=chosen;state.started=true;saveWritingStudent(name,chosen);store='SC_WT1_BAR_V1_'+slug+'_'+(name+'|'+chosen).toLowerCase();save();render()};render()}catch(e){$('loadError').textContent='Không tải được bài: '+e.message}}
+async function init(){try{
+ const r=await fetch('../../bar-chart-data.json?v=20261229-stageflow04',{cache:'no-store'});
+ if(!r.ok)throw Error('Không tải được dữ liệu đề');
+ data=(await r.json())[slug];if(!data)throw Error('Không tìm thấy bài');
+ document.title=data.title+' — Writing Task 1';$('title').textContent=data.title;
+ $('type').textContent='BAR CHART · '+data.dataType.toUpperCase();renderTask();showProvenance();
+
+ await loadRosterClient();
+ roster=await window.SmartcomRoster.load();
+ if(!roster.classes.length||!roster.students.length)throw Error('Danh sách lớp/học sinh hiện chưa có dữ liệu đang hoạt động.');
+ const savedStudent=getStudent();
+ student=setupWritingRoster(savedStudent);
+ store=makeStudentStore(student);
+ try{state=JSON.parse(localStorage.getItem(store)||'null')}catch{}
+ ensurePracticeState();
+ if(student&&!state.started){
+  state.started=true;state.name=student.name;state.className=student.classCode;save();
+ }
+ $('start').onclick=()=>{
+  const chosen=roster.students.find(item=>item.id===$('studentName').value&&item.classCode===$('studentClass').value);
+  if(!chosen){$('startError').textContent='Vui lòng chọn lớp và đúng tên học sinh trong danh sách.';return}
+  const nextStore=makeStudentStore(chosen);
+  if(nextStore!==store){
+   store=nextStore;
+   try{state=JSON.parse(localStorage.getItem(store)||'null')}catch{state=null}
+   ensurePracticeState();
+  }
+  student=chosen;
+  state.name=chosen.name;state.className=chosen.classCode;state.started=true;
+  saveWritingStudent(chosen);save();render();
+ };
+ render();
+ }catch(e){$('loadError').textContent='Không tải được bài: '+e.message;$('startError').textContent='Chưa tải được danh sách học sinh. Vui lòng tải lại trang.';$('start').disabled=true}}
 init();
 })();
