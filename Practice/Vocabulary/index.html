@@ -9941,6 +9941,24 @@ button:disabled{
 @media(max-width:650px){#collectionScreen .screen-head{padding:17px}#collectionScreen>.stats{grid-template-columns:repeat(2,1fr);gap:8px}#collectionScreen>.stats .stat{padding:12px;min-height:69px}#collectionScreen>.stats .stat b{font-size:23px}#vocabSelectionStage{padding:15px}#vocabSelectionStage .vocab-stage-actions{flex-direction:column;align-items:stretch}#vocabSelectionStage .vocab-stage-actions button{width:100%;min-width:0}.vocab-search-wrap,#vocabWordSearch{width:100%;min-width:0}}
 
 </style>
+<style id="notebook-direct-game-launch-style">
+#collectionScreen.notebook-direct-game>.stats,
+#collectionScreen.notebook-direct-game #vocabGameStage{display:none!important}
+#collectionScreen.notebook-direct-game .screen-head{max-width:760px;margin:16px auto 8px;text-align:center}
+#collectionScreen.notebook-direct-game .screen-head .screen-back{display:inline-flex;margin-bottom:12px}
+.notebook-game-launch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:300px;margin:10px auto 28px;padding:20px 16px;text-align:center;border:0;background:transparent}
+.notebook-game-launch-caption{margin:0 0 2px;color:#74658f;font-size:13px;font-weight:750}
+.notebook-game-launch-icon{display:grid;place-items:center;width:min(270px,62vw);height:205px;min-width:0;min-height:0;padding:0!important;margin:0;border:0!important;border-radius:0!important;outline-offset:9px;background:transparent!important;box-shadow:none!important;color:inherit;cursor:pointer;transition:transform .22s ease,filter .22s ease}
+.notebook-game-launch-icon img{display:block;width:100%;height:100%;max-width:270px;max-height:205px;object-fit:contain;filter:drop-shadow(0 12px 9px #35205a25);pointer-events:none}
+.notebook-game-launch-icon.emoji-icon{font-size:clamp(92px,18vw,150px);filter:drop-shadow(0 12px 9px #35205a25)}
+.notebook-game-launch-icon:hover{transform:translateY(-5px) scale(1.055);filter:drop-shadow(0 10px 14px #7651ba25)}
+.notebook-game-launch-icon:active{transform:scale(.96)}
+.notebook-game-launch-icon:focus-visible{outline:3px solid #8b65d2;outline-offset:8px}
+.notebook-game-launch-name{color:#302052;font-size:clamp(19px,2.6vw,25px);font-weight:950}
+.notebook-game-launch-hint{color:#85799a;font-size:12px}
+@media(max-width:650px){.notebook-game-launch{min-height:255px;margin-top:2px;padding:12px}.notebook-game-launch-icon{height:170px;width:min(230px,66vw)}.notebook-game-launch-icon img{max-height:170px}}
+@media(prefers-reduced-motion:reduce){.notebook-game-launch-icon{transition:none}}
+</style>
 </head>
 
 
@@ -20355,19 +20373,67 @@ async function init(){
          'Shark Escape':'startShark','Monkey Code Lock':'startMonkey'
         };
         if(autoName&&gameHandlers[autoName]){
-          // Use a visible entry button so the learner explicitly starts audio/gameplay.
-          const banner=document.createElement('div');
-          banner.style.cssText='padding:14px;border:1px solid #decaf6;border-radius:13px;background:#f8f1ff;margin:15px 0';
-          banner.textContent='Bạn đã chọn game: '+autoName+' · ';
-          const play=document.createElement('button');play.type='button';play.textContent='▶ Bắt đầu game đã chọn';
-          play.style.cssText='background:#3b0e90;color:#fff;padding:12px 17px;border:0;border-radius:11px;cursor:pointer';
+          // This journey has already selected a game in the Notebook.
+          // Show only its artwork as the single, clear launch action.
+          const gameIcons={
+            'Lexicon Guardians':{file:'lexicon.svg',emoji:'🏰'},
+            'Lexi Atelier':{file:'lexi-atelier.svg',emoji:'🎨'},
+            'Penalty Words':{emoji:'⚽'},
+            'Dungeon of Words':{emoji:'🏰'},
+            'Whack a Word':{file:'whack.svg',emoji:'🐭'},
+            'Word Catcher':{file:'catcher.svg',emoji:'🍎'},
+            'Vocab Racer 3D':{file:'racer.svg',emoji:'🏎️'},
+            'Alien Escape':{file:'alien.svg',emoji:'👽'},
+            'Flappy Kākāpō':{file:'flappy.svg',emoji:'🦜'},
+            'Balloon Pop':{file:'balloon.svg',emoji:'🎈'},
+            'Shark Escape':{file:'shark.svg',emoji:'🦈'},
+            'Monkey Code Lock':{file:'monkey.svg',emoji:'🐒'}
+          };
+          const icon=gameIcons[autoName]||{emoji:'🎮'};
+          const launch=document.createElement('section');
+          launch.className='notebook-game-launch';
+          launch.setAttribute('aria-label','Bắt đầu game đã chọn');
+          const heading=document.createElement('p');
+          heading.className='notebook-game-launch-caption';
+          heading.textContent='Bộ từ đã sẵn sàng · '+currentCollection.length+' từ';
+          const play=document.createElement('button');
+          play.type='button';
+          play.className='notebook-game-launch-icon';
+          play.setAttribute('aria-label','Bắt đầu '+autoName);
+          play.title='Bắt đầu '+autoName;
+          if(icon.file){
+            const image=document.createElement('img');
+            image.src='./assets/game-logos/'+icon.file+'?v=20261231-notebook-icon';
+            image.alt=autoName;
+            image.decoding='async';
+            image.loading='eager';
+            play.append(image);
+          }else{
+            play.textContent=icon.emoji;
+            play.classList.add('emoji-icon');
+          }
+          const label=document.createElement('strong');
+          label.className='notebook-game-launch-name';
+          label.textContent=autoName;
+          const hint=document.createElement('span');
+          hint.className='notebook-game-launch-hint';
+          hint.textContent='Chạm vào biểu tượng để bắt đầu';
           play.addEventListener('click',()=>{
             if(typeof window[gameHandlers[autoName]]==='function')window[gameHandlers[autoName]]();
-            else alert('Game này chưa tải xong. Hãy chọn từ danh sách bên dưới.');
+            else alert('Game này chưa tải xong. Vui lòng tải lại trang và thử lại.');
           });
-          banner.append(play);$('collectionScreen').prepend(banner);
+          launch.append(heading,play,label,hint);
+          $('vocabGameStage').classList.add('hidden');
+          $('collectionScreen').classList.add('notebook-direct-game');
+          $('collectionScreen').querySelector(':scope > .stats')?.classList.add('hidden');
+          $('collectionScreen').querySelector('.screen-head').after(launch);
+        }else{
+          $('collectionSubtitle').textContent='Không tìm thấy game vừa chọn. Hãy quay lại Sổ tay và chọn lại.';
         }
-        $('collectionSubtitle').textContent='Chọn một game từ kho Vocabulary để luyện chính các từ vừa chọn.';
+        $('collectionSubtitle').textContent=autoName
+          ?'Bạn đã chọn '+autoName+'. Nhấn biểu tượng bên dưới để vào chơi.'
+          :'';
+        $('collectionBack').textContent='← Quay lại Sổ tay';
         $('collectionBack').onclick=()=>location.href='../../Vocabulary-Notebook/';
         $('changeVocabLevel').onclick=()=>location.href='../../Vocabulary-Notebook/';
         $('vocabFlow').classList.add('hidden');
