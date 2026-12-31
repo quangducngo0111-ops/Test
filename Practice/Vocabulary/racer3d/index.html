@@ -2857,6 +2857,12 @@ class AI{
     this.car.lane=
       this.lane;
 
+    const startFrame=track.lanePos(this.distance,this.lane,this.lateral);
+    this.car.group.position.copy(startFrame.position);
+    this.car.group.position.y=.02;
+    this.car.group.rotation.y=startFrame.heading;
+    this.car.lateral=this.lateral;
+
   }
 
 
