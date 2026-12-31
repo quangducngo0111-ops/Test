@@ -619,6 +619,7 @@ select{
   }
 }
 </style>
+<link rel="stylesheet" href="./racer-polish.css?v=20261231-neon01">
 </head>
 
 <body>
@@ -626,10 +627,12 @@ select{
 <main id="game">
 
   <div id="renderHost"></div>
+  <div id="raceProgressTrack" aria-hidden="true"><div id="raceProgressFill"></div></div>
 
   <nav class="nav">
     <button id="backGames">← Chọn game</button>
     <button id="backPractice">← Luyện tập</button>
+    <button id="pauseRace" class="hidden" type="button">Ⅱ Tạm dừng · P</button>
   </nav>
 
   <header id="hud">
@@ -655,6 +658,18 @@ select{
       <div class="pill">
         <span>RACE</span>
         <b id="progress">0%</b>
+      </div>
+
+      <div class="pill" id="scorePill">
+        <span>SCORE</span>
+        <b id="scoreValue">0</b>
+        <small>điểm</small>
+      </div>
+
+      <div class="pill" id="comboPill">
+        <span>COMBO</span>
+        <b id="comboValue">×0</b>
+        <small>chuỗi đúng</small>
       </div>
 
     </div>
@@ -787,6 +802,22 @@ select{
     </div>
 
   </section>
+
+  <section id="pauseScreen" class="screen hidden" aria-label="Tạm dừng cuộc đua">
+    <div class="screen-card">
+      <div class="pause-icon">Ⅱ</div>
+      <div class="kicker">RACE PAUSED</div>
+      <h2>Đang tạm dừng</h2>
+      <p>Đường đua đã dừng lại. Sẵn sàng thì tiếp tục cuộc đua nhé!</p>
+      <div class="pause-actions">
+        <button id="resumeRace" class="primary" type="button">▶ Tiếp tục đua</button>
+        <button id="restartPaused" class="secondary" type="button">↻ Chơi lại</button>
+      </div>
+      <button id="exitPaused" class="secondary" type="button">← Thoát về danh sách game</button>
+    </div>
+  </section>
+
+  <div id="raceCountdown" class="hidden" aria-live="assertive"><strong id="raceCountdownValue">3</strong></div>
 
   <section id="finishScreen" class="screen hidden">
 
