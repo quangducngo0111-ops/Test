@@ -265,13 +265,26 @@ window.addEventListener('sc-vocab-reminder-updated',reminderUI);
 window.addEventListener('storage',reminderUI);
 
 document.querySelectorAll('[data-launch-original-game]').forEach(b=>b.onclick=()=>{
-  const selected=words.filter(x=>chosen.has(x.word)&&x.word&&x.meaning);
+  const selected=words.filter(x=>chosen.has(x.word)&&String(x.word||'').trim()&&String(x.meaning||'').trim())
+    .map(x=>({word:String(x.word).trim(),meaning:String(x.meaning).trim(),
+      example:String(x.example||''),phonetic:String(x.phonetic||''),
+      collocation:String(x.collocation||''),partOfSpeech:String(x.partOfSpeech||'')}));
   if(selected.length<4){alert('Vui lòng chọn ít nhất 4 từ có nghĩa để các trò chơi tạo đủ câu hỏi và đáp án.');return}
+  const now=Date.now();
+  const handoffId='notebook-'+now.toString(36)+'-'+Math.random().toString(36).slice(2,9);
+  const handoff={version:1,id:handoffId,createdAt:now,expiresAt:now+30*60*1000,
+    game:b.dataset.launchOriginalGame,words:selected};
+  try{
+    // localStorage is the durable hand-off: it also works when an installed PWA
+    // opens the Vocabulary section in a separate browser tab/context.
+    localStorage.setItem('SC_NOTEBOOK_GAME_HANDOFF_V1',JSON.stringify(handoff));
+  }catch(err){alert('Không lưu được bộ từ để chuyển sang game: '+err.message);return}
+  // Keep the session keys for compatibility with older game launchers.
   try{
     sessionStorage.setItem('SC_NOTEBOOK_GAME_WORDS',JSON.stringify(selected));
-    sessionStorage.setItem('SC_NOTEBOOK_GAME_AUTOSTART',b.dataset.launchOriginalGame);
-    location.href='../Practice/Vocabulary/?notebook=1';
-  }catch(err){alert('Không chuyển được bộ từ sang Vocabulary: '+err.message)}
+    sessionStorage.setItem('SC_NOTEBOOK_GAME_AUTOSTART',handoff.game);
+  }catch(err){console.warn('Session hand-off unavailable; localStorage fallback will be used.',err)}
+  location.href='../Practice/Vocabulary/?notebook=1&handoff='+encodeURIComponent(handoffId);
 });render();renderDecks();
 </script>
 <script src="../Practice/shared/smartcom-ui.js?v=20261211-notebook01"></script>
