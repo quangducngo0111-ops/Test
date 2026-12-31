@@ -479,9 +479,9 @@ flyBack.addEventListener('click',()=>{
 });
 flyClose.addEventListener('click',closeQuickMenu);
 flyout.addEventListener('pointerenter',cancelQuickClose);
-flyout.addEventListener('pointerleave',scheduleQuickClose);
+flyout.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')scheduleQuickClose();});
 quickBar.addEventListener('pointerenter',cancelQuickClose);
-quickBar.addEventListener('pointerleave',scheduleQuickClose);
+quickBar.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')scheduleQuickClose();});
 document.addEventListener('pointerdown',e=>{
  if(!quickBar.contains(e.target)&&!flyout.contains(e.target))closeQuickMenu();
 });
