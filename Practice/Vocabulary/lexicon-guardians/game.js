@@ -462,14 +462,44 @@ updateHUD()
 $("pauseBtn").onclick=()=>{S.paused=!S.paused;log(S.paused?"⏸ Đã tạm dừng.":"▶ Trận đấu tiếp tục.");updateHUD()};
 $("speedBtn").onclick=()=>{S.speed=S.speed===1?1.5:S.speed===1.5?2:1;updateHUD()};
 function critical(){
-if(S.phase!=="battle"||S.challengeLock||!S.enemies.length||S.paused)return;
-const target=[...S.enemies].sort((a,b)=>b.distance-a.distance)[0];
-const w=target.word||randWord(),kind=pick(["spell","meaning","context","synonym"]);
-quiz(w,kind,good=>{
-if(good){if(S.sound)window.LexGameAudio?.play("critical");target.hp-=target.boss?270:155;target.hit=1;addFX(target.x,target.y,"#ffe08a",40);floater(target.x,target.y,"⚡ CRITICAL!");log("⚡ Chính xác! Phép chí mạng phá khiên và gây sát thương lớn.");}
-else log("Chưa kích hoạt được chí mạng. Hãy ghi nhớ từ này cho lần sau.");
-})
+ if(S.phase!=="battle"||S.challengeLock||!S.enemies.length||S.paused)return;
+ const target=[...S.enemies].sort((a,b)=>b.distance-a.distance)[0];
+ const candidates=S.studySet.filter(item=>item.word.length>=4&&item.word.length<=9);
+ const w=pick(candidates.length?candidates:S.studySet.filter(item=>item.word.length<=25));
+ if(!w)return;
+ if(!window.LexiconSpellChallenge){
+  quiz(w,"meaning",good=>{if(good){target.hp-=target.boss?270:155;target.hit=1;addFX(target.x,target.y,"#ffe08a",40);log("⚡ Phép chí mạng đã trúng đích.")}});
+  return;
+ }
+ S.challengeLock=true;modalActive=true;
+ const opened=window.LexiconSpellChallenge.open({
+  word:w.word,clue:w.meaning,example:w.example,emberCells:S.spellEmbers,chainLevel:S.spellChain,
+  onComplete:result=>{
+   modalActive=false;S.challengeLock=false;
+   if(!result||result.cancelled){updateHUD();return;}
+   S.attempts+=Math.max(1,Number(result.attempts)||1);
+   if(result.correct){
+    S.correct++;S.combo++;S.spellChain=Number(result.chainLevel)||0;S.spellEmbers=Array.isArray(result.path)?result.path.slice():[];
+    S.bestSpellChain=Math.max(S.bestSpellChain,S.spellChain);S.spellSurges++;
+    const chainMultiplier=Number(result.multiplier)||1;
+    const lengthBonus=1+Math.max(0,w.word.length-4)*.075;
+    const damage=Math.round((target.boss?285:170)*lengthBonus*chainMultiplier);
+    target.hp=Math.max(0,target.hp-damage);target.hit=1;S.score+=Math.round(damage*.55);S.ink+=Math.round(7*chainMultiplier);
+    if(S.sound)window.LexGameAudio?.play("critical");
+    addFX(target.x,target.y,"#ffe08a",44);floater(target.x,target.y,"⚡ −"+damage+" · "+w.word,"#fff0b0");
+    announce(result.chained?"EMBER CHAIN ×"+chainMultiplier:"SPELL SURGE");
+    log(result.chained?"🔥 "+w.word+" nối vào ô lửa trước đó, sát thương ×"+chainMultiplier+".":"✨ "+w.word+" kích hoạt Rune Spell, gây "+damage+" sát thương.");
+   }else{
+    S.combo=0;S.spellChain=0;S.spellEmbers=[];S.misses.push({word:w,at:S.wave});S.reviewQueue.push(w);
+    if(S.sound)window.LexGameAudio?.play("wrong");
+    log("📖 Chưa giải được cổ ngữ "+w.word+". Từ này đã được đưa vào danh sách ôn tập.");
+   }
+   updateHUD();
+  }
+ });
+ if(!opened){modalActive=false;S.challengeLock=false;quiz(w,"meaning",good=>{if(good){target.hp-=target.boss?270:155;target.hit=1;log("⚡ Phép chí mạng đã trúng đích.")}})}
 }
+
 $("criticalBtn").onclick=critical;
 window.addEventListener("keydown",e=>{if(e.code==="Space"&&S.phase==="battle"&&!S.challengeLock&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();critical()}});
 function spawn(){
