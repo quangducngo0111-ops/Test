@@ -123,3 +123,6 @@ select:focus{border-color:#75edff;box-shadow:0 0 0 3px #70efff22}
  #raceCountdownValue{animation:none}
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+.result-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#finalCombo{color:#78f5d5!important}
+@media(max-width:760px){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
