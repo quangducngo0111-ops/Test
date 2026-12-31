@@ -3282,17 +3282,8 @@ function launchTest(path){
     );
 
 
-  url.searchParams.set(
-    'name',
-    currentStudent.name
-  );
-
-
-  url.searchParams.set(
-    'className',
-    currentStudent.className
-  );
-
+  // Keep personal identity in same-origin storage, never in shareable URLs.
+  ['name','className','studentId'].forEach(key=>url.searchParams.delete(key));
 
   url.searchParams.set(
     'fromPortal',
