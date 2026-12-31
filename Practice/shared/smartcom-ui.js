@@ -111,7 +111,7 @@ if(interiorRoute){
  if(!document.querySelector('link[data-sc-interior-theme]')){
   const ui=document.createElement('link');
   ui.rel='stylesheet';ui.dataset.scInteriorTheme='1';
-  ui.href=url('assets/portal-interior-v1.css?v=20261203-dock02');
+  ui.href=url('assets/portal-interior-v1.css?v=20261231-gamequick01');
   document.head.append(ui);
  }
 }
