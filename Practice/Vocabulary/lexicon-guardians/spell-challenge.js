@@ -9,30 +9,27 @@ let active=null,dragging=false,lastPointerCell=-1;
 const root=document.createElement('section');
 root.id='spellChallenge';root.hidden=true;
 root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-labelledby','spellTitle');
-root.innerHTML=String.raw\`
- <div class="spell-backdrop"></div>
- <div class="spell-dialog">
-  <div class="spell-topline"><span class="spell-kicker">LEXICA · RUNE SPELL</span><span class="spell-chain" id="spellChainLabel">EMBER CHAIN ×1</span><button type="button" class="spell-close" id="spellClose" aria-label="Đóng">×</button></div>
-  <div class="spell-heading"><div><span class="spell-eyebrow">PHÉP ĐÁNH VẦN</span><h2 id="spellTitle">Đánh thức cổ ngữ</h2><p id="spellClue"></p></div><div class="spell-rune">✦</div></div>
-  <div class="spell-example" id="spellExample"></div>
-  <div class="spell-board-wrap"><div class="spell-board-heading"><span>TRACE THE RUNE</span><small>Chạm hoặc kéo qua các chữ liền kề · cho phép đi chéo</small></div><div class="spell-board" id="spellBoard" aria-label="Bảng chữ cái 5 nhân 5"></div></div>
-  <div class="spell-word-row"><span>YOUR SPELL</span><strong id="spellCurrent">—</strong><small id="spellLength">0 chữ</small></div>
-  <div class="spell-feedback" id="spellFeedback" aria-live="polite">Nối các chữ để tạo thành từ đúng với gợi ý.</div>
-  <div class="spell-actions"><button type="button" class="spell-btn quiet" id="spellUndo">↶ Hoàn tác</button><button type="button" class="spell-btn quiet" id="spellReset">Xóa đường đi</button><button type="button" class="spell-btn primary" id="spellSubmit">GIẢI PHÓNG PHÉP THUẬT ✦</button></div>
-  <div class="spell-footnote">Ô lửa cam là dấu vết từ lần đánh vần trước. Nối qua chúng để tăng Ember Chain.</div>
- </div>\`;
+root.innerHTML='<div class="spell-backdrop"></div><div class="spell-dialog">'+
+ '<div class="spell-topline"><span class="spell-kicker">LEXICA · RUNE SPELL</span><span class="spell-chain" id="spellChainLabel">EMBER CHAIN ×1</span><button type="button" class="spell-close" id="spellClose" aria-label="Đóng">×</button></div>'+
+ '<div class="spell-heading"><div><span class="spell-eyebrow">PHÉP ĐÁNH VẦN</span><h2 id="spellTitle">Đánh thức cổ ngữ</h2><p id="spellClue"></p></div><div class="spell-rune">✦</div></div>'+
+ '<div class="spell-example" id="spellExample"></div>'+
+ '<div class="spell-board-wrap"><div class="spell-board-heading"><span>TRACE THE RUNE</span><small>Chạm hoặc kéo qua các chữ liền kề · cho phép đi chéo</small></div><div class="spell-board" id="spellBoard" aria-label="Bảng chữ cái 5 nhân 5"></div></div>'+
+ '<div class="spell-word-row"><span>YOUR SPELL</span><strong id="spellCurrent">—</strong><small id="spellLength">0 chữ</small></div>'+
+ '<div class="spell-feedback" id="spellFeedback" aria-live="polite">Nối các chữ để tạo thành từ đúng với gợi ý.</div>'+
+ '<div class="spell-actions"><button type="button" class="spell-btn quiet" id="spellUndo">↶ Hoàn tác</button><button type="button" class="spell-btn quiet" id="spellReset">Xóa đường đi</button><button type="button" class="spell-btn primary" id="spellSubmit">GIẢI PHÓNG PHÉP THUẬT ✦</button></div>'+
+ '<div class="spell-footnote">Ô lửa cam là dấu vết từ lần đánh vần trước. Nối qua chúng để tăng Ember Chain.</div></div>';
 document.body.append(root);
 const board=el('spellBoard'),current=el('spellCurrent'),length=el('spellLength'),feedback=el('spellFeedback');
 function neighbours(a,b){const ar=Math.floor(a/SIZE),ac=a%SIZE,br=Math.floor(b/SIZE),bc=b%SIZE;return Math.max(Math.abs(ar-br),Math.abs(ac-bc))===1}
-function findPath(word,preferred=[]){
- const total=SIZE*SIZE,starts=[...new Set([...preferred.filter(n=>n>=0&&n<total),...Array.from({length:total},(_,i)=>i).sort(()=>Math.random()-.5)])];
+function findPath(word,preferred){
+ const total=SIZE*SIZE,starts=[...new Set([...(preferred||[]).filter(n=>n>=0&&n<total),...Array.from({length:total},(_,i)=>i).sort(()=>Math.random()-.5)])];
  for(const start of starts){
   const used=new Set([start]),path=[start];
   function walk(pos){
    if(path.length===word.length)return true;
-   const r=Math.floor(pos/SIZE),c=pos%SIZE,options=[];
+   const row=Math.floor(pos/SIZE),col=pos%SIZE,options=[];
    for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){
-    if(!dr&&!dc)continue;const nr=r+dr,nc=c+dc;
+    if(!dr&&!dc)continue;const nr=row+dr,nc=col+dc;
     if(nr<0||nr>=SIZE||nc<0||nc>=SIZE)continue;
     const n=nr*SIZE+nc;if(!used.has(n))options.push(n);
    }
@@ -54,13 +51,14 @@ function render(){
  if(!active)return;
  board.innerHTML=active.letters.map((letter,index)=>{
   const p=active.path.indexOf(index),ember=active.embers.includes(index),last=p===active.path.length-1;
-  return \`<button type="button" class="spell-cell\${ember?' ember':''}\${p>=0?' selected':''}\${last?' last':''}" data-cell="\${index}" aria-label="Chữ \${letter}\${ember?' · ô lửa':''}">\${letter}\${p>=0?\`<i>\${p+1}</i>\`:''}\${ember?'<b class="ember-mark">✦</b>':''}</button>\`;
+  let cls='spell-cell'+(ember?' ember':'')+(p>=0?' selected':'')+(last?' last':'');
+  return '<button type="button" class="'+cls+'" data-cell="'+index+'" aria-label="Chữ '+letter+(ember?' · ô lửa':'')+'">'+letter+(p>=0?'<i>'+(p+1)+'</i>':'')+(ember?'<b class="ember-mark">✦</b>':'')+'</button>';
  }).join('');
  const text=active.path.map(i=>active.letters[i]).join('');
  current.textContent=text||'—';length.textContent=active.path.length+' chữ';
  el('spellUndo').disabled=!active.path.length;el('spellReset').disabled=!active.path.length;
 }
-function setFeedback(message,kind='info'){feedback.textContent=message;feedback.className='spell-feedback '+kind}
+function setFeedback(message,kind){feedback.textContent=message;feedback.className='spell-feedback '+(kind||'info')}
 function choose(index){
  if(!active||!Number.isInteger(index))return;
  const at=active.path.indexOf(index);
@@ -110,7 +108,7 @@ function open(options){
  const boardState=buildBoard(word,embers);
  active={word,letters:boardState.letters,path:[],embers,chainLevel:Number(options.chainLevel)||0,attempts:0,onComplete:options.onComplete};
  el('spellClue').textContent=options.clue||'Hãy đánh vần từ vựng được ôn trong Sách Phép.';
- const example=String(options.example||'').trim(),re=new RegExp(word.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&'),'i');
+ const example=String(options.example||'').trim(),re=new RegExp(word,'i');
  el('spellExample').textContent=example?example.replace(re,'________'):'Nhớ lại từ vựng từ gợi ý phía trên.';
  el('spellChainLabel').textContent=embers.length?'EMBER CHAIN CÓ THỂ KÍCH HOẠT':'EMBER CHAIN ×1';
  el('spellTitle').textContent='Ghép cổ ngữ để tạo phép';el('spellSubmit').disabled=false;
