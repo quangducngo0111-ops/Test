@@ -464,10 +464,13 @@ $("speedBtn").onclick=()=>{S.speed=S.speed===1?1.5:S.speed===1.5?2:1;updateHUD()
 function critical(){
  if(S.phase!=="battle"||S.challengeLock||!S.enemies.length||S.paused)return;
  const target=[...S.enemies].sort((a,b)=>b.distance-a.distance)[0];
- let candidates=S.studySet.filter(item=>/^[a-z]{4,9}$/i.test(item.word));
- if(!candidates.length)candidates=words.filter(item=>/^[a-z]{4,9}$/i.test(item.word));
- if(!candidates.length)candidates=seed.filter(item=>/^[a-z]{4,9}$/i.test(item.word));
- const w=pick(candidates);
+ let w=target.word&&/^[a-z]{4,9}$/i.test(target.word.word)?target.word:null;
+ if(!w){
+  let candidates=S.studySet.filter(item=>/^[a-z]{4,9}$/i.test(item.word));
+  if(!candidates.length)candidates=words.filter(item=>/^[a-z]{4,9}$/i.test(item.word));
+  if(!candidates.length)candidates=seed.filter(item=>/^[a-z]{4,9}$/i.test(item.word));
+  w=pick(candidates);
+ }
  if(!w)return;
  if(!window.LexiconSpellChallenge){
   quiz(w,"meaning",good=>{if(good){target.hp-=target.boss?270:155;target.hit=1;addFX(target.x,target.y,"#ffe08a",40);log("⚡ Phép chí mạng đã trúng đích.")}});
