@@ -464,8 +464,10 @@ $("speedBtn").onclick=()=>{S.speed=S.speed===1?1.5:S.speed===1.5?2:1;updateHUD()
 function critical(){
  if(S.phase!=="battle"||S.challengeLock||!S.enemies.length||S.paused)return;
  const target=[...S.enemies].sort((a,b)=>b.distance-a.distance)[0];
- const candidates=S.studySet.filter(item=>item.word.length>=4&&item.word.length<=9);
- const w=pick(candidates.length?candidates:S.studySet.filter(item=>item.word.length<=25));
+ let candidates=S.studySet.filter(item=>item.word.length>=4&&item.word.length<=9);
+ if(!candidates.length)candidates=words.filter(item=>item.word.length>=4&&item.word.length<=9);
+ if(!candidates.length)candidates=seed.filter(item=>item.word.length>=4&&item.word.length<=9);
+ const w=pick(candidates);
  if(!w)return;
  if(!window.LexiconSpellChallenge){
   quiz(w,"meaning",good=>{if(good){target.hp-=target.boss?270:155;target.hit=1;addFX(target.x,target.y,"#ffe08a",40);log("⚡ Phép chí mạng đã trúng đích.")}});
@@ -576,6 +578,8 @@ function saveResult(win){
   localStorage.setItem(recordKey,JSON.stringify(arr.slice(0,30)));
  }catch(error){console.warn("Could not save Lexicon Guardians progression",error)}
  renderRealmGallery();
+ const conquered=Object.values(readCampaign()).filter(item=>Number(item.stars)>0).length;
+ const counter=$("realmCounter");if(counter)counter.textContent=String(realmIndex+1).padStart(2,"0")+" / 10 · "+conquered+" đã chinh phục";
 }
 function finish(win){
 S.phase="done";S.finished=true;saveResult(win);sound(win?880:190,.32);
