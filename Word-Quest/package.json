@@ -13,7 +13,9 @@
     "test:density": "node tests/density-check.mjs",
     "test:travel": "node tests/travel-check.mjs",
     "test:readability": "node tests/readability-check.mjs",
-    "test:buildings": "node tests/building-catalog-check.mjs && node tests/district-building-screenshots.mjs"
+    "test:buildings": "node tests/building-catalog-check.mjs && node tests/district-building-screenshots.mjs",
+    "test:tilemap": "node tests/tilemap-boundary-check.mjs",
+    "test:controls": "node tests/controls-hint-check.mjs"
   },
   "devDependencies": {
     "typescript": "~5.7.2",
